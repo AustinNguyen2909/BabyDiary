@@ -7,7 +7,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 ## Week 1 — Foundation
 | Task | Status | Commit | Notes |
 |---|---|---|---|
-| W1.1 Test runner + age engine (`src/lib/age.ts`) | ⬜ | | |
+| W1.1 Test runner + age engine (`src/lib/age.ts`) | ✅ | cd399e6 | 1 round; `node --test`, no Jest |
 | W1.2 SQLite DB + migrations (`src/lib/db.ts`) | ⬜ | | |
 | W1.3 Onboarding + tab shell + redirect | ⬜ | | |
 
@@ -16,3 +16,4 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 
 ## Log
 - 2026-12-12 — Workflow set up (Planner Opus / Worker Sonnet / Reviewer agy Neon).
+- 2026-12-12 — W1.1 done. Fixed pre-existing Expo patch mismatches (6476c61).

@@ -21,3 +21,4 @@ Notes:
 
 | Date | Task | 1 Lint | 2 Types | 3 Unit | 4 Doctor | 5 Review | 6 E2E | Result |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-12 | W1.1 age engine | ✅ | ✅ | ✅ 11/11 | ✅ 20/20 (after `expo install --fix`, chore 6476c61) | ✅ approve, 2 minor (1 fixed, 1 accepted) | n/a (no UI) | ✅ done |

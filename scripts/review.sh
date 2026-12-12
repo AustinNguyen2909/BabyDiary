@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Reviewer: runs agy (Gemini 4 Neon) read-only on the uncommitted changes and prints a JSON verdict.
+# Usage: scripts/review.sh "<task description from docs/mvp_plan.md>"
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+TASK="${1:?usage: scripts/review.sh \"<task description>\"}"
+MODEL="${REVIEW_MODEL:-gemini-4-neon-high}"
+
+EXCLUDE=(':!package-lock.json' ':!bun.lock' ':!*.png' ':!*.jpg')
+# tracked changes + new untracked files, without touching the git index
+DIFF="$(git diff HEAD -- . "${EXCLUDE[@]}"
+  git ls-files --others --exclude-standard -- . "${EXCLUDE[@]}" | while read -r f; do git diff --no-index /dev/null "$f" || true; done)"
+[ -z "$DIFF" ] && { echo '{"verdict":"approve","summary":"No changes to review.","findings":[]}'; exit 0; }
+
+SCHEMA='{"type":"object","required":["verdict","summary","findings"],"properties":{
+ "verdict":{"enum":["approve","changes_requested"]},
+ "summary":{"type":"string"},
+ "findings":{"type":"array","items":{"type":"object","required":["severity","file","issue","fix"],"properties":{
+  "severity":{"enum":["blocker","major","minor"]},"file":{"type":"string"},"line":{"type":"integer"},
+  "issue":{"type":"string"},"fix":{"type":"string"}}}}}}'
+
+PROMPT="You are the Reviewer for BabyDiary (Expo SDK 58, React Native, Expo Router, offline-first, expo-sqlite).
+Read AGENTS.md and docs/mvp_plan.md for project rules. Review ONLY the diff below against this task:
+
+TASK: $TASK
+
+Check: does it fully do the task; correctness bugs and edge cases; data loss (DB rows/photo/audio files); Expo SDK 58 API misuse;
+offline (no network in core flows); scope creep (code the task did not ask for); missing test for non-trivial logic.
+Do not edit files and do not run shell commands (they are denied); read files with your file tools if you need more context. Only 'blocker'/'major' findings justify verdict changes_requested.
+
+DIFF:
+$DIFF"
+
+OUT="$(agy -p "$PROMPT" --model "$MODEL" --mode plan --output-format json --json-schema "$SCHEMA" --print-timeout 600s)"
+# print only the verdict JSON; fail loudly if the reviewer produced none
+python3 -c 'import json,sys; o=json.load(sys.stdin); r=o.get("response") or ""
+if not r.strip(): sys.exit("reviewer produced no verdict: "+json.dumps({k:o.get(k) for k in ("status","denied_actions")}))
+print(r)' <<<"$OUT"

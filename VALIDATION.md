@@ -1,0 +1,23 @@
+# Validation
+
+A task is **done** only when every applicable check below passes **and** is logged in the history table. The Planner runs the checks itself (does not trust the Worker's report alone).
+
+## How to validate
+
+| # | Check | Command | When |
+|---|---|---|---|
+| 1 | Lint | `npx expo lint` | every task |
+| 2 | Typecheck | `npx tsc --noEmit` | every task |
+| 3 | Unit tests | `npm test` | every task (logic in `src/lib/*.test.ts`) |
+| 4 | Expo health | `npx expo-doctor` | when packages or `app.json` change |
+| 5 | Review | `scripts/review.sh "<task>"` → verdict `approve` (or only minor/rejected findings) | every task |
+| 6 | E2E on iOS simulator | `npx expo run:ios` (dev build), then `maestro test e2e/` | any task with UI / native changes |
+
+Notes:
+- Unit tests use Node's built-in runner (`node --test`, TS type-stripping) — no Jest. Test files import with explicit `.ts` extensions.
+- E2E flows live in `e2e/*.yaml` (Maestro). Use `clearState: true` for fresh-install flows.
+
+## History
+
+| Date | Task | 1 Lint | 2 Types | 3 Unit | 4 Doctor | 5 Review | 6 E2E | Result |
+|---|---|---|---|---|---|---|---|---|

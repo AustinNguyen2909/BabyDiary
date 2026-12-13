@@ -17,6 +17,7 @@ Notes:
 - ⚠️ iOS build currently blocked: Expo SDK 58 `expo-modules-jsi` 58.0.24 fails to compile on Xcode 26.3 / Swift 6.2 (`sending 'slot' risks causing data races`, JavaScriptObject.swift:946). E2E runs on the Android emulator (`Mobile_Pixel_9_Pro_API_35`) until an Expo patch lands.
 - Unit tests use Node's built-in runner (`node --test`, TS type-stripping) — no Jest. Test files import with explicit `.ts` extensions.
 - E2E flows live in `e2e/*.yaml` (Maestro). Use `clearState: true` for fresh-install flows.
+- Dev builds can take ~40 s to show the first screen on the emulator: start each flow with `extendedWaitUntil` (90 s) after `launchApp`. Stop idle Gradle daemons (`cd android && ./gradlew --stop`) before E2E to free memory.
 
 ## History
 
@@ -25,3 +26,4 @@ Notes:
 | 2026-12-12 | W1.1 age engine | ✅ | ✅ | ✅ 11/11 | ✅ 20/20 (after `expo install --fix`, chore 6476c61) | ✅ approve, 2 minor (1 fixed, 1 accepted) | n/a (no UI) | ✅ done |
 | 2026-12-12 | W1.2 SQLite DB + migrations | ✅ | ✅ | ✅ 15/15 | ✅ 20/20 | ✅ approve, 2 minor (1 fixed, 1 deferred) | ✅ via W1.3 E2E (2026-12-13) | ✅ done |
 | 2026-12-13 | W1.3 onboarding + tab shell + redirect | ✅ | ✅ | ✅ 15/15 | ✅ 20/20 | ✅ approve after 1 rework | ✅ `e2e/onboarding.yaml` on Android (Pixel 9 Pro API 35) | ✅ done |
+| 2026-12-13 | W2.1 age pill toggle | ✅ | ✅ | ✅ 16/16 | n/a | ✅ approve, 3 minor (all fixed by Planner) | ✅ `e2e/` 2/2 on Android | ✅ done |

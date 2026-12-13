@@ -17,7 +17,13 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 
 **iOS blocked:** Expo SDK 58 `expo-modules-jsi` 58.0.24 fails on Xcode 26.3 (Swift 6.2 data-race error). Retry `npx expo install --fix` later for an Expo patch.
 
-## Weeks 2–8
+## Week 2 — Home
+| Task | Status | Commit | Notes |
+|---|---|---|---|
+| W2.1 Age pill chronological/adjusted toggle | ✅ | (see log) | approve 1st round; 3 minor fixed by Planner |
+| W2.2 Week content + phase/leap card + focus cards | ⬜ | | |
+
+## Weeks 3–8
 ⬜ See build order in `docs/mvp_plan.md`.
 
 ## Log
@@ -26,3 +32,4 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 - 2026-12-12 — W1.2 committed (runtime check pending). W1.3 approved by Reviewer after 1 rework; E2E blocked on iOS toolchain, switched to Android; paused mid-build.
 - 2026-12-13 — W1.3 E2E green on Android (also verifies W1.2 at runtime). W1.2 + W1.3 done.
 - 2026-12-13 — Week 1 workflow lessons applied to `docs/workflow.md` and `worker.md`.
+- 2026-12-13 — W2.1 done. iOS root cause found: SDK 58 needs Xcode 26.4+, machine has 26.3.

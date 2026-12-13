@@ -67,3 +67,10 @@ export function isAdjustedAgeEligible(birth: string, due: string): boolean {
 export function currentWeek(birth: string, on: string): number {
   return Math.max(0, Math.floor(daysBetween(birth, on) / 7)); // pre-birth/pre-due dates map to week 0
 }
+
+// Which age the home pill shows; the stored "adjusted" flag is ignored unless the baby is eligible.
+export function pillAge(birth: string, due: string | null, showAdjusted: boolean, on: string): { age: Age; adjusted: boolean; eligible: boolean } {
+  const eligible = !!due && isAdjustedAgeEligible(birth, due);
+  const adjusted = eligible && showAdjusted;
+  return { age: adjusted ? adjustedAgeOn(due!, on) : ageOn(birth, on), adjusted, eligible };
+}

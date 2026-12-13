@@ -2,6 +2,10 @@ appId: com.babydiary.app
 ---
 - launchApp:
     clearState: true
+- extendedWaitUntil:
+    visible: 
+      id: name-input
+    timeout: 90000 # dev build: first JS load from Metro can take ~40s on the emulator
 - assertVisible:
     id: name-input
 - tapOn:
@@ -14,6 +18,9 @@ appId: com.babydiary.app
 - assertVisible: 0 days
 - stopApp
 - launchApp
+- extendedWaitUntil:
+    visible: Maya
+    timeout: 90000 # dev build: first JS load from Metro can take ~40s on the emulator
 - assertVisible: Maya
 - assertNotVisible:
     id: name-input

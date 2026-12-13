@@ -7,6 +7,7 @@ import {
   daysBetween,
   formatAge,
   isAdjustedAgeEligible,
+  pillAge,
   todayISO,
 } from './age.ts';
 
@@ -76,4 +77,17 @@ test('currentWeek boundaries and clamp before birth/due date', () => {
   assert.equal(currentWeek('2025-01-01', '2025-01-07'), 0);
   assert.equal(currentWeek('2025-01-01', '2025-01-08'), 1);
   assert.equal(currentWeek('2025-01-10', '2025-01-01'), 0);
+});
+
+test('pillAge: adjusted only when eligible and flag set', () => {
+  const on = '2025-06-01';
+  const f = (due: string | null, flag: boolean) => {
+    const r = pillAge('2025-03-01', due, flag, on);
+    return [r.eligible, r.adjusted, formatAge(r.age)];
+  };
+  assert.deepEqual(f('2025-04-12', true), [true, true, '7 weeks, 1 day']);
+  assert.deepEqual(f('2025-04-12', false), [true, false, '13 weeks, 1 day']);
+  assert.deepEqual(f(null, true), [false, false, '13 weeks, 1 day']);
+  assert.deepEqual(f('2025-03-15', true), [false, false, '13 weeks, 1 day']);
+  assert.equal(formatAge(pillAge('2025-03-01', '2025-04-12', true, '2025-03-20').age), '0 days'); // clamped before due date
 });

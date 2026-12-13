@@ -174,7 +174,7 @@ export default function Home() {
             testID="recent-memory"
             onPress={() => router.push({ pathname: "/compose", params: { id: recent.id } })}
             accessibilityRole="button"
-            accessibilityLabel={`Recent memory, ${recent.date}`}
+            accessibilityLabel={`Recent memory, ${recent.date}${recent.note ? `, ${recent.note}` : ""}${recent.audio ? ", voice note" : ""}`} // the label replaces the card text for VoiceOver, so it must carry the note
           >
             <Text style={styles.cardTitle}>Recent memory</Text>
             <Text style={styles.sub}>{recent.date}</Text>

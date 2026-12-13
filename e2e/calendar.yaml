@@ -22,7 +22,7 @@ appId: com.babydiary.app
 - tapOn:
     id: compose-note
 - inputText: Calendar test
-- hideKeyboard
+- tapOn: ".*(New|Edit) entry" # dismiss the keyboard: hideKeyboard cannot close a multiline input on iOS
 - scrollUntilVisible:
     element:
       id: compose-save
@@ -54,7 +54,7 @@ appId: com.babydiary.app
     timeout: 10000
 - assertVisible:
     id: day-age
-- assertVisible: "Calendar test"
+- assertVisible: ".*Calendar test.*" # iOS merges a tappable card's text into one label
 - tapOn:
     id: day-back
 # Filters: the entry is a diary entry

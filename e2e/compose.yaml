@@ -22,7 +22,7 @@ appId: com.babydiary.app
 - tapOn:
     id: compose-note
 - inputText: First bath
-- hideKeyboard
+- tapOn: ".*(New|Edit) entry" # dismiss the keyboard: hideKeyboard cannot close a multiline input on iOS
 - tapOn:
     id: category-milestone
 - tapOn:
@@ -37,7 +37,7 @@ appId: com.babydiary.app
       id: recent-memory
 - assertVisible:
     id: recent-memory
-- assertVisible: First bath
+- assertVisible: ".*First bath.*" # iOS merges a tappable card's text into one label
 - scrollUntilVisible:
     element:
       id: recent-memory
@@ -51,7 +51,7 @@ appId: com.babydiary.app
     id: compose-note
 - eraseText: 50
 - inputText: First bath at home
-- hideKeyboard
+- tapOn: ".*(New|Edit) entry" # dismiss the keyboard: hideKeyboard cannot close a multiline input on iOS
 - scrollUntilVisible:
     element:
       id: compose-save
@@ -60,7 +60,7 @@ appId: com.babydiary.app
 - scrollUntilVisible:
     element:
       id: recent-memory
-- assertVisible: First bath at home
+- assertVisible: ".*First bath at home.*"
 - scrollUntilVisible:
     element:
       id: recent-memory

@@ -81,7 +81,7 @@ export default function DayDetail() {
       ListFooterComponent={<View style={styles.footer}>{add}</View>}
       renderItem={({ item: e }) => (
         <View style={styles.card}>
-          <Pressable testID={`day-entry-${e.id}`} accessibilityRole="button" accessibilityLabel={`Edit ${LABELS[e.category]} entry`} onPress={() => router.push({ pathname: "/compose", params: { id: e.id } })} style={styles.content2}>
+          <Pressable testID={`day-entry-${e.id}`} accessibilityRole="button" accessibilityLabel={`Edit ${LABELS[e.category]} entry${e.milestone_tag ? `, ${e.milestone_tag}` : ""}${e.note ? `, ${e.note}` : ""}`} onPress={() => router.push({ pathname: "/compose", params: { id: e.id } })} style={styles.content2}>
             <Text style={styles.label}>{LABELS[e.category]}{e.milestone_tag ? ` · ${e.milestone_tag}` : ""}</Text>
             {!!e.note && <Text style={styles.body}>{e.note}</Text>}
             {e.photos.length > 0 && (

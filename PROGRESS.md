@@ -17,7 +17,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
    Known gap: tab-bar icons render as empty boxes on Android (pre-existing since W1.3).
 2. E2E: boot emulator, `CI=1 npx expo run:android` (then restart Metro as `EXPO_PUBLIC_E2E=1 CI=1 npx expo start` so LogBox toasts don't cover taps), then run `maestro test e2e/<flow>.yaml` one at a time. A cold-booted emulator may show a "System UI isn't responding" dialog — tap Wait before running Maestro.
 
-**iOS blocked — needs Xcode 26.4+:** Expo SDK 58 requires Xcode 26.4+ (docs.expo.dev/versions/v58.0.0 support table); this Mac has Xcode 26.3 / Swift 6.2.4, which rejects `expo-modules-jsi` 58.0.24 (`sending 'slot' risks causing data races`, JavaScriptObject.swift:946). No Expo patch will fix it: update Xcode, then `npx expo run:ios` and run `e2e/` on the simulator.
+**iOS works (since 2026-12-14, Xcode 26.6 / Swift 6.3.3):** `npx expo run:ios --device <sim>` builds and runs on iPhone 17 (iOS 26.5); all 9 `e2e/` flows pass (`age-pill` is Android-only and skips on iOS). Needs ~20 GB free disk: the first iOS build failed with ENOSPC. Not yet on a physical iPhone.
 
 ## Week 2 — Home
 | Task | Status | Commit | Notes |

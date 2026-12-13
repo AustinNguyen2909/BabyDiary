@@ -27,4 +27,5 @@ appId: com.babydiary.app
     id: name-input
 - tapOn:
     id: tab-calendar
-- assertVisible: Calendar coming soon
+- assertVisible:
+    id: cal-month-title

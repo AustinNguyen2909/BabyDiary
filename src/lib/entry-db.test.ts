@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
-import { deleteEntry, getEntry, latestEntry, logVaccinesDone, saveEntry } from "./db.ts";
+import { deleteEntry, getEntry, latestEntry, monthSummary, logVaccinesDone, saveEntry } from "./db.ts";
 import { migrateDb } from "./schema.ts";
 
 type P = (string | number | null)[];
@@ -139,4 +139,18 @@ test("audio without audioId throws before writing", async () => {
   const db = await open();
   await assert.rejects(saveEntry(db, { ...base, photos: [], audio: clip("a.m4a") }, []));
   assert.equal(count(db, "entry"), 0);
+});
+
+test("monthSummary groups by date with first photo and audio flag", async () => {
+  const db = await open();
+  await saveEntry(db, { ...base, id: "a", date: "2026-03-05", photos: ["x.jpg", "y.jpg"] }, ["p1", "p2"]);
+  db.raw.prepare("UPDATE entry SET created_at = '2026-03-05T10:00'").run();
+  await saveEntry(db, { ...base, id: "b", date: "2026-03-05", photos: ["z.jpg"], audio: { file_name: "v.m4a", duration_ms: 5 } }, ["p3"], "a1");
+  db.raw.prepare("UPDATE entry SET created_at = '2026-03-05T09:00' WHERE id = 'b'").run(); // b was inserted later but is older: proves ORDER BY created_at
+  await saveEntry(db, { ...base, id: "c", date: "2026-03-09", photos: [] }, []);
+  await saveEntry(db, { ...base, id: "d", date: "2026-04-01", photos: [] }, []);
+  assert.deepEqual(await monthSummary(db, "2026-03-01", "2026-03-31"), [
+    { date: "2026-03-05", count: 2, photo: "z.jpg", hasAudio: true },
+    { date: "2026-03-09", count: 1, photo: null, hasAudio: false },
+  ]);
 });

@@ -22,13 +22,14 @@
    ```bash
    scripts/review.sh "<same task text + acceptance criteria>"
    ```
+   On a rework, the review text must say "rework round N" and list the required fixes. Run the review in parallel with the Planner's own checks (step 6). After the Worker reports, check `pgrep -fl "expo|gradle|metro|pod"` for stray processes.
    Output: `{"verdict": "approve|changes_requested", "summary": "...", "findings": [{severity, file, line, issue, fix}]}`
-5. **Decide** — Planner reads verdict **and** checks findings itself (the Reviewer can be wrong):
+5. **Decide** — Planner reads verdict **and** checks every finding itself; the Reviewer can be wrong, and can rate a severity too low (in W1.3 it rated a data-loss gap as minor):
    - **ACCEPT**: approve, or only `minor` findings → commit (`feat: <task>`), next task.
    - **REWORK**: valid `blocker`/`major` → send those findings back to the **same** Worker (SendMessage), then re-review.
    - **REJECT finding**: Planner disagrees with a finding → note why in the commit body, accept.
    - **ESCALATE**: still failing after **2 rework rounds**, or a product decision is needed → ask the user.
-6. **Validate** — before commit, Planner runs every applicable check in `VALIDATION.md` itself and appends a row to its history table. A failing check = not done (back to step 5 REWORK).
+6. **Validate** — before commit, Planner runs every applicable check in `VALIDATION.md` itself (the Planner alone does native builds + E2E) and appends a row to its history table. A failing check = not done (back to step 5 REWORK).
 7. **Record** — Planner updates `PROGRESS.md` (status, commit, notes) and gives the user a one-line status: task · verdict · rounds · commit.
 
 ## Setup notes

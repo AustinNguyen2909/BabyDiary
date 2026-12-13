@@ -45,3 +45,24 @@ appId: com.babydiary.app
 - tapOn:
     id: cal-prev
 - assertVisible: ${output.month}
+# Day detail
+- tapOn:
+    id: cal-day-${output.today}
+- extendedWaitUntil:
+    visible:
+      id: day-title
+    timeout: 10000
+- assertVisible:
+    id: day-age
+- assertVisible: "Calendar test"
+- tapOn:
+    id: day-back
+# Filters: the entry is a diary entry
+- tapOn:
+    id: cal-filter-milestone
+- assertNotVisible:
+    id: cal-has-entry-${output.today}
+- tapOn:
+    id: cal-filter-all
+- assertVisible:
+    id: cal-has-entry-${output.today}

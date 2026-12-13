@@ -162,15 +162,42 @@ export async function deleteEntry(db: TxDb, id: string): Promise<RemovedFiles> {
 
 export type DaySummary = { date: string; count: number; photo: string | null; hasAudio: boolean };
 
-/** One row per day with entries in [fromISO, toISO]; photo = first by entry created_at, then position. */
-export const monthSummary = (db: TxDb, fromISO: string, toISO: string) =>
-  db
+/** All entries of one day by created_at, with media, in three queries. */
+export async function dayEntries(db: TxDb, date: string): Promise<Entry[]> {
+  const rows = await db.getAllAsync<EntryRow>("SELECT * FROM entry WHERE date = ? ORDER BY created_at", date);
+  const photos = await db.getAllAsync<{ entry_id: string; file_name: string }>(
+    "SELECT p.entry_id, p.file_name FROM photo p JOIN entry e ON e.id = p.entry_id WHERE e.date = ? ORDER BY p.position",
+    date,
+  );
+  const audio = await db.getAllAsync<{ entry_id: string; file_name: string; duration_ms: number }>(
+    "SELECT a.entry_id, a.file_name, a.duration_ms FROM audio a JOIN entry e ON e.id = a.entry_id WHERE e.date = ?",
+    date,
+  );
+  return rows.map((r) => {
+    const a = audio.find((x) => x.entry_id === r.id);
+    return {
+      ...r,
+      photos: photos.filter((p) => p.entry_id === r.id).map((p) => p.file_name),
+      audio: a ? { file_name: a.file_name, duration_ms: a.duration_ms } : null,
+    };
+  });
+}
+
+export type CalendarFilter = Category | "photos";
+
+/** One row per day with entries in [fromISO, toISO]; photo = first by entry created_at, then position. filter narrows the entries counted. */
+export const monthSummary = (db: TxDb, fromISO: string, toISO: string, filter?: CalendarFilter) => {
+  const cat = filter && filter !== "photos" ? filter : null;
+  return db
     .getAllAsync<{ date: string; count: number; photo: string | null; has_audio: number }>(
       `SELECT e.date AS date, COUNT(*) AS count,
-         (SELECT p.file_name FROM photo p JOIN entry e2 ON e2.id = p.entry_id WHERE e2.date = e.date
+         (SELECT p.file_name FROM photo p JOIN entry e2 ON e2.id = p.entry_id WHERE e2.date = e.date${cat ? " AND e2.category = ?" : ""}
           ORDER BY e2.created_at, p.position LIMIT 1) AS photo,
          MAX(EXISTS (SELECT 1 FROM audio a WHERE a.entry_id = e.id)) AS has_audio
-       FROM entry e WHERE e.date BETWEEN ? AND ? GROUP BY e.date ORDER BY e.date`,
-      fromISO, toISO,
+       FROM entry e WHERE e.date BETWEEN ? AND ?${
+         filter === "photos" ? " AND EXISTS (SELECT 1 FROM photo p WHERE p.entry_id = e.id)" : filter ? " AND e.category = ?" : ""
+       } GROUP BY e.date ORDER BY e.date`,
+      ...(cat ? [cat] : []), fromISO, toISO, ...(cat ? [cat] : []),
     )
     .then((rows) => rows.map((r) => ({ date: r.date, count: r.count, photo: r.photo, hasAudio: !!r.has_audio })));
+};

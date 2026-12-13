@@ -12,10 +12,10 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | W1.3 Onboarding + tab shell + redirect | ✅ | b2ea0d1 | 1 rework round; E2E green on Android |
 
 ## ▶ Resume here (next session)
-1. Weeks 1–5 done. Next: Week 6 (filters, day detail, settings) from `docs/mvp_plan.md`. Day detail replaces the calendar's tap-to-compose shortcut.
+1. Weeks 1–5 and W6.1 done. Next: W6.2 Settings from `docs/mvp_plan.md` §7 (+ reminders toggle, §10).
    Emulator note: this AVD's system photo picker is disabled (`PhotoPickerActivity` in disabledComponents; shell can't enable it), so "Add photos" shows "Couldn't open your photos" there. Test picking on a real device or another AVD image.
    Known gap: tab-bar icons render as empty boxes on Android (pre-existing since W1.3).
-2. E2E: boot emulator, `CI=1 npx expo run:android`, then `maestro test e2e/`. A cold-booted emulator may show a "System UI isn't responding" dialog — tap Wait before running Maestro.
+2. E2E: boot emulator, `CI=1 npx expo run:android` (then restart Metro as `EXPO_PUBLIC_E2E=1 CI=1 npx expo start` so LogBox toasts don't cover taps), then run `maestro test e2e/<flow>.yaml` one at a time. A cold-booted emulator may show a "System UI isn't responding" dialog — tap Wait before running Maestro.
 
 **iOS blocked — needs Xcode 26.4+:** Expo SDK 58 requires Xcode 26.4+ (docs.expo.dev/versions/v58.0.0 support table); this Mac has Xcode 26.3 / Swift 6.2.4, which rejects `expo-modules-jsi` 58.0.24 (`sending 'slot' risks causing data races`, JavaScriptObject.swift:946). No Expo patch will fix it: update Xcode, then `npx expo run:ios` and run `e2e/` on the simulator.
 
@@ -44,7 +44,13 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | W5.1 Voice notes | ✅ | 15ec0a4 | 2 rework rounds: recorder start/stop now one busy hold. Emulator mic records silence; iOS audio untested (Xcode). |
 | W5.2 Calendar grid | ✅ | 7d4dd02 | Month navigation not E2E-tested (test baby born this month; date picker too fragile to drive). |
 
-## Weeks 6–8
+## Week 6 — Day detail, filters, settings
+| Task | Status | Commit | Notes |
+|---|---|---|---|
+| W6.1 Day detail + calendar filters | ✅ | (see log) | 1 rework round. Day-screen audio playback not E2E-tested. |
+| W6.2 Settings + profile edit + reminders toggle | ⬜ | | |
+
+## Weeks 7–8
 ⬜ See build order in `docs/mvp_plan.md`.
 
 ## Log

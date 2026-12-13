@@ -3,7 +3,7 @@ import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { SQLiteProvider, useSQLiteContext } from "expo-sqlite";
 import { useEffect, useState } from "react";
-import { Text, View } from "react-native";
+import { LogBox, Text, View } from "react-native";
 
 import { BabyContext } from "@/lib/baby-context";
 import { theme } from "@/theme";
@@ -13,6 +13,9 @@ import { Baby, DB_NAME, getBaby, initDb } from "@/lib/db";
 SplashScreen.preventAutoHideAsync();
 
 // shortcut: tap opens the app at its last screen; deep-link to Home when other screens exist
+// Maestro runs (Metro started with EXPO_PUBLIC_E2E=1): dev-only LogBox toasts cover the bottom of the screen and swallow taps.
+if (process.env.EXPO_PUBLIC_E2E) LogBox.ignoreAllLogs();
+
 Notifications.setNotificationHandler({
   handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false }),
 });
@@ -61,6 +64,7 @@ function Gate() {
         </Stack.Protected>
         <Stack.Protected guard={!!baby}>
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="day/[date]" />
           <Stack.Screen name="log-vaccine" options={{ presentation: "modal" }} />
           <Stack.Screen name="compose" options={{ presentation: "modal" }} />
         </Stack.Protected>

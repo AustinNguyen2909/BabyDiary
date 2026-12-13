@@ -27,5 +27,7 @@ appId: com.babydiary.app
     id: name-input
 - tapOn:
     id: tab-calendar
-- assertVisible:
-    id: cal-month-title
+- extendedWaitUntil: # the tab mounts on first visit; an instant assert flaked
+    visible:
+      id: cal-month-title
+    timeout: 10000

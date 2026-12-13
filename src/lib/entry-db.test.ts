@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
-import { deleteEntry, getEntry, latestEntry, monthSummary, logVaccinesDone, saveEntry } from "./db.ts";
+import { dayEntries, deleteEntry, getEntry, latestEntry, monthSummary, logVaccinesDone, saveEntry } from "./db.ts";
 import { migrateDb } from "./schema.ts";
 
 type P = (string | number | null)[];
@@ -153,4 +153,34 @@ test("monthSummary groups by date with first photo and audio flag", async () => 
     { date: "2026-03-05", count: 2, photo: "z.jpg", hasAudio: true },
     { date: "2026-03-09", count: 1, photo: null, hasAudio: false },
   ]);
+});
+
+test("monthSummary filters by category and by has-photo", async () => {
+  const db = await open();
+  await saveEntry(db, { ...base, id: "a", date: "2026-03-05", category: "milestone", photos: [] }, []);
+  await saveEntry(db, { ...base, id: "b", date: "2026-03-06", photos: ["z.jpg"] }, ["p1"]);
+  const dates = async (f: Parameters<typeof monthSummary>[3]) =>
+    (await monthSummary(db, "2026-03-01", "2026-03-31", f)).map((r) => r.date);
+  assert.deepEqual(await dates("milestone"), ["2026-03-05"]);
+  await saveEntry(db, { ...base, id: "m", date: "2026-03-06", category: "milestone", photos: [] }, []);
+  const ms = await monthSummary(db, "2026-03-06", "2026-03-06", "milestone");
+  assert.equal(ms[0].photo, null); // the diary photo on that day must not leak into the milestone view
+  assert.deepEqual(await dates("photos"), ["2026-03-06"]);
+  assert.deepEqual(await dates("vaccine"), []);
+  assert.deepEqual(await dates(undefined), ["2026-03-05", "2026-03-06"]);
+});
+
+test("dayEntries returns that day's entries by created_at with media", async () => {
+  const db = await open();
+  await saveEntry(db, { ...base, id: "a", date: "2026-03-05", photos: ["x.jpg", "y.jpg"] }, ["p1", "p2"]);
+  await saveEntry(db, { ...base, id: "b", date: "2026-03-05", photos: [], audio: { file_name: "v.m4a", duration_ms: 5 } }, [], "a1");
+  await saveEntry(db, { ...base, id: "c", date: "2026-03-06", photos: ["q.jpg"] }, ["p3"]);
+  db.raw.prepare("UPDATE entry SET created_at = '2026-03-05T10:00' WHERE id = 'a'").run();
+  db.raw.prepare("UPDATE entry SET created_at = '2026-03-05T09:00' WHERE id = 'b'").run();
+  const r = await dayEntries(db, "2026-03-05");
+  assert.deepEqual(r.map((e) => e.id), ["b", "a"]);
+  assert.deepEqual(r[0].audio, { file_name: "v.m4a", duration_ms: 5 });
+  assert.deepEqual(r[1].photos, ["x.jpg", "y.jpg"]);
+  assert.equal(r[1].audio, null);
+  assert.deepEqual(await dayEntries(db, "2026-03-07"), []);
 });

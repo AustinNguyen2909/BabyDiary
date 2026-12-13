@@ -1,19 +1,29 @@
 import { Image } from "expo-image";
 import { router, useIsFocused } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
+import Storage from "expo-sqlite/kv-store";
 import { useEffect, useState } from "react";
-import { Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { addMonths, dayISO, MONTH_NAMES, monthGrid } from "@/lib/calendar";
-import { monthSummary, type DaySummary } from "@/lib/db";
+import { monthSummary, type CalendarFilter, type DaySummary } from "@/lib/db";
 import { photoUri } from "@/lib/photos";
 import { theme } from "@/theme";
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const PAD = 16;
+const FILTER_KEY = "calendar:filter";
+const FILTERS: { value: CalendarFilter | "all"; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "milestone", label: "Milestones" },
+  { value: "vaccine", label: "Vaccines" },
+  { value: "health", label: "Growth / Health" },
+  { value: "diary", label: "Diary" },
+  { value: "photos", label: "With photos" },
+];
 
 export default function Calendar() {
   const { baby } = useBaby();
@@ -23,18 +33,22 @@ export default function Calendar() {
   const today = todayISO();
   const [cur, setCur] = useState(() => ({ year: +today.slice(0, 4), month: +today.slice(5, 7) }));
   const [days, setDays] = useState<Map<string, DaySummary>>(new Map());
+  const [filter, setFilter] = useState<CalendarFilter | "all">(() => {
+    const v = Storage.getItemSync(FILTER_KEY);
+    return FILTERS.some((f) => f.value === v) ? (v as CalendarFilter | "all") : "all";
+  });
   const focused = useIsFocused();
   const { year, month } = cur;
   // Runs on mount too, same reason as Home: no focus event after onboarding's guard flip.
   useEffect(() => {
     let cancelled = false;
-    monthSummary(db, dayISO(year, month, 1), dayISO(year, month, 31))
+    monthSummary(db, dayISO(year, month, 1), dayISO(year, month, 31), filter === "all" ? undefined : filter)
       .then((rows) => !cancelled && setDays(new Map(rows.map((r) => [r.date, r]))))
       .catch(() => {}); // an empty grid beats an error prompt
     return () => {
       cancelled = true;
     };
-  }, [db, focused, year, month]);
+  }, [db, focused, year, month, filter]);
   if (!baby) return null;
   const idx = (y: number, m: number) => y * 12 + m;
   const canPrev = idx(year, month) > idx(+baby.birth_date.slice(0, 4), +baby.birth_date.slice(5, 7));
@@ -52,6 +66,24 @@ export default function Calendar() {
           <Text style={styles.navText}>›</Text>
         </Pressable>
       </View>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.filters} contentContainerStyle={styles.filterRow}>
+        {FILTERS.map((f) => (
+          <Pressable
+            key={f.value}
+            testID={`cal-filter-${f.value}`}
+            accessibilityRole="button"
+            accessibilityLabel={f.label}
+            accessibilityState={{ selected: filter === f.value }}
+            onPress={() => {
+              Storage.setItemSync(FILTER_KEY, f.value);
+              setFilter(f.value);
+            }}
+            style={[styles.chip, filter === f.value && { backgroundColor: theme.primary }]}
+          >
+            <Text style={styles.chipText}>{f.label}</Text>
+          </Pressable>
+        ))}
+      </ScrollView>
       <View style={styles.row}>
         {WEEKDAYS.map((w) => (
           <Text key={w} style={[styles.weekday, { width: cell }]}>{w}</Text>
@@ -70,8 +102,7 @@ export default function Calendar() {
                 key={date}
                 testID={`cal-day-${date}`}
                 disabled={!enabled}
-                // shortcut: opens the composer for that date; Week 6 replaces this with day detail.
-                onPress={() => router.push({ pathname: "/compose", params: { date } })}
+                onPress={() => router.push({ pathname: "/day/[date]", params: { date } })}
                 accessibilityRole="button"
                 accessibilityLabel={label}
                 accessibilityState={{ disabled: !enabled }}
@@ -99,6 +130,10 @@ const styles = StyleSheet.create({
   nav: { minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center" },
   navText: { fontSize: 28, color: theme.text },
   dim: { opacity: 0.3 },
+  filters: { flexGrow: 0, marginBottom: 8 },
+  filterRow: { gap: 8 },
+  chip: { minHeight: 44, justifyContent: "center", paddingHorizontal: 14, borderRadius: 22, backgroundColor: theme.white },
+  chipText: { fontSize: 14, color: theme.text },
   row: { flexDirection: "row" },
   weekday: { textAlign: "center", fontSize: 13, color: theme.muted, marginBottom: 4 },
   cell: { alignItems: "center", justifyContent: "flex-start", paddingTop: 2, borderRadius: 12 },

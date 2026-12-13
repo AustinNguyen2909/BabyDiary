@@ -27,7 +27,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 ## Week 3 — Vaccines
 | Task | Status | Commit | Notes |
 |---|---|---|---|
-| W3.1 Schedules (US/VN/UK/AU) + due/banner/reminder logic | ✅ | (see log) | US from CDC notes page; VN/UK/AU from WHO Immunization Data Portal export (country-reported, 2025). "Other" → no schedule (WHO Table 1 blocked to automated fetch). **UK file lacks the new 18-month dose (Jan 2026 change) — add when the source updates. Needs clinical review.** |
+| W3.1 Schedules (US/VN/UK/AU) + due/banner/reminder logic | ✅ | e2cb40c | US from CDC notes page; VN/UK/AU from WHO Immunization Data Portal export (country-reported, 2025). "Other" → no schedule (WHO Table 1 blocked to automated fetch). **UK file lacks the new 18-month dose (Jan 2026 change) — add when the source updates. Needs clinical review.** |
 | W3.2 Home banner + Log Done | ⬜ | | |
 | W3.3 Reminder sync + permission screen | ⬜ | | |
 

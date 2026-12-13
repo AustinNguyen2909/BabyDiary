@@ -47,7 +47,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 ## Week 6 — Day detail, filters, settings
 | Task | Status | Commit | Notes |
 |---|---|---|---|
-| W6.1 Day detail + calendar filters | ✅ | (see log) | 1 rework round. Day-screen audio playback not E2E-tested. |
+| W6.1 Day detail + calendar filters | ✅ | 17d2b1d | 1 rework round. Day-screen audio playback not E2E-tested. |
 | W6.2 Settings + profile edit + reminders toggle | ⬜ | | |
 
 ## Weeks 7–8

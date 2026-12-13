@@ -20,7 +20,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 ## Week 2 — Home
 | Task | Status | Commit | Notes |
 |---|---|---|---|
-| W2.1 Age pill chronological/adjusted toggle | ✅ | (see log) | approve 1st round; 3 minor fixed by Planner |
+| W2.1 Age pill chronological/adjusted toggle | ✅ | 0f6896b | approve 1st round; 3 minor fixed by Planner |
 | W2.2 Week content + phase/leap card + focus cards | ⬜ | | |
 
 ## Weeks 3–8

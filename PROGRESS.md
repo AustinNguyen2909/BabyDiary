@@ -28,7 +28,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | Task | Status | Commit | Notes |
 |---|---|---|---|
 | W3.1 Schedules (US/VN/UK/AU) + due/banner/reminder logic | ✅ | e2cb40c | US from CDC notes page; VN/UK/AU from WHO Immunization Data Portal export (country-reported, 2025). "Other" → no schedule (WHO Table 1 blocked to automated fetch). **UK file lacks the new 18-month dose (Jan 2026 change) — add when the source updates. Needs clinical review.** |
-| W3.2 Home banner + Log Done | ⬜ | | |
+| W3.2 Home banner + Log Done | ✅ | (see log) | 1 rework round (loading state, modal safe area). Found: after onboarding's Stack.Protected flip the tabs get no focus event — Home loads on mount + focus change via useIsFocused. |
 | W3.3 Reminder sync + permission screen | ⬜ | | |
 
 ## Weeks 4–8
@@ -42,3 +42,4 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 - 2026-12-13 — Week 1 workflow lessons applied to `docs/workflow.md` and `worker.md`.
 - 2026-12-13 — W2.1 done. iOS root cause found: SDK 58 needs Xcode 26.4+, machine has 26.3.
 - 2026-12-13 — W2.2 done; Week 2 complete. Lesson: React Compiler is on — UI that depends on kv-store reads must also hold the value in React state.
+- 2026-12-13 — W3.1 + W3.2 done. expo-crypto and expo-notifications added (native rebuild done).

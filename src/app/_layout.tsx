@@ -51,6 +51,7 @@ function Gate() {
         </Stack.Protected>
         <Stack.Protected guard={!!baby}>
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="log-vaccine" options={{ presentation: "modal" }} />
         </Stack.Protected>
       </Stack>
     </BabyContext.Provider>

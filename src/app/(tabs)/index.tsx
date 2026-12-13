@@ -1,10 +1,14 @@
+import { router, useIsFocused } from "expo-router";
+import { useSQLiteContext } from "expo-sqlite";
 import Storage from "expo-sqlite/kv-store";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { currentWeek, formatAge, pillAge, todayISO } from "@/lib/age";
+import { currentWeek, daysBetween, formatAge, pillAge, todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
+import { getDoneVaccineIds } from "@/lib/db";
+import { bannerGroup, scheduleFor } from "@/lib/vaccines";
 import { weekContent, type FocusCard } from "@/lib/weeks";
 import { theme } from "@/theme";
 
@@ -12,19 +16,33 @@ const KEY = "agePill:adjusted";
 
 export default function Home() {
   const { baby } = useBaby();
+  const db = useSQLiteContext();
   const { top } = useSafeAreaInsets();
+  const [doneIds, setDoneIds] = useState<Set<string> | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const [phaseOpen, setPhaseOpen] = useState(false);
   const [dismissed, setDismissed] = useState<string[]>([]);
   const [showAdjusted, setShowAdjusted] = useState(() => Storage.getItemSync(KEY) === "1");
+  const focused = useIsFocused();
+  // Runs on mount too: after onboarding's guard flip the tabs never get a focus event, so useFocusEffect alone misses the first load.
+  useEffect(() => {
+    let cancelled = false;
+    getDoneVaccineIds(db)
+      .then((ids) => !cancelled && setDoneIds(ids))
+      .catch(() => {}); // no banner if the read fails: better than showing logged doses
+    return () => {
+      cancelled = true;
+    };
+  }, [db, focused]);
   if (!baby) return null;
-  const { age, adjusted, eligible } = pillAge(baby.birth_date, baby.due_date, showAdjusted, todayISO());
+  const today = todayISO();
+  const { age, adjusted, eligible } = pillAge(baby.birth_date, baby.due_date, showAdjusted, today);
   const text = (adjusted ? "Adjusted: " : "") + formatAge(age);
   const toggle = () => {
     Storage.setItemSync(KEY, showAdjusted ? "0" : "1");
     setShowAdjusted(!showAdjusted);
   };
-  const week = currentWeek(adjusted ? baby.due_date! : baby.birth_date, todayISO());
+  const week = currentWeek(adjusted ? baby.due_date! : baby.birth_date, today);
   const content = weekContent(week);
   const key = (c: FocusCard) => `dismissed:${week}:${c.id}`;
   const cards = content?.focusCards.filter((c) => !dismissed.includes(key(c)) && Storage.getItemSync(key(c)) !== "1") ?? [];
@@ -33,6 +51,9 @@ export default function Home() {
     setDismissed((d) => [...d, key(c)]); // state, not just kv-store, so React Compiler sees the change
     setOpen(null);
   };
+  const schedule = scheduleFor(baby.country);
+  const vaccine = schedule && doneIds && bannerGroup(baby.birth_date, schedule.items, doneIds, today);
+  const days = vaccine ? daysBetween(today, vaccine.dueDate) : 0;
   return (
     <ScrollView style={styles.screen} contentContainerStyle={{ paddingTop: top + 16, paddingBottom: 32, paddingHorizontal: 20 }}>
       <View style={styles.header} testID="home-header">
@@ -55,6 +76,26 @@ export default function Home() {
           </View>
         )}
       </View>
+      {vaccine && (
+        <View style={styles.card} testID="vaccine-banner">
+          <Text style={styles.cardTitle}>{vaccine.overdue ? "Vaccines to catch up on" : "Vaccines due soon"}</Text>
+          {vaccine.items.map((i) => (
+            <Text key={i.id} style={styles.body}>{i.name}</Text>
+          ))}
+          <Text style={styles.sub}>
+            {vaccine.overdue ? `Recommended from ${vaccine.dueDate}` : days === 0 ? "Due today" : `Due in ${days} ${days === 1 ? "day" : "days"}`}
+          </Text>
+          <Pressable
+            testID="log-done-button"
+            style={styles.link}
+            onPress={() => router.push({ pathname: "/log-vaccine", params: { ids: vaccine.items.map((i) => i.id).join(",") } })}
+            accessibilityRole="button"
+            accessibilityLabel="Log done"
+          >
+            <Text style={styles.linkText}>Log done</Text>
+          </Pressable>
+        </View>
+      )}
       {baby.show_leaps && content && (
         <View style={styles.card} testID="phase-card">
           <Text style={styles.cardTitle}>{content.phase.title}</Text>

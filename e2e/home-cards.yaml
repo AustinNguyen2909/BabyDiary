@@ -10,14 +10,23 @@ appId: com.babydiary.app
     id: name-input
 - inputText: Maya
 - hideKeyboard
+- tapOn: "Country US"
 - tapOn:
     id: continue-button
 - assertVisible: Adjusting to the Outside World
 - tapOn:
     id: phase-toggle
 - assertVisible: ".*Short sleepy stretches.*"
+- scrollUntilVisible:
+    element:
+      id: focus-card-w0-3-safety
+    direction: DOWN
 - tapOn:
     id: focus-card-w0-3-safety
+- scrollUntilVisible:
+    element:
+      id: dismiss-w0-3-safety
+    direction: DOWN
 - tapOn:
     id: dismiss-w0-3-safety
 - assertNotVisible:

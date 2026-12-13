@@ -1,10 +1,8 @@
-import DateTimePicker, { DateTimePickerAndroid } from "@react-native-community/datetimepicker";
 import { getLocales } from "expo-localization";
 import { useSQLiteContext } from "expo-sqlite";
 import { useState } from "react";
 import {
   Pressable,
-  Platform,
   ScrollView,
   StyleSheet,
   Switch,
@@ -14,47 +12,13 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { DateField } from "@/components/DateField";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { saveBaby } from "@/lib/db";
 import { theme } from "@/theme";
 
 const COUNTRIES = ["US", "GB", "VN", "AU", "Other"];
-
-// Android's picker is an imperative dialog; iOS renders inline.
-function DateField({
-  label, testID, value, onChange, maximumDate,
-}: {
-  label: string; testID: string; value: Date; onChange: (d: Date) => void; maximumDate?: Date;
-}) {
-  if (Platform.OS !== "android") {
-    return (
-      <DateTimePicker
-        accessibilityLabel={label}
-        value={value}
-        mode="date"
-        maximumDate={maximumDate}
-        onValueChange={(_, d) => onChange(d)}
-        style={styles.picker}
-      />
-    );
-  }
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      style={styles.dateButton}
-      onPress={() =>
-        DateTimePickerAndroid.open({
-          value, mode: "date", maximumDate, onValueChange: (_, d) => onChange(d),
-        })
-      }
-    >
-      <Text style={styles.body}>{todayISO(value)}</Text>
-    </Pressable>
-  );
-}
 
 export default function Onboarding() {
   const db = useSQLiteContext();
@@ -185,15 +149,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   hint: { fontSize: 16, color: "#B3483F" },
-  dateButton: {
-    minHeight: 48,
-    justifyContent: "center",
-    paddingHorizontal: 12,
-    borderRadius: 12,
-    backgroundColor: theme.white,
-    alignSelf: "flex-start",
-  },
-  picker: { alignSelf: "flex-start" },
   row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: 48 },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   chip: {

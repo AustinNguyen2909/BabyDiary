@@ -1,0 +1,21 @@
+appId: com.babydiary.app
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: name-input
+- tapOn:
+    id: name-input
+- inputText: Maya
+- hideKeyboard
+- tapOn:
+    id: continue-button
+- assertVisible: Maya
+- assertVisible: 0 days
+- stopApp
+- launchApp
+- assertVisible: Maya
+- assertNotVisible:
+    id: name-input
+- tapOn: Calendar
+- assertVisible: Calendar coming soon

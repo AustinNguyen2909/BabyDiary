@@ -1,12 +1,66 @@
 import { Stack } from "expo-router";
-import { SQLiteProvider } from "expo-sqlite";
+import * as SplashScreen from "expo-splash-screen";
+import { SQLiteProvider, useSQLiteContext } from "expo-sqlite";
+import { useEffect, useState } from "react";
+import { Text, View } from "react-native";
 
-import { DB_NAME, initDb } from "@/lib/db";
+import { BabyContext } from "@/lib/baby-context";
+import { theme } from "@/theme";
+import { Baby, DB_NAME, getBaby, initDb } from "@/lib/db";
+
+SplashScreen.preventAutoHideAsync();
+
+// DB open/migration failed before Gate mounted: drop the splash, then rethrow to the router error screen.
+function onDbError(e: Error): never {
+  SplashScreen.hideAsync();
+  throw e;
+}
+
+function Gate() {
+  const db = useSQLiteContext();
+  const [baby, setBaby] = useState<Baby | null>(null);
+  const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    getBaby(db)
+      .then(setBaby)
+      .catch(() => setFailed(true))
+      .finally(() => setLoaded(true));
+  }, [db]);
+
+  useEffect(() => {
+    if (loaded) SplashScreen.hideAsync();
+  }, [loaded]);
+
+  if (!loaded) return null;
+  // Never fall through to onboarding on a read error: saving there would overwrite the existing row.
+  if (failed)
+    return (
+      <View style={{ flex: 1, alignItems: "center", justifyContent: "center", padding: 24, backgroundColor: theme.bg }}>
+        <Text style={{ fontSize: 16, color: theme.text, textAlign: "center" }}>
+          Couldn&apos;t open your diary. Please restart the app.
+        </Text>
+      </View>
+    );
+  return (
+    <BabyContext.Provider value={{ baby, setBaby }}>
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Protected guard={!baby}>
+          <Stack.Screen name="onboarding" />
+        </Stack.Protected>
+        <Stack.Protected guard={!!baby}>
+          <Stack.Screen name="(tabs)" />
+        </Stack.Protected>
+      </Stack>
+    </BabyContext.Provider>
+  );
+}
 
 export default function RootLayout() {
   return (
-    <SQLiteProvider databaseName={DB_NAME} onInit={initDb}>
-      <Stack />
+    <SQLiteProvider databaseName={DB_NAME} onInit={initDb} onError={onDbError}>
+      <Gate />
     </SQLiteProvider>
   );
 }

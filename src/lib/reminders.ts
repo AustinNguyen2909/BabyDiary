@@ -30,7 +30,6 @@ export async function ensureChannel() {
   await N.setNotificationChannelAsync("vaccines", { name: "Vaccine reminders", importance: N.AndroidImportance.DEFAULT });
 }
 
-// shortcut: Settings on/off toggle for reminders:enabled comes with the Settings screen (Week 6)
 type SyncDb = Parameters<typeof import("./db.ts").getDoneVaccineIds>[0];
 type SyncBaby = { name: string; birth_date: string; country: string };
 

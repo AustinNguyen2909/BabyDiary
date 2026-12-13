@@ -12,7 +12,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | W1.3 Onboarding + tab shell + redirect | ✅ | b2ea0d1 | 1 rework round; E2E green on Android |
 
 ## ▶ Resume here (next session)
-1. Weeks 1–5 and W6.1 done. Next: W6.2 Settings from `docs/mvp_plan.md` §7 (+ reminders toggle, §10).
+1. Weeks 1–6 done. Next: Week 7 (PDF memory book, export ZIP incl. audio) from `docs/mvp_plan.md` §8, §12. Export button goes in Settings.
    Emulator note: this AVD's system photo picker is disabled (`PhotoPickerActivity` in disabledComponents; shell can't enable it), so "Add photos" shows "Couldn't open your photos" there. Test picking on a real device or another AVD image.
    Known gap: tab-bar icons render as empty boxes on Android (pre-existing since W1.3).
 2. E2E: boot emulator, `CI=1 npx expo run:android` (then restart Metro as `EXPO_PUBLIC_E2E=1 CI=1 npx expo start` so LogBox toasts don't cover taps), then run `maestro test e2e/<flow>.yaml` one at a time. A cold-booted emulator may show a "System UI isn't responding" dialog — tap Wait before running Maestro.
@@ -48,7 +48,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | Task | Status | Commit | Notes |
 |---|---|---|---|
 | W6.1 Day detail + calendar filters | ✅ | 17d2b1d | 1 rework round. Day-screen audio playback not E2E-tested. |
-| W6.2 Settings + profile edit + reminders toggle | ⬜ | | |
+| W6.2 Settings + profile edit + reminders toggle | ✅ | (see log) | Permission-denied note not seen on device (emulator already granted). Settings duplicates onboarding's form markup (no shared component yet). |
 
 ## Weeks 7–8
 ⬜ See build order in `docs/mvp_plan.md`.

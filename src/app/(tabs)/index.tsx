@@ -81,6 +81,16 @@ export default function Home() {
             <Text style={styles.pillText}>{text}</Text>
           </View>
         )}
+        <Pressable
+          testID="open-settings"
+          accessibilityRole="button"
+          accessibilityLabel="Settings"
+          hitSlop={8}
+          onPress={() => router.push("/settings")}
+          style={styles.settings}
+        >
+          <Text style={styles.name}>⚙︎</Text>
+        </Pressable>
       </View>
       {vaccine && (
         <View style={styles.card} testID="vaccine-banner">
@@ -197,6 +207,7 @@ const styles = StyleSheet.create({
   linkText: { fontSize: 15, color: theme.muted, textDecorationLine: "underline" },
   section: { fontSize: 20, fontWeight: "700", color: theme.text, marginTop: 24 },
   header: { flexDirection: "row", alignItems: "center", gap: 12 },
+  settings: { marginLeft: "auto", width: 44, height: 44, alignItems: "center", justifyContent: "center" },
   name: { flexShrink: 1, fontSize: 28, fontWeight: "700", color: theme.text },
   pill: { backgroundColor: theme.secondary, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 6 },
   memoryPhoto: { width: "100%", height: 160, borderRadius: 12, marginTop: 8 },

@@ -41,7 +41,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 ## Week 5 — Voice notes + calendar
 | Task | Status | Commit | Notes |
 |---|---|---|---|
-| W5.1 Voice notes | ✅ | (see log) | 2 rework rounds: recorder start/stop now one busy hold. Emulator mic records silence; iOS audio untested (Xcode). |
+| W5.1 Voice notes | ✅ | 15ec0a4 | 2 rework rounds: recorder start/stop now one busy hold. Emulator mic records silence; iOS audio untested (Xcode). |
 | W5.2 Calendar grid | ⬜ | | |
 
 ## Weeks 6–8

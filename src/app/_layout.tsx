@@ -1,3 +1,4 @@
+import * as Notifications from "expo-notifications";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { SQLiteProvider, useSQLiteContext } from "expo-sqlite";
@@ -6,9 +7,15 @@ import { Text, View } from "react-native";
 
 import { BabyContext } from "@/lib/baby-context";
 import { theme } from "@/theme";
+import { syncVaccineReminders } from "@/lib/reminders";
 import { Baby, DB_NAME, getBaby, initDb } from "@/lib/db";
 
 SplashScreen.preventAutoHideAsync();
+
+// shortcut: tap opens the app at its last screen; deep-link to Home when other screens exist
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false }),
+});
 
 // DB open/migration failed before Gate mounted: drop the splash, then rethrow to the router error screen.
 function onDbError(e: Error): never {
@@ -24,7 +31,10 @@ function Gate() {
 
   useEffect(() => {
     getBaby(db)
-      .then(setBaby)
+      .then((b) => {
+        setBaby(b);
+        if (b) syncVaccineReminders(db, b); // not awaited: keeps the splash fast
+      })
       .catch(() => setFailed(true))
       .finally(() => setLoaded(true));
   }, [db]);

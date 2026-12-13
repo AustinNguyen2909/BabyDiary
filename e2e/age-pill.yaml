@@ -20,6 +20,7 @@ appId: com.babydiary.app
 - tapOn: OK
 - tapOn:
     id: continue-button
+- tapOn: { id: reminders-skip, optional: true }
 - assertVisible: 0 days
 - tapOn:
     id: age-pill

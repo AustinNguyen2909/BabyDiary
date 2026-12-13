@@ -10,6 +10,7 @@ import { DateField } from "@/components/DateField";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { logVaccinesDone } from "@/lib/db";
+import { syncVaccineReminders } from "@/lib/reminders";
 import { scheduleFor } from "@/lib/vaccines";
 import { theme } from "@/theme";
 
@@ -36,6 +37,7 @@ export default function LogVaccine() {
     setError(false);
     try {
       await logVaccinesDone(db, items, iso, note.trim() || null, Crypto.randomUUID());
+      await syncVaccineReminders(db, baby!); // swallows its own errors
       router.back();
     } catch {
       setError(true);

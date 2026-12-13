@@ -13,6 +13,7 @@ appId: com.babydiary.app
 - tapOn: "Country US"
 - tapOn:
     id: continue-button
+- tapOn: { id: reminders-skip, optional: true }
 - assertVisible: Adjusting to the Outside World
 - tapOn:
     id: phase-toggle

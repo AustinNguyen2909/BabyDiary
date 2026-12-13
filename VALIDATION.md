@@ -19,6 +19,8 @@ Notes:
 - E2E flows live in `e2e/*.yaml` (Maestro). Use `clearState: true` for fresh-install flows.
 - Dev builds can take ~40 s to show the first screen on the emulator: start each flow with `extendedWaitUntil` (90 s) after `launchApp`. Stop idle Gradle daemons (`cd android && ./gradlew --stop`) before E2E to free memory. If flows start timing out after long sessions, restart the emulator (`adb emu kill`) — it degrades over time.
 - Expo Router typed routes: a new route needs `.expo/types/router.d.ts` regenerated (start Metro once) before `tsc` accepts `router.push` to it.
+- Run flows one at a time (`for f in e2e/*.yaml`) when the whole folder would exceed 10 min.
+- Check scheduled reminders: `adb shell dumpsys alarm | grep -A3 babydiary`.
 - Tap tabs by `tabBarButtonTestID` (`tab-home`, `tab-calendar`) in Maestro; tapping the label text is flaky.
 - Metro started with `CI=1` does **not** watch files: restart it after code changes before re-running E2E.
 
@@ -33,3 +35,4 @@ Notes:
 | 2026-12-13 | W2.2 week content + phase/focus cards | ✅ | ✅ | ✅ 19/19 | n/a | ✅ approve after 2 rework rounds (safety copy; React Compiler stale dismissal) | ✅ `e2e/` 3/3 on Android | ✅ done |
 | 2026-12-13 | W3.1 vaccine schedules + logic | ✅ | ✅ | ✅ 24/24 | ✅ 20/20 (after adding expo-crypto/notifications) | ✅ approve after 2 rounds (VN/UK/AU sourcing; prototype-key lookup) | n/a (no UI) | ✅ done |
 | 2026-12-13 | W3.2 vaccine banner + Log Done | ✅ | ✅ | ✅ 27/27 | n/a | ✅ approve after 1 rework (+2 minor and a focus bug fixed by Planner) | ✅ `e2e/` 4/4 on Android | ✅ done |
+| 2026-12-13 | W3.3 reminders + permission step | ✅ | ✅ | ✅ 30/30 | n/a | ✅ approve, 2 minor fixed by Planner (serialized sync, double-tap) | ✅ `e2e/` 5/5 on Android; alarms verified with `adb shell dumpsys alarm` (7d + 1d at 09:00) | ✅ done |

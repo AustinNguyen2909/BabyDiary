@@ -14,6 +14,7 @@ appId: com.babydiary.app
 - hideKeyboard
 - tapOn:
     id: continue-button
+- tapOn: { id: reminders-skip, optional: true }
 - assertVisible: Maya
 - assertVisible: 0 days
 - stopApp

@@ -15,7 +15,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 1. Start Week 2 from the build order in `docs/mvp_plan.md`.
 2. E2E: boot emulator, `CI=1 npx expo run:android`, then `maestro test e2e/`. A cold-booted emulator may show a "System UI isn't responding" dialog — tap Wait before running Maestro.
 
-**iOS blocked:** Expo SDK 58 `expo-modules-jsi` 58.0.24 fails on Xcode 26.3 (Swift 6.2 data-race error). Retry `npx expo install --fix` later for an Expo patch.
+**iOS blocked — needs Xcode 26.4+:** Expo SDK 58 requires Xcode 26.4+ (docs.expo.dev/versions/v58.0.0 support table); this Mac has Xcode 26.3 / Swift 6.2.4, which rejects `expo-modules-jsi` 58.0.24 (`sending 'slot' risks causing data races`, JavaScriptObject.swift:946). No Expo patch will fix it: update Xcode, then `npx expo run:ios` and run `e2e/` on the simulator.
 
 ## Week 2 — Home
 | Task | Status | Commit | Notes |

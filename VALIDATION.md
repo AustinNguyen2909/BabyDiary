@@ -14,7 +14,7 @@ A task is **done** only when every applicable check below passes **and** is logg
 | 6 | E2E on simulator/emulator | `npx expo run:android` (or `run:ios`) dev build, then `maestro test e2e/` | any task with UI / native changes |
 
 Notes:
-- ⚠️ iOS build currently blocked: Expo SDK 58 `expo-modules-jsi` 58.0.24 fails to compile on Xcode 26.3 / Swift 6.2 (`sending 'slot' risks causing data races`, JavaScriptObject.swift:946). E2E runs on the Android emulator (`Mobile_Pixel_9_Pro_API_35`) until an Expo patch lands.
+- ⚠️ iOS build blocked until Xcode is updated: Expo SDK 58 requires **Xcode 26.4+**; this Mac has 26.3 (Swift 6.2), which fails on `expo-modules-jsi` (JavaScriptObject.swift:946). E2E runs on the Android emulator (`Mobile_Pixel_9_Pro_API_35`) until then.
 - Unit tests use Node's built-in runner (`node --test`, TS type-stripping) — no Jest. Test files import with explicit `.ts` extensions.
 - E2E flows live in `e2e/*.yaml` (Maestro). Use `clearState: true` for fresh-install flows.
 - Dev builds can take ~40 s to show the first screen on the emulator: start each flow with `extendedWaitUntil` (90 s) after `launchApp`. Stop idle Gradle daemons (`cd android && ./gradlew --stop`) before E2E to free memory.

@@ -36,7 +36,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | Task | Status | Commit | Notes |
 |---|---|---|---|
 | W4.1 Photo pipeline + entry DB | ✅ | 8e416ea | 1 rework: unawaited `File.move` (data loss), full-res decode. photos.ts runtime-checked in W4.2. |
-| W4.2 Composer + recent memory + edit/delete | ✅ | (see log) | 3 review rounds (races, orphan files, retry). Planner dropped picker-dims resize after device check: decode cap alone gives 2000 px. Picker itself untested (emulator picker disabled). |
+| W4.2 Composer + recent memory + edit/delete | ✅ | 84beb58 | 3 review rounds (races, orphan files, retry). Planner dropped picker-dims resize after device check: decode cap alone gives 2000 px. Picker itself untested (emulator picker disabled). |
 
 ## Weeks 5–8
 ⬜ See build order in `docs/mvp_plan.md`.

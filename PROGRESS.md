@@ -22,7 +22,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | Task | Status | Commit | Notes |
 |---|---|---|---|
 | W2.1 Age pill chronological/adjusted toggle | ✅ | 0f6896b | approve 1st round; 3 minor fixed by Planner |
-| W2.2 Week content + phase/leap card + focus cards | ✅ | (see log) | 2 rework rounds: safety copy too soft (incl. "loosen swaddle"), React Compiler kept dismissed card. **Content needs pediatric review before release.** |
+| W2.2 Week content + phase/leap card + focus cards | ✅ | 332b2e9 | 2 rework rounds: safety copy too soft (incl. "loosen swaddle"), React Compiler kept dismissed card. **Content needs pediatric review before release.** |
 
 ## Weeks 3–8
 ⬜ See build order in `docs/mvp_plan.md`.

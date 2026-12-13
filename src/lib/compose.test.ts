@@ -1,12 +1,18 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { canSave, parseISO, unsavedFiles } from "./compose.ts";
+import { canSave, formatDuration, parseISO, unsavedFiles } from "./compose.ts";
 
-test("canSave needs note or photo, and a valid date", () => {
-  assert.equal(canSave("  ", 0, true), false);
-  assert.equal(canSave("hi", 0, true), true);
-  assert.equal(canSave("", 1, true), true);
-  assert.equal(canSave("hi", 1, false), false);
+test("canSave needs note, photo or voice, and a valid date", () => {
+  assert.equal(canSave("  ", 0, false, true), false);
+  assert.equal(canSave("hi", 0, false, true), true);
+  assert.equal(canSave("", 1, false, true), true);
+  assert.equal(canSave("", 0, true, true), true);
+  assert.equal(canSave("hi", 1, true, false), false);
+});
+test("formatDuration", () => {
+  assert.equal(formatDuration(0), "0:00");
+  assert.equal(formatDuration(9999), "0:09");
+  assert.equal(formatDuration(120000), "2:00");
 });
 test("unsavedFiles", () => assert.deepEqual(unsavedFiles(["a", "b"], ["b", "c"]), ["a"]));
 test("parseISO is local", () => {

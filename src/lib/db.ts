@@ -78,41 +78,53 @@ export type Entry = {
   milestone_tag: string | null;
   created_at: string;
   photos: string[]; // file names, display order
+  audio: { file_name: string; duration_ms: number } | null;
 };
 
-type EntryRow = Omit<Entry, "photos">;
+/** Files no longer referenced; they live in different folders, so they are kept apart. Delete them after the DB write resolves. */
+export type RemovedFiles = { photos: string[]; audio: string[] };
 
-async function withPhotos(db: TxDb, r: EntryRow | null): Promise<Entry | null> {
+type EntryRow = Omit<Entry, "photos" | "audio">;
+
+async function withMedia(db: TxDb, r: EntryRow | null): Promise<Entry | null> {
   if (!r) return null;
   const p = await db.getAllAsync<{ file_name: string }>(
     "SELECT file_name FROM photo WHERE entry_id = ? ORDER BY position",
     r.id,
   );
-  return { ...r, photos: p.map((x) => x.file_name) };
+  const a = await db.getFirstAsync<{ file_name: string; duration_ms: number }>(
+    "SELECT file_name, duration_ms FROM audio WHERE entry_id = ?",
+    r.id,
+  );
+  return { ...r, photos: p.map((x) => x.file_name), audio: a };
 }
 
 export const getEntry = (db: TxDb, id: string) =>
-  db.getFirstAsync<EntryRow>("SELECT * FROM entry WHERE id = ?", id).then((r) => withPhotos(db, r));
+  db.getFirstAsync<EntryRow>("SELECT * FROM entry WHERE id = ?", id).then((r) => withMedia(db, r));
 
 export const latestEntry = (db: TxDb) =>
   db
     .getFirstAsync<EntryRow>("SELECT * FROM entry ORDER BY date DESC, created_at DESC LIMIT 1")
-    .then((r) => withPhotos(db, r));
+    .then((r) => withMedia(db, r));
 
-/** Upserts the entry and replaces its photos. photoIds: one row id per photo. Returns removed file names; delete those files after this resolves. */
+/** Upserts the entry and replaces its photos and audio. photoIds: one row id per photo; audioId: row id for e.audio. Returns removed file names; delete those files after this resolves. */
 export async function saveEntry(
   db: TxDb,
   e: Omit<Entry, "created_at">,
   photoIds: string[],
-): Promise<string[]> {
+  audioId?: string,
+): Promise<RemovedFiles> {
   if (photoIds.length !== e.photos.length) throw new Error("photoIds must match photos");
-  let removed: string[] = [];
+  if (e.audio && !audioId) throw new Error("audioId required with audio");
+  const removed: RemovedFiles = { photos: [], audio: [] };
   await db.withTransactionAsync(async () => {
     const old = await db.getAllAsync<{ file_name: string }>(
       "SELECT file_name FROM photo WHERE entry_id = ?",
       e.id,
     );
-    removed = old.map((p) => p.file_name).filter((f) => !e.photos.includes(f));
+    removed.photos = old.map((p) => p.file_name).filter((f) => !e.photos.includes(f));
+    const oldAudio = await db.getFirstAsync<{ file_name: string }>("SELECT file_name FROM audio WHERE entry_id = ?", e.id);
+    if (oldAudio && oldAudio.file_name !== e.audio?.file_name) removed.audio.push(oldAudio.file_name);
     await db.runAsync(
       `INSERT INTO entry (id, date, category, note, milestone_tag, created_at) VALUES (?, ?, ?, ?, ?, ?)
        ON CONFLICT(id) DO UPDATE SET date = excluded.date, category = excluded.category,
@@ -125,16 +137,24 @@ export async function saveEntry(
         "INSERT INTO photo (id, entry_id, file_name, position) VALUES (?, ?, ?, ?)",
         photoIds[i], e.id, e.photos[i], i,
       );
+    await db.runAsync("DELETE FROM audio WHERE entry_id = ?", e.id);
+    if (e.audio)
+      await db.runAsync(
+        "INSERT INTO audio (id, entry_id, file_name, duration_ms) VALUES (?, ?, ?, ?)",
+        audioId!, e.id, e.audio.file_name, e.audio.duration_ms,
+      );
   });
   return removed;
 }
 
-/** Returns the photo file names; delete the files only after this resolves. */
-export async function deleteEntry(db: TxDb, id: string): Promise<string[]> {
-  let files: string[] = [];
+/** Returns the photo and audio file names; delete the files only after this resolves. */
+export async function deleteEntry(db: TxDb, id: string): Promise<RemovedFiles> {
+  const files: RemovedFiles = { photos: [], audio: [] };
   await db.withTransactionAsync(async () => {
     const p = await db.getAllAsync<{ file_name: string }>("SELECT file_name FROM photo WHERE entry_id = ?", id);
-    files = p.map((x) => x.file_name);
+    files.photos = p.map((x) => x.file_name);
+    const a = await db.getAllAsync<{ file_name: string }>("SELECT file_name FROM audio WHERE entry_id = ?", id);
+    files.audio = a.map((x) => x.file_name);
     await db.runAsync("DELETE FROM entry WHERE id = ?", id);
   });
   return files;

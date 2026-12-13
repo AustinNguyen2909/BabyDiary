@@ -170,6 +170,7 @@ export default function Home() {
             <Text style={styles.sub}>{recent.date}</Text>
             {recent.photos[0] && <Image source={{ uri: photoUri(recent.photos[0]) }} style={styles.memoryPhoto} accessibilityLabel="Memory photo" />}
             {!!recent.note && <Text style={styles.body} numberOfLines={2}>{recent.note}</Text>}
+            {recent.audio && <Text testID="recent-voice" style={styles.sub}>🎙 Voice note</Text>}
           </Pressable>
         )}
         <Pressable

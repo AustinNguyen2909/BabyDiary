@@ -1,5 +1,11 @@
-export const canSave = (note: string, photoCount: number, dateOk: boolean) =>
-  dateOk && (note.trim() !== "" || photoCount > 0);
+export const canSave = (note: string, photoCount: number, hasVoice: boolean, dateOk: boolean) =>
+  dateOk && (note.trim() !== "" || photoCount > 0 || hasVoice);
+
+/** 83000 -> "1:23" */
+export const formatDuration = (ms: number) => {
+  const s = Math.floor(ms / 1000);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+};
 
 /** Files stored this session that the saved entry doesn't reference. */
 export const unsavedFiles = (stored: string[], kept: string[]) => stored.filter((f) => !kept.includes(f));

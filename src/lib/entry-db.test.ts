@@ -38,12 +38,12 @@ async function open() {
 const count = (db: Awaited<ReturnType<typeof open>>, t: string) =>
   (db.raw.prepare(`SELECT COUNT(*) c FROM ${t}`).get() as { c: number }).c;
 
-const base = { id: "e1", date: "2026-01-02", category: "diary" as const, note: "hi", milestone_tag: null };
+const base = { id: "e1", date: "2026-01-02", category: "diary" as const, note: "hi", milestone_tag: null, audio: null };
 
 test("insert keeps photo order", async () => {
   const db = await open();
   const removed = await saveEntry(db, { ...base, photos: ["c.jpg", "a.jpg", "b.jpg"] }, ["p1", "p2", "p3"]);
-  assert.deepEqual(removed, []);
+  assert.deepEqual(removed, { photos: [], audio: [] });
   assert.deepEqual((await getEntry(db, "e1"))?.photos, ["c.jpg", "a.jpg", "b.jpg"]);
   assert.equal(await getEntry(db, "nope"), null);
 });
@@ -53,7 +53,7 @@ test("update returns removed files and keeps created_at", async () => {
   await saveEntry(db, { ...base, photos: ["a.jpg", "b.jpg"] }, ["p1", "p2"]);
   db.raw.prepare("UPDATE entry SET created_at = 'old'").run();
   const removed = await saveEntry(db, { ...base, note: "new", photos: ["b.jpg"] }, ["p3"]);
-  assert.deepEqual(removed, ["a.jpg"]);
+  assert.deepEqual(removed.photos, ["a.jpg"]);
   const e = await getEntry(db, "e1");
   assert.equal(e?.created_at, "old");
   assert.equal(e?.note, "new");
@@ -64,7 +64,7 @@ test("update returns removed files and keeps created_at", async () => {
 test("delete returns files and removes photo rows", async () => {
   const db = await open();
   await saveEntry(db, { ...base, photos: ["a.jpg", "b.jpg"] }, ["p1", "p2"]);
-  assert.deepEqual(await deleteEntry(db, "e1"), ["a.jpg", "b.jpg"]);
+  assert.deepEqual((await deleteEntry(db, "e1")).photos, ["a.jpg", "b.jpg"]);
   assert.equal(count(db, "photo"), 0);
   assert.equal(count(db, "entry"), 0);
 });
@@ -79,7 +79,7 @@ test("deleting a vaccine entry keeps the vaccine record", async () => {
 
 test("failure mid-save rolls back", async () => {
   const db = await open();
-  await saveEntry(db, { ...base, photos: ["a.jpg"] }, ["p1"]);
+  await saveEntry(db, { ...base, photos: ["a.jpg"], audio: null }, ["p1"]);
   await assert.rejects(
     saveEntry(db, { ...base, note: "changed", photos: ["x.jpg", "y.jpg"] }, ["p9", "p9"]), // duplicate photo id
   );
@@ -102,5 +102,41 @@ test("latestEntry orders by date then created_at", async () => {
 test("mismatched photoIds throws before writing", async () => {
   const db = await open();
   await assert.rejects(saveEntry(db, { ...base, photos: ["a.jpg", "b.jpg"] }, ["p1"]));
+  assert.equal(count(db, "entry"), 0);
+});
+
+const clip = (file_name: string) => ({ file_name, duration_ms: 3000 });
+
+test("audio saved, loaded and removed with its file reported", async () => {
+  const db = await open();
+  let r = await saveEntry(db, { ...base, photos: [], audio: clip("a.m4a") }, [], "au1");
+  assert.deepEqual(r, { photos: [], audio: [] });
+  assert.deepEqual({ ...(await getEntry(db, "e1"))?.audio }, clip("a.m4a"));
+  assert.deepEqual({ ...(await latestEntry(db))?.audio }, clip("a.m4a"));
+  // same file kept: nothing removed, still one row
+  r = await saveEntry(db, { ...base, note: "x", photos: [], audio: clip("a.m4a") }, [], "au2");
+  assert.deepEqual(r.audio, []);
+  assert.equal(count(db, "audio"), 1);
+  // replaced
+  r = await saveEntry(db, { ...base, photos: [], audio: clip("b.m4a") }, [], "au3");
+  assert.deepEqual(r.audio, ["a.m4a"]);
+  assert.deepEqual({ ...(await getEntry(db, "e1"))?.audio }, clip("b.m4a"));
+  // removed
+  r = await saveEntry(db, { ...base, photos: [], audio: null }, []);
+  assert.deepEqual(r.audio, ["b.m4a"]);
+  assert.equal((await getEntry(db, "e1"))?.audio, null);
+  assert.equal(count(db, "audio"), 0);
+});
+
+test("deleteEntry returns the audio file and removes the row", async () => {
+  const db = await open();
+  await saveEntry(db, { ...base, photos: ["a.jpg"], audio: clip("a.m4a") }, ["p1"], "au1");
+  assert.deepEqual(await deleteEntry(db, "e1"), { photos: ["a.jpg"], audio: ["a.m4a"] });
+  assert.equal(count(db, "audio"), 0);
+});
+
+test("audio without audioId throws before writing", async () => {
+  const db = await open();
+  await assert.rejects(saveEntry(db, { ...base, photos: [], audio: clip("a.m4a") }, []));
   assert.equal(count(db, "entry"), 0);
 });

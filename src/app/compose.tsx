@@ -1,3 +1,12 @@
+import {
+  RecordingPresets,
+  requestRecordingPermissionsAsync,
+  setAudioModeAsync,
+  useAudioPlayer,
+  useAudioPlayerStatus,
+  useAudioRecorder,
+  useAudioRecorderState,
+} from "expo-audio";
 import * as Crypto from "expo-crypto";
 import { Image } from "expo-image";
 import { router, useLocalSearchParams } from "expo-router";
@@ -9,8 +18,9 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { DateField } from "@/components/DateField";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
-import { canSave, parseISO, unsavedFiles } from "@/lib/compose";
-import { deleteEntry, getEntry, saveEntry, type Category } from "@/lib/db";
+import { canSave, formatDuration, parseISO, unsavedFiles } from "@/lib/compose";
+import { deleteEntry, getEntry, saveEntry, type Category, type RemovedFiles } from "@/lib/db";
+import { audioUri, deleteAudioFiles, deleteUri, storeRecording } from "@/lib/audio";
 import { deletePhotoFiles, pickPhotos, photoUri, storePhoto } from "@/lib/photos";
 import { theme } from "@/theme";
 
@@ -23,9 +33,14 @@ const CATEGORIES: { value: Category; label: string }[] = [
 const MILESTONES = ["First smile", "Rolled over", "Sat up", "First tooth", "Crawled", "First word", "First steps", "First solids"];
 const slug = (s: string) => s.toLowerCase().replace(/\s+/g, "-");
 const MAX_PHOTOS = 5;
+const MAX_VOICE_MS = 120_000;
+const IDLE_MODE = { allowsRecording: false, playsInSilentMode: true };
 
 // name is set for photos already stored (edit mode); pending ones carry the store promise (null result = failed).
 type Photo = { key: string; uri: string; name?: string; pending?: Promise<string | null> };
+
+// Always a stored file: it only appears once the recording has been moved into the document folder.
+type Voice = { durationMs: number; name: string; uri: string };
 
 export default function Compose() {
   const db = useSQLiteContext();
@@ -46,14 +61,38 @@ export default function Compose() {
   const unmountedRef = useRef(false);
   // Every storePhoto started this session, including photos removed later: all of them need cleanup.
   const session = useRef<Promise<string | null>[]>([]);
+  const audioSession = useRef<Promise<string | null>[]>([]);
+  const [voice, setVoiceState] = useState<Voice | null>(null);
+  const voiceRef = useRef<Voice | null>(null); // mirror: Save reads it right after stopping a recording
+  const setVoice = (v: Voice | null) => {
+    voiceRef.current = v;
+    setVoiceState(v);
+  };
+  const [recording, setRecording] = useState(false);
+  const recordingRef = useRef(false);
+  const [denied, setDenied] = useState(false);
+  const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
+  const recorderRef = useRef(recorder);
+  const recState = useAudioRecorderState(recorder, 250);
+  const player = useAudioPlayer(voice?.uri ?? null);
+  const playing = useAudioPlayerStatus(player).playing;
   const entryId = useRef(id ?? Crypto.randomUUID());
 
   // Dismissed without Save/Delete (Cancel, Android back, iOS swipe): drop the files stored this session.
   useEffect(
     () => () => {
       unmountedRef.current = true;
+      if (recordingRef.current) {
+        // left mid-recording: stop and throw the file away
+        recordingRef.current = false;
+        const rec = recorderRef.current;
+        const uri = rec.uri; // read now: the hook releases the recorder on unmount
+        rec.stop().catch(() => {}).finally(() => uri && deleteUri(uri));
+        setAudioModeAsync(IDLE_MODE).catch(() => {});
+      }
       if (committedRef.current) return;
       Promise.all(session.current).then((n) => deletePhotoFiles(n.filter((x): x is string => !!x)));
+      Promise.all(audioSession.current).then((n) => deleteAudioFiles(n.filter((x): x is string => !!x)));
     },
     [],
   );
@@ -70,6 +109,7 @@ export default function Compose() {
         setTag(e.milestone_tag);
         setNote(e.note ?? "");
         setPhotos(e.photos.map((name) => ({ key: name, uri: photoUri(name), name })));
+        if (e.audio) setVoice({ durationMs: e.audio.duration_ms, name: e.audio.file_name, uri: audioUri(e.audio.file_name) });
         setReady(true);
       })
       .catch(() => !cancelled && setError("Couldn't load this entry."));
@@ -78,12 +118,17 @@ export default function Compose() {
     };
   }, [db, id]);
 
+  useEffect(() => {
+    if (recording && recState.isRecording && recState.durationMillis >= MAX_VOICE_MS) onStop();
+  });
+
   if (!baby) return null;
   const iso = todayISO(date);
   const inRange = iso <= todayISO() && iso >= baby.birth_date;
-  const valid = ready && !busy && canSave(note, photos.length, inRange);
+  const valid = ready && !busy && canSave(note, photos.length, !!voice || recording, inRange);
 
   const sessionFiles = async () => (await Promise.all(session.current)).filter((n): n is string => !!n);
+  const audioSessionFiles = async () => (await Promise.all(audioSession.current)).filter((n): n is string => !!n);
 
   const begin = () => {
     if (busyRef.current) return false;
@@ -114,39 +159,136 @@ export default function Compose() {
     }
   }
 
+  const prepared = () => {
+    try {
+      return recorder.uri;
+    } catch {
+      return null;
+    }
+  };
+
+  async function onRecord() {
+    if (!ready || recordingRef.current || voiceRef.current || !begin()) return; // begin(): everything else is blocked while preparing
+    let started = false;
+    let didPrepare = false;
+    try {
+      const perm = await requestRecordingPermissionsAsync();
+      if (unmountedRef.current) return;
+      if (!perm.granted) return setDenied(true);
+      setDenied(false);
+      await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
+      if (unmountedRef.current) return;
+      await recorder.prepareToRecordAsync();
+      didPrepare = true;
+      if (unmountedRef.current) return;
+      recorder.record();
+      recordingRef.current = true;
+      started = true;
+      setRecording(true);
+    } catch {
+      setError("Couldn't start recording. Please try again.");
+    } finally {
+      if (!started) {
+        setAudioModeAsync(IDLE_MODE).catch(() => {});
+        const uri = prepared();
+        if (didPrepare) await recorder.stop().catch(() => {}); // Android keeps it prepared until stop; a retry would throw
+        if (uri) deleteUri(uri);
+      }
+      end();
+    }
+  }
+
+  /** Stops the recorder and stores the file; afterwards voiceRef is final (stored note, or null plus an inline error). The caller holds busy. No-op when not recording. */
+  async function finishRecording() {
+    if (!recordingRef.current) return;
+    recordingRef.current = false;
+    setRecording(false);
+    const ms = Math.min(recorder.getStatus().durationMillis, MAX_VOICE_MS);
+    const uri = prepared();
+    try {
+      await recorder.stop();
+    } catch {
+      setAudioModeAsync(IDLE_MODE).catch(() => {});
+      if (uri) deleteUri(uri);
+      return setError("Couldn't save the recording. Please try again.");
+    }
+    setAudioModeAsync(IDLE_MODE).catch(() => {}); // back to speaker playback
+    const file = prepared() || uri; // Android reports "" when unset
+    if (!file) return setError("Couldn't save the recording. Please try again.");
+    if (unmountedRef.current) return deleteUri(file);
+    const pending = storeRecording(file).catch(() => null);
+    audioSession.current.push(pending);
+    const name = await pending;
+    if (!name) {
+      deleteUri(file);
+      return setError("Couldn't save the recording. Please try again.");
+    }
+    if (unmountedRef.current) return void (committedRef.current || deleteAudioFiles([name])); // left during the store: the unmount cleanup missed this file
+    setVoice({ durationMs: ms, name, uri: audioUri(name) });
+  }
+
+  async function onStop() {
+    if (!recordingRef.current || !begin()) return;
+    try {
+      await finishRecording();
+    } finally {
+      end();
+    }
+  }
+
+  async function onPlay() {
+    if (playing) return player.pause();
+    if (player.duration > 0 && player.currentTime >= player.duration - 0.05) await player.seekTo(0);
+    player.play();
+  }
+
   async function onSave() {
     if (!valid || !begin()) return;
     setError(null);
     try {
+      const wasRecording = recordingRef.current;
+      await finishRecording();
+      const v = voiceRef.current;
+      const audioName = v?.name ?? null;
       const resolved = await Promise.all(photos.map(async (p) => p.name ?? (await p.pending)));
       if (unmountedRef.current) return; // dismissed while photos were processing: cleanup already deleted them, so don't save
       const names = resolved.filter((n): n is string => !!n);
       const failed = resolved.length - names.length;
-      if (failed) {
-        setPhotos(photos.filter((_, i) => resolved[i]));
-        if (!note.trim() && names.length === 0) {
-          setError("That photo couldn't be added. Please try again.");
+      const audioFailed = wasRecording && !v;
+      if (failed || audioFailed) {
+        if (failed) setPhotos(photos.filter((_, i) => resolved[i]));
+        if (!note.trim() && names.length === 0 && !audioName) {
+          setError("That photo or voice note couldn't be added. Please try again.");
           end();
           return;
         }
       }
-      let removed: string[];
+      let removed: RemovedFiles;
       committedRef.current = true; // set before the write so an unmount mid-save can't delete referenced files
       try {
         removed = await saveEntry(
           db,
-          { id: entryId.current, date: iso, category, note: note.trim() || null, milestone_tag: category === "milestone" ? tag : null, photos: names },
+          { id: entryId.current, date: iso, category, note: note.trim() || null, milestone_tag: category === "milestone" ? tag : null, photos: names, audio: v && audioName ? { file_name: audioName, duration_ms: v.durationMs } : null },
           names.map(() => Crypto.randomUUID()),
+          Crypto.randomUUID(),
         );
       } catch {
         committedRef.current = false; // keep the photos so Save can be retried; unmount cleanup removes them if the user leaves
-        if (unmountedRef.current) deletePhotoFiles(await sessionFiles()); // left mid-save: the unmount cleanup was skipped
+        if (unmountedRef.current) {
+          // left mid-save: the unmount cleanup was skipped
+          deletePhotoFiles(await sessionFiles());
+          deleteAudioFiles(await audioSessionFiles());
+        }
         setError("Couldn't save. Please try again.");
         end();
         return;
       }
-      deletePhotoFiles([...removed, ...unsavedFiles(await sessionFiles(), names)]);
-      if (failed) Alert.alert("Saved", `${failed === 1 ? "One photo" : `${failed} photos`} couldn't be added.`);
+      deletePhotoFiles([...removed.photos, ...unsavedFiles(await sessionFiles(), names)]);
+      deleteAudioFiles([...removed.audio, ...unsavedFiles(await audioSessionFiles(), audioName ? [audioName] : [])]);
+      if (failed || audioFailed) {
+        const what = [failed && (failed === 1 ? "One photo" : `${failed} photos`), audioFailed && (failed ? "the voice note" : "The voice note")].filter(Boolean).join(" and ");
+        Alert.alert("Saved", `${what} couldn't be added.`);
+      }
       if (!unmountedRef.current) router.back();
     } catch {
       setError("Couldn't save. Please try again.");
@@ -156,13 +298,15 @@ export default function Compose() {
 
   async function onCancel() {
     if (!begin()) return;
+    await finishRecording(); // a recording in progress is stored, then removed with the rest of the session files
     deletePhotoFiles(await sessionFiles());
-    router.back();
+    deleteAudioFiles(await audioSessionFiles());
+    if (!unmountedRef.current) router.back();
   }
 
   function onDelete() {
     if (busyRef.current) return;
-    Alert.alert("Delete this entry?", "The note and its photos will be removed from this device.", [
+    Alert.alert("Delete this entry?", "The note, photos and voice note will be removed from this device.", [
       { text: "Cancel", style: "cancel" },
       {
         text: "Delete",
@@ -170,12 +314,18 @@ export default function Compose() {
         onPress: async () => {
           if (!begin()) return;
           try {
+            await finishRecording();
             committedRef.current = true;
-            deletePhotoFiles([...(await deleteEntry(db, id!)), ...(await sessionFiles())]);
+            const gone = await deleteEntry(db, id!);
+            deletePhotoFiles([...gone.photos, ...(await sessionFiles())]);
+            deleteAudioFiles([...gone.audio, ...(await audioSessionFiles())]);
             if (!unmountedRef.current) router.back();
           } catch {
             committedRef.current = false;
-            if (unmountedRef.current) deletePhotoFiles(await sessionFiles());
+            if (unmountedRef.current) {
+              deletePhotoFiles(await sessionFiles());
+              deleteAudioFiles(await audioSessionFiles());
+            }
             setError("Couldn't delete. Please try again.");
             end();
           }
@@ -234,6 +384,33 @@ export default function Compose() {
           <Text style={styles.body}>Add photos</Text>
         </Pressable>
       )}
+      {recording ? (
+        <View style={styles.row}>
+          <Text testID="voice-timer" style={styles.body}>{formatDuration(recState.durationMillis)}</Text>
+          <Pressable testID="voice-stop" accessibilityRole="button" accessibilityLabel="Stop recording" disabled={busy} onPress={onStop} style={[styles.secondary, styles.voiceBtn]}>
+            <Text style={styles.body}>Stop</Text>
+          </Pressable>
+        </View>
+      ) : voice ? (
+        <View style={styles.row}>
+          <Pressable testID="voice-play" accessibilityRole="button" accessibilityLabel={playing ? "Pause voice note" : "Play voice note"} disabled={busy || !voice.uri} onPress={onPlay} style={[styles.secondary, styles.voiceBtn]}>
+            <Text style={styles.body}>{playing ? "Pause" : "Play"}</Text>
+          </Pressable>
+          <Text style={[styles.body, { alignSelf: "center" }]}>{formatDuration(voice.durationMs)}</Text>
+          <Pressable testID="voice-delete" accessibilityRole="button" accessibilityLabel="Delete voice note" disabled={busy} onPress={() => { player.pause(); setVoice(null); }} style={[styles.secondary, styles.voiceBtn]}>
+            <Text style={styles.body}>Delete voice note</Text>
+          </Pressable>
+        </View>
+      ) : (
+        <Pressable testID="voice-record" accessibilityRole="button" accessibilityLabel="Record a voice note" disabled={busy || !ready} onPress={onRecord} style={styles.secondary}>
+          <Text style={styles.body}>🎙 Record a voice note</Text>
+        </Pressable>
+      )}
+      {denied && (
+        <Text testID="voice-denied" style={styles.muted}>
+          The microphone is off for BabyDiary. You can turn it on in Settings to record voice notes.
+        </Text>
+      )}
       {error && <Text style={styles.hint}>{error}</Text>}
       <Pressable
         testID="compose-save"
@@ -280,6 +457,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   chip: { minHeight: 44, justifyContent: "center", paddingHorizontal: 14, borderRadius: 22, backgroundColor: theme.white },
   input: { fontSize: 16, color: theme.text, backgroundColor: theme.white, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 12 },
+  muted: { fontSize: 16, color: theme.muted },
+  voiceBtn: { minWidth: 96, paddingHorizontal: 16 },
   hint: { fontSize: 16, color: "#B3483F" },
   thumbWrap: { width: 88, height: 88 },
   thumb: { width: 88, height: 88, borderRadius: 12 },

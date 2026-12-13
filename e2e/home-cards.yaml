@@ -1,0 +1,33 @@
+appId: com.babydiary.app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: name-input
+    timeout: 90000 # dev build: first JS load from Metro can take ~40s on the emulator
+- tapOn:
+    id: name-input
+- inputText: Maya
+- hideKeyboard
+- tapOn:
+    id: continue-button
+- assertVisible: Adjusting to the Outside World
+- tapOn:
+    id: phase-toggle
+- assertVisible: ".*Short sleepy stretches.*"
+- tapOn:
+    id: focus-card-w0-3-safety
+- tapOn:
+    id: dismiss-w0-3-safety
+- assertNotVisible:
+    id: focus-card-w0-3-safety
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: Maya
+    timeout: 90000 # dev build: first JS load from Metro can take ~40s on the emulator
+- assertNotVisible:
+    id: focus-card-w0-3-safety
+- assertVisible:
+    id: focus-card-w0-3-play

@@ -17,7 +17,8 @@ Notes:
 - ⚠️ iOS build blocked until Xcode is updated: Expo SDK 58 requires **Xcode 26.4+**; this Mac has 26.3 (Swift 6.2), which fails on `expo-modules-jsi` (JavaScriptObject.swift:946). E2E runs on the Android emulator (`Mobile_Pixel_9_Pro_API_35`) until then.
 - Unit tests use Node's built-in runner (`node --test`, TS type-stripping) — no Jest. Test files import with explicit `.ts` extensions.
 - E2E flows live in `e2e/*.yaml` (Maestro). Use `clearState: true` for fresh-install flows.
-- Dev builds can take ~40 s to show the first screen on the emulator: start each flow with `extendedWaitUntil` (90 s) after `launchApp`. Stop idle Gradle daemons (`cd android && ./gradlew --stop`) before E2E to free memory.
+- Dev builds can take ~40 s to show the first screen on the emulator: start each flow with `extendedWaitUntil` (90 s) after `launchApp`. Stop idle Gradle daemons (`cd android && ./gradlew --stop`) before E2E to free memory. If flows start timing out after long sessions, restart the emulator (`adb emu kill`) — it degrades over time.
+- Metro started with `CI=1` does **not** watch files: restart it after code changes before re-running E2E.
 
 ## History
 
@@ -27,3 +28,4 @@ Notes:
 | 2026-12-12 | W1.2 SQLite DB + migrations | ✅ | ✅ | ✅ 15/15 | ✅ 20/20 | ✅ approve, 2 minor (1 fixed, 1 deferred) | ✅ via W1.3 E2E (2026-12-13) | ✅ done |
 | 2026-12-13 | W1.3 onboarding + tab shell + redirect | ✅ | ✅ | ✅ 15/15 | ✅ 20/20 | ✅ approve after 1 rework | ✅ `e2e/onboarding.yaml` on Android (Pixel 9 Pro API 35) | ✅ done |
 | 2026-12-13 | W2.1 age pill toggle | ✅ | ✅ | ✅ 16/16 | n/a | ✅ approve, 3 minor (all fixed by Planner) | ✅ `e2e/` 2/2 on Android | ✅ done |
+| 2026-12-13 | W2.2 week content + phase/focus cards | ✅ | ✅ | ✅ 19/19 | n/a | ✅ approve after 2 rework rounds (safety copy; React Compiler stale dismissal) | ✅ `e2e/` 3/3 on Android | ✅ done |

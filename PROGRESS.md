@@ -12,7 +12,8 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | W1.3 Onboarding + tab shell + redirect | ✅ | b2ea0d1 | 1 rework round; E2E green on Android |
 
 ## ▶ Resume here (next session)
-1. Start Week 2 from the build order in `docs/mvp_plan.md`.
+1. Week 2 done. Next: Week 3 (vaccine schedules, banner, Log Done, reminders) from `docs/mvp_plan.md`.
+   Known gap: tab-bar icons render as empty boxes on Android (pre-existing since W1.3).
 2. E2E: boot emulator, `CI=1 npx expo run:android`, then `maestro test e2e/`. A cold-booted emulator may show a "System UI isn't responding" dialog — tap Wait before running Maestro.
 
 **iOS blocked — needs Xcode 26.4+:** Expo SDK 58 requires Xcode 26.4+ (docs.expo.dev/versions/v58.0.0 support table); this Mac has Xcode 26.3 / Swift 6.2.4, which rejects `expo-modules-jsi` 58.0.24 (`sending 'slot' risks causing data races`, JavaScriptObject.swift:946). No Expo patch will fix it: update Xcode, then `npx expo run:ios` and run `e2e/` on the simulator.
@@ -21,7 +22,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | Task | Status | Commit | Notes |
 |---|---|---|---|
 | W2.1 Age pill chronological/adjusted toggle | ✅ | 0f6896b | approve 1st round; 3 minor fixed by Planner |
-| W2.2 Week content + phase/leap card + focus cards | ⬜ | | |
+| W2.2 Week content + phase/leap card + focus cards | ✅ | (see log) | 2 rework rounds: safety copy too soft (incl. "loosen swaddle"), React Compiler kept dismissed card. **Content needs pediatric review before release.** |
 
 ## Weeks 3–8
 ⬜ See build order in `docs/mvp_plan.md`.
@@ -33,3 +34,4 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 - 2026-12-13 — W1.3 E2E green on Android (also verifies W1.2 at runtime). W1.2 + W1.3 done.
 - 2026-12-13 — Week 1 workflow lessons applied to `docs/workflow.md` and `worker.md`.
 - 2026-12-13 — W2.1 done. iOS root cause found: SDK 58 needs Xcode 26.4+, machine has 26.3.
+- 2026-12-13 — W2.2 done; Week 2 complete. Lesson: React Compiler is on — UI that depends on kv-store reads must also hold the value in React state.

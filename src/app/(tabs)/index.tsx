@@ -1,3 +1,4 @@
+import { Image } from "expo-image";
 import { router, useIsFocused } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import Storage from "expo-sqlite/kv-store";
@@ -7,7 +8,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { currentWeek, daysBetween, formatAge, pillAge, todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
-import { getDoneVaccineIds } from "@/lib/db";
+import { getDoneVaccineIds, latestEntry, type Entry } from "@/lib/db";
+import { photoUri } from "@/lib/photos";
 import { bannerGroup, scheduleFor } from "@/lib/vaccines";
 import { weekContent, type FocusCard } from "@/lib/weeks";
 import { theme } from "@/theme";
@@ -23,6 +25,7 @@ export default function Home() {
   const [phaseOpen, setPhaseOpen] = useState(false);
   const [dismissed, setDismissed] = useState<string[]>([]);
   const [showAdjusted, setShowAdjusted] = useState(() => Storage.getItemSync(KEY) === "1");
+  const [recent, setRecent] = useState<Entry | null>(null);
   const focused = useIsFocused();
   // Runs on mount too: after onboarding's guard flip the tabs never get a focus event, so useFocusEffect alone misses the first load.
   useEffect(() => {
@@ -30,6 +33,9 @@ export default function Home() {
     getDoneVaccineIds(db)
       .then((ids) => !cancelled && setDoneIds(ids))
       .catch(() => {}); // no banner if the read fails: better than showing logged doses
+    latestEntry(db)
+      .then((e) => !cancelled && setRecent(e))
+      .catch(() => {});
     return () => {
       cancelled = true;
     };
@@ -152,6 +158,30 @@ export default function Home() {
           })}
         </View>
       )}
+      <View style={styles.card} testID="recent-memory-section">
+        {recent && (
+          <Pressable
+            testID="recent-memory"
+            onPress={() => router.push({ pathname: "/compose", params: { id: recent.id } })}
+            accessibilityRole="button"
+            accessibilityLabel={`Recent memory, ${recent.date}`}
+          >
+            <Text style={styles.cardTitle}>Recent memory</Text>
+            <Text style={styles.sub}>{recent.date}</Text>
+            {recent.photos[0] && <Image source={{ uri: photoUri(recent.photos[0]) }} style={styles.memoryPhoto} accessibilityLabel="Memory photo" />}
+            {!!recent.note && <Text style={styles.body} numberOfLines={2}>{recent.note}</Text>}
+          </Pressable>
+        )}
+        <Pressable
+          testID="add-entry"
+          style={styles.link}
+          onPress={() => router.push("/compose")}
+          accessibilityRole="button"
+          accessibilityLabel="Add today's note"
+        >
+          <Text style={styles.linkText}>+ Add today&apos;s note</Text>
+        </Pressable>
+      </View>
     </ScrollView>
   );
 }
@@ -168,5 +198,6 @@ const styles = StyleSheet.create({
   header: { flexDirection: "row", alignItems: "center", gap: 12 },
   name: { flexShrink: 1, fontSize: 28, fontWeight: "700", color: theme.text },
   pill: { backgroundColor: theme.secondary, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 6 },
+  memoryPhoto: { width: "100%", height: 160, borderRadius: 12, marginTop: 8 },
   pillText: { fontSize: 16, color: theme.text },
 });

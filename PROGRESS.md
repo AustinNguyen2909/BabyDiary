@@ -12,7 +12,8 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | W1.3 Onboarding + tab shell + redirect | ✅ | b2ea0d1 | 1 rework round; E2E green on Android |
 
 ## ▶ Resume here (next session)
-1. Weeks 1–3 done. Next: Week 4 (composer + photo pipeline, entry edit/delete) from `docs/mvp_plan.md`.
+1. Weeks 1–4 done. Next: Week 5 from `docs/mvp_plan.md`.
+   Emulator note: this AVD's system photo picker is disabled (`PhotoPickerActivity` in disabledComponents; shell can't enable it), so "Add photos" shows "Couldn't open your photos" there. Test picking on a real device or another AVD image.
    Known gap: tab-bar icons render as empty boxes on Android (pre-existing since W1.3).
 2. E2E: boot emulator, `CI=1 npx expo run:android`, then `maestro test e2e/`. A cold-booted emulator may show a "System UI isn't responding" dialog — tap Wait before running Maestro.
 
@@ -35,7 +36,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | Task | Status | Commit | Notes |
 |---|---|---|---|
 | W4.1 Photo pipeline + entry DB | ✅ | 8e416ea | 1 rework: unawaited `File.move` (data loss), full-res decode. photos.ts runtime-checked in W4.2. |
-| W4.2 Composer + recent memory + edit/delete | ⬜ | | |
+| W4.2 Composer + recent memory + edit/delete | ✅ | (see log) | 3 review rounds (races, orphan files, retry). Planner dropped picker-dims resize after device check: decode cap alone gives 2000 px. Picker itself untested (emulator picker disabled). |
 
 ## Weeks 5–8
 ⬜ See build order in `docs/mvp_plan.md`.

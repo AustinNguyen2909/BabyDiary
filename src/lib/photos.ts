@@ -21,12 +21,10 @@ export async function pickPhotos(limit: number): Promise<PickedPhoto[]> {
 
 /** Resizes (long edge <= 2000), saves as JPEG 0.8 and returns the relative file name. */
 export async function storePhoto(asset: PickedPhoto): Promise<string> {
-  // maxWidth/maxHeight downsample while decoding, so a 48 MP photo is never fully decoded
+  // maxWidth/maxHeight cap the decoded size (checked on device: 4500x3000 -> 2000x1333); no resize from picker dims, which can be EXIF-swapped
   const ctx = ImageManipulator.ImageManipulator.manipulate(asset.uri, { maxWidth: MAX_EDGE, maxHeight: MAX_EDGE });
   let ref: ImageManipulator.ImageRef | undefined;
   try {
-    if (Math.max(asset.width, asset.height) > MAX_EDGE)
-      ctx.resize(asset.width >= asset.height ? { width: MAX_EDGE } : { height: MAX_EDGE });
     ref = await ctx.renderAsync();
     const out = await ref.saveAsync({ format: ImageManipulator.SaveFormat.JPEG, compress: 0.8 });
     const dir = photosDir();

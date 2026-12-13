@@ -37,3 +37,4 @@ Notes:
 | 2026-12-13 | W3.2 vaccine banner + Log Done | ✅ | ✅ | ✅ 27/27 | n/a | ✅ approve after 1 rework (+2 minor and a focus bug fixed by Planner) | ✅ `e2e/` 4/4 on Android | ✅ done |
 | 2026-12-13 | W3.3 reminders + permission step | ✅ | ✅ | ✅ 30/30 | n/a | ✅ approve, 2 minor fixed by Planner (serialized sync, double-tap) | ✅ `e2e/` 5/5 on Android; alarms verified with `adb shell dumpsys alarm` (7d + 1d at 09:00) | ✅ done |
 | 2026-12-13 | W4.1 photo pipeline + entry data layer | ✅ | ✅ | ✅ 37/37 | ✅ 20/20 | ✅ approve after 1 rework (unawaited File.move = data loss; full-res decode) | ⏳ photos.ts verified on device in W4.2 | ✅ code done |
+| 2026-12-13 | W4.2 composer + Recent memory + edit/delete | ✅ | ✅ | ✅ 41/41 | n/a | ✅ approve after 3 rounds (Save/Cancel race, orphan files on dismiss, retry after failed save, dismiss mid-save) | ✅ `e2e/` 6/6 on Android; photo store checked on device: 4500x3000 → 2000x1333 in documents/photos, temp file moved | ✅ done |

@@ -29,3 +29,4 @@ Notes:
 | 2026-12-13 | W1.3 onboarding + tab shell + redirect | ✅ | ✅ | ✅ 15/15 | ✅ 20/20 | ✅ approve after 1 rework | ✅ `e2e/onboarding.yaml` on Android (Pixel 9 Pro API 35) | ✅ done |
 | 2026-12-13 | W2.1 age pill toggle | ✅ | ✅ | ✅ 16/16 | n/a | ✅ approve, 3 minor (all fixed by Planner) | ✅ `e2e/` 2/2 on Android | ✅ done |
 | 2026-12-13 | W2.2 week content + phase/focus cards | ✅ | ✅ | ✅ 19/19 | n/a | ✅ approve after 2 rework rounds (safety copy; React Compiler stale dismissal) | ✅ `e2e/` 3/3 on Android | ✅ done |
+| 2026-12-13 | W3.1 vaccine schedules + logic | ✅ | ✅ | ✅ 24/24 | ✅ 20/20 (after adding expo-crypto/notifications) | ✅ approve after 2 rounds (VN/UK/AU sourcing; prototype-key lookup) | n/a (no UI) | ✅ done |

@@ -1,0 +1,72 @@
+{
+  "source": "https://immunizationdata.who.int/global?topic=Vaccination-schedule (WHO/UNICEF JRF, 2025)",
+  "retrieved": "2026-12-13",
+  "items": [
+    {
+      "id": "uk-6in1-1",
+      "name": "6-in-1 (dose 1)",
+      "ageWeeks": 8,
+      "windowWeeks": 0
+    },
+    {
+      "id": "uk-menb-1",
+      "name": "Meningitis B (dose 1)",
+      "ageWeeks": 8,
+      "windowWeeks": 0
+    },
+    {
+      "id": "uk-rv-1",
+      "name": "Rotavirus (dose 1)",
+      "ageWeeks": 8,
+      "windowWeeks": 0
+    },
+    {
+      "id": "uk-6in1-2",
+      "name": "6-in-1 (dose 2)",
+      "ageWeeks": 12,
+      "windowWeeks": 0
+    },
+    {
+      "id": "uk-menb-2",
+      "name": "Meningitis B (dose 2)",
+      "ageWeeks": 12,
+      "windowWeeks": 0
+    },
+    {
+      "id": "uk-rv-2",
+      "name": "Rotavirus (dose 2)",
+      "ageWeeks": 12,
+      "windowWeeks": 0
+    },
+    {
+      "id": "uk-6in1-3",
+      "name": "6-in-1 (dose 3)",
+      "ageWeeks": 16,
+      "windowWeeks": 0
+    },
+    {
+      "id": "uk-pcv-1",
+      "name": "Pneumococcal (dose 1)",
+      "ageWeeks": 16,
+      "windowWeeks": 0
+    },
+    {
+      "id": "uk-menb-3",
+      "name": "Meningitis B (dose 3)",
+      "ageWeeks": 52,
+      "windowWeeks": 0
+    },
+    {
+      "id": "uk-mmr-1",
+      "name": "MMR (dose 1)",
+      "ageWeeks": 52,
+      "windowWeeks": 0
+    },
+    {
+      "id": "uk-pcv-2",
+      "name": "Pneumococcal (dose 2)",
+      "ageWeeks": 52,
+      "windowWeeks": 0
+    }
+  ]
+}

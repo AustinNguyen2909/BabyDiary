@@ -24,7 +24,14 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | W2.1 Age pill chronological/adjusted toggle | ✅ | 0f6896b | approve 1st round; 3 minor fixed by Planner |
 | W2.2 Week content + phase/leap card + focus cards | ✅ | 332b2e9 | 2 rework rounds: safety copy too soft (incl. "loosen swaddle"), React Compiler kept dismissed card. **Content needs pediatric review before release.** |
 
-## Weeks 3–8
+## Week 3 — Vaccines
+| Task | Status | Commit | Notes |
+|---|---|---|---|
+| W3.1 Schedules (US/VN/UK/AU) + due/banner/reminder logic | ✅ | (see log) | US from CDC notes page; VN/UK/AU from WHO Immunization Data Portal export (country-reported, 2025). "Other" → no schedule (WHO Table 1 blocked to automated fetch). **UK file lacks the new 18-month dose (Jan 2026 change) — add when the source updates. Needs clinical review.** |
+| W3.2 Home banner + Log Done | ⬜ | | |
+| W3.3 Reminder sync + permission screen | ⬜ | | |
+
+## Weeks 4–8
 ⬜ See build order in `docs/mvp_plan.md`.
 
 ## Log

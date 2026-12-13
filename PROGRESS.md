@@ -29,7 +29,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 |---|---|---|---|
 | W3.1 Schedules (US/VN/UK/AU) + due/banner/reminder logic | ✅ | e2cb40c | US from CDC notes page; VN/UK/AU from WHO Immunization Data Portal export (country-reported, 2025). "Other" → no schedule (WHO Table 1 blocked to automated fetch). **UK file lacks the new 18-month dose (Jan 2026 change) — add when the source updates. Needs clinical review.** |
 | W3.2 Home banner + Log Done | ✅ | ec1e890 | 1 rework round (loading state, modal safe area). Found: after onboarding's Stack.Protected flip the tabs get no focus event — Home loads on mount + focus change via useIsFocused. |
-| W3.3 Reminder sync + permission screen | ✅ | (see log) | Permission asked as onboarding step 2 (not a route: Stack.Protected focus issue). Settings toggle deferred to Week 6. |
+| W3.3 Reminder sync + permission screen | ✅ | 22cef1a | Permission asked as onboarding step 2 (not a route: Stack.Protected focus issue). Settings toggle deferred to Week 6. |
 
 ## Weeks 4–8
 ⬜ See build order in `docs/mvp_plan.md`.

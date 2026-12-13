@@ -9,7 +9,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 |---|---|---|---|
 | W1.1 Test runner + age engine (`src/lib/age.ts`) | ✅ | cd399e6 | 1 round; `node --test`, no Jest |
 | W1.2 SQLite DB + migrations (`src/lib/db.ts`) | ✅ | c39b1c3 | runtime verified by W1.3 E2E |
-| W1.3 Onboarding + tab shell + redirect | ✅ | (see log) | 1 rework round; E2E green on Android |
+| W1.3 Onboarding + tab shell + redirect | ✅ | b2ea0d1 | 1 rework round; E2E green on Android |
 
 ## ▶ Resume here (next session)
 1. Apply the workflow improvements below to `docs/workflow.md` / `.claude/agents/worker.md`.

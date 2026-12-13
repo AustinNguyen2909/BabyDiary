@@ -48,7 +48,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | Task | Status | Commit | Notes |
 |---|---|---|---|
 | W6.1 Day detail + calendar filters | ✅ | 17d2b1d | 1 rework round. Day-screen audio playback not E2E-tested. |
-| W6.2 Settings + profile edit + reminders toggle | ✅ | (see log) | Permission-denied note not seen on device (emulator already granted). Settings duplicates onboarding's form markup (no shared component yet). |
+| W6.2 Settings + profile edit + reminders toggle | ✅ | 67a1ba1 | Permission-denied note not seen on device (emulator already granted). Settings duplicates onboarding's form markup (no shared component yet). |
 
 ## Weeks 7–8
 ⬜ See build order in `docs/mvp_plan.md`.

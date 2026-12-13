@@ -34,7 +34,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 ## Week 4 — Composer
 | Task | Status | Commit | Notes |
 |---|---|---|---|
-| W4.1 Photo pipeline + entry DB | ✅ | (see log) | 1 rework: unawaited `File.move` (data loss), full-res decode. photos.ts runtime-checked in W4.2. |
+| W4.1 Photo pipeline + entry DB | ✅ | 8e416ea | 1 rework: unawaited `File.move` (data loss), full-res decode. photos.ts runtime-checked in W4.2. |
 | W4.2 Composer + recent memory + edit/delete | ⬜ | | |
 
 ## Weeks 5–8

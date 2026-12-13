@@ -42,7 +42,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | Task | Status | Commit | Notes |
 |---|---|---|---|
 | W5.1 Voice notes | ✅ | 15ec0a4 | 2 rework rounds: recorder start/stop now one busy hold. Emulator mic records silence; iOS audio untested (Xcode). |
-| W5.2 Calendar grid | ✅ | (see log) | Month navigation not E2E-tested (test baby born this month; date picker too fragile to drive). |
+| W5.2 Calendar grid | ✅ | 7d4dd02 | Month navigation not E2E-tested (test baby born this month; date picker too fragile to drive). |
 
 ## Weeks 6–8
 ⬜ See build order in `docs/mvp_plan.md`.

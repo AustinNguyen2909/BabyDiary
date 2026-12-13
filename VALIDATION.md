@@ -36,3 +36,4 @@ Notes:
 | 2026-12-13 | W3.1 vaccine schedules + logic | ✅ | ✅ | ✅ 24/24 | ✅ 20/20 (after adding expo-crypto/notifications) | ✅ approve after 2 rounds (VN/UK/AU sourcing; prototype-key lookup) | n/a (no UI) | ✅ done |
 | 2026-12-13 | W3.2 vaccine banner + Log Done | ✅ | ✅ | ✅ 27/27 | n/a | ✅ approve after 1 rework (+2 minor and a focus bug fixed by Planner) | ✅ `e2e/` 4/4 on Android | ✅ done |
 | 2026-12-13 | W3.3 reminders + permission step | ✅ | ✅ | ✅ 30/30 | n/a | ✅ approve, 2 minor fixed by Planner (serialized sync, double-tap) | ✅ `e2e/` 5/5 on Android; alarms verified with `adb shell dumpsys alarm` (7d + 1d at 09:00) | ✅ done |
+| 2026-12-13 | W4.1 photo pipeline + entry data layer | ✅ | ✅ | ✅ 37/37 | ✅ 20/20 | ✅ approve after 1 rework (unawaited File.move = data loss; full-res decode) | ⏳ photos.ts verified on device in W4.2 | ✅ code done |

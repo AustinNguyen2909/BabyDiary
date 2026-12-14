@@ -3,6 +3,12 @@ import us from "../content/vaccines/US_CDC.json" with { type: "json" };
 import vn from "../content/vaccines/VN_MOH.json" with { type: "json" };
 import uk from "../content/vaccines/UK_NHS.json" with { type: "json" };
 import au from "../content/vaccines/AU_NIP.json" with { type: "json" };
+import viVaccines from "../content/i18n/vi/vaccines.json" with { type: "json" };
+import esVaccines from "../content/i18n/es/vaccines.json" with { type: "json" };
+import jaVaccines from "../content/i18n/ja/vaccines.json" with { type: "json" };
+import koVaccines from "../content/i18n/ko/vaccines.json" with { type: "json" };
+import zhHansVaccines from "../content/i18n/zh-Hans/vaccines.json" with { type: "json" };
+import type { Lang } from "../i18n/index.ts";
 
 export type VaccineItem = { id: string; name: string; ageWeeks: number; windowWeeks: number };
 export type VaccineSchedule = { source: string; retrieved: string; items: VaccineItem[] };
@@ -10,7 +16,20 @@ export type DueGroup = { dueDate: string; items: VaccineItem[]; overdue: boolean
 
 // shortcut: no schedule for "Other" until the WHO Table 1 recommendations are sourced (who.int blocks automated fetches)
 const SCHEDULES = new Map<string, VaccineSchedule>([["US", us], ["VN", vn], ["GB", uk], ["AU", au]]);
-export const scheduleFor = (country: string): VaccineSchedule | null => SCHEDULES.get(country) ?? null;
+export const vaccineNames: Record<Exclude<Lang, "en">, Record<string, string>> = {
+  "vi": viVaccines,
+  "es": esVaccines,
+  "ja": jaVaccines,
+  "ko": koVaccines,
+  "zh-Hans": zhHansVaccines,
+};
+
+export function scheduleFor(country: string, lang: Lang = "en"): VaccineSchedule | null {
+  const s = SCHEDULES.get(country);
+  if (!s || lang === "en") return s ?? null;
+  const names = vaccineNames[lang];
+  return { ...s, items: s.items.map((i) => ({ ...i, name: names[i.id] ?? i.name })) };
+}
 
 const addDays = (iso: string, n: number) => {
   const d = new Date(`${iso}T00:00:00Z`);

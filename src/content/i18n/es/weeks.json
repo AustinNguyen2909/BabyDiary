@@ -1,0 +1,380 @@
+[
+  {
+    "fromWeek": 0,
+    "toWeek": 3,
+    "phase": {
+      "isLeapWindow": false,
+      "title": "Adaptándose al mundo exterior",
+      "summary": "Muchos bebés pasan estas primeras semanas acostumbrándose al calor, a los ritmos de alimentación y al sonido y olor de las voces conocidas.",
+      "notice": [
+        "Ratos cortos de sueño mezclados con breves momentos de alerta",
+        "Girarse hacia tu voz o tu olor",
+        "Comer con frecuencia, de día y de noche"
+      ],
+      "support": [
+        "Sostén a tu bebé piel con piel para darle calma y calor",
+        "Háblale o cántale suavemente durante las tomas",
+        "Descansa siempre que tu bebé descanse"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w0-3-safety",
+        "category": "safety_care",
+        "title": "Preparar un lugar seguro para dormir",
+        "preview": "Acuesta a tu bebé boca arriba, sobre una superficie firme, plana y vacía, en cada siesta y cada noche.",
+        "detail": "Mantén mantas sueltas, almohadas y peluches fuera del espacio de sueño. Cuida la zona del ombligo y la piel del recién nacido como te indique tu centro de salud."
+      },
+      {
+        "id": "w0-3-play",
+        "category": "play_connection",
+        "title": "Piel con piel y charlas suaves",
+        "preview": "Abraza a tu bebé piel con piel y háblale despacio a unos 20–25 cm de su cara.",
+        "detail": "Tu voz y tu cercanía son todo lo que necesita. A muchos bebés les encanta mirar un rostro mientras escuchan palabras conocidas."
+      },
+      {
+        "id": "w0-3-health",
+        "category": "health_routine",
+        "title": "Pañales y control del recién nacido",
+        "preview": "En el control del recién nacido suelen revisarse los pañales mojados y sucios y la recuperación del peso.",
+        "detail": "Anota en tu diario tus dudas sobre alimentación o pañales para tenerlas a mano en la consulta."
+      }
+    ]
+  },
+  {
+    "fromWeek": 4,
+    "toWeek": 5,
+    "phase": {
+      "isLeapWindow": true,
+      "title": "Primer despertar de los sentidos",
+      "summary": "Ahora muchos bebés tienen periodos de alerta más largos y miran los rostros con más atención. También pueden aparecer los primeros llantos más intensos, y es algo común.",
+      "notice": [
+        "Periodos más largos de vigilia y alerta",
+        "Mucha atención a las caras y las voces",
+        "Más llanto al comienzo de la noche"
+      ],
+      "support": [
+        "Sostén y mece con suavidad en los momentos de irritabilidad",
+        "Baja las luces y haz silencio en la habitación para ayudarlo a calmarse",
+        "Mantén el contacto visual en los momentos de alerta tranquila"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w4-5-safety",
+        "category": "safety_care",
+        "title": "Revisa el ajuste del arnés del asiento de coche",
+        "preview": "Vuelve a revisar la altura y lo ajustado del arnés del asiento de coche. Mantén las correas planas y sin holgura.",
+        "detail": "A medida que el bebé se estira, el ajuste cambia. El manual de tu asiento de coche muestra la posición correcta del arnés para tu modelo."
+      },
+      {
+        "id": "w4-5-play",
+        "category": "play_connection",
+        "title": "Tiempo boca abajo sobre tu pecho",
+        "preview": "Prueba un tiempo boca abajo suave sobre tu pecho y muéstrale tarjetas de alto contraste en blanco y negro.",
+        "detail": "Recuéstate y deja que tu bebé descanse sobre ti. Las formas en blanco y negro dibujadas a mano sobre papel funcionan bien."
+      },
+      {
+        "id": "w4-5-health",
+        "category": "health_routine",
+        "title": "Preparar el control del primer mes",
+        "preview": "Es común tener un control al mes de vida. Puede ayudar anotar las señales de hambre y de sueño que notes.",
+        "detail": "Muchos bebés muestran hambre temprana buscando el pecho con la boca o chupándose las manos. Anota las preguntas que quieras compartir con tu centro de salud."
+      }
+    ]
+  },
+  {
+    "fromWeek": 6,
+    "toWeek": 9,
+    "phase": {
+      "isLeapWindow": true,
+      "title": "Sonrisas sociales y rutinas",
+      "summary": "Quizás notes verdaderas sonrisas sociales, arrullos y ojos que te siguen por la habitación. Cada bebé tiene su propio ritmo.",
+      "notice": [
+        "Sonreírte al ver tu cara",
+        "Arrullar y hacer sonidos de vocales",
+        "Seguir con la mirada un objeto en movimiento"
+      ],
+      "support": [
+        "Haz una pausa después de que arrulle para que tu bebé responda",
+        "Mueve despacio un paño suave de un lado a otro",
+        "Ofrece un rato tranquilo y en calma si todo se siente muy agitado"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w6-9-safety",
+        "category": "safety_care",
+        "title": "Nunca dejes al bebé solo en superficies altas",
+        "preview": "Nunca dejes a tu bebé solo sobre una cama, un sofá o un cambiador. Mantén siempre una mano sobre él.",
+        "detail": "Los bebés pueden retorcerse o rodar de repente. Mantén una mano sobre tu bebé o cámbiale el pañal en el suelo. Reúne antes todo lo que necesites."
+      },
+      {
+        "id": "w6-9-play",
+        "category": "play_connection",
+        "title": "Arrullos de ida y vuelta",
+        "preview": "Imita los arrullos de tu bebé y espera. A muchos bebés les gusta este juego de ida y vuelta.",
+        "detail": "Sonríe, haz una pausa y deja que tu bebé responda. Mover despacio un objeto de casa, como una cuchara de madera, también puede captar su atención."
+      },
+      {
+        "id": "w6-9-health",
+        "category": "health_routine",
+        "title": "Ventana de vacunas de los dos meses",
+        "preview": "Muchas regiones ofrecen las vacunas de rutina de los dos meses por estas fechas, según tu calendario local.",
+        "detail": "Pregunta en tu centro de salud qué esperar después. Más mimos y más tomas suelen ayudar con la irritabilidad posterior a la vacuna."
+      }
+    ]
+  },
+  {
+    "fromWeek": 10,
+    "toWeek": 13,
+    "phase": {
+      "isLeapWindow": true,
+      "title": "Movimientos suaves y curiosidad",
+      "summary": "Muchos bebés descubren sus manos, manotean objetos y sostienen la cabeza con más firmeza por esta época.",
+      "notice": [
+        "Mirar y jugar con sus propias manos",
+        "Golpear con la mano cosas que cuelgan cerca",
+        "Sostener la cabeza con más firmeza boca abajo"
+      ],
+      "support": [
+        "Recuéstate junto a tu bebé para jugar de lado",
+        "Coloca un paño liviano y limpio en su mano abierta",
+        "Cuéntale lo que haces durante el día"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w10-13-safety",
+        "category": "safety_care",
+        "title": "Puede que pronto empiece a rodar",
+        "preview": "Observa las señales de que va a rodar. Cambia a un saco de dormir con los brazos libres o deja de envolverlo en cuanto empiece a rodar.",
+        "detail": "Las señales incluyen balancearse hacia un lado o empujarse hacia arriba. Nunca envuelvas a un bebé que está intentando rodar. Mantén despejado el espacio de sueño."
+      },
+      {
+        "id": "w10-13-play",
+        "category": "play_connection",
+        "title": "Juego de lado",
+        "preview": "Acuesta a tu bebé de lado y ofrécele un objeto seguro y liviano para mirar o sostener.",
+        "detail": "Un calcetín enrollado o un paño limpio sirven bien. Quédate cerca y sigue el interés de tu bebé."
+      },
+      {
+        "id": "w10-13-health",
+        "category": "health_routine",
+        "title": "Una rutina sencilla para ir a dormir",
+        "preview": "Una rutina corta y repetible para la hora de dormir, de unos 10 minutos, puede resultar relajante.",
+        "detail": "Prueba con luces tenues, una canción y un abrazo, siempre en el mismo orden cada noche. Las rutinas se desarrollan al ritmo que mejor te convenga."
+      }
+    ]
+  },
+  {
+    "fromWeek": 14,
+    "toWeek": 19,
+    "phase": {
+      "isLeapWindow": true,
+      "title": "Causa, efecto y volteretas",
+      "summary": "Quizás notes que estira los brazos para alcanzar cosas, ríe a carcajadas y empieza a rodar. Muchos bebés lo prueban en momentos distintos.",
+      "notice": [
+        "Alcanzar cosas a propósito",
+        "Reírse a carcajadas con caras graciosas",
+        "Rodar o empujarse hacia arriba en el tiempo en el suelo"
+      ],
+      "support": [
+        "Dale mucho tiempo en el suelo sobre una manta segura",
+        "Haz sonidos graciosos y mira si tu bebé los imita",
+        "Mantén rutinas tranquilas cuando el sueño cambie"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w14-19-safety",
+        "category": "safety_care",
+        "title": "Deja de envolverlo cuando empiece a rodar",
+        "preview": "Deja de envolver a tu bebé a las primeras señales de que rueda. Usa un saco de dormir con los brazos libres y baja el colchón de la cuna.",
+        "detail": "Acuesta siempre al bebé boca arriba para dormir. Baja el colchón de la cuna cuando el bebé se siente o se empuje hacia arriba, y mantén la cuna despejada."
+      },
+      {
+        "id": "w14-19-play",
+        "category": "play_connection",
+        "title": "Juego con espejo y canciones",
+        "preview": "Sostén un espejo seguro durante el tiempo boca abajo y canta canciones. Una tela crujiente de casa es divertida para tocar.",
+        "detail": "A los bebés suele gustarles su propio reflejo. Un paño limpio y crujiente les da algo nuevo que sentir."
+      },
+      {
+        "id": "w14-19-health",
+        "category": "health_routine",
+        "title": "Ventana de los cuatro meses y cambios en el sueño",
+        "preview": "Muchas regiones programan las vacunas de los cuatro meses por estas fechas. El sueño también puede cambiar por un tiempo.",
+        "detail": "Los cambios temporales en el sueño son comunes a esta edad. Comenta cualquier preocupación en una consulta de rutina."
+      }
+    ]
+  },
+  {
+    "fromWeek": 20,
+    "toWeek": 26,
+    "phase": {
+      "isLeapWindow": false,
+      "title": "Explorando distancias y sentándose",
+      "summary": "Muchos bebés empiezan a sentarse con apoyo, a pasarse juguetes de una mano a otra y a balbucear con sonidos nuevos por esta época.",
+      "notice": [
+        "Sentarse con ayuda de cojines o de tu regazo",
+        "Pasar objetos de una mano a la otra",
+        "Balbucear con sonidos como ba y da"
+      ],
+      "support": [
+        "Siéntalo en tu regazo para jugar con apoyo",
+        "Juega al cucú con un paño",
+        "Repite los sonidos que hace tu bebé"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w20-26-safety",
+        "category": "safety_care",
+        "title": "Primera revisión para proteger la casa",
+        "preview": "Revisa el suelo en busca de cables y objetos pequeños, y abrocha siempre las correas de la trona.",
+        "detail": "Mantén cables, monedas y objetos pequeños fuera de su alcance. Gatea por la casa a la altura del bebé para detectar peligros. Usa todas las correas de la trona."
+      },
+      {
+        "id": "w20-26-play",
+        "category": "play_connection",
+        "title": "Sentado con apoyo y cucú",
+        "preview": "Prueba juegos sentado con apoyo y el cucú. Ambos pueden ayudarle a entender que las cosas siguen existiendo aunque no las vea.",
+        "detail": "Esconde tu cara detrás de un paño y luego muéstrala con una sonrisa. A muchos bebés les da risa la sorpresa."
+      },
+      {
+        "id": "w20-26-health",
+        "category": "health_routine",
+        "title": "Vacunas de los seis meses y sólidos",
+        "preview": "Muchas regiones ofrecen vacunas a los seis meses, y algunos bebés muestran señales de estar listos para los alimentos sólidos.",
+        "detail": "Las señales pueden incluir sentarse con apoyo e interés por la comida. Tu pediatra puede ayudarte a elegir el momento."
+      }
+    ]
+  },
+  {
+    "fromWeek": 27,
+    "toWeek": 36,
+    "phase": {
+      "isLeapWindow": false,
+      "title": "Movimiento y conciencia de la separación",
+      "summary": "Muchos bebés ahora se arrastran, gatean y practican el agarre de pinza. Es común notar timidez con caras nuevas.",
+      "notice": [
+        "Arrastrarse, gatear o mecerse sobre manos y rodillas",
+        "Recoger trocitos con el pulgar y el índice",
+        "Inquietarse cerca de personas que no conoce"
+      ],
+      "support": [
+        "Despídete con calma y claridad cada vez",
+        "Nombra los objetos cotidianos mientras los usas",
+        "Dale espacio seguro en el suelo para moverse"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w27-36-safety",
+        "category": "safety_care",
+        "title": "Es hora de proteger mejor la casa",
+        "preview": "Pon cubretomacorrientes, seguros en los gabinetes y rejas en las escaleras. Fija los muebles altos a la pared.",
+        "detail": "Los bebés que se mueven llegan a más lugares cada semana. Gatea a la altura del bebé para detectar nuevos peligros y mantén las escaleras con reja."
+      },
+      {
+        "id": "w27-36-play",
+        "category": "play_connection",
+        "title": "Juego con recipientes",
+        "preview": "Mete y saca bloques o cosas suaves de tazas, cuencos o cajas que ya tengas en casa.",
+        "detail": "Nombra cada objeto mientras juegas. A los bebés suele encantarles llenar y vaciar una y otra vez."
+      },
+      {
+        "id": "w27-36-health",
+        "category": "health_routine",
+        "title": "Nuevas texturas y alérgenos",
+        "preview": "Muchos bebés prueban texturas variadas y alérgenos comunes en esta etapa, con la guía de su pediatra.",
+        "detail": "Habla con tu pediatra sobre lo que le conviene a tu bebé. Anota en tu diario los alimentos nuevos y tus dudas."
+      }
+    ]
+  },
+  {
+    "fromWeek": 37,
+    "toWeek": 46,
+    "phase": {
+      "isLeapWindow": false,
+      "title": "Ponerse de pie y señalar",
+      "summary": "Muchos bebés se ponen de pie agarrándose, caminan sujetándose de los muebles, señalan y entienden algunas palabras sencillas por esta época.",
+      "notice": [
+        "Ponerse de pie apoyándose en muebles firmes",
+        "Señalar las cosas que le interesan",
+        "Responder a palabras sencillas como no o adiós"
+      ],
+      "support": [
+        "Di el nombre de lo que tu bebé señala",
+        "Aplaudan y saluden juntos con la mano",
+        "Deja que camine apoyándose en un sofá seguro"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w37-46-safety",
+        "category": "safety_care",
+        "title": "Baja el colchón de la cuna",
+        "preview": "En cuanto tu bebé se ponga de pie agarrándose, baja el colchón de la cuna a su posición más baja.",
+        "detail": "Mantén las bebidas calientes y los cables lejos de los bordes de las mesas. Los bebés que se paran alcanzan más alto de lo que imaginas."
+      },
+      {
+        "id": "w37-46-play",
+        "category": "play_connection",
+        "title": "Libros de señalar y nombrar",
+        "preview": "Comparte libros ilustrados y nombra lo que tu bebé señala. Los juegos de aplaudir y saludar también son divertidos.",
+        "detail": "Las palabras cortas y repetidas funcionan mejor. Deja que tu bebé elija en qué página quedarse."
+      },
+      {
+        "id": "w37-46-health",
+        "category": "health_routine",
+        "title": "Hacia dos siestas diurnas",
+        "preview": "Muchos bebés pasan a dos siestas diurnas más predecibles. Ya se puede empezar a practicar sorbos de una taza.",
+        "detail": "Las siestas se acomodan en momentos distintos en cada bebé. Ofrécele con ayuda pequeños sorbos de agua de una taza abierta."
+      }
+    ]
+  },
+  {
+    "fromWeek": 47,
+    "toWeek": 52,
+    "phase": {
+      "isLeapWindow": false,
+      "title": "Primeros pasos y primeras palabras",
+      "summary": "Muchos bebés se mantienen de pie un instante, prueban sus primeras palabras o gestos y muestran mucha curiosidad por el mundo.",
+      "notice": [
+        "Mantenerse de pie solo unos instantes",
+        "Saludar con la mano, señalar o decir una primera palabra",
+        "Explorarlo todo con las manos y la boca"
+      ],
+      "support": [
+        "Celebra cada intento con un aplauso",
+        "Nombra las partes del cuerpo a la hora del baño",
+        "Ofrece juegos sencillos de apilar en el suelo"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w47-52-safety",
+        "category": "safety_care",
+        "title": "Riesgos de atragantamiento y asiento de coche",
+        "preview": "Corta los alimentos para comer con las manos en trozos pequeños y blandos, quédate con tu bebé mientras come y vuelve a revisar los límites del asiento de coche.",
+        "detail": "Evita los frutos secos enteros, las uvas enteras y los trozos duros. La etiqueta del asiento de coche indica los límites de estatura y peso; cámbialo solo cuando tu bebé los supere."
+      },
+      {
+        "id": "w47-52-play",
+        "category": "play_connection",
+        "title": "Apilar y nombres de partes del cuerpo",
+        "preview": "Prueba a apilar vasos o cajas y nombra las partes del cuerpo a la hora del baño. Sostén sus manos para practicar pasos.",
+        "detail": "Los pasos pequeños cuentan. Nombra la nariz, los dedos de los pies y la barriguita, y deja que tu bebé toque cada uno. Sostén ambas manos para practicar pasos con suavidad."
+      },
+      {
+        "id": "w47-52-health",
+        "category": "health_routine",
+        "title": "Control de los doce meses",
+        "preview": "Es común tener un control y vacunas a los doce meses. Algunas familias también revisan el paso del biberón.",
+        "detail": "Pregunta a tu médico sobre los cambios respecto a la fórmula o el biberón. Anota tus dudas sobre el sueño, la comida y las nuevas habilidades."
+      }
+    ]
+  }
+]

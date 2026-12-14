@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DateField } from "@/components/DateField";
 import { Button, Hint, Input, Label } from "@/components/ui";
-import { fmtDate, t as tr } from "@/i18n/device";
+import { fmtDate, lang, t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { logVaccinesDone } from "@/lib/db";
@@ -28,7 +28,7 @@ export default function LogVaccine() {
   if (!baby) return null;
 
   const wanted = (ids ?? "").split(",");
-  const items = (scheduleFor(baby.country)?.items ?? []).filter((i) => wanted.includes(i.id));
+  const items = (scheduleFor(baby.country, lang)?.items ?? []).filter((i) => wanted.includes(i.id));
   const iso = todayISO(date);
   const inRange = iso <= todayISO() && iso >= baby.birth_date;
   const valid = !saving && items.length > 0 && inRange;

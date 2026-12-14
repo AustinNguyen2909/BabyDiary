@@ -55,7 +55,7 @@ export default function Home() {
     setShowAdjusted(!showAdjusted);
   };
   const week = currentWeek(adjusted ? baby.due_date! : baby.birth_date, today);
-  const content = weekContent(week);
+  const content = weekContent(week, lang);
   const key = (c: FocusCard) => `dismissed:${week}:${c.id}`;
   const cards = content?.focusCards.filter((c) => !dismissed.includes(key(c)) && Storage.getItemSync(key(c)) !== "1") ?? [];
   const dismiss = (c: FocusCard) => {
@@ -63,7 +63,7 @@ export default function Home() {
     setDismissed((d) => [...d, key(c)]); // state, not just kv-store, so React Compiler sees the change
     setOpen(null);
   };
-  const schedule = scheduleFor(baby.country);
+  const schedule = scheduleFor(baby.country, lang);
   const vaccine = schedule && doneIds && bannerGroup(baby.birth_date, schedule.items, doneIds, today);
   const days = vaccine ? daysBetween(today, vaccine.dueDate) : 0;
   const recentPhoto = recent?.photos[0];

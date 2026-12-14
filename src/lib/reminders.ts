@@ -48,10 +48,10 @@ async function runSync(db: SyncDb, baby: SyncBaby) {
     const N = await import("expo-notifications");
     const { default: Storage } = await import("expo-sqlite/kv-store");
     const { getDoneVaccineIds } = await import("./db.ts");
-    const { t } = await import("../i18n/device.ts");
+    const { t, lang } = await import("../i18n/device.ts");
     await N.cancelAllScheduledNotificationsAsync();
     if (Storage.getItemSync("reminders:enabled") !== "1" || !(await N.getPermissionsAsync()).granted) return;
-    const schedule = scheduleFor(baby.country);
+    const schedule = scheduleFor(baby.country, lang);
     if (!schedule) return;
     await ensureChannel(); // re-created each sync so its name follows the current language
     const plan = reminderPlan(baby.name, baby.birth_date, schedule.items, await getDoneVaccineIds(db), new Date(), t);

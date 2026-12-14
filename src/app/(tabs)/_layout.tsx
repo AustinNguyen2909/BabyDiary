@@ -1,19 +1,80 @@
-import { Tabs } from "expo-router";
+import { router, Tabs } from "expo-router";
+import type { ComponentProps } from "react";
+import { Pressable, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { theme } from "@/theme";
+import { Icon } from "@/components/ui";
+import { makeStyles, radius, useTheme } from "@/theme";
+
+type TabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>["tabBar"]>>[0];
+
+const TABS = {
+  index: { label: "Home", icon: "home", testID: "tab-home" },
+  calendar: { label: "Calendar", icon: "calendar", testID: "tab-calendar" },
+} as const;
+
+// Floating capsule: Home · centered Quick Add · Calendar (DESIGN.md §5.2).
+function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
+  const s = useStyles();
+  const { tokens: t } = useTheme();
+  const { bottom } = useSafeAreaInsets();
+  const tab = (i: number) => {
+    const route = state.routes[i];
+    const meta = TABS[route.name as keyof typeof TABS];
+    const active = state.index === i;
+    const color = active ? t.primary : t.textMuted;
+    return (
+      <Pressable
+        key={route.key}
+        testID={meta.testID}
+        accessibilityRole="tab"
+        accessibilityLabel={meta.label}
+        accessibilityState={{ selected: active }}
+        onPress={() => {
+          const e = emitter.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
+          if (!active && !e.defaultPrevented) navigateToTab(route.key);
+        }}
+        style={s.tab}
+      >
+        <Icon name={meta.icon} size={22} color={color} />
+        <Text style={[s.label, { color }]}>{meta.label}</Text>
+      </Pressable>
+    );
+  };
+  return (
+    <View style={[s.wrap, { paddingBottom: bottom + 8 }]}>
+      <View style={s.bar}>
+        {tab(0)}
+        <Pressable testID="tab-add" accessibilityRole="button" accessibilityLabel="Add a memory" onPress={() => router.push("/compose")} style={({ pressed }) => [s.add, pressed && s.pressed]}>
+          <Icon name="plus" size={26} color={t.onPrimary} />
+        </Pressable>
+        {tab(1)}
+      </View>
+    </View>
+  );
+}
 
 export default function TabsLayout() {
   return (
-    <Tabs
-      screenOptions={{
-        headerShown: false,
-        tabBarActiveTintColor: theme.text,
-        tabBarStyle: { backgroundColor: theme.bg },
-        tabBarLabelStyle: { fontSize: 16 },
-      }}
-    >
-      <Tabs.Screen name="index" options={{ title: "Home", tabBarButtonTestID: "tab-home" }} />
-      <Tabs.Screen name="calendar" options={{ title: "Calendar", tabBarButtonTestID: "tab-calendar" }} />
+    <Tabs tabBar={(p) => <TabBar {...p} />} screenOptions={{ headerShown: false }}>
+      <Tabs.Screen name="index" options={{ title: "Home" }} />
+      <Tabs.Screen name="calendar" options={{ title: "Calendar" }} />
     </Tabs>
   );
 }
+
+const useStyles = makeStyles((t) => ({
+  wrap: { backgroundColor: t.bg, paddingHorizontal: 20, paddingTop: 16 },
+  bar: {
+    flexDirection: "row", alignItems: "center", justifyContent: "space-around", minHeight: 64, paddingHorizontal: 8,
+    borderRadius: radius.pill, backgroundColor: t.surfaceHigh, borderWidth: 1, borderColor: t.border,
+    shadowColor: t.shadow, shadowOpacity: t.shadowOpacity * 2, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: t.shadowOpacity ? 4 : 0,
+  },
+  tab: { minHeight: 48, minWidth: 92, alignItems: "center", justifyContent: "center", gap: 2 },
+  label: { fontSize: 12, fontWeight: "600" },
+  add: {
+    width: 56, height: 56, borderRadius: radius.pill, backgroundColor: t.primary, alignItems: "center", justifyContent: "center", marginTop: -24,
+    shadowColor: t.shadow, shadowOpacity: 0.18, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4,
+  },
+  pressed: { opacity: 0.9, transform: [{ scale: 0.98 }] },
+}));

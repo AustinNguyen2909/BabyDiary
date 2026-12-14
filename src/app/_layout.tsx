@@ -1,12 +1,14 @@
 import * as Notifications from "expo-notifications";
 import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import * as SystemUI from "expo-system-ui";
 import * as SplashScreen from "expo-splash-screen";
 import { SQLiteProvider, useSQLiteContext } from "expo-sqlite";
 import { useEffect, useState } from "react";
 import { LogBox, Text, View } from "react-native";
 
 import { BabyContext } from "@/lib/baby-context";
-import { theme } from "@/theme";
+import { useTheme } from "@/theme";
 import { syncVaccineReminders } from "@/lib/reminders";
 import { Baby, DB_NAME, getBaby, initDb } from "@/lib/db";
 
@@ -31,6 +33,12 @@ function Gate() {
   const [baby, setBaby] = useState<Baby | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
+  const { tokens: t, isDark } = useTheme();
+
+  // Root view behind screens/modals: avoids a white flash during transitions in Dusk.
+  useEffect(() => {
+    SystemUI.setBackgroundColorAsync(t.bg).catch(() => {});
+  }, [t.bg]);
 
   useEffect(() => {
     getBaby(db)
@@ -47,18 +55,21 @@ function Gate() {
   }, [loaded]);
 
   if (!loaded) return null;
+  const statusBar = <StatusBar style={isDark ? "light" : "dark"} />;
   // Never fall through to onboarding on a read error: saving there would overwrite the existing row.
   if (failed)
     return (
-      <View style={{ flex: 1, alignItems: "center", justifyContent: "center", padding: 24, backgroundColor: theme.bg }}>
-        <Text style={{ fontSize: 16, color: theme.text, textAlign: "center" }}>
+      <View style={{ flex: 1, alignItems: "center", justifyContent: "center", padding: 24, backgroundColor: t.bg }}>
+        {statusBar}
+        <Text style={{ fontSize: 16, color: t.text, textAlign: "center" }}>
           Couldn&apos;t open your diary. Please restart the app.
         </Text>
       </View>
     );
   return (
     <BabyContext.Provider value={{ baby, setBaby }}>
-      <Stack screenOptions={{ headerShown: false }}>
+      {statusBar}
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg } }}>
         <Stack.Protected guard={!baby}>
           <Stack.Screen name="onboarding" />
         </Stack.Protected>

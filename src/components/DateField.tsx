@@ -1,8 +1,9 @@
 import DateTimePicker, { DateTimePickerAndroid } from "@react-native-community/datetimepicker";
-import { Platform, Pressable, StyleSheet, Text } from "react-native";
+import { Platform, Pressable, Text } from "react-native";
 
+import { Icon } from "@/components/ui";
 import { todayISO } from "@/lib/age";
-import { theme } from "@/theme";
+import { makeStyles, radius, type, useTheme } from "@/theme";
 
 // Android's picker is an imperative dialog; iOS renders inline.
 export function DateField({
@@ -10,6 +11,8 @@ export function DateField({
 }: {
   label: string; testID: string; value: Date; onChange: (d: Date) => void; maximumDate?: Date;
 }) {
+  const styles = useStyles();
+  const { tokens: t, isDark } = useTheme();
   if (Platform.OS !== "android") {
     return (
       <DateTimePicker
@@ -18,6 +21,8 @@ export function DateField({
         mode="date"
         maximumDate={maximumDate}
         onValueChange={(_, d) => onChange(d)}
+        themeVariant={isDark ? "dark" : "light"}
+        accentColor={t.primary}
         style={styles.picker}
       />
     );
@@ -34,20 +39,25 @@ export function DateField({
         })
       }
     >
+      <Icon name="calendar" size={18} color={t.primary} />
       <Text style={styles.body}>{todayISO(value)}</Text>
     </Pressable>
   );
 }
 
-const styles = StyleSheet.create({
-  body: { fontSize: 16, color: theme.text },
+const useStyles = makeStyles((t) => ({
+  body: { ...type.body, ...type.num, color: t.text },
   dateButton: {
     minHeight: 48,
-    justifyContent: "center",
-    paddingHorizontal: 12,
-    borderRadius: 12,
-    backgroundColor: theme.white,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    paddingHorizontal: 16,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: t.border,
+    backgroundColor: t.surfaceAlt,
     alignSelf: "flex-start",
   },
   picker: { alignSelf: "flex-start" },
-});
+}));

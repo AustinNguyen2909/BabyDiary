@@ -70,6 +70,7 @@ export async function logVaccinesDone(
 }
 
 export type Category = "diary" | "milestone" | "vaccine" | "health";
+export const CATEGORY_LABELS: Record<Category, string> = { diary: "Diary", milestone: "Milestone", vaccine: "Vaccine", health: "Growth / Health" };
 export type Entry = {
   id: string;
   date: string; // YYYY-MM-DD

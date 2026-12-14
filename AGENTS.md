@@ -40,6 +40,10 @@ Docs: https://docs.expo.dev/eas/index.md
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
 
+## Design System
+
+All UI work MUST follow `DESIGN.md` ("Dusk & Lullaby" dual-mode Dark/Light system) and match the interactive visual reference at `docs/babydiary_dusk_lullaby_design_system_ui_component_kit.html`. Never hardcode hex colors in screens/components, support both Dusk (Dark) and Dawn (Light) via semantic theme tokens, and preserve all existing `testID` and accessibility props.
+
 ## Team workflow
 
 Feature work follows `docs/workflow.md`: the main session is the **Planner**, the `worker` subagent (Sonnet) implements one task at a time, and `scripts/review.sh` (agy, Gemini 4 Neon) reviews the diff. The Planner decides accept / rework / escalate and commits.

@@ -6,13 +6,15 @@ import { useEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { Button, Icon } from "@/components/ui";
 import { currentWeek, daysBetween, formatAge, pillAge, todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
-import { getDoneVaccineIds, latestEntry, type Entry } from "@/lib/db";
+import { formatDuration } from "@/lib/compose";
+import { CATEGORY_LABELS, getDoneVaccineIds, latestEntry, type Entry } from "@/lib/db";
 import { photoUri } from "@/lib/photos";
 import { bannerGroup, scheduleFor } from "@/lib/vaccines";
 import { weekContent, type FocusCard } from "@/lib/weeks";
-import { theme } from "@/theme";
+import { cardShadow, catColor, makeStyles, radius, tint, type, useTheme } from "@/theme";
 
 const KEY = "agePill:adjusted";
 
@@ -20,6 +22,8 @@ export default function Home() {
   const { baby } = useBaby();
   const db = useSQLiteContext();
   const { top } = useSafeAreaInsets();
+  const styles = useStyles();
+  const { tokens: t } = useTheme();
   const [doneIds, setDoneIds] = useState<Set<string> | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const [phaseOpen, setPhaseOpen] = useState(false);
@@ -60,83 +64,91 @@ export default function Home() {
   const schedule = scheduleFor(baby.country);
   const vaccine = schedule && doneIds && bannerGroup(baby.birth_date, schedule.items, doneIds, today);
   const days = vaccine ? daysBetween(today, vaccine.dueDate) : 0;
+  const recentPhoto = recent?.photos[0];
   return (
     <ScrollView style={styles.screen} contentContainerStyle={{ paddingTop: top + 16, paddingBottom: 32, paddingHorizontal: 20 }}>
       <View style={styles.header} testID="home-header">
-        <Text style={styles.name}>{baby.name}</Text>
-        {eligible ? (
-          <Pressable
-            style={styles.pill}
-            testID="age-pill"
-            hitSlop={8}
-            onPress={toggle}
-            accessibilityRole="button"
-            accessibilityLabel={text}
-            accessibilityHint={`Double tap to show ${adjusted ? "chronological" : "adjusted"} age`}
-          >
-            <Text style={styles.pillText}>{text}</Text>
-          </Pressable>
-        ) : (
-          <View style={styles.pill} testID="age-pill">
-            <Text style={styles.pillText}>{text}</Text>
-          </View>
-        )}
+        <View style={styles.headerText}>
+          <Text style={styles.name}>{baby.name}</Text>
+          {eligible ? (
+            <Pressable
+              style={styles.pill}
+              testID="age-pill"
+              hitSlop={8}
+              onPress={toggle}
+              accessibilityRole="button"
+              accessibilityLabel={text}
+              accessibilityHint={`Double tap to show ${adjusted ? "chronological" : "adjusted"} age`}
+            >
+              <Text style={styles.pillText}>{text}</Text>
+              <Icon name="swap" size={14} color={t.onSecondarySoft} />
+            </Pressable>
+          ) : (
+            <View style={styles.pill} testID="age-pill">
+              <Text style={styles.pillText}>{text}</Text>
+            </View>
+          )}
+        </View>
         <Pressable
           testID="open-settings"
           accessibilityRole="button"
           accessibilityLabel="Settings"
           hitSlop={8}
           onPress={() => router.push("/settings")}
-          style={styles.settings}
+          style={styles.iconButton}
         >
-          <Text style={styles.name}>⚙︎</Text>
+          <Icon name="settings" color={t.text} />
         </Pressable>
       </View>
       {vaccine && (
-        <View style={styles.card} testID="vaccine-banner">
-          <Text style={styles.cardTitle}>{vaccine.overdue ? "Vaccines to catch up on" : "Vaccines due soon"}</Text>
-          {vaccine.items.map((i) => (
-            <Text key={i.id} style={styles.body}>{i.name}</Text>
-          ))}
-          <Text style={styles.sub}>
-            {vaccine.overdue ? `Recommended from ${vaccine.dueDate}` : days === 0 ? "Due today" : `Due in ${days} ${days === 1 ? "day" : "days"}`}
-          </Text>
-          <Pressable
+        <View style={styles.banner} testID="vaccine-banner">
+          <View style={styles.bannerWell}>
+            <Icon name="syringe" size={20} color={t.alert} />
+          </View>
+          <View style={styles.bannerText}>
+            <Text style={styles.bannerTitle}>{vaccine.overdue ? "Vaccines to catch up on" : "Vaccines due soon"}</Text>
+            <Text style={styles.bannerSub}>{vaccine.items.map((i) => i.name).join(", ")}</Text>
+            <Text style={styles.bannerDue}>
+              {vaccine.overdue ? `Recommended from ${vaccine.dueDate}` : days === 0 ? "Due today" : `Due in ${days} ${days === 1 ? "day" : "days"}`}
+            </Text>
+          </View>
+          <Button
             testID="log-done-button"
-            style={styles.link}
-            onPress={() => router.push({ pathname: "/log-vaccine", params: { ids: vaccine.items.map((i) => i.id).join(",") } })}
-            accessibilityRole="button"
+            variant="alert"
+            compact
+            label="Log done"
             accessibilityLabel="Log done"
-          >
-            <Text style={styles.linkText}>Log done</Text>
-          </Pressable>
+            onPress={() => router.push({ pathname: "/log-vaccine", params: { ids: vaccine.items.map((i) => i.id).join(",") } })}
+          />
         </View>
       )}
       {baby.show_leaps && content && (
-        <View style={styles.card} testID="phase-card">
-          <Text style={styles.cardTitle}>{content.phase.title}</Text>
-          <Text style={styles.body}>{content.phase.summary}</Text>
+        <View style={[styles.card, styles.phase]} testID="phase-card">
+          <Text style={[styles.eyebrow, { color: t.secondary }]}>{`Week ${week} · Developmental phase`}</Text>
+          <Text style={styles.phaseTitle}>{content.phase.title}</Text>
+          <Text style={styles.muted}>{content.phase.summary}</Text>
+          {phaseOpen && (
+            <View style={styles.phaseBody}>
+              <Text style={styles.eyebrow}>What you might notice</Text>
+              {content.phase.notice.map((n) => (
+                <Bullet key={n} text={n} color={t.secondary} />
+              ))}
+              <Text style={[styles.eyebrow, { marginTop: 8 }]}>Simple ways to support</Text>
+              {content.phase.support.map((n) => (
+                <Bullet key={n} text={n} color={t.primary} />
+              ))}
+            </View>
+          )}
           <Pressable
             testID="phase-toggle"
-            style={styles.link}
+            style={styles.toggle}
             onPress={() => setPhaseOpen(!phaseOpen)}
             accessibilityRole="button"
             accessibilityState={{ expanded: phaseOpen }}
           >
-            <Text style={styles.linkText}>What you might notice · Simple ways to support</Text>
+            <Text style={styles.toggleText}>{phaseOpen ? "Hide details" : "What you might notice · Ways to support"}</Text>
+            <Icon name="chevronDown" size={18} color={t.textMuted} style={phaseOpen && styles.flip} />
           </Pressable>
-          {phaseOpen && (
-            <View>
-              <Text style={styles.sub}>What you might notice</Text>
-              {content.phase.notice.map((t) => (
-                <Text key={t} style={styles.body}>{"\u2022 " + t}</Text>
-              ))}
-              <Text style={styles.sub}>Simple ways to support</Text>
-              {content.phase.support.map((t) => (
-                <Text key={t} style={styles.body}>{"\u2022 " + t}</Text>
-              ))}
-            </View>
-          )}
         </View>
       )}
       {cards.length > 0 && (
@@ -144,22 +156,32 @@ export default function Home() {
           <Text style={styles.section}>What to pay attention to</Text>
           {cards.map((c) => {
             const expanded = open === c.id;
+            const f = FOCUS[c.category];
+            const color = t[f.color];
             return (
-              <View key={c.id} style={styles.card}>
+              <View key={c.id} style={[styles.card, styles.focus]}>
                 <Pressable
                   testID={`focus-card-${c.id}`}
                   onPress={() => setOpen(expanded ? null : c.id)}
                   accessibilityRole="button"
                   accessibilityState={{ expanded }}
+                  style={styles.focusHead}
                 >
-                  <Text style={styles.cardTitle}>{c.title}</Text>
-                  <Text style={styles.body}>{c.preview}</Text>
+                  <View style={[styles.well, { backgroundColor: tint(color) }]}>
+                    <Icon name={f.icon} size={20} color={color} />
+                  </View>
+                  <View style={styles.focusText}>
+                    <Text style={[styles.kicker, { color }]}>{f.label}</Text>
+                    <Text style={styles.focusTitle}>{c.title}</Text>
+                    <Text style={styles.muted} numberOfLines={expanded ? undefined : 2}>{c.preview}</Text>
+                  </View>
+                  <Icon name="chevronDown" size={18} color={t.textMuted} style={expanded && styles.flip} />
                 </Pressable>
                 {expanded && (
-                  <View>
-                    <Text style={styles.body}>{c.detail}</Text>
-                    <Pressable testID={`dismiss-${c.id}`} style={styles.link} onPress={() => dismiss(c)} accessibilityRole="button">
-                      <Text style={styles.linkText}>Hide for this week</Text>
+                  <View style={styles.focusBody}>
+                    <Text style={styles.detail}>{c.detail}</Text>
+                    <Pressable testID={`dismiss-${c.id}`} style={styles.hide} onPress={() => dismiss(c)} accessibilityRole="button">
+                      <Text style={styles.hideText}>Hide for this week</Text>
                     </Pressable>
                   </View>
                 )}
@@ -168,48 +190,121 @@ export default function Home() {
           })}
         </View>
       )}
-      <View style={styles.card} testID="recent-memory-section">
-        {recent && (
-          <Pressable
-            testID="recent-memory"
-            onPress={() => router.push({ pathname: "/compose", params: { id: recent.id } })}
-            accessibilityRole="button"
-            accessibilityLabel={`Recent memory, ${recent.date}${recent.note ? `, ${recent.note}` : ""}${recent.audio ? ", voice note" : ""}`} // the label replaces the card text for VoiceOver, so it must carry the note
-          >
-            <Text style={styles.cardTitle}>Recent memory</Text>
-            <Text style={styles.sub}>{recent.date}</Text>
-            {recent.photos[0] && <Image source={{ uri: photoUri(recent.photos[0]) }} style={styles.memoryPhoto} accessibilityLabel="Memory photo" />}
-            {!!recent.note && <Text style={styles.body} numberOfLines={2}>{recent.note}</Text>}
-            {recent.audio && <Text testID="recent-voice" style={styles.sub}>🎙 Voice note</Text>}
-          </Pressable>
-        )}
-        <Pressable
-          testID="add-entry"
-          style={styles.link}
-          onPress={() => router.push("/compose")}
-          accessibilityRole="button"
-          accessibilityLabel="Add today's note"
-        >
-          <Text style={styles.linkText}>+ Add today&apos;s note</Text>
-        </Pressable>
+      <View testID="recent-memory-section">
+        <View style={styles.sectionRow}>
+          <Text style={styles.section}>Recent memory</Text>
+          {recent && <Text style={styles.sectionMeta}>{recent.date}</Text>}
+        </View>
+        <View style={[styles.card, styles.memory]}>
+          {recent && (
+            <Pressable
+              testID="recent-memory"
+              onPress={() => router.push({ pathname: "/compose", params: { id: recent.id } })}
+              accessibilityRole="button"
+              accessibilityLabel={`Recent memory, ${recent.date}${recent.note ? `, ${recent.note}` : ""}${recent.audio ? ", voice note" : ""}`} // the label replaces the card text for VoiceOver, so it must carry the note
+            >
+              {recentPhoto && (
+                <View>
+                  <Image source={{ uri: photoUri(recentPhoto) }} style={styles.memoryPhoto} accessibilityLabel="Memory photo" />
+                  <View style={[StyleSheet.absoluteFill, styles.dim]} />
+                  <View style={styles.photoPill}>
+                    <View style={[styles.dot, { backgroundColor: catColor(t, recent.category) }]} />
+                    <Text style={styles.photoPillText}>{CATEGORY_LABELS[recent.category]}</Text>
+                  </View>
+                </View>
+              )}
+              {(!!recent.note || recent.audio) && (
+                <View style={styles.memoryBody}>
+                  {!!recent.note && <Text style={styles.body} numberOfLines={2}>{recent.note}</Text>}
+                  {recent.audio && (
+                    <View testID="recent-voice" style={styles.voice}>
+                      <Icon name="mic" size={18} color={t.primary} />
+                      <Text style={styles.voiceText}>{`Voice note · ${formatDuration(recent.audio.duration_ms)}`}</Text>
+                    </View>
+                  )}
+                </View>
+              )}
+            </Pressable>
+          )}
+          <View style={styles.memoryAdd}>
+            <Button
+              testID="add-entry"
+              variant="soft"
+              icon="plus"
+              label="Add today's note"
+              accessibilityLabel="Add today's note"
+              onPress={() => router.push("/compose")}
+            />
+          </View>
+        </View>
       </View>
     </ScrollView>
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: theme.bg },
-  card: { backgroundColor: theme.white, borderRadius: 16, padding: 16, marginTop: 16 },
-  cardTitle: { fontSize: 18, fontWeight: "600", color: theme.text, marginBottom: 4 },
-  body: { fontSize: 15, color: theme.text, marginTop: 4, lineHeight: 21 },
-  sub: { fontSize: 15, fontWeight: "600", color: theme.muted, marginTop: 12 },
-  link: { marginTop: 12, minHeight: 44, justifyContent: "center" },
-  linkText: { fontSize: 15, color: theme.muted, textDecorationLine: "underline" },
-  section: { fontSize: 20, fontWeight: "700", color: theme.text, marginTop: 24 },
+const FOCUS = {
+  safety_care: { label: "Safety", icon: "shield", color: "catMilestone" },
+  play_connection: { label: "Play", icon: "smile", color: "catDiary" },
+  health_routine: { label: "Health", icon: "heart", color: "catHealth" },
+} as const;
+
+function Bullet({ text, color }: { text: string; color: string }) {
+  const styles = useStyles();
+  return (
+    <View style={styles.bullet}>
+      <View style={[styles.bulletDot, { backgroundColor: color }]} />
+      <Text style={styles.body}>{text}</Text>
+    </View>
+  );
+}
+
+const useStyles = makeStyles((t) => ({
+  screen: { flex: 1, backgroundColor: t.bg },
   header: { flexDirection: "row", alignItems: "center", gap: 12 },
-  settings: { marginLeft: "auto", width: 44, height: 44, alignItems: "center", justifyContent: "center" },
-  name: { flexShrink: 1, fontSize: 28, fontWeight: "700", color: theme.text },
-  pill: { backgroundColor: theme.secondary, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 6 },
-  memoryPhoto: { width: "100%", height: 160, borderRadius: 12, marginTop: 8 },
-  pillText: { fontSize: 16, color: theme.text },
-});
+  headerText: { flex: 1, flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 10 },
+  name: { ...type.display, color: t.text, flexShrink: 1 },
+  pill: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 40, paddingHorizontal: 14, borderRadius: radius.pill, backgroundColor: t.secondarySoft },
+  pillText: { ...type.num, fontSize: 13, fontWeight: "600", color: t.onSecondarySoft },
+  iconButton: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: t.surface, borderWidth: 1, borderColor: t.border, alignItems: "center", justifyContent: "center" },
+  card: { backgroundColor: t.surface, borderWidth: 1, borderColor: t.border, borderRadius: radius.lg, marginTop: 16, ...cardShadow(t) },
+  banner: { flexDirection: "row", alignItems: "center", gap: 12, marginTop: 24, padding: 16, borderRadius: radius.lg, borderWidth: 1, borderColor: t.alertBorder, backgroundColor: t.alertSurface },
+  bannerWell: { width: 40, height: 40, borderRadius: radius.md, backgroundColor: t.alertWell, alignItems: "center", justifyContent: "center" },
+  bannerText: { flex: 1, gap: 2 },
+  bannerTitle: { fontSize: 15, fontWeight: "700", lineHeight: 20, color: t.text },
+  bannerSub: { fontSize: 13, lineHeight: 18, color: t.textMuted },
+  bannerDue: { ...type.num, fontSize: 13, fontWeight: "600", lineHeight: 18, color: t.alert },
+  phase: { padding: 20, paddingBottom: 0, gap: 6, marginTop: 24, overflow: "hidden" },
+  eyebrow: { ...type.eyebrow, color: t.textMuted },
+  phaseTitle: { fontSize: 20, fontWeight: "700", lineHeight: 26, letterSpacing: -0.2, color: t.text },
+  phaseBody: { gap: 8, marginTop: 10 },
+  bullet: { flexDirection: "row", alignItems: "flex-start", gap: 10, paddingRight: 8 },
+  bulletDot: { width: 6, height: 6, borderRadius: 3, marginTop: 9 },
+  toggle: { minHeight: 48, marginTop: 14, marginHorizontal: -20, paddingHorizontal: 20, borderTopWidth: 1, borderTopColor: t.border, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
+  toggleText: { ...type.caption, fontWeight: "600", color: t.text, flexShrink: 1 },
+  flip: { transform: [{ rotate: "180deg" }] },
+  section: { ...type.section, color: t.text, marginTop: 28 },
+  sectionRow: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between" },
+  sectionMeta: { ...type.num, fontSize: 13, color: t.textMuted },
+  focus: { padding: 16, marginTop: 12 },
+  focusHead: { flexDirection: "row", alignItems: "flex-start", gap: 12, minHeight: 48 },
+  well: { width: 40, height: 40, borderRadius: radius.md, alignItems: "center", justifyContent: "center" },
+  focusText: { flex: 1, gap: 2 },
+  kicker: { ...type.eyebrow, fontSize: 11 },
+  focusTitle: { fontSize: 16, fontWeight: "700", lineHeight: 22, color: t.text },
+  focusBody: { marginTop: 14, paddingTop: 14, borderTopWidth: 1, borderTopColor: t.border, gap: 12 },
+  detail: { fontSize: 15, lineHeight: 22, color: t.textMuted },
+  hide: { alignSelf: "flex-end", minHeight: 44, paddingHorizontal: 16, borderRadius: radius.pill, backgroundColor: t.surfaceAlt, justifyContent: "center" },
+  hideText: { fontSize: 13, fontWeight: "600", color: t.textMuted },
+  muted: { ...type.body, color: t.textMuted },
+  body: { ...type.body, color: t.text, flexShrink: 1 },
+  memory: { marginTop: 12, overflow: "hidden" },
+  memoryPhoto: { width: "100%", height: 176 },
+  dim: { backgroundColor: t.photoDim },
+  photoPill: { position: "absolute", left: 12, bottom: 12, flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill, backgroundColor: t.scrim },
+  photoPillText: { fontSize: 12, fontWeight: "600", color: t.onScrim },
+  dot: { width: 8, height: 8, borderRadius: 4 },
+  memoryBody: { padding: 16, paddingBottom: 0, gap: 14 },
+  voice: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44, paddingHorizontal: 14, borderRadius: radius.pill, backgroundColor: t.surfaceAlt, alignSelf: "flex-start" },
+  voiceText: { ...type.num, ...type.caption, color: t.text },
+  memoryAdd: { padding: 16 },
+}));

@@ -3,16 +3,17 @@ import { router } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import Storage from "expo-sqlite/kv-store";
 import { useRef, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DateField } from "@/components/DateField";
+import { Button, Chip, Hint, Icon, Input, Label, Row, Switch } from "@/components/ui";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { saveBaby } from "@/lib/db";
 import { ensureChannel, syncVaccineReminders } from "@/lib/reminders";
 import { scheduleFor } from "@/lib/vaccines";
-import { theme } from "@/theme";
+import { cardShadow, makeStyles, radius, type, useTheme } from "@/theme";
 
 const COUNTRIES = ["US", "GB", "VN", "AU", "WHO"]; // WHO is shown as "Other"
 const toDate = (iso: string) => {
@@ -35,6 +36,8 @@ export default function Settings() {
   const [error, setError] = useState(false);
   const [remind, setRemind] = useState(() => Storage.getItemSync("reminders:enabled") === "1");
   const [denied, setDenied] = useState(false);
+  const styles = useStyles();
+  const { tokens: t } = useTheme();
   if (!baby) return null;
 
   const trimmed = name.trim();
@@ -88,77 +91,61 @@ export default function Settings() {
 
   return (
     <ScrollView
-      style={{ backgroundColor: theme.bg }}
+      style={styles.screen}
       contentContainerStyle={[styles.content, { paddingTop: top + 16, paddingBottom: bottom + 40 }]}
       keyboardShouldPersistTaps="handled"
     >
       <Pressable testID="settings-back" accessibilityRole="button" accessibilityLabel="Back" onPress={() => router.back()} hitSlop={8} style={styles.back}>
-        <Text style={styles.body}>‹ Back</Text>
+        <Icon name="chevronLeft" size={20} color={t.text} />
       </Pressable>
       <Text accessibilityRole="header" style={styles.title}>Settings</Text>
 
-      <Text style={styles.label}>Baby&apos;s name</Text>
-      <TextInput
-        testID="settings-name"
-        accessibilityLabel="Baby's name"
-        style={styles.input}
-        value={name}
-        onChangeText={setName}
-        placeholder="Name"
-        placeholderTextColor={theme.muted}
-      />
-      {!trimmed && <Text style={styles.hint}>Please enter a name</Text>}
+      <Label>Baby&apos;s name</Label>
+      <Input testID="settings-name" accessibilityLabel="Baby's name" value={name} onChangeText={setName} placeholder="Name" error={!trimmed} />
+      {!trimmed && <Hint>Please enter a name</Hint>}
 
-      <Text style={styles.label}>Birth date</Text>
+      <Label>Birth date</Label>
       <DateField label="Birth date" testID="settings-birth-date" value={birth} maximumDate={new Date()} onChange={setBirth} />
 
-      <View style={styles.row}>
-        <Text style={styles.label}>Add due date</Text>
+      <Row label="Add due date">
         <Switch testID="settings-due-toggle" accessibilityLabel="Add due date" value={hasDue} onValueChange={setHasDue} />
-      </View>
+      </Row>
       {hasDue && <DateField label="Due date" testID="settings-due-date" value={due} onChange={setDue} />}
 
-      <Text style={styles.label}>Country</Text>
+      <Label>Country</Label>
       <View style={styles.chips}>
         {COUNTRIES.map((c) => (
-          <Pressable
+          <Chip
             key={c}
             testID={`settings-country-${c}`}
-            accessibilityRole="button"
             accessibilityLabel={`Country ${c === "WHO" ? "Other" : c}`}
-            accessibilityState={{ selected: country === c }}
+            label={c === "WHO" ? "Other" : c}
+            selected={country === c}
             onPress={() => setCountry(c)}
-            style={[styles.chip, country === c && { backgroundColor: theme.primary }]}
-          >
-            <Text style={styles.body}>{c === "WHO" ? "Other" : c}</Text>
-          </Pressable>
+          />
         ))}
       </View>
 
-      <View style={styles.row}>
-        <Text style={styles.label}>Show developmental leap windows</Text>
+      <Row label="Show developmental leap windows">
         <Switch testID="settings-leaps" accessibilityLabel="Show developmental leap windows" value={leaps} onValueChange={setLeaps} />
-      </View>
+      </Row>
 
-      {error && <Text style={styles.hint}>Couldn&apos;t save. Please try again.</Text>}
-      <Pressable
+      {error && <Hint>Couldn&apos;t save. Please try again.</Hint>}
+      <Button
         testID="settings-save"
-        accessibilityRole="button"
+        label="Save"
         accessibilityLabel="Save"
         accessibilityState={{ disabled: !valid }}
         disabled={!valid}
         onPress={save}
-        style={[styles.button, !valid && { opacity: 0.4 }]}
-      >
-        <Text style={styles.buttonText}>Save</Text>
-      </Pressable>
+        style={styles.cta}
+      />
 
       {scheduleFor(country) && (
         <View style={styles.section}>
-          <View style={styles.row}>
-            <Text style={styles.label}>Vaccine reminders</Text>
+          <Row label="Vaccine reminders" helper="A gentle note a week before and the day before.">
             <Switch testID="settings-reminders" accessibilityLabel="Vaccine reminders" value={remind} disabled={saving} onValueChange={toggleReminders} />
-          </View>
+          </Row>
           {denied && <Text style={styles.body}>Notifications are off in your phone&apos;s system settings.</Text>}
         </View>
       )}
@@ -168,19 +155,14 @@ export default function Settings() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((t) => ({
+  screen: { backgroundColor: t.bg },
   content: { paddingHorizontal: 20, gap: 12 },
-  back: { minWidth: 44, minHeight: 44, justifyContent: "center", alignSelf: "flex-start" },
-  title: { fontSize: 28, fontWeight: "700", color: theme.text },
-  label: { fontSize: 16, color: theme.text, flexShrink: 1 },
-  body: { fontSize: 16, color: theme.text },
-  muted: { fontSize: 16, color: theme.muted, marginTop: 12 },
-  input: { minHeight: 48, fontSize: 16, color: theme.text, backgroundColor: theme.white, borderRadius: 12, paddingHorizontal: 12 },
-  hint: { fontSize: 16, color: "#B3483F" },
-  row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: 48 },
-  section: { marginTop: 12, gap: 8 },
+  back: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: t.surface, borderWidth: 1, borderColor: t.border, alignItems: "center", justifyContent: "center" },
+  title: { ...type.display, color: t.text, marginBottom: 8 },
+  body: { fontSize: 13, lineHeight: 18, color: t.textMuted },
+  muted: { ...type.caption, color: t.textMuted, marginTop: 12, textAlign: "center" },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  chip: { minHeight: 48, minWidth: 48, paddingHorizontal: 16, justifyContent: "center", alignItems: "center", borderRadius: 24, backgroundColor: theme.white },
-  button: { minHeight: 48, marginTop: 12, borderRadius: 24, backgroundColor: theme.primary, justifyContent: "center", alignItems: "center" },
-  buttonText: { fontSize: 18, fontWeight: "600", color: theme.text },
-});
+  cta: { marginTop: 12 },
+  section: { marginTop: 12, paddingHorizontal: 16, paddingVertical: 4, gap: 8, backgroundColor: t.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: t.border, ...cardShadow(t) },
+}));

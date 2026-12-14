@@ -3,24 +3,17 @@ import * as Notifications from "expo-notifications";
 import { useSQLiteContext } from "expo-sqlite";
 import Storage from "expo-sqlite/kv-store";
 import { useState } from "react";
-import {
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Switch,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DateField } from "@/components/DateField";
+import { Button, Chip, Hint, Icon, Input, Label, Row, Switch } from "@/components/ui";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { saveBaby } from "@/lib/db";
 import { ensureChannel, syncVaccineReminders } from "@/lib/reminders";
 import { scheduleFor } from "@/lib/vaccines";
-import { theme } from "@/theme";
+import { makeStyles, radius, type, useTheme } from "@/theme";
 
 const COUNTRIES = ["US", "GB", "VN", "AU", "Other"];
 
@@ -41,6 +34,8 @@ export default function Onboarding() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(false);
   const [step, setStep] = useState(1);
+  const styles = useStyles();
+  const { tokens: t } = useTheme();
 
   const trimmed = name.trim();
   const valid = !saving && trimmed.length > 0 && todayISO(birth) <= todayISO();
@@ -86,141 +81,78 @@ export default function Onboarding() {
 
   if (step === 2)
     return (
-      <View style={[styles.content, { flex: 1, backgroundColor: theme.bg, paddingTop: top + 24 }]}>
-        <Text style={styles.title}>Remind me before vaccines?</Text>
-        <Text style={styles.body}>We&apos;ll send a gentle note a week before and the day before. Everything stays on this phone.</Text>
-        {error && <Text style={styles.hint}>Couldn&apos;t save. Please try again.</Text>}
-        <Pressable
-          testID="reminders-yes"
-          accessibilityRole="button"
-          accessibilityLabel="Yes, remind me"
-          disabled={saving}
-          onPress={() => save(true)}
-          style={[styles.button, saving && { opacity: 0.4 }]}
-        >
-          <Text style={styles.buttonText}>Yes, remind me</Text>
-        </Pressable>
-        <Pressable
-          testID="reminders-skip"
-          accessibilityRole="button"
-          accessibilityLabel="Not now"
-          disabled={saving}
-          onPress={() => save(false)}
-          style={[styles.skip, saving && { opacity: 0.4 }]}
-        >
-          <Text style={styles.body}>Not now</Text>
-        </Pressable>
+      <View style={[styles.screen, styles.center, { paddingTop: top + 24 }]}>
+        <View style={styles.modal}>
+          <View style={styles.tile}>
+            <Icon name="bell" size={22} color={t.onSecondarySoft} />
+          </View>
+          <Text style={styles.modalTitle}>Remind me before vaccines?</Text>
+          <Text style={styles.muted}>We&apos;ll send a gentle note a week before and the day before. Everything stays on this phone.</Text>
+          {error && <Hint>Couldn&apos;t save. Please try again.</Hint>}
+          <Button testID="reminders-yes" label="Yes, remind me" accessibilityLabel="Yes, remind me" disabled={saving} onPress={() => save(true)} style={styles.cta} />
+          <Button testID="reminders-skip" variant="quiet" label="Not now" accessibilityLabel="Not now" disabled={saving} onPress={() => save(false)} />
+        </View>
       </View>
     );
 
   return (
-    <ScrollView
-      style={{ backgroundColor: theme.bg }}
-      contentContainerStyle={[styles.content, { paddingTop: top + 24 }]}
-      keyboardShouldPersistTaps="handled"
-    >
+    <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: top + 24 }]} keyboardShouldPersistTaps="handled">
       <Text style={styles.title}>Welcome</Text>
 
-      <Text style={styles.label}>Baby&apos;s name</Text>
-      <TextInput
+      <Label>Baby&apos;s name</Label>
+      <Input
         testID="name-input"
         accessibilityLabel="Baby's name"
-        style={styles.input}
         value={name}
         onChangeText={setName}
         onBlur={() => setTouched(true)}
         placeholder="Name"
-        placeholderTextColor={theme.muted}
+        error={touched && !trimmed}
       />
-      {touched && !trimmed && <Text style={styles.hint}>Please enter a name</Text>}
+      {touched && !trimmed && <Hint>Please enter a name</Hint>}
 
-      <Text style={styles.label}>Birth date</Text>
-      <DateField
-        label="Birth date"
-        testID="birth-date-button"
-        value={birth}
-        maximumDate={new Date()}
-        onChange={setBirth}
-      />
+      <Label>Birth date</Label>
+      <DateField label="Birth date" testID="birth-date-button" value={birth} maximumDate={new Date()} onChange={setBirth} />
 
-      <View style={styles.row}>
-        <Text style={styles.label}>Add due date</Text>
+      <Row label="Add due date">
         <Switch accessibilityLabel="Add due date" value={hasDue} onValueChange={setHasDue} />
-      </View>
-      {hasDue && (
-        <DateField label="Due date" testID="due-date-button" value={due} onChange={setDue} />
-      )}
+      </Row>
+      {hasDue && <DateField label="Due date" testID="due-date-button" value={due} onChange={setDue} />}
 
-      <Text style={styles.label}>Country</Text>
+      <Label>Country</Label>
       <View style={styles.chips}>
         {COUNTRIES.map((c) => (
-          <Pressable
-            key={c}
-            accessibilityRole="button"
-            accessibilityLabel={`Country ${c}`}
-            accessibilityState={{ selected: country === c }}
-            onPress={() => setCountry(c)}
-            style={[styles.chip, country === c && { backgroundColor: theme.primary }]}
-          >
-            <Text style={styles.body}>{c}</Text>
-          </Pressable>
+          <Chip key={c} accessibilityLabel={`Country ${c}`} label={c} selected={country === c} onPress={() => setCountry(c)} />
         ))}
       </View>
 
-      <View style={styles.row}>
-        <Text style={styles.label}>Show developmental leap windows</Text>
+      <Row label="Show developmental leap windows">
         <Switch accessibilityLabel="Show developmental leap windows" value={leaps} onValueChange={setLeaps} />
-      </View>
+      </Row>
 
-      {error && <Text style={styles.hint}>Couldn&apos;t save. Please try again.</Text>}
-      <Pressable
+      {error && <Hint>Couldn&apos;t save. Please try again.</Hint>}
+      <Button
         testID="continue-button"
-        accessibilityRole="button"
+        label="Continue"
         accessibilityLabel="Continue"
         accessibilityState={{ disabled: !valid }}
         disabled={!valid}
         onPress={onContinue}
-        style={[styles.button, !valid && { opacity: 0.4 }]}
-      >
-        <Text style={styles.buttonText}>Continue</Text>
-      </Pressable>
+        style={styles.cta}
+      />
     </ScrollView>
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((t) => ({
+  screen: { flex: 1, backgroundColor: t.bg },
+  center: { justifyContent: "center", paddingHorizontal: 20 },
   content: { paddingHorizontal: 20, paddingBottom: 40, gap: 12 },
-  title: { fontSize: 28, fontWeight: "700", color: theme.text },
-  label: { fontSize: 16, color: theme.text, flexShrink: 1 },
-  body: { fontSize: 16, color: theme.text },
-  input: {
-    minHeight: 48,
-    fontSize: 16,
-    color: theme.text,
-    backgroundColor: theme.white,
-    borderRadius: 12,
-    paddingHorizontal: 12,
-  },
-  hint: { fontSize: 16, color: "#B3483F" },
-  row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: 48 },
+  title: { ...type.display, color: t.text, marginBottom: 8 },
+  muted: { ...type.body, color: t.textMuted },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  chip: {
-    minHeight: 48,
-    minWidth: 48,
-    paddingHorizontal: 16,
-    justifyContent: "center",
-    alignItems: "center",
-    borderRadius: 24,
-    backgroundColor: theme.white,
-  },
-  button: {
-    minHeight: 48,
-    marginTop: 12,
-    borderRadius: 24,
-    backgroundColor: theme.primary,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  skip: { minHeight: 48, justifyContent: "center", alignItems: "center" },
-  buttonText: { fontSize: 18, fontWeight: "600", color: theme.text },
-});
+  cta: { marginTop: 12 },
+  modal: { backgroundColor: t.surfaceHigh, borderRadius: radius.xl, borderWidth: 1, borderColor: t.border, padding: 20, gap: 10 },
+  tile: { width: 44, height: 44, borderRadius: radius.md, backgroundColor: t.secondarySoft, alignItems: "center", justifyContent: "center", marginBottom: 4 },
+  modalTitle: { ...type.title, color: t.text },
+}));

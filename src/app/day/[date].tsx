@@ -6,15 +6,15 @@ import { useEffect, useState } from "react";
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { Button, Icon } from "@/components/ui";
 import { ageOn, formatAge, todayISO } from "@/lib/age";
 import { audioUri } from "@/lib/audio";
 import { useBaby } from "@/lib/baby-context";
 import { MONTH_NAMES } from "@/lib/calendar";
-import { dayEntries, type Category, type Entry } from "@/lib/db";
+import { formatDuration } from "@/lib/compose";
+import { CATEGORY_LABELS as LABELS, dayEntries, type Entry } from "@/lib/db";
 import { photoUri } from "@/lib/photos";
-import { theme } from "@/theme";
-
-const LABELS: Record<Category, string> = { diary: "Diary", milestone: "Milestone", vaccine: "Vaccine", health: "Growth / Health" };
+import { cardShadow, catColor, makeStyles, radius, tint, type, useTheme } from "@/theme";
 
 export default function DayDetail() {
   const { date } = useLocalSearchParams<{ date: string }>();
@@ -27,6 +27,8 @@ export default function DayDetail() {
   const player = useAudioPlayer(null);
   const playing = useAudioPlayerStatus(player).playing;
   const focused = useIsFocused();
+  const styles = useStyles();
+  const { tokens: t } = useTheme();
   useEffect(() => {
     let cancelled = false;
     dayEntries(db, date)
@@ -56,9 +58,7 @@ export default function DayDetail() {
   const [y, m, d] = date.split("-").map(Number);
   const canAdd = date <= todayISO();
   const add = canAdd && (
-    <Pressable testID="day-add" accessibilityRole="button" accessibilityLabel="Add to this day" onPress={() => router.push({ pathname: "/compose", params: { date } })} style={styles.button}>
-      <Text style={styles.buttonText}>+ Add to this day</Text>
-    </Pressable>
+    <Button testID="day-add" variant="soft" icon="plus" label="Add to this day" accessibilityLabel="Add to this day" onPress={() => router.push({ pathname: "/compose", params: { date } })} />
   );
   return (
     <FlatList
@@ -69,7 +69,7 @@ export default function DayDetail() {
       ListHeaderComponent={
         <View style={styles.header}>
           <Pressable testID="day-back" accessibilityRole="button" accessibilityLabel="Back" onPress={() => router.back()} hitSlop={8} style={styles.back}>
-            <Text style={styles.backText}>‹ Back</Text>
+            <Icon name="chevronLeft" size={20} color={t.text} />
           </Pressable>
           <Text testID="day-title" accessibilityRole="header" style={styles.title}>{`${MONTH_NAMES[m - 1]} ${d}, ${y}`}</Text>
           <Text testID="day-age" style={styles.muted}>
@@ -77,48 +77,79 @@ export default function DayDetail() {
           </Text>
         </View>
       }
-      ListEmptyComponent={<Text testID="day-empty" style={styles.muted}>Nothing saved for this day yet.</Text>}
-      ListFooterComponent={<View style={styles.footer}>{add}</View>}
-      renderItem={({ item: e }) => (
-        <View style={styles.card}>
-          <Pressable testID={`day-entry-${e.id}`} accessibilityRole="button" accessibilityLabel={`Edit ${LABELS[e.category]} entry${e.milestone_tag ? `, ${e.milestone_tag}` : ""}${e.note ? `, ${e.note}` : ""}`} onPress={() => router.push({ pathname: "/compose", params: { id: e.id } })} style={styles.content2}>
-            <Text style={styles.label}>{LABELS[e.category]}{e.milestone_tag ? ` · ${e.milestone_tag}` : ""}</Text>
-            {!!e.note && <Text style={styles.body}>{e.note}</Text>}
-            {e.photos.length > 0 && (
-              <View style={styles.photos}>
-                {e.photos.map((f) => (
-                  <Image key={f} source={{ uri: photoUri(f) }} style={styles.thumb} />
-                ))}
+      ListEmptyComponent={
+        <View style={[styles.card, styles.empty]}>
+          <View style={styles.moon}>
+            <Icon name="moon" size={20} color={t.onSecondarySoft} />
+          </View>
+          <Text testID="day-empty" style={styles.emptyTitle}>Nothing saved for this day yet.</Text>
+          <Text style={[styles.muted, styles.center]}>Quiet days are part of growing too.</Text>
+          {add && <View style={styles.emptyAdd}>{add}</View>}
+        </View>
+      }
+      ListFooterComponent={entries.length > 0 ? <View>{add}</View> : undefined}
+      renderItem={({ item: e }) => {
+        const color = catColor(t, e.category);
+        const isPlaying = playingId === e.id && playing;
+        return (
+          <View style={styles.card}>
+            <Pressable testID={`day-entry-${e.id}`} accessibilityRole="button" accessibilityLabel={`Edit ${LABELS[e.category]} entry${e.milestone_tag ? `, ${e.milestone_tag}` : ""}${e.note ? `, ${e.note}` : ""}`} onPress={() => router.push({ pathname: "/compose", params: { id: e.id } })} style={styles.entry}>
+              <View style={[styles.badge, { backgroundColor: tint(color) }]}>
+                <View style={[styles.dot, { backgroundColor: color }]} />
+                <Text style={styles.badgeText}>{LABELS[e.category]}{e.milestone_tag ? ` · ${e.milestone_tag}` : ""}</Text>
+              </View>
+              {!!e.note && <Text style={styles.body}>{e.note}</Text>}
+              {e.photos.length > 0 && (
+                <View style={styles.photos}>
+                  {e.photos.map((f) => (
+                    <View key={f} style={styles.thumbWrap}>
+                      <Image source={{ uri: photoUri(f) }} style={styles.thumb} />
+                      <View style={[StyleSheet.absoluteFill, styles.dim]} />
+                    </View>
+                  ))}
+                </View>
+              )}
+            </Pressable>
+            {e.audio && (
+              <View style={styles.player}>
+                <Pressable testID={`day-play-${e.id}`} accessibilityRole="button" accessibilityLabel={isPlaying ? "Pause voice note" : "Play voice note"} onPress={() => toggle(e)} style={styles.play}>
+                  <Icon name={isPlaying ? "pause" : "play"} size={16} color={t.onSecondarySoft} />
+                  <Text style={styles.playText}>{isPlaying ? "Pause" : "Play"}</Text>
+                </Pressable>
+                <Text style={styles.duration}>{formatDuration(e.audio.duration_ms)}</Text>
               </View>
             )}
-          </Pressable>
-          {e.audio && (
-            <Pressable testID={`day-play-${e.id}`} accessibilityRole="button" accessibilityLabel={playingId === e.id && playing ? "Pause voice note" : "Play voice note"} onPress={() => toggle(e)} style={styles.play}>
-              <Text style={styles.body}>{`🎙 ${playingId === e.id && playing ? "Pause" : "Play"}`}</Text>
-            </Pressable>
-          )}
-        </View>
-      )}
+          </View>
+        );
+      }}
     />
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: theme.bg },
-  content: { padding: 20, gap: 12 },
-  back: { minWidth: 44, minHeight: 44, justifyContent: "center", alignSelf: "flex-start" },
-  backText: { fontSize: 18, color: theme.text },
-  header: { gap: 4, marginBottom: 8 },
-  title: { fontSize: 24, fontWeight: "700", color: theme.text },
-  muted: { fontSize: 16, color: theme.muted },
-  content2: { gap: 8 },
-  card: { backgroundColor: theme.white, borderRadius: 16, padding: 14, gap: 8 },
-  label: { fontSize: 14, fontWeight: "600", color: theme.muted },
-  body: { fontSize: 16, color: theme.text },
+const useStyles = makeStyles((t) => ({
+  screen: { flex: 1, backgroundColor: t.bg },
+  content: { paddingHorizontal: 20, gap: 16 },
+  back: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: t.surface, borderWidth: 1, borderColor: t.border, alignItems: "center", justifyContent: "center", marginBottom: 12 },
+  header: { gap: 4, marginBottom: 4 },
+  title: { ...type.title, color: t.text },
+  muted: { ...type.body, color: t.textMuted },
+  center: { textAlign: "center" },
+  card: { backgroundColor: t.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: t.border, padding: 16, gap: 14, ...cardShadow(t) },
+  entry: { gap: 14 },
+  badge: { flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill },
+  badgeText: { fontSize: 13, fontWeight: "600", color: t.text },
+  dot: { width: 8, height: 8, borderRadius: 4 },
+  body: { ...type.body, color: t.text },
   photos: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  thumb: { width: 72, height: 72, borderRadius: 10 },
-  play: { minHeight: 44, justifyContent: "center", borderRadius: 22, backgroundColor: theme.secondary, paddingHorizontal: 16, alignSelf: "flex-start" },
-  footer: { marginTop: 8 },
-  button: { minHeight: 48, borderRadius: 24, backgroundColor: theme.primary, justifyContent: "center", alignItems: "center" },
-  buttonText: { fontSize: 18, fontWeight: "600", color: theme.text },
-});
+  thumbWrap: { width: 96, height: 96, borderRadius: radius.md, overflow: "hidden", borderWidth: 1, borderColor: t.border },
+  thumb: { width: "100%", height: "100%" },
+  dim: { backgroundColor: t.photoDim },
+  player: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", padding: 4, paddingRight: 16, borderRadius: radius.pill, backgroundColor: t.surfaceAlt },
+  play: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 44, paddingHorizontal: 16, borderRadius: radius.pill, backgroundColor: t.secondarySoft },
+  playText: { fontSize: 15, fontWeight: "600", color: t.onSecondarySoft },
+  duration: { ...type.num, ...type.caption, color: t.textMuted },
+  empty: { alignItems: "center", padding: 20, gap: 8 },
+  moon: { width: 44, height: 44, borderRadius: radius.pill, backgroundColor: t.secondarySoft, alignItems: "center", justifyContent: "center", marginBottom: 4 },
+  emptyTitle: { ...type.bodyMedium, color: t.text, textAlign: "center" },
+  emptyAdd: { alignSelf: "stretch", marginTop: 8 },
+}));

@@ -12,17 +12,18 @@ import { Image } from "expo-image";
 import { router, useLocalSearchParams } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import { useEffect, useRef, useState } from "react";
-import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DateField } from "@/components/DateField";
+import { Button, Chip, Hint, Icon, Input, Label } from "@/components/ui";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { canSave, formatDuration, parseISO, unsavedFiles } from "@/lib/compose";
 import { deleteEntry, getEntry, saveEntry, type Category, type RemovedFiles } from "@/lib/db";
 import { audioUri, deleteAudioFiles, deleteUri, storeRecording } from "@/lib/audio";
 import { deletePhotoFiles, pickPhotos, photoUri, storePhoto } from "@/lib/photos";
-import { theme } from "@/theme";
+import { catColor, makeStyles, radius, type, useTheme } from "@/theme";
 
 const CATEGORIES: { value: Category; label: string }[] = [
   { value: "diary", label: "Diary" },
@@ -77,6 +78,8 @@ export default function Compose() {
   const player = useAudioPlayer(voice?.uri ?? null);
   const playing = useAudioPlayerStatus(player).playing;
   const entryId = useRef(id ?? Crypto.randomUUID());
+  const styles = useStyles();
+  const { tokens: t } = useTheme();
 
   // Dismissed without Save/Delete (Cancel, Android back, iOS swipe): drop the files stored this session.
   useEffect(
@@ -335,36 +338,29 @@ export default function Compose() {
   }
 
   return (
-    <ScrollView style={{ backgroundColor: theme.bg }} contentContainerStyle={[styles.content, { paddingTop: top + 20, paddingBottom: bottom + 20 }]} keyboardShouldPersistTaps="handled">
+    <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: top + 20, paddingBottom: bottom + 20 }]} keyboardShouldPersistTaps="handled">
       <Text style={styles.title}>{id ? "Edit entry" : "New entry"}</Text>
+      <Label>Date</Label>
       <DateField label="Date" testID="compose-date" value={date} maximumDate={new Date()} onChange={setDate} />
-      {!inRange && <Text style={styles.hint}>Choose a date between {baby.birth_date} and today.</Text>}
+      {!inRange && <Hint>Choose a date between {baby.birth_date} and today.</Hint>}
       <View style={styles.row}>
         {CATEGORIES.map((c) => (
-          <Chip key={c.value} testID={`category-${c.value}`} label={c.label} selected={category === c.value} onPress={() => setCategory(c.value)} />
+          <Chip key={c.value} testID={`category-${c.value}`} accessibilityLabel={c.label} label={c.label} dot={catColor(t, c.value)} selected={category === c.value} onPress={() => setCategory(c.value)} />
         ))}
       </View>
       {category === "milestone" && (
         <View style={styles.row}>
           {MILESTONES.map((m) => (
-            <Chip key={m} testID={`milestone-${slug(m)}`} label={m} selected={tag === m} onPress={() => setTag(tag === m ? null : m)} />
+            <Chip key={m} testID={`milestone-${slug(m)}`} accessibilityLabel={m} label={m} selected={tag === m} onPress={() => setTag(tag === m ? null : m)} />
           ))}
         </View>
       )}
-      <TextInput
-        testID="compose-note"
-        accessibilityLabel="Note"
-        style={[styles.input, { minHeight: 120, textAlignVertical: "top" }]}
-        value={note}
-        onChangeText={setNote}
-        placeholder="What happened today?"
-        placeholderTextColor={theme.muted}
-        multiline
-      />
+      <Input testID="compose-note" accessibilityLabel="Note" value={note} onChangeText={setNote} placeholder="What happened today?" multiline />
       <View style={styles.row}>
         {photos.map((p, i) => (
           <View key={p.key} style={styles.thumbWrap}>
             <Image testID={`photo-thumb-${i}`} source={{ uri: p.uri }} style={styles.thumb} accessibilityLabel={`Photo ${i + 1}`} />
+            <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.dim]} />
             <Pressable
               testID={`photo-remove-${i}`}
               accessibilityRole="button"
@@ -374,98 +370,83 @@ export default function Compose() {
               onPress={() => setPhotos((cur) => cur.filter((x) => x.key !== p.key))}
               style={styles.remove}
             >
-              <Text style={styles.removeText}>×</Text>
+              <Icon name="close" size={14} color={t.onScrim} />
             </Pressable>
           </View>
         ))}
-      </View>
-      {photos.length < MAX_PHOTOS && (
-        <Pressable testID="compose-add-photos" accessibilityRole="button" accessibilityLabel="Add photos" disabled={busy || !ready} onPress={onAdd} style={styles.secondary}>
-          <Text style={styles.body}>Add photos</Text>
-        </Pressable>
-      )}
-      {recording ? (
-        <View style={styles.row}>
-          <Text testID="voice-timer" style={styles.body}>{formatDuration(recState.durationMillis)}</Text>
-          <Pressable testID="voice-stop" accessibilityRole="button" accessibilityLabel="Stop recording" disabled={busy} onPress={onStop} style={[styles.secondary, styles.voiceBtn]}>
-            <Text style={styles.body}>Stop</Text>
+        {photos.length < MAX_PHOTOS && (
+          <Pressable testID="compose-add-photos" accessibilityRole="button" accessibilityLabel="Add photos" disabled={busy || !ready} onPress={onAdd} style={[styles.addTile, (busy || !ready) && styles.disabled]}>
+            <Icon name="camera" size={22} color={t.textMuted} />
+            <Text style={styles.addText}>Add photos</Text>
           </Pressable>
+        )}
+      </View>
+      {recording ? (
+        <View style={[styles.voice, styles.voiceRecording]}>
+          <View style={styles.recDot} />
+          <Text style={styles.voiceLabel}>Recording</Text>
+          <Text testID="voice-timer" style={styles.timer}>{formatDuration(recState.durationMillis)}</Text>
+          <Button testID="voice-stop" compact label="Stop" accessibilityLabel="Stop recording" disabled={busy} onPress={onStop} style={styles.voiceEnd} />
         </View>
       ) : voice ? (
-        <View style={styles.row}>
-          <Pressable testID="voice-play" accessibilityRole="button" accessibilityLabel={playing ? "Pause voice note" : "Play voice note"} disabled={busy || !voice.uri} onPress={onPlay} style={[styles.secondary, styles.voiceBtn]}>
-            <Text style={styles.body}>{playing ? "Pause" : "Play"}</Text>
+        <View style={styles.voice}>
+          <Pressable testID="voice-play" accessibilityRole="button" accessibilityLabel={playing ? "Pause voice note" : "Play voice note"} disabled={busy || !voice.uri} onPress={onPlay} style={styles.play}>
+            <Icon name={playing ? "pause" : "play"} size={16} color={t.onSecondarySoft} />
+            <Text style={styles.playText}>{playing ? "Pause" : "Play"}</Text>
           </Pressable>
-          <Text style={[styles.body, { alignSelf: "center" }]}>{formatDuration(voice.durationMs)}</Text>
-          <Pressable testID="voice-delete" accessibilityRole="button" accessibilityLabel="Delete voice note" disabled={busy} onPress={() => { player.pause(); setVoice(null); }} style={[styles.secondary, styles.voiceBtn]}>
-            <Text style={styles.body}>Delete voice note</Text>
+          <Text style={styles.timer}>{formatDuration(voice.durationMs)}</Text>
+          <Pressable testID="voice-delete" accessibilityRole="button" accessibilityLabel="Delete voice note" hitSlop={8} disabled={busy} onPress={() => { player.pause(); setVoice(null); }} style={[styles.voiceEnd, styles.voiceDelete]}>
+            <Icon name="trash" size={16} color={t.danger} />
+            <Text style={styles.deleteText}>Delete</Text>
           </Pressable>
         </View>
       ) : (
-        <Pressable testID="voice-record" accessibilityRole="button" accessibilityLabel="Record a voice note" disabled={busy || !ready} onPress={onRecord} style={styles.secondary}>
-          <Text style={styles.body}>🎙 Record a voice note</Text>
+        <Pressable testID="voice-record" accessibilityRole="button" accessibilityLabel="Record a voice note" disabled={busy || !ready} onPress={onRecord} style={[styles.voice, (busy || !ready) && styles.disabled]}>
+          <Icon name="mic" size={20} color={t.primary} />
+          <Text style={styles.voiceLabel}>Record a voice note</Text>
+          <Text style={[styles.muted, styles.voiceEnd]}>Tap to start</Text>
         </Pressable>
       )}
       {denied && (
-        <Text testID="voice-denied" style={styles.muted}>
-          The microphone is off for BabyDiary. You can turn it on in Settings to record voice notes.
-        </Text>
+        <View style={styles.denied}>
+          <Icon name="micOff" size={18} color={t.danger} />
+          <Text testID="voice-denied" style={styles.deniedText}>
+            The microphone is off for BabyDiary. You can turn it on in Settings to record voice notes.
+          </Text>
+        </View>
       )}
-      {error && <Text style={styles.hint}>{error}</Text>}
-      <Pressable
-        testID="compose-save"
-        accessibilityRole="button"
-        accessibilityLabel="Save"
-        accessibilityState={{ disabled: !valid }}
-        disabled={!valid}
-        onPress={onSave}
-        style={[styles.button, !valid && { opacity: 0.4 }]}
-      >
-        <Text style={styles.buttonText}>Save</Text>
-      </Pressable>
-      <Pressable testID="compose-cancel" accessibilityRole="button" accessibilityLabel="Cancel" disabled={busy} onPress={onCancel} style={styles.cancel}>
-        <Text style={styles.body}>Cancel</Text>
-      </Pressable>
-      {id && (
-        <Pressable testID="compose-delete" accessibilityRole="button" accessibilityLabel="Delete entry" disabled={busy || !ready} onPress={onDelete} style={styles.cancel}>
-          <Text style={styles.body}>Delete entry</Text>
-        </Pressable>
-      )}
+      {error && <Hint>{error}</Hint>}
+      <Button testID="compose-save" label="Save" accessibilityLabel="Save" accessibilityState={{ disabled: !valid }} disabled={!valid} onPress={onSave} style={styles.save} />
+      <Button testID="compose-cancel" variant="ghost" label="Cancel" accessibilityLabel="Cancel" disabled={busy} onPress={onCancel} />
+      {id && <Button testID="compose-delete" variant="danger" icon="trash" label="Delete entry" accessibilityLabel="Delete entry" disabled={busy || !ready} onPress={onDelete} />}
     </ScrollView>
   );
 }
 
-function Chip({ label, selected, onPress, testID }: { label: string; selected: boolean; onPress: () => void; testID: string }) {
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={{ selected }}
-      onPress={onPress}
-      style={[styles.chip, selected && { backgroundColor: theme.primary }]}
-    >
-      <Text style={styles.body}>{label}</Text>
-    </Pressable>
-  );
-}
-
-const styles = StyleSheet.create({
-  content: { padding: 20, gap: 12 },
-  title: { fontSize: 24, fontWeight: "700", color: theme.text },
-  body: { fontSize: 16, color: theme.text },
+const useStyles = makeStyles((t) => ({
+  screen: { backgroundColor: t.bg },
+  content: { paddingHorizontal: 20, gap: 12 },
+  title: { ...type.title, color: t.text, marginBottom: 4 },
+  muted: { ...type.caption, color: t.textMuted },
   row: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  chip: { minHeight: 44, justifyContent: "center", paddingHorizontal: 14, borderRadius: 22, backgroundColor: theme.white },
-  input: { fontSize: 16, color: theme.text, backgroundColor: theme.white, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 12 },
-  muted: { fontSize: 16, color: theme.muted },
-  voiceBtn: { minWidth: 96, paddingHorizontal: 16 },
-  hint: { fontSize: 16, color: "#B3483F" },
-  thumbWrap: { width: 88, height: 88 },
-  thumb: { width: 88, height: 88, borderRadius: 12 },
-  remove: { position: "absolute", top: 2, right: 2, width: 28, height: 28, borderRadius: 14, backgroundColor: theme.white, justifyContent: "center", alignItems: "center" },
-  removeText: { fontSize: 20, color: theme.text, lineHeight: 22 },
-  secondary: { minHeight: 48, borderRadius: 24, backgroundColor: theme.secondary, justifyContent: "center", alignItems: "center" },
-  button: { minHeight: 48, borderRadius: 24, backgroundColor: theme.primary, justifyContent: "center", alignItems: "center" },
-  cancel: { minHeight: 48, justifyContent: "center", alignItems: "center" },
-  buttonText: { fontSize: 18, fontWeight: "600", color: theme.text },
-});
+  thumbWrap: { width: 88, height: 88, borderRadius: radius.md, overflow: "hidden", borderWidth: 1, borderColor: t.border },
+  thumb: { width: "100%", height: "100%" },
+  dim: { backgroundColor: t.photoDim },
+  remove: { position: "absolute", top: 4, right: 4, width: 28, height: 28, borderRadius: radius.pill, backgroundColor: t.scrimStrong, justifyContent: "center", alignItems: "center" },
+  addTile: { width: 88, height: 88, borderRadius: radius.md, borderWidth: 1.5, borderStyle: "dashed", borderColor: t.borderStrong, backgroundColor: t.surfaceAlt, alignItems: "center", justifyContent: "center", gap: 4 },
+  addText: { fontSize: 12, fontWeight: "600", color: t.textMuted },
+  disabled: { opacity: 0.45 },
+  voice: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 52, paddingHorizontal: 14, paddingVertical: 4, borderRadius: radius.md, backgroundColor: t.surfaceAlt },
+  voiceRecording: { backgroundColor: t.primarySoft, borderWidth: 1, borderColor: t.primary },
+  voiceLabel: { ...type.bodyMedium, color: t.text, flexShrink: 1 },
+  voiceEnd: { marginLeft: "auto" },
+  recDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: t.danger },
+  timer: { ...type.num, ...type.bodyMedium, color: t.text },
+  play: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 44, paddingHorizontal: 16, borderRadius: radius.pill, backgroundColor: t.secondarySoft },
+  playText: { fontSize: 15, fontWeight: "600", color: t.onSecondarySoft },
+  voiceDelete: { flexDirection: "row", alignItems: "center", gap: 4, minHeight: 44 },
+  deleteText: { fontSize: 14, fontWeight: "600", color: t.danger },
+  denied: { flexDirection: "row", alignItems: "center", gap: 10, padding: 12, borderRadius: radius.md, backgroundColor: t.dangerSoft },
+  deniedText: { flexShrink: 1, fontSize: 13, lineHeight: 18, color: t.text },
+  save: { marginTop: 8 },
+}));

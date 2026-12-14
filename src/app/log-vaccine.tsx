@@ -2,17 +2,17 @@ import * as Crypto from "expo-crypto";
 import { router, useLocalSearchParams } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, TextInput } from "react-native";
-
+import { ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DateField } from "@/components/DateField";
+import { Button, Hint, Input, Label } from "@/components/ui";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { logVaccinesDone } from "@/lib/db";
 import { syncVaccineReminders } from "@/lib/reminders";
 import { scheduleFor } from "@/lib/vaccines";
-import { theme } from "@/theme";
+import { makeStyles, radius, type } from "@/theme";
 
 export default function LogVaccine() {
   const db = useSQLiteContext();
@@ -23,6 +23,7 @@ export default function LogVaccine() {
   const [note, setNote] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(false);
+  const styles = useStyles();
   if (!baby) return null;
 
   const wanted = (ids ?? "").split(",");
@@ -46,76 +47,43 @@ export default function LogVaccine() {
   }
 
   return (
-    <ScrollView style={{ backgroundColor: theme.bg }} contentContainerStyle={[styles.content, { paddingTop: top + 20, paddingBottom: bottom + 20 }]} keyboardShouldPersistTaps="handled">
-      <Text style={styles.title}>Log vaccines done</Text>
-      {items.map((i) => (
-        <Text key={i.id} style={styles.body}>{i.name}</Text>
-      ))}
-      <Text style={styles.body}>Date given</Text>
-      <DateField
-        label="Date given"
-        testID="log-vaccine-date"
-        value={date}
-        maximumDate={new Date()}
-        onChange={setDate}
-      />
-      {!inRange && <Text style={styles.hint}>Choose a date between {baby.birth_date} and today.</Text>}
-      <TextInput
-        testID="log-vaccine-note"
-        accessibilityLabel="Note (optional)"
-        style={styles.input}
-        value={note}
-        onChangeText={setNote}
-        placeholder="Note (optional)"
-        placeholderTextColor={theme.muted}
-        multiline
-      />
-      {error && <Text style={styles.hint}>Couldn&apos;t save. Please try again.</Text>}
-      <Pressable
-        testID="log-vaccine-save"
-        accessibilityRole="button"
-        accessibilityLabel="Save"
-        accessibilityState={{ disabled: !valid }}
-        disabled={!valid}
-        onPress={onSave}
-        style={[styles.button, !valid && { opacity: 0.4 }]}
-      >
-        <Text style={styles.buttonText}>Save</Text>
-      </Pressable>
-      <Pressable
-        testID="log-vaccine-cancel"
-        accessibilityRole="button"
-        accessibilityLabel="Cancel"
-        onPress={() => router.back()}
-        style={styles.cancel}
-      >
-        <Text style={styles.body}>Cancel</Text>
-      </Pressable>
+    <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: top + 20, paddingBottom: bottom + 20 }]} keyboardShouldPersistTaps="handled">
+      <View style={styles.modal}>
+        <Text style={styles.eyebrow}>Log immunization</Text>
+        <Text style={styles.title}>Log vaccines done</Text>
+        {items.map((i) => (
+          <Text key={i.id} style={styles.body}>{i.name}</Text>
+        ))}
+        <Label>Date given</Label>
+        <DateField label="Date given" testID="log-vaccine-date" value={date} maximumDate={new Date()} onChange={setDate} />
+        {!inRange && <Hint>Choose a date between {baby.birth_date} and today.</Hint>}
+        <Input testID="log-vaccine-note" accessibilityLabel="Note (optional)" value={note} onChangeText={setNote} placeholder="Note (optional)" multiline style={styles.note} />
+        {error && <Hint>Couldn&apos;t save. Please try again.</Hint>}
+        <View style={styles.actions}>
+          <Button testID="log-vaccine-cancel" variant="ghost" label="Cancel" accessibilityLabel="Cancel" onPress={() => router.back()} style={styles.flex} />
+          <Button
+            testID="log-vaccine-save"
+            label="Save record"
+            accessibilityLabel="Save"
+            accessibilityState={{ disabled: !valid }}
+            disabled={!valid}
+            onPress={onSave}
+            style={styles.flex}
+          />
+        </View>
+      </View>
     </ScrollView>
   );
 }
 
-const styles = StyleSheet.create({
-  content: { padding: 20, gap: 12 },
-  title: { fontSize: 24, fontWeight: "700", color: theme.text },
-  body: { fontSize: 16, color: theme.text },
-  input: {
-    minHeight: 48,
-    fontSize: 16,
-    color: theme.text,
-    backgroundColor: theme.white,
-    borderRadius: 12,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-  },
-  hint: { fontSize: 16, color: "#B3483F" },
-  button: {
-    minHeight: 48,
-    borderRadius: 24,
-    backgroundColor: theme.primary,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  cancel: { minHeight: 48, justifyContent: "center", alignItems: "center" },
-  buttonText: { fontSize: 18, fontWeight: "600", color: theme.text },
-});
+const useStyles = makeStyles((t) => ({
+  screen: { backgroundColor: t.bg },
+  content: { paddingHorizontal: 20 },
+  modal: { backgroundColor: t.surfaceHigh, borderRadius: radius.xl, borderWidth: 1, borderColor: t.border, padding: 20, gap: 12 },
+  eyebrow: { ...type.eyebrow, color: t.alert },
+  title: { ...type.title, color: t.text },
+  body: { ...type.body, color: t.text },
+  note: { minHeight: 88 },
+  actions: { flexDirection: "row", gap: 12, marginTop: 8 },
+  flex: { flex: 1, paddingHorizontal: 12 },
+}));

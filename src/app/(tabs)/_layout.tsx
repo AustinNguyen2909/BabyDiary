@@ -4,13 +4,14 @@ import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Icon } from "@/components/ui";
+import { t as tr } from "@/i18n/device";
 import { makeStyles, radius, useTheme } from "@/theme";
 
 type TabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>["tabBar"]>>[0];
 
 const TABS = {
-  index: { label: "Home", icon: "home", testID: "tab-home" },
-  calendar: { label: "Calendar", icon: "calendar", testID: "tab-calendar" },
+  index: { label: "tab.home", icon: "home", testID: "tab-home" },
+  calendar: { label: "tab.calendar", icon: "calendar", testID: "tab-calendar" },
 } as const;
 
 // Floating capsule: Home · centered Quick Add · Calendar (DESIGN.md §5.2).
@@ -28,7 +29,7 @@ function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
         key={route.key}
         testID={meta.testID}
         accessibilityRole="tab"
-        accessibilityLabel={meta.label}
+        accessibilityLabel={tr(meta.label)}
         accessibilityState={{ selected: active }}
         onPress={() => {
           const e = emitter.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
@@ -37,7 +38,7 @@ function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
         style={s.tab}
       >
         <Icon name={meta.icon} size={22} color={color} />
-        <Text style={[s.label, { color }]}>{meta.label}</Text>
+        <Text style={[s.label, { color }]}>{tr(meta.label)}</Text>
       </Pressable>
     );
   };
@@ -45,7 +46,7 @@ function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
     <View style={[s.wrap, { paddingBottom: bottom + 8 }]}>
       <View style={s.bar}>
         {tab(0)}
-        <Pressable testID="tab-add" accessibilityRole="button" accessibilityLabel="Add a memory" onPress={() => router.push("/compose")} style={({ pressed }) => [s.add, pressed && s.pressed]}>
+        <Pressable testID="tab-add" accessibilityRole="button" accessibilityLabel={tr("tab.add")} onPress={() => router.push("/compose")} style={({ pressed }) => [s.add, pressed && s.pressed]}>
           <Icon name="plus" size={26} color={t.onPrimary} />
         </Pressable>
         {tab(1)}
@@ -57,8 +58,8 @@ function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
 export default function TabsLayout() {
   return (
     <Tabs tabBar={(p) => <TabBar {...p} />} screenOptions={{ headerShown: false }}>
-      <Tabs.Screen name="index" options={{ title: "Home" }} />
-      <Tabs.Screen name="calendar" options={{ title: "Calendar" }} />
+      <Tabs.Screen name="index" options={{ title: tr("tab.home") }} />
+      <Tabs.Screen name="calendar" options={{ title: tr("tab.calendar") }} />
     </Tabs>
   );
 }

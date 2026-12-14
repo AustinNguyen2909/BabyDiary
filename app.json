@@ -9,7 +9,10 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon",
-      "bundleIdentifier": "com.babydiary.app"
+      "bundleIdentifier": "com.babydiary.app",
+      "infoPlist": {
+        "CFBundleAllowMixedLocalizations": true
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -35,7 +38,19 @@
           "imageWidth": 76
         }
       ],
-      "expo-localization",
+      [
+        "expo-localization",
+        {
+          "supportedLocales": [
+            "en",
+            "vi",
+            "es",
+            "ja",
+            "ko",
+            "zh-Hans"
+          ]
+        }
+      ],
       "@react-native-community/datetimepicker",
       [
         "expo-notifications",
@@ -63,6 +78,14 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "locales": {
+      "en": "./locales/en.json",
+      "vi": "./locales/vi.json",
+      "es": "./locales/es.json",
+      "ja": "./locales/ja.json",
+      "ko": "./locales/ko.json",
+      "zh-Hans": "./locales/zh-Hans.json"
     }
   }
 }

@@ -1,3 +1,5 @@
+import { translate, type Lang } from '../i18n/index.ts';
+
 // Pure calendar-day age math. All dates are 'YYYY-MM-DD'; math is done in UTC so DST never shifts a day.
 
 export type Age =
@@ -46,14 +48,13 @@ export function ageOn(birth: string, on: string): Age {
   return { kind: 'months', months, weeks: Math.floor((utc(oy, om, od) - anniversary) / DAY_MS / 7) };
 }
 
-const plural = (n: number, unit: string) => `${n} ${unit}${n === 1 ? '' : 's'}`;
-
-export function formatAge(age: Age): string {
+export function formatAge(age: Age, lang: Lang = 'en'): string {
+  const n = (key: 'age.week' | 'age.day' | 'age.month', count: number) => translate(lang, key, { count });
   const parts =
     age.kind === 'weeks'
-      ? [age.weeks && plural(age.weeks, 'week'), age.days && plural(age.days, 'day')]
-      : [plural(age.months, 'month'), age.weeks && plural(age.weeks, 'week')];
-  return parts.filter(Boolean).join(', ') || '0 days';
+      ? [age.weeks && n('age.week', age.weeks), age.days && n('age.day', age.days)]
+      : [n('age.month', age.months), age.weeks && n('age.week', age.weeks)];
+  return parts.filter(Boolean).join(translate(lang, 'age.sep')) || n('age.day', 0);
 }
 
 export function adjustedAgeOn(dueDate: string, on: string): Age {

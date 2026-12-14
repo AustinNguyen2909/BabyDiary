@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DateField } from "@/components/DateField";
 import { Button, Chip, Hint, Icon, Input, Label, Row, Switch } from "@/components/ui";
+import { t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { saveBaby } from "@/lib/db";
@@ -95,46 +96,46 @@ export default function Settings() {
       contentContainerStyle={[styles.content, { paddingTop: top + 16, paddingBottom: bottom + 40 }]}
       keyboardShouldPersistTaps="handled"
     >
-      <Pressable testID="settings-back" accessibilityRole="button" accessibilityLabel="Back" onPress={() => router.back()} hitSlop={8} style={styles.back}>
+      <Pressable testID="settings-back" accessibilityRole="button" accessibilityLabel={tr("common.back")} onPress={() => router.back()} hitSlop={8} style={styles.back}>
         <Icon name="chevronLeft" size={20} color={t.text} />
       </Pressable>
-      <Text accessibilityRole="header" style={styles.title}>Settings</Text>
+      <Text accessibilityRole="header" style={styles.title}>{tr("settings.title")}</Text>
 
-      <Label>Baby&apos;s name</Label>
-      <Input testID="settings-name" accessibilityLabel="Baby's name" value={name} onChangeText={setName} placeholder="Name" error={!trimmed} />
-      {!trimmed && <Hint>Please enter a name</Hint>}
+      <Label>{tr("common.babyName")}</Label>
+      <Input testID="settings-name" accessibilityLabel={tr("common.babyName")} value={name} onChangeText={setName} placeholder={tr("common.name")} error={!trimmed} />
+      {!trimmed && <Hint>{tr("common.nameRequired")}</Hint>}
 
-      <Label>Birth date</Label>
-      <DateField label="Birth date" testID="settings-birth-date" value={birth} maximumDate={new Date()} onChange={setBirth} />
+      <Label>{tr("common.birthDate")}</Label>
+      <DateField label={tr("common.birthDate")} testID="settings-birth-date" value={birth} maximumDate={new Date()} onChange={setBirth} />
 
-      <Row label="Add due date">
-        <Switch testID="settings-due-toggle" accessibilityLabel="Add due date" value={hasDue} onValueChange={setHasDue} />
+      <Row label={tr("common.addDueDate")}>
+        <Switch testID="settings-due-toggle" accessibilityLabel={tr("common.addDueDate")} value={hasDue} onValueChange={setHasDue} />
       </Row>
-      {hasDue && <DateField label="Due date" testID="settings-due-date" value={due} onChange={setDue} />}
+      {hasDue && <DateField label={tr("common.dueDate")} testID="settings-due-date" value={due} onChange={setDue} />}
 
-      <Label>Country</Label>
+      <Label>{tr("common.country")}</Label>
       <View style={styles.chips}>
         {COUNTRIES.map((c) => (
           <Chip
             key={c}
             testID={`settings-country-${c}`}
-            accessibilityLabel={`Country ${c === "WHO" ? "Other" : c}`}
-            label={c === "WHO" ? "Other" : c}
+            accessibilityLabel={tr("common.countryOption", { name: c === "WHO" ? tr("common.other") : c })}
+            label={c === "WHO" ? tr("common.other") : c}
             selected={country === c}
             onPress={() => setCountry(c)}
           />
         ))}
       </View>
 
-      <Row label="Show developmental leap windows">
-        <Switch testID="settings-leaps" accessibilityLabel="Show developmental leap windows" value={leaps} onValueChange={setLeaps} />
+      <Row label={tr("common.leaps")}>
+        <Switch testID="settings-leaps" accessibilityLabel={tr("common.leaps")} value={leaps} onValueChange={setLeaps} />
       </Row>
 
-      {error && <Hint>Couldn&apos;t save. Please try again.</Hint>}
+      {error && <Hint>{tr("common.saveFailed")}</Hint>}
       <Button
         testID="settings-save"
-        label="Save"
-        accessibilityLabel="Save"
+        label={tr("common.save")}
+        accessibilityLabel={tr("common.save")}
         accessibilityState={{ disabled: !valid }}
         disabled={!valid}
         onPress={save}
@@ -143,14 +144,14 @@ export default function Settings() {
 
       {scheduleFor(country) && (
         <View style={styles.section}>
-          <Row label="Vaccine reminders" helper="A gentle note a week before and the day before.">
-            <Switch testID="settings-reminders" accessibilityLabel="Vaccine reminders" value={remind} disabled={saving} onValueChange={toggleReminders} />
+          <Row label={tr("settings.reminders")} helper={tr("settings.remindersHelper")}>
+            <Switch testID="settings-reminders" accessibilityLabel={tr("settings.reminders")} value={remind} disabled={saving} onValueChange={toggleReminders} />
           </Row>
-          {denied && <Text style={styles.body}>Notifications are off in your phone&apos;s system settings.</Text>}
+          {denied && <Text style={styles.body}>{tr("settings.notifOff")}</Text>}
         </View>
       )}
 
-      <Text style={styles.muted}>Your diary stays on this phone.</Text>
+      <Text style={styles.muted}>{tr("settings.stays")}</Text>
     </ScrollView>
   );
 }

@@ -1,3 +1,17 @@
+import type { TKey } from "../i18n/index.ts";
+
+/** Stored value (English, also the testID slug) and its display key. */
+export const MILESTONES: { tag: string; key: TKey }[] = [
+  { tag: "First smile", key: "milestone.firstSmile" },
+  { tag: "Rolled over", key: "milestone.rolledOver" },
+  { tag: "Sat up", key: "milestone.satUp" },
+  { tag: "First tooth", key: "milestone.firstTooth" },
+  { tag: "Crawled", key: "milestone.crawled" },
+  { tag: "First word", key: "milestone.firstWord" },
+  { tag: "First steps", key: "milestone.firstSteps" },
+  { tag: "First solids", key: "milestone.firstSolids" },
+];
+
 export const canSave = (note: string, photoCount: number, hasVoice: boolean, dateOk: boolean) =>
   dateOk && (note.trim() !== "" || photoCount > 0 || hasVoice);
 

@@ -2,6 +2,7 @@ import DateTimePicker, { DateTimePickerAndroid } from "@react-native-community/d
 import { Platform, Pressable, Text } from "react-native";
 
 import { Icon } from "@/components/ui";
+import { fmtDate, lang } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { makeStyles, radius, type, useTheme } from "@/theme";
 
@@ -22,6 +23,7 @@ export function DateField({
         maximumDate={maximumDate}
         onValueChange={(_, d) => onChange(d)}
         themeVariant={isDark ? "dark" : "light"}
+        locale={lang}
         accentColor={t.primary}
         style={styles.picker}
       />
@@ -40,7 +42,7 @@ export function DateField({
       }
     >
       <Icon name="calendar" size={18} color={t.primary} />
-      <Text style={styles.body}>{todayISO(value)}</Text>
+      <Text style={styles.body}>{fmtDate(todayISO(value), { year: "numeric", month: "long", day: "numeric" })}</Text>
     </Pressable>
   );
 }

@@ -17,21 +17,16 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DateField } from "@/components/DateField";
 import { Button, Chip, Hint, Icon, Input, Label } from "@/components/ui";
+import { fmtDate, t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
-import { canSave, formatDuration, parseISO, unsavedFiles } from "@/lib/compose";
-import { deleteEntry, getEntry, saveEntry, type Category, type RemovedFiles } from "@/lib/db";
+import { canSave, formatDuration, MILESTONES, parseISO, unsavedFiles } from "@/lib/compose";
+import { CATEGORY_LABELS, deleteEntry, getEntry, saveEntry, type Category, type RemovedFiles } from "@/lib/db";
 import { audioUri, deleteAudioFiles, deleteUri, storeRecording } from "@/lib/audio";
 import { deletePhotoFiles, pickPhotos, photoUri, storePhoto } from "@/lib/photos";
 import { catColor, makeStyles, radius, type, useTheme } from "@/theme";
 
-const CATEGORIES: { value: Category; label: string }[] = [
-  { value: "diary", label: "Diary" },
-  { value: "milestone", label: "Milestone" },
-  { value: "vaccine", label: "Vaccine" },
-  { value: "health", label: "Growth / Health" },
-];
-const MILESTONES = ["First smile", "Rolled over", "Sat up", "First tooth", "Crawled", "First word", "First steps", "First solids"];
+const CATEGORIES = Object.keys(CATEGORY_LABELS) as Category[];
 const slug = (s: string) => s.toLowerCase().replace(/\s+/g, "-");
 const MAX_PHOTOS = 5;
 const MAX_VOICE_MS = 120_000;
@@ -115,7 +110,7 @@ export default function Compose() {
         if (e.audio) setVoice({ durationMs: e.audio.duration_ms, name: e.audio.file_name, uri: audioUri(e.audio.file_name) });
         setReady(true);
       })
-      .catch(() => !cancelled && setError("Couldn't load this entry."));
+      .catch(() => !cancelled && setError(tr("compose.errLoad")));
     return () => {
       cancelled = true;
     };
@@ -156,7 +151,7 @@ export default function Compose() {
       });
       setPhotos((cur) => [...cur, ...added].slice(0, MAX_PHOTOS));
     } catch {
-      setError("Couldn't open your photos. Please try again.");
+      setError(tr("compose.errPhotos"));
     } finally {
       end();
     }
@@ -189,7 +184,7 @@ export default function Compose() {
       started = true;
       setRecording(true);
     } catch {
-      setError("Couldn't start recording. Please try again.");
+      setError(tr("compose.errRecordStart"));
     } finally {
       if (!started) {
         setAudioModeAsync(IDLE_MODE).catch(() => {});
@@ -213,18 +208,18 @@ export default function Compose() {
     } catch {
       setAudioModeAsync(IDLE_MODE).catch(() => {});
       if (uri) deleteUri(uri);
-      return setError("Couldn't save the recording. Please try again.");
+      return setError(tr("compose.errRecordSave"));
     }
     setAudioModeAsync(IDLE_MODE).catch(() => {}); // back to speaker playback
     const file = prepared() || uri; // Android reports "" when unset
-    if (!file) return setError("Couldn't save the recording. Please try again.");
+    if (!file) return setError(tr("compose.errRecordSave"));
     if (unmountedRef.current) return deleteUri(file);
     const pending = storeRecording(file).catch(() => null);
     audioSession.current.push(pending);
     const name = await pending;
     if (!name) {
       deleteUri(file);
-      return setError("Couldn't save the recording. Please try again.");
+      return setError(tr("compose.errRecordSave"));
     }
     if (unmountedRef.current) return void (committedRef.current || deleteAudioFiles([name])); // left during the store: the unmount cleanup missed this file
     setVoice({ durationMs: ms, name, uri: audioUri(name) });
@@ -261,7 +256,7 @@ export default function Compose() {
       if (failed || audioFailed) {
         if (failed) setPhotos(photos.filter((_, i) => resolved[i]));
         if (!note.trim() && names.length === 0 && !audioName) {
-          setError("That photo or voice note couldn't be added. Please try again.");
+          setError(tr("compose.errMedia"));
           end();
           return;
         }
@@ -282,19 +277,19 @@ export default function Compose() {
           deletePhotoFiles(await sessionFiles());
           deleteAudioFiles(await audioSessionFiles());
         }
-        setError("Couldn't save. Please try again.");
+        setError(tr("common.saveFailed"));
         end();
         return;
       }
       deletePhotoFiles([...removed.photos, ...unsavedFiles(await sessionFiles(), names)]);
       deleteAudioFiles([...removed.audio, ...unsavedFiles(await audioSessionFiles(), audioName ? [audioName] : [])]);
       if (failed || audioFailed) {
-        const what = [failed && (failed === 1 ? "One photo" : `${failed} photos`), audioFailed && (failed ? "the voice note" : "The voice note")].filter(Boolean).join(" and ");
-        Alert.alert("Saved", `${what} couldn't be added.`);
+        const msg = failed && audioFailed ? tr("compose.partialBoth", { count: failed }) : failed ? tr("compose.partialPhotos", { count: failed }) : tr("compose.partialVoice");
+        Alert.alert(tr("compose.savedTitle"), msg);
       }
       if (!unmountedRef.current) router.back();
     } catch {
-      setError("Couldn't save. Please try again.");
+      setError(tr("common.saveFailed"));
       end();
     }
   }
@@ -309,10 +304,10 @@ export default function Compose() {
 
   function onDelete() {
     if (busyRef.current) return;
-    Alert.alert("Delete this entry?", "The note, photos and voice note will be removed from this device.", [
-      { text: "Cancel", style: "cancel" },
+    Alert.alert(tr("compose.deleteTitle"), tr("compose.deleteBody"), [
+      { text: tr("common.cancel"), style: "cancel" },
       {
-        text: "Delete",
+        text: tr("common.delete"),
         style: "destructive",
         onPress: async () => {
           if (!begin()) return;
@@ -329,7 +324,7 @@ export default function Compose() {
               deletePhotoFiles(await sessionFiles());
               deleteAudioFiles(await audioSessionFiles());
             }
-            setError("Couldn't delete. Please try again.");
+            setError(tr("compose.errDelete"));
             end();
           }
         },
@@ -339,32 +334,32 @@ export default function Compose() {
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: top + 20, paddingBottom: bottom + 20 }]} keyboardShouldPersistTaps="handled">
-      <Text style={styles.title}>{id ? "Edit entry" : "New entry"}</Text>
-      <Label>Date</Label>
-      <DateField label="Date" testID="compose-date" value={date} maximumDate={new Date()} onChange={setDate} />
-      {!inRange && <Hint>Choose a date between {baby.birth_date} and today.</Hint>}
+      <Text style={styles.title}>{tr(id ? "compose.edit" : "compose.new")}</Text>
+      <Label>{tr("common.date")}</Label>
+      <DateField label={tr("common.date")} testID="compose-date" value={date} maximumDate={new Date()} onChange={setDate} />
+      {!inRange && <Hint>{tr("common.dateRange", { from: fmtDate(baby.birth_date, { year: "numeric", month: "long", day: "numeric" }) })}</Hint>}
       <View style={styles.row}>
         {CATEGORIES.map((c) => (
-          <Chip key={c.value} testID={`category-${c.value}`} accessibilityLabel={c.label} label={c.label} dot={catColor(t, c.value)} selected={category === c.value} onPress={() => setCategory(c.value)} />
+          <Chip key={c} testID={`category-${c}`} accessibilityLabel={tr(CATEGORY_LABELS[c])} label={tr(CATEGORY_LABELS[c])} dot={catColor(t, c)} selected={category === c} onPress={() => setCategory(c)} />
         ))}
       </View>
       {category === "milestone" && (
         <View style={styles.row}>
           {MILESTONES.map((m) => (
-            <Chip key={m} testID={`milestone-${slug(m)}`} accessibilityLabel={m} label={m} selected={tag === m} onPress={() => setTag(tag === m ? null : m)} />
+            <Chip key={m.tag} testID={`milestone-${slug(m.tag)}`} accessibilityLabel={tr(m.key)} label={tr(m.key)} selected={tag === m.tag} onPress={() => setTag(tag === m.tag ? null : m.tag)} />
           ))}
         </View>
       )}
-      <Input testID="compose-note" accessibilityLabel="Note" value={note} onChangeText={setNote} placeholder="What happened today?" multiline />
+      <Input testID="compose-note" accessibilityLabel={tr("common.note")} value={note} onChangeText={setNote} placeholder={tr("compose.notePlaceholder")} multiline />
       <View style={styles.row}>
         {photos.map((p, i) => (
           <View key={p.key} style={styles.thumbWrap}>
-            <Image testID={`photo-thumb-${i}`} source={{ uri: p.uri }} style={styles.thumb} accessibilityLabel={`Photo ${i + 1}`} />
+            <Image testID={`photo-thumb-${i}`} source={{ uri: p.uri }} style={styles.thumb} accessibilityLabel={tr("compose.photo", { n: i + 1 })} />
             <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.dim]} />
             <Pressable
               testID={`photo-remove-${i}`}
               accessibilityRole="button"
-              accessibilityLabel={`Remove photo ${i + 1}`}
+              accessibilityLabel={tr("compose.removePhoto", { n: i + 1 })}
               hitSlop={8}
               disabled={busy}
               onPress={() => setPhotos((cur) => cur.filter((x) => x.key !== p.key))}
@@ -375,50 +370,50 @@ export default function Compose() {
           </View>
         ))}
         {photos.length < MAX_PHOTOS && (
-          <Pressable testID="compose-add-photos" accessibilityRole="button" accessibilityLabel="Add photos" disabled={busy || !ready} onPress={onAdd} style={[styles.addTile, (busy || !ready) && styles.disabled]}>
+          <Pressable testID="compose-add-photos" accessibilityRole="button" accessibilityLabel={tr("compose.addPhotos")} disabled={busy || !ready} onPress={onAdd} style={[styles.addTile, (busy || !ready) && styles.disabled]}>
             <Icon name="camera" size={22} color={t.textMuted} />
-            <Text style={styles.addText}>Add photos</Text>
+            <Text style={styles.addText}>{tr("compose.addPhotos")}</Text>
           </Pressable>
         )}
       </View>
       {recording ? (
         <View style={[styles.voice, styles.voiceRecording]}>
           <View style={styles.recDot} />
-          <Text style={styles.voiceLabel}>Recording</Text>
+          <Text style={styles.voiceLabel}>{tr("compose.recording")}</Text>
           <Text testID="voice-timer" style={styles.timer}>{formatDuration(recState.durationMillis)}</Text>
-          <Button testID="voice-stop" compact label="Stop" accessibilityLabel="Stop recording" disabled={busy} onPress={onStop} style={styles.voiceEnd} />
+          <Button testID="voice-stop" compact label={tr("compose.stop")} accessibilityLabel={tr("compose.stopRecording")} disabled={busy} onPress={onStop} style={styles.voiceEnd} />
         </View>
       ) : voice ? (
         <View style={styles.voice}>
-          <Pressable testID="voice-play" accessibilityRole="button" accessibilityLabel={playing ? "Pause voice note" : "Play voice note"} disabled={busy || !voice.uri} onPress={onPlay} style={styles.play}>
+          <Pressable testID="voice-play" accessibilityRole="button" accessibilityLabel={tr(playing ? "voice.pause" : "voice.play")} disabled={busy || !voice.uri} onPress={onPlay} style={styles.play}>
             <Icon name={playing ? "pause" : "play"} size={16} color={t.onSecondarySoft} />
-            <Text style={styles.playText}>{playing ? "Pause" : "Play"}</Text>
+            <Text style={styles.playText}>{tr(playing ? "common.pause" : "common.play")}</Text>
           </Pressable>
           <Text style={styles.timer}>{formatDuration(voice.durationMs)}</Text>
-          <Pressable testID="voice-delete" accessibilityRole="button" accessibilityLabel="Delete voice note" hitSlop={8} disabled={busy} onPress={() => { player.pause(); setVoice(null); }} style={[styles.voiceEnd, styles.voiceDelete]}>
+          <Pressable testID="voice-delete" accessibilityRole="button" accessibilityLabel={tr("voice.delete")} hitSlop={8} disabled={busy} onPress={() => { player.pause(); setVoice(null); }} style={[styles.voiceEnd, styles.voiceDelete]}>
             <Icon name="trash" size={16} color={t.danger} />
-            <Text style={styles.deleteText}>Delete</Text>
+            <Text style={styles.deleteText}>{tr("common.delete")}</Text>
           </Pressable>
         </View>
       ) : (
-        <Pressable testID="voice-record" accessibilityRole="button" accessibilityLabel="Record a voice note" disabled={busy || !ready} onPress={onRecord} style={[styles.voice, (busy || !ready) && styles.disabled]}>
+        <Pressable testID="voice-record" accessibilityRole="button" accessibilityLabel={tr("compose.record")} disabled={busy || !ready} onPress={onRecord} style={[styles.voice, (busy || !ready) && styles.disabled]}>
           <Icon name="mic" size={20} color={t.primary} />
-          <Text style={styles.voiceLabel}>Record a voice note</Text>
-          <Text style={[styles.muted, styles.voiceEnd]}>Tap to start</Text>
+          <Text style={styles.voiceLabel}>{tr("compose.record")}</Text>
+          <Text style={[styles.muted, styles.voiceEnd]}>{tr("compose.tapToStart")}</Text>
         </Pressable>
       )}
       {denied && (
         <View style={styles.denied}>
           <Icon name="micOff" size={18} color={t.danger} />
           <Text testID="voice-denied" style={styles.deniedText}>
-            The microphone is off for BabyDiary. You can turn it on in Settings to record voice notes.
+            {tr("compose.micOff")}
           </Text>
         </View>
       )}
       {error && <Hint>{error}</Hint>}
-      <Button testID="compose-save" label="Save" accessibilityLabel="Save" accessibilityState={{ disabled: !valid }} disabled={!valid} onPress={onSave} style={styles.save} />
-      <Button testID="compose-cancel" variant="ghost" label="Cancel" accessibilityLabel="Cancel" disabled={busy} onPress={onCancel} />
-      {id && <Button testID="compose-delete" variant="danger" icon="trash" label="Delete entry" accessibilityLabel="Delete entry" disabled={busy || !ready} onPress={onDelete} />}
+      <Button testID="compose-save" label={tr("common.save")} accessibilityLabel={tr("common.save")} accessibilityState={{ disabled: !valid }} disabled={!valid} onPress={onSave} style={styles.save} />
+      <Button testID="compose-cancel" variant="ghost" label={tr("common.cancel")} accessibilityLabel={tr("common.cancel")} disabled={busy} onPress={onCancel} />
+      {id && <Button testID="compose-delete" variant="danger" icon="trash" label={tr("compose.deleteEntry")} accessibilityLabel={tr("compose.deleteEntry")} disabled={busy || !ready} onPress={onDelete} />}
     </ScrollView>
   );
 }

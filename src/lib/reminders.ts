@@ -1,10 +1,12 @@
 import { todayISO } from "./age.ts";
+import type { Params, TKey } from "../i18n/index.ts";
 import { upcomingReminderDates, scheduleFor, type VaccineItem } from "./vaccines.ts";
 
+export type Translate = (key: TKey, params?: Params) => string;
 export type Reminder = { id: string; date: Date; title: string; body: string };
 
 // Pure: 7 days and 1 day before each upcoming due date, 09:00 local, future triggers only.
-export function reminderPlan(babyName: string, birth: string, items: VaccineItem[], doneIds: Set<string>, now: Date): Reminder[] {
+export function reminderPlan(babyName: string, birth: string, items: VaccineItem[], doneIds: Set<string>, now: Date, tr: Translate): Reminder[] {
   const out: Reminder[] = [];
   for (const { dueDate, names } of upcomingReminderDates(birth, items, doneIds, todayISO(now))) {
     const [y, m, d] = dueDate.split("-").map(Number);
@@ -14,8 +16,8 @@ export function reminderPlan(babyName: string, birth: string, items: VaccineItem
       out.push({
         id: `vaccine-${dueDate}-${before}`,
         date,
-        title: "Vaccines coming up",
-        body: `${babyName}'s vaccines are ${before === 7 ? "coming up next week" : "tomorrow"}: ${names.join(", ")}`,
+        title: tr("reminder.title"),
+        body: tr(before === 7 ? "reminder.bodyWeek" : "reminder.bodyDay", { name: babyName, names: names.join(", ") }),
       });
     }
   }
@@ -27,7 +29,8 @@ export async function ensureChannel() {
   const N = await import("expo-notifications");
   const { Platform } = await import("react-native");
   if (Platform.OS !== "android") return;
-  await N.setNotificationChannelAsync("vaccines", { name: "Vaccine reminders", importance: N.AndroidImportance.DEFAULT });
+  const { t } = await import("../i18n/device.ts");
+  await N.setNotificationChannelAsync("vaccines", { name: t("reminder.channel"), importance: N.AndroidImportance.DEFAULT });
 }
 
 type SyncDb = Parameters<typeof import("./db.ts").getDoneVaccineIds>[0];
@@ -45,11 +48,13 @@ async function runSync(db: SyncDb, baby: SyncBaby) {
     const N = await import("expo-notifications");
     const { default: Storage } = await import("expo-sqlite/kv-store");
     const { getDoneVaccineIds } = await import("./db.ts");
+    const { t } = await import("../i18n/device.ts");
     await N.cancelAllScheduledNotificationsAsync();
     if (Storage.getItemSync("reminders:enabled") !== "1" || !(await N.getPermissionsAsync()).granted) return;
     const schedule = scheduleFor(baby.country);
     if (!schedule) return;
-    const plan = reminderPlan(baby.name, baby.birth_date, schedule.items, await getDoneVaccineIds(db), new Date());
+    await ensureChannel(); // re-created each sync so its name follows the current language
+    const plan = reminderPlan(baby.name, baby.birth_date, schedule.items, await getDoneVaccineIds(db), new Date(), t);
     for (const r of plan) {
       await N.scheduleNotificationAsync({
         identifier: r.id,

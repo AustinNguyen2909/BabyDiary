@@ -7,6 +7,7 @@ import { SQLiteProvider, useSQLiteContext } from "expo-sqlite";
 import { useEffect, useState } from "react";
 import { LogBox, Text, View } from "react-native";
 
+import { t as tr } from "@/i18n/device";
 import { BabyContext } from "@/lib/baby-context";
 import { useTheme } from "@/theme";
 import { syncVaccineReminders } from "@/lib/reminders";
@@ -62,7 +63,7 @@ function Gate() {
       <View style={{ flex: 1, alignItems: "center", justifyContent: "center", padding: 24, backgroundColor: t.bg }}>
         {statusBar}
         <Text style={{ fontSize: 16, color: t.text, textAlign: "center" }}>
-          Couldn&apos;t open your diary. Please restart the app.
+          {tr("root.openError")}
         </Text>
       </View>
     );

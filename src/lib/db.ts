@@ -1,4 +1,5 @@
 import type { SQLiteDatabase } from "expo-sqlite";
+import type { TKey } from "../i18n/index.ts";
 import { migrateDb } from "./schema.ts";
 
 export const DB_NAME = "babydiary.db";
@@ -70,7 +71,8 @@ export async function logVaccinesDone(
 }
 
 export type Category = "diary" | "milestone" | "vaccine" | "health";
-export const CATEGORY_LABELS: Record<Category, string> = { diary: "Diary", milestone: "Milestone", vaccine: "Vaccine", health: "Growth / Health" };
+// Translation keys, not text: db.ts stays importable under node --test. Use t(CATEGORY_LABELS[c]).
+export const CATEGORY_LABELS = { diary: "cat.diary", milestone: "cat.milestone", vaccine: "cat.vaccine", health: "cat.health" } as const satisfies Record<Category, TKey>;
 export type Entry = {
   id: string;
   date: string; // YYYY-MM-DD

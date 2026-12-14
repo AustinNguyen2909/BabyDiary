@@ -7,11 +7,11 @@ import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Button, Icon } from "@/components/ui";
+import { fmtDate, lang, t as tr } from "@/i18n/device";
 import { ageOn, formatAge, todayISO } from "@/lib/age";
 import { audioUri } from "@/lib/audio";
 import { useBaby } from "@/lib/baby-context";
-import { MONTH_NAMES } from "@/lib/calendar";
-import { formatDuration } from "@/lib/compose";
+import { formatDuration, MILESTONES } from "@/lib/compose";
 import { CATEGORY_LABELS as LABELS, dayEntries, type Entry } from "@/lib/db";
 import { photoUri } from "@/lib/photos";
 import { cardShadow, catColor, makeStyles, radius, tint, type, useTheme } from "@/theme";
@@ -55,10 +55,9 @@ export default function DayDetail() {
     if (player.duration > 0 && player.currentTime >= player.duration - 0.05) await player.seekTo(0);
     player.play();
   };
-  const [y, m, d] = date.split("-").map(Number);
   const canAdd = date <= todayISO();
   const add = canAdd && (
-    <Button testID="day-add" variant="soft" icon="plus" label="Add to this day" accessibilityLabel="Add to this day" onPress={() => router.push({ pathname: "/compose", params: { date } })} />
+    <Button testID="day-add" variant="soft" icon="plus" label={tr("day.add")} accessibilityLabel={tr("day.add")} onPress={() => router.push({ pathname: "/compose", params: { date } })} />
   );
   return (
     <FlatList
@@ -68,12 +67,12 @@ export default function DayDetail() {
       keyExtractor={(e) => e.id}
       ListHeaderComponent={
         <View style={styles.header}>
-          <Pressable testID="day-back" accessibilityRole="button" accessibilityLabel="Back" onPress={() => router.back()} hitSlop={8} style={styles.back}>
+          <Pressable testID="day-back" accessibilityRole="button" accessibilityLabel={tr("common.back")} onPress={() => router.back()} hitSlop={8} style={styles.back}>
             <Icon name="chevronLeft" size={20} color={t.text} />
           </Pressable>
-          <Text testID="day-title" accessibilityRole="header" style={styles.title}>{`${MONTH_NAMES[m - 1]} ${d}, ${y}`}</Text>
+          <Text testID="day-title" accessibilityRole="header" style={styles.title}>{fmtDate(date, { year: "numeric", month: "long", day: "numeric" })}</Text>
           <Text testID="day-age" style={styles.muted}>
-            {date >= baby.birth_date ? `${baby.name} was ${formatAge(ageOn(baby.birth_date, date))} old` : ""}
+            {date >= baby.birth_date ? tr("age.wasOld", { name: baby.name, age: formatAge(ageOn(baby.birth_date, date), lang) }) : ""}
           </Text>
         </View>
       }
@@ -82,21 +81,24 @@ export default function DayDetail() {
           <View style={styles.moon}>
             <Icon name="moon" size={20} color={t.onSecondarySoft} />
           </View>
-          <Text testID="day-empty" style={styles.emptyTitle}>Nothing saved for this day yet.</Text>
-          <Text style={[styles.muted, styles.center]}>Quiet days are part of growing too.</Text>
+          <Text testID="day-empty" style={styles.emptyTitle}>{tr("day.empty")}</Text>
+          <Text style={[styles.muted, styles.center]}>{tr("day.emptySub")}</Text>
           {add && <View style={styles.emptyAdd}>{add}</View>}
         </View>
       }
       ListFooterComponent={entries.length > 0 ? <View>{add}</View> : undefined}
       renderItem={({ item: e }) => {
         const color = catColor(t, e.category);
+        const category = tr(LABELS[e.category]);
+        const ms = MILESTONES.find((x) => x.tag === e.milestone_tag);
+        const tag = ms ? tr(ms.key) : e.milestone_tag;
         const isPlaying = playingId === e.id && playing;
         return (
           <View style={styles.card}>
-            <Pressable testID={`day-entry-${e.id}`} accessibilityRole="button" accessibilityLabel={`Edit ${LABELS[e.category]} entry${e.milestone_tag ? `, ${e.milestone_tag}` : ""}${e.note ? `, ${e.note}` : ""}`} onPress={() => router.push({ pathname: "/compose", params: { id: e.id } })} style={styles.entry}>
+            <Pressable testID={`day-entry-${e.id}`} accessibilityRole="button" accessibilityLabel={`${tr("day.editEntry", { category })}${tag ? `, ${tag}` : ""}${e.note ? `, ${e.note}` : ""}`} onPress={() => router.push({ pathname: "/compose", params: { id: e.id } })} style={styles.entry}>
               <View style={[styles.badge, { backgroundColor: tint(color) }]}>
                 <View style={[styles.dot, { backgroundColor: color }]} />
-                <Text style={styles.badgeText}>{LABELS[e.category]}{e.milestone_tag ? ` · ${e.milestone_tag}` : ""}</Text>
+                <Text style={styles.badgeText}>{category}{tag ? ` · ${tag}` : ""}</Text>
               </View>
               {!!e.note && <Text style={styles.body}>{e.note}</Text>}
               {e.photos.length > 0 && (
@@ -112,9 +114,9 @@ export default function DayDetail() {
             </Pressable>
             {e.audio && (
               <View style={styles.player}>
-                <Pressable testID={`day-play-${e.id}`} accessibilityRole="button" accessibilityLabel={isPlaying ? "Pause voice note" : "Play voice note"} onPress={() => toggle(e)} style={styles.play}>
+                <Pressable testID={`day-play-${e.id}`} accessibilityRole="button" accessibilityLabel={tr(isPlaying ? "voice.pause" : "voice.play")} onPress={() => toggle(e)} style={styles.play}>
                   <Icon name={isPlaying ? "pause" : "play"} size={16} color={t.onSecondarySoft} />
-                  <Text style={styles.playText}>{isPlaying ? "Pause" : "Play"}</Text>
+                  <Text style={styles.playText}>{tr(isPlaying ? "common.pause" : "common.play")}</Text>
                 </Pressable>
                 <Text style={styles.duration}>{formatDuration(e.audio.duration_ms)}</Text>
               </View>

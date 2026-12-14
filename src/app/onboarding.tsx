@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DateField } from "@/components/DateField";
 import { Button, Chip, Hint, Icon, Input, Label, Row, Switch } from "@/components/ui";
+import { t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { saveBaby } from "@/lib/db";
@@ -86,55 +87,55 @@ export default function Onboarding() {
           <View style={styles.tile}>
             <Icon name="bell" size={22} color={t.onSecondarySoft} />
           </View>
-          <Text style={styles.modalTitle}>Remind me before vaccines?</Text>
-          <Text style={styles.muted}>We&apos;ll send a gentle note a week before and the day before. Everything stays on this phone.</Text>
-          {error && <Hint>Couldn&apos;t save. Please try again.</Hint>}
-          <Button testID="reminders-yes" label="Yes, remind me" accessibilityLabel="Yes, remind me" disabled={saving} onPress={() => save(true)} style={styles.cta} />
-          <Button testID="reminders-skip" variant="quiet" label="Not now" accessibilityLabel="Not now" disabled={saving} onPress={() => save(false)} />
+          <Text style={styles.modalTitle}>{tr("onb.remindTitle")}</Text>
+          <Text style={styles.muted}>{tr("onb.remindBody")}</Text>
+          {error && <Hint>{tr("common.saveFailed")}</Hint>}
+          <Button testID="reminders-yes" label={tr("onb.remindYes")} accessibilityLabel={tr("onb.remindYes")} disabled={saving} onPress={() => save(true)} style={styles.cta} />
+          <Button testID="reminders-skip" variant="quiet" label={tr("onb.notNow")} accessibilityLabel={tr("onb.notNow")} disabled={saving} onPress={() => save(false)} />
         </View>
       </View>
     );
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: top + 24 }]} keyboardShouldPersistTaps="handled">
-      <Text style={styles.title}>Welcome</Text>
+      <Text style={styles.title}>{tr("onb.welcome")}</Text>
 
-      <Label>Baby&apos;s name</Label>
+      <Label>{tr("common.babyName")}</Label>
       <Input
         testID="name-input"
-        accessibilityLabel="Baby's name"
+        accessibilityLabel={tr("common.babyName")}
         value={name}
         onChangeText={setName}
         onBlur={() => setTouched(true)}
-        placeholder="Name"
+        placeholder={tr("common.name")}
         error={touched && !trimmed}
       />
-      {touched && !trimmed && <Hint>Please enter a name</Hint>}
+      {touched && !trimmed && <Hint>{tr("common.nameRequired")}</Hint>}
 
-      <Label>Birth date</Label>
-      <DateField label="Birth date" testID="birth-date-button" value={birth} maximumDate={new Date()} onChange={setBirth} />
+      <Label>{tr("common.birthDate")}</Label>
+      <DateField label={tr("common.birthDate")} testID="birth-date-button" value={birth} maximumDate={new Date()} onChange={setBirth} />
 
-      <Row label="Add due date">
-        <Switch accessibilityLabel="Add due date" value={hasDue} onValueChange={setHasDue} />
+      <Row label={tr("common.addDueDate")}>
+        <Switch accessibilityLabel={tr("common.addDueDate")} value={hasDue} onValueChange={setHasDue} />
       </Row>
-      {hasDue && <DateField label="Due date" testID="due-date-button" value={due} onChange={setDue} />}
+      {hasDue && <DateField label={tr("common.dueDate")} testID="due-date-button" value={due} onChange={setDue} />}
 
-      <Label>Country</Label>
+      <Label>{tr("common.country")}</Label>
       <View style={styles.chips}>
         {COUNTRIES.map((c) => (
-          <Chip key={c} accessibilityLabel={`Country ${c}`} label={c} selected={country === c} onPress={() => setCountry(c)} />
+          <Chip key={c} accessibilityLabel={tr("common.countryOption", { name: c === "Other" ? tr("common.other") : c })} label={c === "Other" ? tr("common.other") : c} selected={country === c} onPress={() => setCountry(c)} />
         ))}
       </View>
 
-      <Row label="Show developmental leap windows">
-        <Switch accessibilityLabel="Show developmental leap windows" value={leaps} onValueChange={setLeaps} />
+      <Row label={tr("common.leaps")}>
+        <Switch accessibilityLabel={tr("common.leaps")} value={leaps} onValueChange={setLeaps} />
       </Row>
 
-      {error && <Hint>Couldn&apos;t save. Please try again.</Hint>}
+      {error && <Hint>{tr("common.saveFailed")}</Hint>}
       <Button
         testID="continue-button"
-        label="Continue"
-        accessibilityLabel="Continue"
+        label={tr("onb.continue")}
+        accessibilityLabel={tr("onb.continue")}
         accessibilityState={{ disabled: !valid }}
         disabled={!valid}
         onPress={onContinue}

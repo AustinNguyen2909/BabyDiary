@@ -1,7 +1,5 @@
 // Pure month-grid math on local calendar days; month is 1-12.
 
-export const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-
 const p = (n: number, w = 2) => String(n).padStart(w, "0");
 export const dayISO = (y: number, m: number, d: number) => `${p(y, 4)}-${p(m)}-${p(d)}`;
 

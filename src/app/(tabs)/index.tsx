@@ -7,6 +7,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Button, Icon } from "@/components/ui";
+import { fmtDate, lang, t as tr } from "@/i18n/device";
 import { currentWeek, daysBetween, formatAge, pillAge, todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { formatDuration } from "@/lib/compose";
@@ -47,7 +48,8 @@ export default function Home() {
   if (!baby) return null;
   const today = todayISO();
   const { age, adjusted, eligible } = pillAge(baby.birth_date, baby.due_date, showAdjusted, today);
-  const text = (adjusted ? "Adjusted: " : "") + formatAge(age);
+  const text = adjusted ? tr("age.adjusted", { age: formatAge(age, lang) }) : formatAge(age, lang);
+  const date = (iso: string) => fmtDate(iso, { year: "numeric", month: "long", day: "numeric" });
   const toggle = () => {
     Storage.setItemSync(KEY, showAdjusted ? "0" : "1");
     setShowAdjusted(!showAdjusted);
@@ -78,7 +80,7 @@ export default function Home() {
               onPress={toggle}
               accessibilityRole="button"
               accessibilityLabel={text}
-              accessibilityHint={`Double tap to show ${adjusted ? "chronological" : "adjusted"} age`}
+              accessibilityHint={tr(adjusted ? "home.ageHintChronological" : "home.ageHintAdjusted")}
             >
               <Text style={styles.pillText}>{text}</Text>
               <Icon name="swap" size={14} color={t.onSecondarySoft} />
@@ -92,7 +94,7 @@ export default function Home() {
         <Pressable
           testID="open-settings"
           accessibilityRole="button"
-          accessibilityLabel="Settings"
+          accessibilityLabel={tr("home.settings")}
           hitSlop={8}
           onPress={() => router.push("/settings")}
           style={styles.iconButton}
@@ -106,34 +108,34 @@ export default function Home() {
             <Icon name="syringe" size={20} color={t.alert} />
           </View>
           <View style={styles.bannerText}>
-            <Text style={styles.bannerTitle}>{vaccine.overdue ? "Vaccines to catch up on" : "Vaccines due soon"}</Text>
+            <Text style={styles.bannerTitle}>{tr(vaccine.overdue ? "home.vaccinesCatchUp" : "home.vaccinesSoon")}</Text>
             <Text style={styles.bannerSub}>{vaccine.items.map((i) => i.name).join(", ")}</Text>
             <Text style={styles.bannerDue}>
-              {vaccine.overdue ? `Recommended from ${vaccine.dueDate}` : days === 0 ? "Due today" : `Due in ${days} ${days === 1 ? "day" : "days"}`}
+              {vaccine.overdue ? tr("home.recommendedFrom", { date: date(vaccine.dueDate) }) : days === 0 ? tr("home.dueToday") : tr("home.dueIn", { count: days })}
             </Text>
           </View>
           <Button
             testID="log-done-button"
             variant="alert"
             compact
-            label="Log done"
-            accessibilityLabel="Log done"
+            label={tr("home.logDone")}
+            accessibilityLabel={tr("home.logDone")}
             onPress={() => router.push({ pathname: "/log-vaccine", params: { ids: vaccine.items.map((i) => i.id).join(",") } })}
           />
         </View>
       )}
       {baby.show_leaps && content && (
         <View style={[styles.card, styles.phase]} testID="phase-card">
-          <Text style={[styles.eyebrow, { color: t.secondary }]}>{`Week ${week} · Developmental phase`}</Text>
+          <Text style={[styles.eyebrow, { color: t.secondary }]}>{tr("home.phaseEyebrow", { week })}</Text>
           <Text style={styles.phaseTitle}>{content.phase.title}</Text>
           <Text style={styles.muted}>{content.phase.summary}</Text>
           {phaseOpen && (
             <View style={styles.phaseBody}>
-              <Text style={styles.eyebrow}>What you might notice</Text>
+              <Text style={styles.eyebrow}>{tr("home.noticeHeading")}</Text>
               {content.phase.notice.map((n) => (
                 <Bullet key={n} text={n} color={t.secondary} />
               ))}
-              <Text style={[styles.eyebrow, { marginTop: 8 }]}>Simple ways to support</Text>
+              <Text style={[styles.eyebrow, { marginTop: 8 }]}>{tr("home.supportHeading")}</Text>
               {content.phase.support.map((n) => (
                 <Bullet key={n} text={n} color={t.primary} />
               ))}
@@ -146,14 +148,14 @@ export default function Home() {
             accessibilityRole="button"
             accessibilityState={{ expanded: phaseOpen }}
           >
-            <Text style={styles.toggleText}>{phaseOpen ? "Hide details" : "What you might notice · Ways to support"}</Text>
+            <Text style={styles.toggleText}>{tr(phaseOpen ? "home.hideDetails" : "home.showDetails")}</Text>
             <Icon name="chevronDown" size={18} color={t.textMuted} style={phaseOpen && styles.flip} />
           </Pressable>
         </View>
       )}
       {cards.length > 0 && (
         <View>
-          <Text style={styles.section}>What to pay attention to</Text>
+          <Text style={styles.section}>{tr("home.focusSection")}</Text>
           {cards.map((c) => {
             const expanded = open === c.id;
             const f = FOCUS[c.category];
@@ -171,7 +173,7 @@ export default function Home() {
                     <Icon name={f.icon} size={20} color={color} />
                   </View>
                   <View style={styles.focusText}>
-                    <Text style={[styles.kicker, { color }]}>{f.label}</Text>
+                    <Text style={[styles.kicker, { color }]}>{tr(f.label)}</Text>
                     <Text style={styles.focusTitle}>{c.title}</Text>
                     <Text style={styles.muted} numberOfLines={expanded ? undefined : 2}>{c.preview}</Text>
                   </View>
@@ -181,7 +183,7 @@ export default function Home() {
                   <View style={styles.focusBody}>
                     <Text style={styles.detail}>{c.detail}</Text>
                     <Pressable testID={`dismiss-${c.id}`} style={styles.hide} onPress={() => dismiss(c)} accessibilityRole="button">
-                      <Text style={styles.hideText}>Hide for this week</Text>
+                      <Text style={styles.hideText}>{tr("home.hideWeek")}</Text>
                     </Pressable>
                   </View>
                 )}
@@ -192,8 +194,8 @@ export default function Home() {
       )}
       <View testID="recent-memory-section">
         <View style={styles.sectionRow}>
-          <Text style={styles.section}>Recent memory</Text>
-          {recent && <Text style={styles.sectionMeta}>{recent.date}</Text>}
+          <Text style={styles.section}>{tr("home.recentMemory")}</Text>
+          {recent && <Text style={styles.sectionMeta}>{date(recent.date)}</Text>}
         </View>
         <View style={[styles.card, styles.memory]}>
           {recent && (
@@ -201,15 +203,15 @@ export default function Home() {
               testID="recent-memory"
               onPress={() => router.push({ pathname: "/compose", params: { id: recent.id } })}
               accessibilityRole="button"
-              accessibilityLabel={`Recent memory, ${recent.date}${recent.note ? `, ${recent.note}` : ""}${recent.audio ? ", voice note" : ""}`} // the label replaces the card text for VoiceOver, so it must carry the note
+              accessibilityLabel={`${tr("home.recentMemory")}, ${date(recent.date)}${recent.note ? `, ${recent.note}` : ""}${recent.audio ? `, ${tr("common.voiceNote")}` : ""}`} // the label replaces the card text for VoiceOver, so it must carry the note
             >
               {recentPhoto && (
                 <View>
-                  <Image source={{ uri: photoUri(recentPhoto) }} style={styles.memoryPhoto} accessibilityLabel="Memory photo" />
+                  <Image source={{ uri: photoUri(recentPhoto) }} style={styles.memoryPhoto} accessibilityLabel={tr("home.memoryPhoto")} />
                   <View style={[StyleSheet.absoluteFill, styles.dim]} />
                   <View style={styles.photoPill}>
                     <View style={[styles.dot, { backgroundColor: catColor(t, recent.category) }]} />
-                    <Text style={styles.photoPillText}>{CATEGORY_LABELS[recent.category]}</Text>
+                    <Text style={styles.photoPillText}>{tr(CATEGORY_LABELS[recent.category])}</Text>
                   </View>
                 </View>
               )}
@@ -219,7 +221,7 @@ export default function Home() {
                   {recent.audio && (
                     <View testID="recent-voice" style={styles.voice}>
                       <Icon name="mic" size={18} color={t.primary} />
-                      <Text style={styles.voiceText}>{`Voice note · ${formatDuration(recent.audio.duration_ms)}`}</Text>
+                      <Text style={styles.voiceText}>{tr("home.voiceNote", { duration: formatDuration(recent.audio.duration_ms) })}</Text>
                     </View>
                   )}
                 </View>
@@ -231,8 +233,8 @@ export default function Home() {
               testID="add-entry"
               variant="soft"
               icon="plus"
-              label="Add today's note"
-              accessibilityLabel="Add today's note"
+              label={tr("home.addToday")}
+              accessibilityLabel={tr("home.addToday")}
               onPress={() => router.push("/compose")}
             />
           </View>
@@ -243,9 +245,9 @@ export default function Home() {
 }
 
 const FOCUS = {
-  safety_care: { label: "Safety", icon: "shield", color: "catMilestone" },
-  play_connection: { label: "Play", icon: "smile", color: "catDiary" },
-  health_routine: { label: "Health", icon: "heart", color: "catHealth" },
+  safety_care: { label: "home.focusSafety", icon: "shield", color: "catMilestone" },
+  play_connection: { label: "home.focusPlay", icon: "smile", color: "catDiary" },
+  health_routine: { label: "home.focusHealth", icon: "heart", color: "catHealth" },
 } as const;
 
 function Bullet({ text, color }: { text: string; color: string }) {

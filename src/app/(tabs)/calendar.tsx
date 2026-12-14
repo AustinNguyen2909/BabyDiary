@@ -7,25 +7,27 @@ import { Pressable, ScrollView, Text, useWindowDimensions, View } from "react-na
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Chip, Icon } from "@/components/ui";
+import { fmtDate, lang, t as tr } from "@/i18n/device";
+import { weekdayNames, type TKey } from "@/i18n";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
-import { addMonths, dayISO, MONTH_NAMES, monthGrid } from "@/lib/calendar";
+import { addMonths, dayISO, monthGrid } from "@/lib/calendar";
 import { monthSummary, type CalendarFilter, type DaySummary } from "@/lib/db";
 import { photoUri } from "@/lib/photos";
 import { cardShadow, makeStyles, radius, type, useTheme } from "@/theme";
 
-const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const WEEKDAYS = weekdayNames(lang);
 const PAD = 20;
 const GRID_PAD = 14;
 const FILTER_KEY = "calendar:filter";
-const FILTERS: { value: CalendarFilter | "all"; label: string }[] = [
-  { value: "all", label: "All" },
-  { value: "milestone", label: "Milestones" },
-  { value: "vaccine", label: "Vaccines" },
-  { value: "health", label: "Growth / Health" },
-  { value: "diary", label: "Diary" },
-  { value: "photos", label: "With photos" },
-];
+const FILTERS = [
+  { value: "all", label: "cal.filterAll" },
+  { value: "milestone", label: "cal.filterMilestone" },
+  { value: "vaccine", label: "cal.filterVaccine" },
+  { value: "health", label: "cal.filterHealth" },
+  { value: "diary", label: "cal.filterDiary" },
+  { value: "photos", label: "cal.filterPhotos" },
+] as const satisfies { value: CalendarFilter | "all"; label: TKey }[];
 
 export default function Calendar() {
   const { baby } = useBaby();
@@ -63,13 +65,13 @@ export default function Calendar() {
     <View style={[styles.screen, { paddingTop: top + 16, paddingHorizontal: PAD }]}>
       <View style={styles.header}>
         <View style={styles.headerText}>
-          <Text style={styles.eyebrow}>Monthly memory grid</Text>
-          <Text testID="cal-month-title" style={styles.title} accessibilityRole="header">{`${MONTH_NAMES[month - 1]} ${year}`}</Text>
+          <Text style={styles.eyebrow}>{tr("cal.eyebrow")}</Text>
+          <Text testID="cal-month-title" style={styles.title} accessibilityRole="header">{fmtDate(dayISO(year, month, 1), { month: "long", year: "numeric" })}</Text>
         </View>
-        <Pressable testID="cal-prev" disabled={!canPrev} onPress={() => go(-1)} hitSlop={8} accessibilityRole="button" accessibilityLabel="Previous month" accessibilityState={{ disabled: !canPrev }} style={[styles.nav, !canPrev && styles.dim]}>
+        <Pressable testID="cal-prev" disabled={!canPrev} onPress={() => go(-1)} hitSlop={8} accessibilityRole="button" accessibilityLabel={tr("cal.prev")} accessibilityState={{ disabled: !canPrev }} style={[styles.nav, !canPrev && styles.dim]}>
           <Icon name="chevronLeft" size={20} color={t.text} />
         </Pressable>
-        <Pressable testID="cal-next" disabled={!canNext} onPress={() => go(1)} hitSlop={8} accessibilityRole="button" accessibilityLabel="Next month" accessibilityState={{ disabled: !canNext }} style={[styles.nav, !canNext && styles.dim]}>
+        <Pressable testID="cal-next" disabled={!canNext} onPress={() => go(1)} hitSlop={8} accessibilityRole="button" accessibilityLabel={tr("cal.next")} accessibilityState={{ disabled: !canNext }} style={[styles.nav, !canNext && styles.dim]}>
           <Icon name="chevronRight" size={20} color={t.text} />
         </Pressable>
       </View>
@@ -78,8 +80,8 @@ export default function Calendar() {
           <Chip
             key={f.value}
             testID={`cal-filter-${f.value}`}
-            accessibilityLabel={f.label}
-            label={f.label}
+            accessibilityLabel={tr(f.label)}
+            label={tr(f.label)}
             selected={filter === f.value}
             onPress={() => {
               Storage.setItemSync(FILTER_KEY, f.value);
@@ -90,8 +92,8 @@ export default function Calendar() {
       </ScrollView>
       <View style={styles.grid}>
         <View style={styles.row}>
-          {WEEKDAYS.map((w) => (
-            <Text key={w} style={[styles.weekday, { width: cell }]}>{w}</Text>
+          {WEEKDAYS.map((w, wi) => (
+            <Text key={wi} style={[styles.weekday, { width: cell }]}>{w}</Text>
           ))}
         </View>
         {monthGrid(year, month).map((week, wi) => (
@@ -102,7 +104,7 @@ export default function Calendar() {
               const enabled = date <= today && date >= baby.birth_date;
               const isToday = date === today;
               const dayNum = +date.slice(8);
-              const label = `${MONTH_NAMES[month - 1]} ${dayNum}${s ? `, ${s.count} ${s.count === 1 ? "entry" : "entries"}` : ""}`;
+              const label = fmtDate(date, { month: "long", day: "numeric" }) + (s ? `, ${tr("cal.entries", { count: s.count })}` : "");
               return (
                 <Pressable
                   key={date}

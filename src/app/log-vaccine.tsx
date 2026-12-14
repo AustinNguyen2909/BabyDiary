@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DateField } from "@/components/DateField";
 import { Button, Hint, Input, Label } from "@/components/ui";
+import { fmtDate, t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { logVaccinesDone } from "@/lib/db";
@@ -49,22 +50,22 @@ export default function LogVaccine() {
   return (
     <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: top + 20, paddingBottom: bottom + 20 }]} keyboardShouldPersistTaps="handled">
       <View style={styles.modal}>
-        <Text style={styles.eyebrow}>Log immunization</Text>
-        <Text style={styles.title}>Log vaccines done</Text>
+        <Text style={styles.eyebrow}>{tr("vaccine.eyebrow")}</Text>
+        <Text style={styles.title}>{tr("vaccine.title")}</Text>
         {items.map((i) => (
           <Text key={i.id} style={styles.body}>{i.name}</Text>
         ))}
-        <Label>Date given</Label>
-        <DateField label="Date given" testID="log-vaccine-date" value={date} maximumDate={new Date()} onChange={setDate} />
-        {!inRange && <Hint>Choose a date between {baby.birth_date} and today.</Hint>}
-        <Input testID="log-vaccine-note" accessibilityLabel="Note (optional)" value={note} onChangeText={setNote} placeholder="Note (optional)" multiline style={styles.note} />
-        {error && <Hint>Couldn&apos;t save. Please try again.</Hint>}
+        <Label>{tr("vaccine.dateGiven")}</Label>
+        <DateField label={tr("vaccine.dateGiven")} testID="log-vaccine-date" value={date} maximumDate={new Date()} onChange={setDate} />
+        {!inRange && <Hint>{tr("common.dateRange", { from: fmtDate(baby.birth_date, { year: "numeric", month: "long", day: "numeric" }) })}</Hint>}
+        <Input testID="log-vaccine-note" accessibilityLabel={tr("vaccine.notePlaceholder")} value={note} onChangeText={setNote} placeholder={tr("vaccine.notePlaceholder")} multiline style={styles.note} />
+        {error && <Hint>{tr("common.saveFailed")}</Hint>}
         <View style={styles.actions}>
-          <Button testID="log-vaccine-cancel" variant="ghost" label="Cancel" accessibilityLabel="Cancel" onPress={() => router.back()} style={styles.flex} />
+          <Button testID="log-vaccine-cancel" variant="ghost" label={tr("common.cancel")} accessibilityLabel={tr("common.cancel")} onPress={() => router.back()} style={styles.flex} />
           <Button
             testID="log-vaccine-save"
-            label="Save record"
-            accessibilityLabel="Save"
+            label={tr("vaccine.save")}
+            accessibilityLabel={tr("common.save")}
             accessibilityState={{ disabled: !valid }}
             disabled={!valid}
             onPress={onSave}

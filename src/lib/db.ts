@@ -163,7 +163,7 @@ export async function deleteEntry(db: TxDb, id: string): Promise<RemovedFiles> {
   return files;
 }
 
-export type DaySummary = { date: string; count: number; photo: string | null; hasAudio: boolean };
+export type DaySummary = { date: string; count: number; photo: string | null; hasAudio: boolean; categories: Category[] };
 
 /** All entries of one day by created_at, with media, in three queries. */
 export async function dayEntries(db: TxDb, date: string): Promise<Entry[]> {
@@ -192,15 +192,16 @@ export type CalendarFilter = Category | "photos";
 export const monthSummary = (db: TxDb, fromISO: string, toISO: string, filter?: CalendarFilter) => {
   const cat = filter && filter !== "photos" ? filter : null;
   return db
-    .getAllAsync<{ date: string; count: number; photo: string | null; has_audio: number }>(
+    .getAllAsync<{ date: string; count: number; photo: string | null; has_audio: number; cats: string }>(
       `SELECT e.date AS date, COUNT(*) AS count,
          (SELECT p.file_name FROM photo p JOIN entry e2 ON e2.id = p.entry_id WHERE e2.date = e.date${cat ? " AND e2.category = ?" : ""}
           ORDER BY e2.created_at, p.position LIMIT 1) AS photo,
-         MAX(EXISTS (SELECT 1 FROM audio a WHERE a.entry_id = e.id)) AS has_audio
+         MAX(EXISTS (SELECT 1 FROM audio a WHERE a.entry_id = e.id)) AS has_audio,
+         GROUP_CONCAT(DISTINCT e.category) AS cats
        FROM entry e WHERE e.date BETWEEN ? AND ?${
          filter === "photos" ? " AND EXISTS (SELECT 1 FROM photo p WHERE p.entry_id = e.id)" : filter ? " AND e.category = ?" : ""
        } GROUP BY e.date ORDER BY e.date`,
       ...(cat ? [cat] : []), fromISO, toISO, ...(cat ? [cat] : []),
     )
-    .then((rows) => rows.map((r) => ({ date: r.date, count: r.count, photo: r.photo, hasAudio: !!r.has_audio })));
+    .then((rows) => rows.map((r) => ({ date: r.date, count: r.count, photo: r.photo, hasAudio: !!r.has_audio, categories: (Object.keys(CATEGORY_LABELS) as Category[]).filter((c) => r.cats.split(",").includes(c)) })));
 };

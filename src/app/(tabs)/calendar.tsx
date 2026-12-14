@@ -3,7 +3,7 @@ import { router, useIsFocused } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import Storage from "expo-sqlite/kv-store";
 import { useEffect, useState } from "react";
-import { Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
+import { Pressable, StyleSheet, ScrollView, Text, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Chip, Icon } from "@/components/ui";
@@ -12,13 +12,14 @@ import { weekdayNames, type TKey } from "@/i18n";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { addMonths, dayISO, monthGrid } from "@/lib/calendar";
-import { monthSummary, type CalendarFilter, type DaySummary } from "@/lib/db";
+import { CATEGORY_LABELS, monthSummary, type CalendarFilter, type DaySummary } from "@/lib/db";
 import { photoUri } from "@/lib/photos";
-import { cardShadow, makeStyles, radius, type, useTheme } from "@/theme";
+import { cardShadow, catColor, makeStyles, radius, type, useTheme } from "@/theme";
 
 const WEEKDAYS = weekdayNames(lang);
 const PAD = 20;
 const GRID_PAD = 14;
+const CATS = Object.keys(CATEGORY_LABELS) as (keyof typeof CATEGORY_LABELS)[];
 const FILTER_KEY = "calendar:filter";
 const FILTERS = [
   { value: "all", label: "cal.filterAll" },
@@ -62,7 +63,7 @@ export default function Calendar() {
   const cell = Math.floor((width - PAD * 2 - GRID_PAD * 2 - 2) / 7);
   const go = (d: number) => setCur(addMonths(year, month, d));
   return (
-    <View style={[styles.screen, { paddingTop: top + 16, paddingHorizontal: PAD }]}>
+    <ScrollView style={styles.screen} contentContainerStyle={{ paddingTop: top + 16, paddingHorizontal: PAD, paddingBottom: 24 }}>
       <View style={styles.header}>
         <View style={styles.headerText}>
           <Text style={styles.eyebrow}>{tr("cal.eyebrow")}</Text>
@@ -120,6 +121,7 @@ export default function Calendar() {
                     {s?.photo ? (
                       <>
                         <Image testID={`cal-has-entry-${date}`} source={{ uri: photoUri(s.photo) }} style={styles.thumb} />
+                        <View pointerEvents="none" style={styles.veil} />
                         <View style={styles.numPill}>
                           <Text style={[styles.day, styles.onPhoto]}>{dayNum}</Text>
                         </View>
@@ -127,7 +129,13 @@ export default function Calendar() {
                     ) : (
                       <>
                         <Text style={[styles.day, isToday && styles.todayText]}>{dayNum}</Text>
-                        {s && <View testID={`cal-has-entry-${date}`} style={[styles.dot, isToday && styles.todayDot]} />}
+                        {s && (
+                          <View testID={`cal-has-entry-${date}`} style={styles.dots}>
+                            {s.categories.slice(0, 4).map((c) => (
+                              <View key={c} style={[styles.dot, { backgroundColor: isToday ? t.onPrimary : catColor(t, c) }]} />
+                            ))}
+                          </View>
+                        )}
                       </>
                     )}
                   </View>
@@ -136,8 +144,16 @@ export default function Calendar() {
             })}
           </View>
         ))}
+        <View style={styles.legend}>
+          {CATS.map((c) => (
+            <View key={c} style={styles.legendItem}>
+              <View style={[styles.legendDot, { backgroundColor: catColor(t, c) }]} />
+              <Text style={styles.legendText}>{tr(CATEGORY_LABELS[c])}</Text>
+            </View>
+          ))}
+        </View>
       </View>
-    </View>
+    </ScrollView>
   );
 }
 
@@ -163,6 +179,11 @@ const useStyles = makeStyles((t) => ({
   thumb: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 },
   numPill: { minWidth: 22, paddingHorizontal: 4, borderRadius: radius.pill, backgroundColor: t.scrim, alignItems: "center" },
   onPhoto: { color: t.onScrim, fontWeight: "600", fontSize: 12 },
-  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: t.primary, marginTop: 3 },
-  todayDot: { backgroundColor: t.onPrimary },
+  veil: { ...StyleSheet.absoluteFill, backgroundColor: t.photoDim },
+  dots: { flexDirection: "row", gap: 3, marginTop: 3 },
+  dot: { width: 6, height: 6, borderRadius: 3 },
+  legend: { flexDirection: "row", flexWrap: "wrap", columnGap: 14, rowGap: 6, marginTop: 8, paddingTop: 10, borderTopWidth: 1, borderTopColor: t.border },
+  legendItem: { flexDirection: "row", alignItems: "center", gap: 6 },
+  legendDot: { width: 8, height: 8, borderRadius: 4 },
+  legendText: { ...type.caption, color: t.textMuted },
 }));

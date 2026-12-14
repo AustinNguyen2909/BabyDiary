@@ -150,8 +150,8 @@ test("monthSummary groups by date with first photo and audio flag", async () => 
   await saveEntry(db, { ...base, id: "c", date: "2026-03-09", photos: [] }, []);
   await saveEntry(db, { ...base, id: "d", date: "2026-04-01", photos: [] }, []);
   assert.deepEqual(await monthSummary(db, "2026-03-01", "2026-03-31"), [
-    { date: "2026-03-05", count: 2, photo: "z.jpg", hasAudio: true },
-    { date: "2026-03-09", count: 1, photo: null, hasAudio: false },
+    { date: "2026-03-05", count: 2, photo: "z.jpg", hasAudio: true, categories: ["diary"] },
+    { date: "2026-03-09", count: 1, photo: null, hasAudio: false, categories: ["diary"] },
   ]);
 });
 
@@ -168,6 +168,17 @@ test("monthSummary filters by category and by has-photo", async () => {
   assert.deepEqual(await dates("photos"), ["2026-03-06"]);
   assert.deepEqual(await dates("vaccine"), []);
   assert.deepEqual(await dates(undefined), ["2026-03-05", "2026-03-06"]);
+});
+
+test("monthSummary lists distinct categories in fixed order, respecting the filter", async () => {
+  const db = await open();
+  await saveEntry(db, { ...base, id: "a", date: "2026-03-05", category: "health", photos: [] }, []);
+  await saveEntry(db, { ...base, id: "b", date: "2026-03-05", category: "milestone", photos: ["z.jpg"] }, ["p1"]);
+  await saveEntry(db, { ...base, id: "c", date: "2026-03-05", category: "health", photos: [] }, []);
+  const cats = async (f?: Parameters<typeof monthSummary>[3]) => (await monthSummary(db, "2026-03-01", "2026-03-31", f))[0].categories;
+  assert.deepEqual(await cats(), ["milestone", "health"]);
+  assert.deepEqual(await cats("health"), ["health"]);
+  assert.deepEqual(await cats("photos"), ["milestone"]);
 });
 
 test("dayEntries returns that day's entries by created_at with media", async () => {

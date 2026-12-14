@@ -44,6 +44,10 @@ Docs: https://docs.expo.dev/eas/index.md
 
 All UI work MUST follow `DESIGN.md` ("Dusk & Lullaby" dual-mode Dark/Light system) and match the interactive visual reference at `docs/babydiary_dusk_lullaby_design_system_ui_component_kit.html`. Never hardcode hex colors in screens/components, support both Dusk (Dark) and Dawn (Light) via semantic theme tokens, and preserve all existing `testID` and accessibility props.
 
+## Localization
+
+The app ships in English, Vietnamese, Spanish, Japanese, Korean and Simplified Chinese. The language follows the device's preferred languages, with English as fallback. **Every user-visible string must be localized**: use `t()` from `src/i18n/device.ts` and add the key to all six dictionaries in `src/i18n/locales/`. Never hardcode UI text, accessibility labels, alerts or notification copy. Content in `src/content/` has translations in `src/content/i18n/<lang>/`. See "Definition of done for UI work" in `docs/workflow.md`.
+
 ## Team workflow
 
 Feature work follows `docs/workflow.md`: the main session is the **Planner**, the `worker` subagent (Sonnet) implements one task at a time, and `scripts/review.sh` (agy, Gemini 4 Neon) reviews the diff. The Planner decides accept / rework / escalate and commits.

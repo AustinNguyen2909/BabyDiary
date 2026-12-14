@@ -27,6 +27,8 @@ TASK: $TASK
 
 Check: does it fully do the task; correctness bugs and edge cases; data loss (DB rows/photo/audio files); Expo SDK 58 API misuse;
 offline (no network in core flows); scope creep (code the task did not ask for); missing test for non-trivial logic.
+UI rules (docs/workflow.md \"Definition of done for UI work\"): colors only from src/theme.ts tokens (no hex in src/app or src/components), shared controls from src/components/ui.tsx,
+every user-visible string (text, accessibility labels, alerts, notifications) through t() with the key present in all six src/i18n/locales files, dates via fmtDate, testIDs preserved.
 Do not edit files and do not run shell commands (they are denied); read files with your file tools if you need more context. Only 'blocker'/'major' findings justify verdict changes_requested.
 
 DIFF:

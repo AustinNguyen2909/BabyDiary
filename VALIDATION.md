@@ -12,6 +12,7 @@ A task is **done** only when every applicable check below passes **and** is logg
 | 4 | Expo health | `npx expo-doctor` | when packages or `app.json` change |
 | 5 | Review | `scripts/review.sh "<task>"` → verdict `approve` (or only minor/rejected findings) | every task |
 | 6 | E2E on simulator/emulator | `npx expo run:android` (or `run:ios`) dev build, then `maestro test e2e/` | any task with UI / native changes |
+| 7 | Design + language on device | Screenshots of changed screens in Dusk (dark) and Dawn (light), and with the device set to Vietnamese and to one of ja/ko/zh-Hans: no clipped or overflowing text, no English left | any task with UI changes |
 
 Notes:
 - ⚠️ iOS build blocked until Xcode is updated: Expo SDK 58 requires **Xcode 26.4+**; this Mac has 26.3 (Swift 6.2), which fails on `expo-modules-jsi` (JavaScriptObject.swift:946). E2E runs on the Android emulator (`Mobile_Pixel_9_Pro_API_35`) until then.

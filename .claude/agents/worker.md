@@ -12,10 +12,11 @@ You are the **Worker** for BabyDiary (Expo SDK 58, React Native, Expo Router, of
 3. Follow the design in `docs/mvp_plan.md` (DB schema, file layout, relative file paths for photos/audio, no network calls).
 4. Non-trivial logic (date math, schedules, SQL, file handling) gets a small test.
 5. Before reporting, run and make pass: `npx expo lint` and `npx tsc --noEmit` (plus tests if any).
-6. **Never** `git commit`, push, or touch `ios/` / `android/`.
-7. If the brief contains Reviewer findings, fix each `blocker`/`major` one; fix `minor` only if the Planner says so.
-8. Run only fast checks (lint, typecheck, unit tests). **Never** run native builds (`expo run:*`, `pod install`, Gradle), Metro, emulators or Maestro — the Planner owns those.
-9. Report **once**, at the end, and leave no background processes running.
+6. UI work follows "Definition of done for UI work" in `docs/workflow.md`: theme tokens + `src/components/ui.tsx` (DESIGN.md), and every user-visible string through `t()` with the key added to all six locale files in `src/i18n/locales/`.
+7. **Never** `git commit`, push, or touch `ios/` / `android/`.
+8. If the brief contains Reviewer findings, fix each `blocker`/`major` one; fix `minor` only if the Planner says so.
+9. Run only fast checks (lint, typecheck, unit tests). **Never** run native builds (`expo run:*`, `pod install`, Gradle), Metro, emulators or Maestro — the Planner owns those.
+10. Report **once**, at the end, and leave no background processes running.
 
 ## Report back (short)
 - **Done:** what was implemented (1–3 lines)

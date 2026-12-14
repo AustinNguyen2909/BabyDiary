@@ -12,6 +12,21 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | W1.3 Onboarding + tab shell + redirect | ✅ | b2ea0d1 | 1 rework round; E2E green on Android |
 
 ## ▶ Resume here (next session)
+0. **Finish the Design + i18n track first (paused 2026-12-14 at user request):**
+   - **POL1 is uncommitted in the working tree.** It adds the font, the theme override, motion, haptics, splash colors, and the tab sceneStyle. Reviewer verdict: `changes_requested`. Send these back to the Worker (rework round 1), then re-review:
+     - **major:** disabled Buttons render at full opacity. The `usePressFeedback` animated opacity overrides `s.disabled` (0.45). Pass `disabled` into the hook (`src/components/ui.tsx`).
+     - **major:** `type.num` has no `fontFamily: FONT`, so the age pill, banner due, section meta, calendar title and day numbers use the system font. Add it to `type.num` in `src/theme.ts`.
+     - **minor:** under Reduce Motion the Chevron never shows the open state. Snap it to 180° instead.
+     - **minor:** the Compose haptic fires even after the modal is dismissed mid-save. Gate it on `!unmountedRef.current`.
+   - **Native projects are half-regenerated:** `npx expo prebuild --clean` was stopped mid-run. Re-run `npx expo prebuild --clean` and `cd ios && pod install` before building.
+   - **Then validate on device**, per VALIDATION.md checks 6 and 7. Emulator `Mobile_Pixel_9_Pro_API_35` and simulator iPhone 17 were booted today.
+     - Rebuild iOS and Android: native changes since the last build are the locales, the font plugin, expo-haptics and the splash.
+     - Check Dusk and Dawn on every screen, and the Settings theme switch.
+     - Set the device to Vietnamese and Japanese. Check for no English left, no clipped text, and that the iOS permission prompts are translated.
+     - Check that the Android tab icons now render (Material Symbols via expo-symbols). This should fix the old "empty boxes" gap.
+     - Check that iOS 500/600 font weights render. If not, switch to per-weight family names (`PlusJakartaSans-Medium`…).
+     - Run the full `e2e/` suite on both platforms, then commit POL1 and log it in VALIDATION.md history.
+   - **Before release:** native-speaker review of all translations, and clinical review of the translated health content in `src/content/i18n/`.
 1. Weeks 1–6 done. Next: Week 7 (PDF memory book, export ZIP incl. audio) from `docs/mvp_plan.md` §8, §12. Export button goes in Settings.
    Emulator note: this AVD's system photo picker is disabled (`PhotoPickerActivity` in disabledComponents; shell can't enable it), so "Add photos" shows "Couldn't open your photos" there. Test picking on a real device or another AVD image.
    Known gap: tab-bar icons render as empty boxes on Android (pre-existing since W1.3).
@@ -50,6 +65,16 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | W6.1 Day detail + calendar filters | ✅ | 17d2b1d | 1 rework round. Day-screen audio playback not E2E-tested. |
 | W6.2 Settings + profile edit + reminders toggle | ✅ | 67a1ba1 | Permission-denied note not seen on device (emulator already granted). Settings duplicates onboarding's form markup (no shared component yet). |
 
+## Design system + localization (2026-12-14)
+| Task | Status | Commit | Notes |
+|---|---|---|---|
+| DS1 Dusk & Lullaby dual-mode design (theme tokens, `ui.tsx`, all screens, floating tab bar) | ✅ code / ⏳ device | 913c112 | Review approve, 2 minor fixed in CAL1/POL1. Not yet seen on device. |
+| Docs: UI definition of done (design + i18n) | ✅ | 2c8f347 | `docs/workflow.md`, AGENTS.md, worker.md, review.sh, VALIDATION.md check 7 |
+| I18N1 UI in en/vi/es/ja/ko/zh-Hans, device language, English fallback | ✅ code / ⏳ device | ac24edb | 1 rework (ja vaccine "catch up" mistranslated as "retake"). iOS permission strings via `locales/`. |
+| I18N2 Localized weeks content + vaccine names | ✅ code / ⏳ device | 745e958 | 1 rework: safe-sleep "loose blankets" narrowed in vi/zh, ja feeding terms. Machine translation: **needs native and clinical review**. |
+| CAL1 Category-colored calendar dots + legend | ✅ code / ⏳ device | 5d18ef5 | Review approve; calendar now scrolls. |
+| POL1 Font, theme override, motion, haptics, splash | 🔄 rework | — (uncommitted) | See "Resume here" item 0. |
+
 ## Weeks 7–8
 ⬜ See build order in `docs/mvp_plan.md`.
 
@@ -63,3 +88,4 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 - 2026-12-13 — W2.2 done; Week 2 complete. Lesson: React Compiler is on — UI that depends on kv-store reads must also hold the value in React state.
 - 2026-12-13 — W3.1 + W3.2 done. expo-crypto and expo-notifications added (native rebuild done).
 - 2026-12-13 — W3.3 done; Week 3 complete.
+- 2026-12-14 — Design system + i18n track: DS1, I18N1, I18N2, CAL1 committed (unit/lint/types green, 70 tests); POL1 in rework; device validation paused for next session.

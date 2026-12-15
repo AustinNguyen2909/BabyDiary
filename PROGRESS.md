@@ -61,7 +61,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | I18N1 UI in en/vi/es/ja/ko/zh-Hans, device language, English fallback | ✅ code / ⏳ device | ac24edb | 1 rework (ja vaccine "catch up" mistranslated as "retake"). iOS permission strings via `locales/`. |
 | I18N2 Localized weeks content + vaccine names | ✅ code / ⏳ device | 745e958 | 1 rework: safe-sleep "loose blankets" narrowed in vi/zh, ja feeding terms. Machine translation: **needs native and clinical review**. |
 | CAL1 Category-colored calendar dots + legend | ✅ code / ⏳ device | 5d18ef5 | Review approve; calendar now scrolls. |
-| POL1 Font, theme override, motion, haptics, splash | ✅ | (this) | 1 rework round. E2E 9/9 both platforms; DS1/I18N/CAL1 seen on Android device. |
+| POL1 Font, theme override, motion, haptics, splash | ✅ | 799de2a | 1 rework round. E2E 9/9 both platforms; DS1/I18N/CAL1 seen on Android device. |
 
 ## Weeks 7–8
 ⬜ See build order in `docs/mvp_plan.md`.

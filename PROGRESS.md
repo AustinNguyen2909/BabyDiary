@@ -74,7 +74,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | Task | Status | Commit | Notes |
 |---|---|---|---|
 | W8.1 PDF book polish (month 0 "First month", larger cover text) | ✅ code / ⏳ device | 2dcb65a | Review approve, 0 rounds. Non-English "First month" translations need native review. |
-| W8.2 App icon + splash artwork | ⬜ | | |
+| W8.2 App icon + splash artwork | ✅ code / ⏳ device | 3f41816 | Rendered from SVG via headless Chrome. 1 review finding rejected (monochrome alpha verified). Needs native rebuild to show. |
 | W8.3 Real-device tests + E2E | ⏸ held by user | | Airplane mode, notification delivery, long recordings, 12-month PDF on an older phone. |
 
 ## Log
@@ -92,3 +92,4 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 - 2026-12-15 — Audit before Week 7; AUD1 fixed 6 findings. Lesson: `CI=1` on Metro disables watching, so E2E silently ran stale JS.
 - 2026-12-15 — W7.1 export ZIP done (1 rework).
 - 2026-12-15 — W7.2 PDF memory book done (1 rework); Week 7 complete.
+- 2026-12-15 — W8.1 + W8.2 done. Device/E2E testing (W8.3) held by user.

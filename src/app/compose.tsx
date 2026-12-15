@@ -11,12 +11,13 @@ import * as Crypto from "expo-crypto";
 import { Image } from "expo-image";
 import { router, useLocalSearchParams } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
+import * as Haptics from "expo-haptics";
 import { useEffect, useRef, useState } from "react";
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DateField } from "@/components/DateField";
-import { Button, Chip, Hint, Icon, Input, Label } from "@/components/ui";
+import { BreathingDot, Button, Chip, Hint, Icon, Input, Label } from "@/components/ui";
 import { fmtDate, t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
@@ -24,7 +25,7 @@ import { canSave, formatDuration, MILESTONES, parseISO, unsavedFiles } from "@/l
 import { CATEGORY_LABELS, deleteEntry, getEntry, saveEntry, type Category, type RemovedFiles } from "@/lib/db";
 import { audioUri, deleteAudioFiles, deleteUri, storeRecording } from "@/lib/audio";
 import { deletePhotoFiles, pickPhotos, photoUri, storePhoto } from "@/lib/photos";
-import { catColor, makeStyles, radius, type, useTheme } from "@/theme";
+import { catColor, makeStyles, radius, type, useTheme, FONT } from "@/theme";
 
 const CATEGORIES = Object.keys(CATEGORY_LABELS) as Category[];
 const slug = (s: string) => s.toLowerCase().replace(/\s+/g, "-");
@@ -287,7 +288,10 @@ export default function Compose() {
         const msg = failed && audioFailed ? tr("compose.partialBoth", { count: failed }) : failed ? tr("compose.partialPhotos", { count: failed }) : tr("compose.partialVoice");
         Alert.alert(tr("compose.savedTitle"), msg);
       }
-      if (!unmountedRef.current) router.back();
+      if (!unmountedRef.current) {
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+        router.back();
+      }
     } catch {
       setError(tr("common.saveFailed"));
       end();
@@ -378,7 +382,7 @@ export default function Compose() {
       </View>
       {recording ? (
         <View style={[styles.voice, styles.voiceRecording]}>
-          <View style={styles.recDot} />
+          <BreathingDot style={styles.recDot} />
           <Text style={styles.voiceLabel}>{tr("compose.recording")}</Text>
           <Text testID="voice-timer" style={styles.timer}>{formatDuration(recState.durationMillis)}</Text>
           <Button testID="voice-stop" compact label={tr("compose.stop")} accessibilityLabel={tr("compose.stopRecording")} disabled={busy} onPress={onStop} style={styles.voiceEnd} />
@@ -429,7 +433,7 @@ const useStyles = makeStyles((t) => ({
   dim: { backgroundColor: t.photoDim },
   remove: { position: "absolute", top: 4, right: 4, width: 28, height: 28, borderRadius: radius.pill, backgroundColor: t.scrimStrong, justifyContent: "center", alignItems: "center" },
   addTile: { width: 88, height: 88, borderRadius: radius.md, borderWidth: 1.5, borderStyle: "dashed", borderColor: t.borderStrong, backgroundColor: t.surfaceAlt, alignItems: "center", justifyContent: "center", gap: 4 },
-  addText: { fontSize: 12, fontWeight: "600", color: t.textMuted },
+  addText: { fontFamily: FONT, fontSize: 12, fontWeight: "600", color: t.textMuted },
   disabled: { opacity: 0.45 },
   voice: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 52, paddingHorizontal: 14, paddingVertical: 4, borderRadius: radius.md, backgroundColor: t.surfaceAlt },
   voiceRecording: { backgroundColor: t.primarySoft, borderWidth: 1, borderColor: t.primary },
@@ -438,10 +442,10 @@ const useStyles = makeStyles((t) => ({
   recDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: t.danger },
   timer: { ...type.num, ...type.bodyMedium, color: t.text },
   play: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 44, paddingHorizontal: 16, borderRadius: radius.pill, backgroundColor: t.secondarySoft },
-  playText: { fontSize: 15, fontWeight: "600", color: t.onSecondarySoft },
+  playText: { fontFamily: FONT, fontSize: 15, fontWeight: "600", color: t.onSecondarySoft },
   voiceDelete: { flexDirection: "row", alignItems: "center", gap: 4, minHeight: 44 },
-  deleteText: { fontSize: 14, fontWeight: "600", color: t.danger },
+  deleteText: { fontFamily: FONT, fontSize: 14, fontWeight: "600", color: t.danger },
   denied: { flexDirection: "row", alignItems: "center", gap: 10, padding: 12, borderRadius: radius.md, backgroundColor: t.dangerSoft },
-  deniedText: { flexShrink: 1, fontSize: 13, lineHeight: 18, color: t.text },
+  deniedText: { flexShrink: 1, fontFamily: FONT, fontSize: 13, lineHeight: 18, color: t.text },
   save: { marginTop: 8 },
 }));

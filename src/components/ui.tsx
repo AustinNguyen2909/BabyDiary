@@ -1,11 +1,52 @@
 import { SymbolView } from "expo-symbols";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   Pressable, Switch as RNSwitch, Text, TextInput, View,
   type ColorValue, type PressableProps, type StyleProp, type SwitchProps, type TextInputProps, type ViewStyle,
 } from "react-native";
 
-import { makeStyles, radius, type, useTheme } from "@/theme";
+import Animated, {
+  Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSpring, withTiming,
+} from "react-native-reanimated";
+
+import { makeStyles, radius, type, useTheme, FONT } from "@/theme";
+
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+const SPRING = { damping: 20, stiffness: 180, mass: 0.9 };
+
+/** Spring press-in (DESIGN.md §6): scale 0.98 + opacity 0.9; opacity only with Reduce Motion. Disabled rests at 0.45 opacity. */
+export function usePressFeedback(disabled?: boolean | null) {
+  const reduce = useReducedMotion();
+  const p = useSharedValue(0);
+  const style = useAnimatedStyle(() => ({ opacity: disabled ? 0.45 : 1 - 0.1 * p.value, transform: [{ scale: disabled || reduce ? 1 : 1 - 0.02 * p.value }] }));
+  return {
+    style,
+    onPressIn: () => { p.value = reduce ? withTiming(1, { duration: 100 }) : withSpring(1, SPRING); },
+    onPressOut: () => { p.value = reduce ? withTiming(0, { duration: 100 }) : withSpring(0, SPRING); },
+  };
+}
+
+/** Chevron that turns 180° when open (220 ms); snaps without animation under Reduce Motion. */
+export function Chevron({ open, color }: { open: boolean; color: ColorValue }) {
+  const reduce = useReducedMotion();
+  const a = useAnimatedStyle(() => ({ transform: [{ rotate: reduce ? (open ? "180deg" : "0deg") : withTiming(open ? "180deg" : "0deg", { duration: 220 }) }] }));
+  return (
+    <Animated.View style={a}>
+      <Icon name="chevronDown" size={18} color={color} />
+    </Animated.View>
+  );
+}
+
+/** Calm breathing dot for the recording indicator: opacity 0.45→1, scale 0.86→1, 1800 ms. Static under Reduce Motion. */
+export function BreathingDot({ style }: { style: StyleProp<ViewStyle> }) {
+  const reduce = useReducedMotion();
+  const p = useSharedValue(0);
+  useEffect(() => {
+    p.value = reduce ? 1 : withRepeat(withTiming(1, { duration: 1800, easing: Easing.inOut(Easing.ease) }), -1, true);
+  }, [reduce, p]);
+  const a = useAnimatedStyle(() => ({ opacity: 0.45 + 0.55 * p.value, transform: [{ scale: 0.86 + 0.14 * p.value }] }));
+  return <Animated.View style={[style, a]} />;
+}
 
 // SF Symbols on iOS, Material Symbols on Android (both rendered by expo-symbols).
 const ICONS = {
@@ -47,28 +88,39 @@ export function Button({
 }: PressableProps & { label: string; icon?: IconName; variant?: Variant; compact?: boolean; style?: StyleProp<ViewStyle> }) {
   const s = useStyles();
   const { tokens: t } = useTheme();
+  const press = usePressFeedback(disabled);
   const fg = { primary: t.onPrimary, soft: t.primary, secondary: t.onSecondarySoft, ghost: t.text, quiet: t.textMuted, danger: t.danger, alert: t.onAlert }[variant];
   return (
-    <Pressable
+    <AnimatedPressable
       accessibilityRole="button"
       disabled={disabled}
       {...rest}
-      style={({ pressed }) => [s.button, s[variant], compact && s.compact, disabled && s.disabled, pressed && s.pressed, style]}
+      onPressIn={(e) => (press.onPressIn(), rest.onPressIn?.(e))}
+      onPressOut={(e) => (press.onPressOut(), rest.onPressOut?.(e))}
+      style={[s.button, s[variant], compact && s.compact, style, press.style]}
     >
       {icon && <Icon name={icon} size={18} color={fg} />}
       <Text style={[s.label, compact && s.labelCompact, { color: fg }]}>{label}</Text>
-    </Pressable>
+    </AnimatedPressable>
   );
 }
 
 /** Selectable chip (filters, categories, countries). Optional category dot. */
 export function Chip({ label, selected, dot, ...rest }: PressableProps & { label: string; selected: boolean; dot?: ColorValue }) {
   const s = useStyles();
+  const press = usePressFeedback();
   return (
-    <Pressable accessibilityRole="button" accessibilityState={{ selected }} {...rest} style={[s.chip, selected && s.chipOn]}>
+    <AnimatedPressable
+      accessibilityRole="button"
+      accessibilityState={{ selected }}
+      {...rest}
+      onPressIn={(e) => (press.onPressIn(), rest.onPressIn?.(e))}
+      onPressOut={(e) => (press.onPressOut(), rest.onPressOut?.(e))}
+      style={[s.chip, selected && s.chipOn, press.style]}
+    >
       {dot && <View style={[s.dot, { backgroundColor: dot }]} />}
       <Text style={[s.chipText, selected && s.chipTextOn]}>{label}</Text>
-    </Pressable>
+    </AnimatedPressable>
   );
 }
 
@@ -142,10 +194,8 @@ const useStyles = makeStyles((t) => ({
   quiet: { minHeight: 48 },
   danger: { backgroundColor: t.dangerSoft, minHeight: 48 },
   alert: { backgroundColor: t.alert },
-  disabled: { opacity: 0.45 },
-  pressed: { opacity: 0.9, transform: [{ scale: 0.98 }] },
   label: { ...type.bodyMedium },
-  labelCompact: { fontSize: 14 },
+  labelCompact: { fontFamily: FONT, fontSize: 14 },
   chip: { minHeight: 44, paddingHorizontal: 16, borderRadius: radius.pill, backgroundColor: t.surfaceAlt, borderWidth: 1, borderColor: t.border, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 },
   chipOn: { backgroundColor: t.primary, borderColor: t.primary },
   chipText: { ...type.caption, color: t.text },
@@ -153,13 +203,13 @@ const useStyles = makeStyles((t) => ({
   dot: { width: 8, height: 8, borderRadius: 4 },
   row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: 52, gap: 12 },
   rowText: { flexShrink: 1, gap: 2 },
-  rowLabel: { fontSize: 15, fontWeight: "600", lineHeight: 21, color: t.text },
-  rowHelper: { fontSize: 13, lineHeight: 18, color: t.textMuted },
+  rowLabel: { fontFamily: FONT, fontSize: 15, fontWeight: "600", lineHeight: 21, color: t.text },
+  rowHelper: { fontFamily: FONT, fontSize: 13, lineHeight: 18, color: t.textMuted },
   input: { ...type.body, minHeight: 48, color: t.text, backgroundColor: t.surfaceAlt, borderRadius: radius.md, borderWidth: 1, borderColor: t.border, paddingHorizontal: 16, paddingVertical: 12 },
   inputMulti: { minHeight: 120, textAlignVertical: "top" },
   inputFocus: { borderWidth: 1.5, borderColor: t.primary },
   inputError: { borderWidth: 1.5, borderColor: t.danger, backgroundColor: t.dangerSoft },
-  fieldLabel: { fontSize: 14, fontWeight: "600", lineHeight: 19, color: t.text, marginBottom: -6 }, // label sits 6px above its input inside 12px-gap stacks
+  fieldLabel: { fontFamily: FONT, fontSize: 14, fontWeight: "600", lineHeight: 19, color: t.text, marginBottom: -6 }, // label sits 6px above its input inside 12px-gap stacks
   hint: { flexDirection: "row", alignItems: "center", gap: 6 },
-  hintText: { flexShrink: 1, fontSize: 13, lineHeight: 18, color: t.danger },
+  hintText: { flexShrink: 1, fontFamily: FONT, fontSize: 13, lineHeight: 18, color: t.danger },
 }));

@@ -145,6 +145,10 @@ export const vi: Record<keyof typeof en, string> = {
   "settings.remindersHelper": "Nhắc nhẹ trước một tuần và trước một ngày.",
   "settings.notifOff": "Thông báo đang tắt trong phần cài đặt hệ thống của điện thoại.",
   "settings.stays": "Nhật ký của bạn chỉ lưu trên điện thoại này.",
+  "settings.appearance": "Giao diện",
+  "settings.theme.system": "Theo hệ thống",
+  "settings.theme.dark": "Tối (Dusk)",
+  "settings.theme.light": "Sáng (Dawn)",
 
   "reminder.channel": "Nhắc lịch tiêm",
   "reminder.title": "Sắp đến lịch tiêm",

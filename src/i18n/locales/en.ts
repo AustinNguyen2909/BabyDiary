@@ -144,6 +144,10 @@ export const en = {
   "settings.remindersHelper": "A gentle note a week before and the day before.",
   "settings.notifOff": "Notifications are off in your phone's system settings.",
   "settings.stays": "Your diary stays on this phone.",
+  "settings.appearance": "Appearance",
+  "settings.theme.system": "System",
+  "settings.theme.dark": "Dark (Dusk)",
+  "settings.theme.light": "Light (Dawn)",
 
   "reminder.channel": "Vaccine reminders",
   "reminder.title": "Vaccines coming up",

@@ -1,6 +1,7 @@
 import * as Crypto from "expo-crypto";
 import { router, useLocalSearchParams } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
+import * as Haptics from "expo-haptics";
 import { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -40,6 +41,7 @@ export default function LogVaccine() {
     try {
       await logVaccinesDone(db, items, iso, note.trim() || null, Crypto.randomUUID());
       await syncVaccineReminders(db, baby!); // swallows its own errors
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
       router.back();
     } catch {
       setError(true);

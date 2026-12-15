@@ -3,11 +3,15 @@ import type { ComponentProps } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { Icon } from "@/components/ui";
+import Animated from "react-native-reanimated";
+
+import { Icon, usePressFeedback } from "@/components/ui";
 import { t as tr } from "@/i18n/device";
-import { makeStyles, radius, useTheme } from "@/theme";
+import { makeStyles, radius, useTheme, FONT } from "@/theme";
 
 type TabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>["tabBar"]>>[0];
+
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 const TABS = {
   index: { label: "tab.home", icon: "home", testID: "tab-home" },
@@ -19,6 +23,7 @@ function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
   const s = useStyles();
   const { tokens: t } = useTheme();
   const { bottom } = useSafeAreaInsets();
+  const press = usePressFeedback();
   const tab = (i: number) => {
     const route = state.routes[i];
     const meta = TABS[route.name as keyof typeof TABS];
@@ -46,9 +51,9 @@ function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
     <View style={[s.wrap, { paddingBottom: bottom + 8 }]}>
       <View style={s.bar}>
         {tab(0)}
-        <Pressable testID="tab-add" accessibilityRole="button" accessibilityLabel={tr("tab.add")} onPress={() => router.push("/compose")} style={({ pressed }) => [s.add, pressed && s.pressed]}>
+        <AnimatedPressable testID="tab-add" accessibilityRole="button" accessibilityLabel={tr("tab.add")} onPress={() => router.push("/compose")} onPressIn={press.onPressIn} onPressOut={press.onPressOut} style={[s.add, press.style]}>
           <Icon name="plus" size={26} color={t.onPrimary} />
-        </Pressable>
+        </AnimatedPressable>
         {tab(1)}
       </View>
     </View>
@@ -56,8 +61,9 @@ function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
 }
 
 export default function TabsLayout() {
+  const { tokens: t } = useTheme();
   return (
-    <Tabs tabBar={(p) => <TabBar {...p} />} screenOptions={{ headerShown: false }}>
+    <Tabs tabBar={(p) => <TabBar {...p} />} screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: t.bg } }}>
       <Tabs.Screen name="index" options={{ title: tr("tab.home") }} />
       <Tabs.Screen name="calendar" options={{ title: tr("tab.calendar") }} />
     </Tabs>
@@ -72,10 +78,9 @@ const useStyles = makeStyles((t) => ({
     shadowColor: t.shadow, shadowOpacity: t.shadowOpacity * 2, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: t.shadowOpacity ? 4 : 0,
   },
   tab: { minHeight: 48, minWidth: 92, alignItems: "center", justifyContent: "center", gap: 2 },
-  label: { fontSize: 12, fontWeight: "600" },
+  label: { fontFamily: FONT, fontSize: 12, fontWeight: "600" },
   add: {
     width: 56, height: 56, borderRadius: radius.pill, backgroundColor: t.primary, alignItems: "center", justifyContent: "center", marginTop: -24,
     shadowColor: t.shadow, shadowOpacity: 0.18, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4,
   },
-  pressed: { opacity: 0.9, transform: [{ scale: 0.98 }] },
 }));

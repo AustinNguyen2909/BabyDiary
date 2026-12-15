@@ -145,6 +145,10 @@ export const es: Record<keyof typeof en, string> = {
   "settings.remindersHelper": "Un aviso suave una semana antes y el día anterior.",
   "settings.notifOff": "Las notificaciones están desactivadas en los ajustes del sistema.",
   "settings.stays": "Tu diario se queda en este teléfono.",
+  "settings.appearance": "Apariencia",
+  "settings.theme.system": "Sistema",
+  "settings.theme.dark": "Oscuro (Dusk)",
+  "settings.theme.light": "Claro (Dawn)",
 
   "reminder.channel": "Recordatorios de vacunas",
   "reminder.title": "Vacunas próximas",

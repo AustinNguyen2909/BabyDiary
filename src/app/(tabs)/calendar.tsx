@@ -14,7 +14,7 @@ import { useBaby } from "@/lib/baby-context";
 import { addMonths, dayISO, monthGrid } from "@/lib/calendar";
 import { CATEGORY_LABELS, monthSummary, type CalendarFilter, type DaySummary } from "@/lib/db";
 import { photoUri } from "@/lib/photos";
-import { cardShadow, catColor, makeStyles, radius, type, useTheme } from "@/theme";
+import { cardShadow, catColor, makeStyles, radius, type, useTheme, FONT } from "@/theme";
 
 const WEEKDAYS = weekdayNames(lang);
 const PAD = 20;
@@ -169,7 +169,7 @@ const useStyles = makeStyles((t) => ({
   filterRow: { gap: 8, paddingHorizontal: PAD },
   grid: { backgroundColor: t.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: t.border, padding: GRID_PAD, ...cardShadow(t) },
   row: { flexDirection: "row" },
-  weekday: { textAlign: "center", fontSize: 12, fontWeight: "600", color: t.textMuted, marginBottom: 8 },
+  weekday: { textAlign: "center", fontFamily: FONT, fontSize: 12, fontWeight: "600", color: t.textMuted, marginBottom: 8 },
   cell: { padding: 2 },
   cellInner: { flex: 1, borderRadius: radius.sm, alignItems: "center", justifyContent: "center", overflow: "hidden" },
   today: { backgroundColor: t.primary },
@@ -178,7 +178,7 @@ const useStyles = makeStyles((t) => ({
   todayText: { color: t.onPrimary, fontWeight: "700" },
   thumb: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 },
   numPill: { minWidth: 22, paddingHorizontal: 4, borderRadius: radius.pill, backgroundColor: t.scrim, alignItems: "center" },
-  onPhoto: { color: t.onScrim, fontWeight: "600", fontSize: 12 },
+  onPhoto: { color: t.onScrim, fontWeight: "600", fontFamily: FONT, fontSize: 12 },
   veil: { ...StyleSheet.absoluteFill, backgroundColor: t.photoDim },
   dots: { flexDirection: "row", gap: 3, marginTop: 3 },
   dot: { width: 6, height: 6, borderRadius: 3 },

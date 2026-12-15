@@ -8,12 +8,14 @@ import { useEffect, useState } from "react";
 import { LogBox, Text, View } from "react-native";
 
 import { t as tr } from "@/i18n/device";
+import { applyThemeOverride, getThemeOverride } from "@/lib/theme-override";
 import { BabyContext } from "@/lib/baby-context";
-import { useTheme } from "@/theme";
+import { useTheme, FONT } from "@/theme";
 import { syncVaccineReminders } from "@/lib/reminders";
 import { Baby, DB_NAME, getBaby, initDb } from "@/lib/db";
 
 SplashScreen.preventAutoHideAsync();
+applyThemeOverride(getThemeOverride()); // before the first render, so Dusk/Dawn is right from frame one
 
 // shortcut: tap opens the app at its last screen; deep-link to Home when other screens exist
 // Maestro runs (Metro started with EXPO_PUBLIC_E2E=1): dev-only LogBox toasts cover the bottom of the screen and swallow taps.
@@ -62,7 +64,7 @@ function Gate() {
     return (
       <View style={{ flex: 1, alignItems: "center", justifyContent: "center", padding: 24, backgroundColor: t.bg }}>
         {statusBar}
-        <Text style={{ fontSize: 16, color: t.text, textAlign: "center" }}>
+        <Text style={{ fontFamily: FONT, fontSize: 16, color: t.text, textAlign: "center" }}>
           {tr("root.openError")}
         </Text>
       </View>

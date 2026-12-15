@@ -14,7 +14,7 @@ import { useBaby } from "@/lib/baby-context";
 import { formatDuration, MILESTONES } from "@/lib/compose";
 import { CATEGORY_LABELS as LABELS, dayEntries, type Entry } from "@/lib/db";
 import { photoUri } from "@/lib/photos";
-import { cardShadow, catColor, makeStyles, radius, tint, type, useTheme } from "@/theme";
+import { cardShadow, catColor, makeStyles, radius, tint, type, useTheme, FONT } from "@/theme";
 
 export default function DayDetail() {
   const { date } = useLocalSearchParams<{ date: string }>();
@@ -139,7 +139,7 @@ const useStyles = makeStyles((t) => ({
   card: { backgroundColor: t.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: t.border, padding: 16, gap: 14, ...cardShadow(t) },
   entry: { gap: 14 },
   badge: { flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill },
-  badgeText: { fontSize: 13, fontWeight: "600", color: t.text },
+  badgeText: { fontFamily: FONT, fontSize: 13, fontWeight: "600", color: t.text },
   dot: { width: 8, height: 8, borderRadius: 4 },
   body: { ...type.body, color: t.text },
   photos: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
@@ -148,7 +148,7 @@ const useStyles = makeStyles((t) => ({
   dim: { backgroundColor: t.photoDim },
   player: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", padding: 4, paddingRight: 16, borderRadius: radius.pill, backgroundColor: t.surfaceAlt },
   play: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 44, paddingHorizontal: 16, borderRadius: radius.pill, backgroundColor: t.secondarySoft },
-  playText: { fontSize: 15, fontWeight: "600", color: t.onSecondarySoft },
+  playText: { fontFamily: FONT, fontSize: 15, fontWeight: "600", color: t.onSecondarySoft },
   duration: { ...type.num, ...type.caption, color: t.textMuted },
   empty: { alignItems: "center", padding: 20, gap: 8 },
   moon: { width: 44, height: 44, borderRadius: radius.pill, backgroundColor: t.secondarySoft, alignItems: "center", justifyContent: "center", marginBottom: 4 },

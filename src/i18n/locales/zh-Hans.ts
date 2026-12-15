@@ -145,6 +145,10 @@ export const zhHans: Record<keyof typeof en, string> = {
   "settings.remindersHelper": "一周前和前一天各轻轻提醒一次。",
   "settings.notifOff": "手机的系统设置中已关闭通知。",
   "settings.stays": "你的日记只保存在这部手机上。",
+  "settings.appearance": "外观",
+  "settings.theme.system": "跟随系统",
+  "settings.theme.dark": "深色（Dusk）",
+  "settings.theme.light": "浅色（Dawn）",
 
   "reminder.channel": "疫苗提醒",
   "reminder.title": "疫苗接种时间快到了",

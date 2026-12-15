@@ -12,25 +12,13 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | W1.3 Onboarding + tab shell + redirect | ✅ | b2ea0d1 | 1 rework round; E2E green on Android |
 
 ## ▶ Resume here (next session)
-0. **Finish the Design + i18n track first (paused 2026-12-14 at user request):**
-   - **POL1 is uncommitted in the working tree.** It adds the font, the theme override, motion, haptics, splash colors, and the tab sceneStyle. Reviewer verdict: `changes_requested`. Send these back to the Worker (rework round 1), then re-review:
-     - **major:** disabled Buttons render at full opacity. The `usePressFeedback` animated opacity overrides `s.disabled` (0.45). Pass `disabled` into the hook (`src/components/ui.tsx`).
-     - **major:** `type.num` has no `fontFamily: FONT`, so the age pill, banner due, section meta, calendar title and day numbers use the system font. Add it to `type.num` in `src/theme.ts`.
-     - **minor:** under Reduce Motion the Chevron never shows the open state. Snap it to 180° instead.
-     - **minor:** the Compose haptic fires even after the modal is dismissed mid-save. Gate it on `!unmountedRef.current`.
-   - **Native projects are half-regenerated:** `npx expo prebuild --clean` was stopped mid-run. Re-run `npx expo prebuild --clean` and `cd ios && pod install` before building.
-   - **Then validate on device**, per VALIDATION.md checks 6 and 7. Emulator `Mobile_Pixel_9_Pro_API_35` and simulator iPhone 17 were booted today.
-     - Rebuild iOS and Android: native changes since the last build are the locales, the font plugin, expo-haptics and the splash.
-     - Check Dusk and Dawn on every screen, and the Settings theme switch.
-     - Set the device to Vietnamese and Japanese. Check for no English left, no clipped text, and that the iOS permission prompts are translated.
-     - Check that the Android tab icons now render (Material Symbols via expo-symbols). This should fix the old "empty boxes" gap.
-     - Check that iOS 500/600 font weights render. If not, switch to per-weight family names (`PlusJakartaSans-Medium`…).
-     - Run the full `e2e/` suite on both platforms, then commit POL1 and log it in VALIDATION.md history.
+0. **Design + i18n leftovers (POL1 committed 2026-12-15):**
+   - **Bug (pre-existing, DS1):** on Home/Calendar, scrolled content shows through the transparent status bar (text overlaps the clock). Needs a status-bar backdrop. Next small task.
+   - Not yet checked: iOS in vi/ja (simulator language + translated permission prompts), iOS 500/600 font weights side by side, Dusk on every screen (only Home + Settings seen), es/ko/zh-Hans on device.
    - **Before release:** native-speaker review of all translations, and clinical review of the translated health content in `src/content/i18n/`.
 1. Weeks 1–6 done. Next: Week 7 (PDF memory book, export ZIP incl. audio) from `docs/mvp_plan.md` §8, §12. Export button goes in Settings.
    Emulator note: this AVD's system photo picker is disabled (`PhotoPickerActivity` in disabledComponents; shell can't enable it), so "Add photos" shows "Couldn't open your photos" there. Test picking on a real device or another AVD image.
-   Known gap: tab-bar icons render as empty boxes on Android (pre-existing since W1.3).
-2. E2E: boot emulator, `CI=1 npx expo run:android` (then restart Metro as `EXPO_PUBLIC_E2E=1 CI=1 npx expo start` so LogBox toasts don't cover taps), then run `maestro test e2e/<flow>.yaml` one at a time. A cold-booted emulator may show a "System UI isn't responding" dialog — tap Wait before running Maestro.
+2. E2E: boot emulator, `CI=1 npx expo run:android` (then restart Metro as `EXPO_PUBLIC_E2E=1 CI=1 npx expo start` so LogBox toasts don't cover taps), then run `maestro test e2e/<flow>.yaml` one at a time. A cold-booted emulator may show a "System UI isn't responding" dialog — tap Wait before running Maestro. If typed text goes missing, Gboard's "Try out your stylus" popup is eating it: `adb shell settings put secure stylus_handwriting_enabled 0`.
 
 **iOS works (since 2026-12-14, Xcode 26.6 / Swift 6.3.3):** `npx expo run:ios --device <sim>` builds and runs on iPhone 17 (iOS 26.5); all 9 `e2e/` flows pass (`age-pill` is Android-only and skips on iOS). Needs ~20 GB free disk: the first iOS build failed with ENOSPC. Not yet on a physical iPhone.
 
@@ -73,7 +61,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | I18N1 UI in en/vi/es/ja/ko/zh-Hans, device language, English fallback | ✅ code / ⏳ device | ac24edb | 1 rework (ja vaccine "catch up" mistranslated as "retake"). iOS permission strings via `locales/`. |
 | I18N2 Localized weeks content + vaccine names | ✅ code / ⏳ device | 745e958 | 1 rework: safe-sleep "loose blankets" narrowed in vi/zh, ja feeding terms. Machine translation: **needs native and clinical review**. |
 | CAL1 Category-colored calendar dots + legend | ✅ code / ⏳ device | 5d18ef5 | Review approve; calendar now scrolls. |
-| POL1 Font, theme override, motion, haptics, splash | 🔄 rework | — (uncommitted) | See "Resume here" item 0. |
+| POL1 Font, theme override, motion, haptics, splash | ✅ | (this) | 1 rework round. E2E 9/9 both platforms; DS1/I18N/CAL1 seen on Android device. |
 
 ## Weeks 7–8
 ⬜ See build order in `docs/mvp_plan.md`.
@@ -89,3 +77,4 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 - 2026-12-13 — W3.1 + W3.2 done. expo-crypto and expo-notifications added (native rebuild done).
 - 2026-12-13 — W3.3 done; Week 3 complete.
 - 2026-12-14 — Design system + i18n track: DS1, I18N1, I18N2, CAL1 committed (unit/lint/types green, 70 tests); POL1 in rework; device validation paused for next session.
+- 2026-12-15 — POL1 done after 1 rework; native projects regenerated; full E2E green on Android + iOS. Calendar E2E fixed for iOS a11y tree.

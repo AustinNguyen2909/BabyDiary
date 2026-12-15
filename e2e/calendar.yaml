@@ -36,8 +36,9 @@ appId: com.babydiary.app
     visible:
       id: cal-month-title
     timeout: 10000
-- assertVisible:
-    id: cal-has-entry-${output.today}
+- assertVisible: # iOS hides the cell's children (dots/testID) from the a11y tree, so match the cell's label
+    id: cal-day-${output.today}
+    text: ".*entr.*"
 - copyTextFrom:
     id: cal-month-title
 - evalScript: ${output.month = maestro.copiedText}
@@ -61,8 +62,10 @@ appId: com.babydiary.app
 - tapOn:
     id: cal-filter-milestone
 - assertNotVisible:
-    id: cal-has-entry-${output.today}
+    id: cal-day-${output.today}
+    text: ".*entr.*"
 - tapOn:
     id: cal-filter-all
-- assertVisible:
-    id: cal-has-entry-${output.today}
+- assertVisible: # iOS hides the cell's children (dots/testID) from the a11y tree, so match the cell's label
+    id: cal-day-${output.today}
+    text: ".*entr.*"

@@ -12,9 +12,10 @@ import { t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { saveBaby } from "@/lib/db";
+import { applyThemeOverride, getThemeOverride, type ThemeOverride } from "@/lib/theme-override";
 import { ensureChannel, syncVaccineReminders } from "@/lib/reminders";
 import { scheduleFor } from "@/lib/vaccines";
-import { cardShadow, makeStyles, radius, type, useTheme } from "@/theme";
+import { cardShadow, makeStyles, radius, type, useTheme, FONT } from "@/theme";
 
 const COUNTRIES = ["US", "GB", "VN", "AU", "WHO"]; // WHO is shown as "Other"
 const toDate = (iso: string) => {
@@ -37,6 +38,7 @@ export default function Settings() {
   const [error, setError] = useState(false);
   const [remind, setRemind] = useState(() => Storage.getItemSync("reminders:enabled") === "1");
   const [denied, setDenied] = useState(false);
+  const [mode, setMode] = useState<ThemeOverride>(getThemeOverride);
   const styles = useStyles();
   const { tokens: t } = useTheme();
   if (!baby) return null;
@@ -127,6 +129,20 @@ export default function Settings() {
         ))}
       </View>
 
+      <Label>{tr("settings.appearance")}</Label>
+      <View style={styles.chips}>
+        {(["system", "dark", "light"] as const).map((m) => (
+          <Chip
+            key={m}
+            testID={`settings-theme-${m}`}
+            accessibilityLabel={tr(`settings.theme.${m}`)}
+            label={tr(`settings.theme.${m}`)}
+            selected={mode === m}
+            onPress={() => (setMode(m), applyThemeOverride(m, true))}
+          />
+        ))}
+      </View>
+
       <Row label={tr("common.leaps")}>
         <Switch testID="settings-leaps" accessibilityLabel={tr("common.leaps")} value={leaps} onValueChange={setLeaps} />
       </Row>
@@ -161,7 +177,7 @@ const useStyles = makeStyles((t) => ({
   content: { paddingHorizontal: 20, gap: 12 },
   back: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: t.surface, borderWidth: 1, borderColor: t.border, alignItems: "center", justifyContent: "center" },
   title: { ...type.display, color: t.text, marginBottom: 8 },
-  body: { fontSize: 13, lineHeight: 18, color: t.textMuted },
+  body: { fontFamily: FONT, fontSize: 13, lineHeight: 18, color: t.textMuted },
   muted: { ...type.caption, color: t.textMuted, marginTop: 12, textAlign: "center" },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   cta: { marginTop: 12 },

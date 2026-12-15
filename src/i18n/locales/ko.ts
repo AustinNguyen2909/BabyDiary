@@ -145,6 +145,10 @@ export const ko: Record<keyof typeof en, string> = {
   "settings.remindersHelper": "일주일 전과 하루 전에 부드럽게 알려 드려요.",
   "settings.notifOff": "휴대폰 시스템 설정에서 알림이 꺼져 있어요.",
   "settings.stays": "일기는 이 휴대폰에만 저장돼요.",
+  "settings.appearance": "화면 모드",
+  "settings.theme.system": "시스템",
+  "settings.theme.dark": "다크 (Dusk)",
+  "settings.theme.light": "라이트 (Dawn)",
 
   "reminder.channel": "예방접종 알림",
   "reminder.title": "곧 예방접종 시기예요",

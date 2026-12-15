@@ -145,6 +145,10 @@ export const ja: Record<keyof typeof en, string> = {
   "settings.remindersHelper": "1週間前と前日にやさしくお知らせします。",
   "settings.notifOff": "スマートフォンの設定で通知がオフになっています。",
   "settings.stays": "日記はこのスマートフォンの中だけに保存されます。",
+  "settings.appearance": "外観",
+  "settings.theme.system": "システム",
+  "settings.theme.dark": "ダーク（Dusk）",
+  "settings.theme.light": "ライト（Dawn）",
 
   "reminder.channel": "予防接種のお知らせ",
   "reminder.title": "もうすぐ予防接種です",

@@ -78,16 +78,18 @@ export const lightTheme: Tokens = {
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24, xxxl: 32 };
 export const radius = { sm: 12, md: 16, lg: 22, xl: 28, pill: 9999 };
 
-const num: TextStyle = { fontVariant: ["tabular-nums"] };
+export const FONT = "Plus Jakarta Sans"; // embedded by the expo-font plugin (app.json); Android maps fontWeight via fontDefinitions
+
+const num: TextStyle = { fontFamily: FONT, fontVariant: ["tabular-nums"] };
 export const type = {
-  display: { fontSize: 28, fontWeight: "700", lineHeight: 34, letterSpacing: -0.5 },
-  title: { fontSize: 22, fontWeight: "700", lineHeight: 28, letterSpacing: -0.3 },
-  section: { fontSize: 18, fontWeight: "700", lineHeight: 24, letterSpacing: -0.2 },
-  cardTitle: { fontSize: 17, fontWeight: "600", lineHeight: 23, letterSpacing: -0.1 },
-  body: { fontSize: 16, fontWeight: "400", lineHeight: 23 },
-  bodyMedium: { fontSize: 16, fontWeight: "600", lineHeight: 22 },
-  caption: { fontSize: 14, fontWeight: "500", lineHeight: 19 },
-  eyebrow: { fontSize: 12, fontWeight: "700", lineHeight: 16, letterSpacing: 0.8, textTransform: "uppercase" },
+  display: { fontFamily: FONT, fontSize: 28, fontWeight: "700", lineHeight: 34, letterSpacing: -0.5 },
+  title: { fontFamily: FONT, fontSize: 22, fontWeight: "700", lineHeight: 28, letterSpacing: -0.3 },
+  section: { fontFamily: FONT, fontSize: 18, fontWeight: "700", lineHeight: 24, letterSpacing: -0.2 },
+  cardTitle: { fontFamily: FONT, fontSize: 17, fontWeight: "600", lineHeight: 23, letterSpacing: -0.1 },
+  body: { fontFamily: FONT, fontSize: 16, fontWeight: "400", lineHeight: 23 },
+  bodyMedium: { fontFamily: FONT, fontSize: 16, fontWeight: "600", lineHeight: 22 },
+  caption: { fontFamily: FONT, fontSize: 14, fontWeight: "500", lineHeight: 19 },
+  eyebrow: { fontFamily: FONT, fontSize: 12, fontWeight: "700", lineHeight: 16, letterSpacing: 0.8, textTransform: "uppercase" },
   num,
 } satisfies Record<string, TextStyle>;
 

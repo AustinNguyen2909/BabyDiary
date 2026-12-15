@@ -21,6 +21,7 @@ import { BreathingDot, Button, Chip, Hint, Icon, Input, Label } from "@/componen
 import { fmtDate, t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
+import { syncVaccineReminders } from "@/lib/reminders";
 import { canSave, formatDuration, MILESTONES, parseISO, unsavedFiles } from "@/lib/compose";
 import { CATEGORY_LABELS, deleteEntry, getEntry, saveEntry, type Category, type RemovedFiles } from "@/lib/db";
 import { audioUri, deleteAudioFiles, deleteUri, storeRecording } from "@/lib/audio";
@@ -319,6 +320,7 @@ export default function Compose() {
             await finishRecording();
             committedRef.current = true;
             const gone = await deleteEntry(db, id!);
+            syncVaccineReminders(db, baby!); // a deleted vaccine entry brings its dose's reminders back; swallows its own errors
             deletePhotoFiles([...gone.photos, ...(await sessionFiles())]);
             deleteAudioFiles([...gone.audio, ...(await audioSessionFiles())]);
             if (!unmountedRef.current) router.back();

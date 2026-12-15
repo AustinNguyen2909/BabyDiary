@@ -3,7 +3,7 @@ import { router, useIsFocused } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import Storage from "expo-sqlite/kv-store";
 import { useEffect, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { AppState, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import Animated, { FadeIn, useReducedMotion } from "react-native-reanimated";
@@ -35,6 +35,11 @@ export default function Home() {
   const [showAdjusted, setShowAdjusted] = useState(() => Storage.getItemSync(KEY) === "1");
   const [recent, setRecent] = useState<Entry | null>(null);
   const focused = useIsFocused();
+  const [resumed, setResumed] = useState(0); // bumps when the app returns to the foreground, so "today" isn't yesterday's
+  useEffect(() => {
+    const sub = AppState.addEventListener("change", (s) => s === "active" && setResumed((n) => n + 1));
+    return () => sub.remove();
+  }, []);
   // Runs on mount too: after onboarding's guard flip the tabs never get a focus event, so useFocusEffect alone misses the first load.
   useEffect(() => {
     let cancelled = false;
@@ -47,7 +52,7 @@ export default function Home() {
     return () => {
       cancelled = true;
     };
-  }, [db, focused]);
+  }, [db, focused, resumed]);
   if (!baby) return null;
   const today = todayISO();
   const { age, adjusted, eligible } = pillAge(baby.birth_date, baby.due_date, showAdjusted, today);

@@ -13,12 +13,12 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 
 ## ▶ Resume here (next session)
 0. **Design + i18n leftovers (POL1 committed 2026-12-15):**
-   - **Bug (pre-existing, DS1):** on Home/Calendar, scrolled content shows through the transparent status bar (text overlaps the clock). Needs a status-bar backdrop. Next small task.
+   - App icon, adaptive icon and splash image are still the Expo template: replace in Week 8 (needs artwork).
    - Not yet checked: iOS in vi/ja (simulator language + translated permission prompts), iOS 500/600 font weights side by side, Dusk on every screen (only Home + Settings seen), es/ko/zh-Hans on device.
    - **Before release:** native-speaker review of all translations, and clinical review of the translated health content in `src/content/i18n/`.
 1. Weeks 1–6 done. Next: Week 7 (PDF memory book, export ZIP incl. audio) from `docs/mvp_plan.md` §8, §12. Export button goes in Settings.
    Emulator note: this AVD's system photo picker is disabled (`PhotoPickerActivity` in disabledComponents; shell can't enable it), so "Add photos" shows "Couldn't open your photos" there. Test picking on a real device or another AVD image.
-2. E2E: boot emulator, `CI=1 npx expo run:android` (then restart Metro as `EXPO_PUBLIC_E2E=1 CI=1 npx expo start` so LogBox toasts don't cover taps), then run `maestro test e2e/<flow>.yaml` one at a time. A cold-booted emulator may show a "System UI isn't responding" dialog — tap Wait before running Maestro. If typed text goes missing, Gboard's "Try out your stylus" popup is eating it: `adb shell settings put secure stylus_handwriting_enabled 0`.
+2. E2E: boot emulator, `CI=1 npx expo run:android` (then restart Metro as `EXPO_PUBLIC_E2E=1 npx expo start --clear` so LogBox toasts don't cover taps; **never `CI=1` on Metro: it turns off file watching, so the app keeps running the JS from Metro's start and E2E tests stale code**), then run `maestro test e2e/<flow>.yaml` one at a time. A cold-booted emulator may show a "System UI isn't responding" dialog — tap Wait before running Maestro. If typed text goes missing, Gboard's "Try out your stylus" popup is eating it: `adb shell settings put secure stylus_handwriting_enabled 0`.
 
 **iOS works (since 2026-12-14, Xcode 26.6 / Swift 6.3.3):** `npx expo run:ios --device <sim>` builds and runs on iPhone 17 (iOS 26.5); all 9 `e2e/` flows pass (`age-pill` is Android-only and skips on iOS). Needs ~20 GB free disk: the first iOS build failed with ENOSPC. Not yet on a physical iPhone.
 
@@ -61,6 +61,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | I18N1 UI in en/vi/es/ja/ko/zh-Hans, device language, English fallback | ✅ code / ⏳ device | ac24edb | 1 rework (ja vaccine "catch up" mistranslated as "retake"). iOS permission strings via `locales/`. |
 | I18N2 Localized weeks content + vaccine names | ✅ code / ⏳ device | 745e958 | 1 rework: safe-sleep "loose blankets" narrowed in vi/zh, ja feeding terms. Machine translation: **needs native and clinical review**. |
 | CAL1 Category-colored calendar dots + legend | ✅ code / ⏳ device | 5d18ef5 | Review approve; calendar now scrolls. |
+| AUD1 Pre-Week-7 audit fixes | ✅ | (this) | 1 rework round. Deleting a vaccine entry now undoes its Log Done. |
 | POL1 Font, theme override, motion, haptics, splash | ✅ | 799de2a | 1 rework round. E2E 9/9 both platforms; DS1/I18N/CAL1 seen on Android device. |
 
 ## Weeks 7–8
@@ -78,3 +79,4 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 - 2026-12-13 — W3.3 done; Week 3 complete.
 - 2026-12-14 — Design system + i18n track: DS1, I18N1, I18N2, CAL1 committed (unit/lint/types green, 70 tests); POL1 in rework; device validation paused for next session.
 - 2026-12-15 — POL1 done after 1 rework; native projects regenerated; full E2E green on Android + iOS. Calendar E2E fixed for iOS a11y tree.
+- 2026-12-15 — Audit before Week 7; AUD1 fixed 6 findings. Lesson: `CI=1` on Metro disables watching, so E2E silently ran stale JS.

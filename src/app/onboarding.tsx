@@ -13,10 +13,9 @@ import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { saveBaby } from "@/lib/db";
 import { ensureChannel, syncVaccineReminders } from "@/lib/reminders";
-import { scheduleFor } from "@/lib/vaccines";
+import { COUNTRIES, scheduleFor } from "@/lib/vaccines";
 import { makeStyles, radius, type, useTheme } from "@/theme";
 
-const COUNTRIES = ["US", "GB", "VN", "AU", "Other"];
 
 export default function Onboarding() {
   const db = useSQLiteContext();
@@ -29,7 +28,7 @@ export default function Onboarding() {
   const [due, setDue] = useState(() => new Date());
   const [country, setCountry] = useState(() => {
     const region = getLocales()[0]?.regionCode ?? "";
-    return COUNTRIES.includes(region) ? region : "Other";
+    return COUNTRIES.includes(region) ? region : "WHO";
   });
   const [leaps, setLeaps] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -45,7 +44,7 @@ export default function Onboarding() {
     name: trimmed,
     birth_date: todayISO(birth),
     due_date: hasDue ? todayISO(due) : null,
-    country: country === "Other" ? "WHO" : country,
+    country,
     show_leaps: leaps,
   };
 
@@ -123,7 +122,7 @@ export default function Onboarding() {
       <Label>{tr("common.country")}</Label>
       <View style={styles.chips}>
         {COUNTRIES.map((c) => (
-          <Chip key={c} accessibilityLabel={tr("common.countryOption", { name: c === "Other" ? tr("common.other") : c })} label={c === "Other" ? tr("common.other") : c} selected={country === c} onPress={() => setCountry(c)} />
+          <Chip key={c} accessibilityLabel={tr("common.countryOption", { name: c === "WHO" ? tr("common.other") : c })} label={c === "WHO" ? tr("common.other") : c} selected={country === c} onPress={() => setCountry(c)} />
         ))}
       </View>
 

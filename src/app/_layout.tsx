@@ -1,11 +1,11 @@
 import * as Notifications from "expo-notifications";
-import { Stack } from "expo-router";
+import { router, Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import * as SystemUI from "expo-system-ui";
 import * as SplashScreen from "expo-splash-screen";
 import { SQLiteProvider, useSQLiteContext } from "expo-sqlite";
 import { useEffect, useState } from "react";
-import { LogBox, Text, View } from "react-native";
+import { AppState, LogBox, Text, View } from "react-native";
 
 import { t as tr } from "@/i18n/device";
 import { applyThemeOverride, getThemeOverride } from "@/lib/theme-override";
@@ -17,13 +17,25 @@ import { Baby, DB_NAME, getBaby, initDb } from "@/lib/db";
 SplashScreen.preventAutoHideAsync();
 applyThemeOverride(getThemeOverride()); // before the first render, so Dusk/Dawn is right from frame one
 
-// shortcut: tap opens the app at its last screen; deep-link to Home when other screens exist
 // Maestro runs (Metro started with EXPO_PUBLIC_E2E=1): dev-only LogBox toasts cover the bottom of the screen and swallow taps.
 if (process.env.EXPO_PUBLIC_E2E) LogBox.ignoreAllLogs();
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false }),
 });
+
+/** A tapped vaccine reminder opens Home, where the banner's Log Done is. */
+function ReminderTapOpensHome() {
+  const r = Notifications.useLastNotificationResponse();
+  useEffect(() => {
+    if (!r || r.actionIdentifier !== Notifications.DEFAULT_ACTION_IDENTIFIER || !r.notification.request.identifier.startsWith("vaccine-")) return;
+    router.dismissTo("/"); // pops pushed screens/modals back to the existing tabs; navigate would stack a second (tabs)
+    try {
+      Notifications.clearLastNotificationResponse(); // so a cold start doesn't replay an old tap
+    } catch {}
+  }, [r]);
+  return null;
+}
 
 // DB open/migration failed before Gate mounted: drop the splash, then rethrow to the router error screen.
 function onDbError(e: Error): never {
@@ -52,6 +64,13 @@ function Gate() {
       .catch(() => setFailed(true))
       .finally(() => setLoaded(true));
   }, [db]);
+
+  // Reminders are a rolling window (next 10 due dates): refresh it whenever the app comes back.
+  useEffect(() => {
+    if (!baby) return;
+    const sub = AppState.addEventListener("change", (s) => s === "active" && syncVaccineReminders(db, baby));
+    return () => sub.remove();
+  }, [db, baby]);
 
   useEffect(() => {
     if (loaded) SplashScreen.hideAsync();
@@ -84,6 +103,7 @@ function Gate() {
           <Stack.Screen name="compose" options={{ presentation: "modal" }} />
         </Stack.Protected>
       </Stack>
+      {baby && <ReminderTapOpensHome />}
     </BabyContext.Provider>
   );
 }

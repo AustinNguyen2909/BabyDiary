@@ -14,23 +14,19 @@ import { useBaby } from "@/lib/baby-context";
 import { saveBaby } from "@/lib/db";
 import { applyThemeOverride, getThemeOverride, type ThemeOverride } from "@/lib/theme-override";
 import { ensureChannel, syncVaccineReminders } from "@/lib/reminders";
-import { scheduleFor } from "@/lib/vaccines";
+import { COUNTRIES, scheduleFor } from "@/lib/vaccines";
+import { parseISO } from "@/lib/compose";
 import { cardShadow, makeStyles, radius, type, useTheme, FONT } from "@/theme";
 
-const COUNTRIES = ["US", "GB", "VN", "AU", "WHO"]; // WHO is shown as "Other"
-const toDate = (iso: string) => {
-  const [y, m, d] = iso.split("-").map(Number);
-  return new Date(y, m - 1, d);
-};
 
 export default function Settings() {
   const db = useSQLiteContext();
   const { baby, setBaby } = useBaby();
   const { top, bottom } = useSafeAreaInsets();
   const [name, setName] = useState(baby?.name ?? "");
-  const [birth, setBirth] = useState(() => toDate(baby?.birth_date ?? todayISO()));
+  const [birth, setBirth] = useState(() => parseISO(baby?.birth_date) ?? new Date());
   const [hasDue, setHasDue] = useState(!!baby?.due_date);
-  const [due, setDue] = useState(() => toDate(baby?.due_date ?? todayISO()));
+  const [due, setDue] = useState(() => parseISO(baby?.due_date ?? undefined) ?? new Date());
   const [country, setCountry] = useState(baby?.country ?? "WHO");
   const [leaps, setLeaps] = useState(baby?.show_leaps ?? true);
   const [saving, setSaving] = useState(false); // also true while the reminders toggle awaits permission

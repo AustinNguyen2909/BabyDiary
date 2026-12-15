@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
-import { dayEntries, deleteEntry, getEntry, latestEntry, monthSummary, logVaccinesDone, saveEntry } from "./db.ts";
+import { dayEntries, deleteEntry, getDoneVaccineIds, getEntry, latestEntry, monthSummary, logVaccinesDone, saveEntry } from "./db.ts";
 import { migrateDb } from "./schema.ts";
 
 type P = (string | number | null)[];
@@ -69,12 +69,21 @@ test("delete returns files and removes photo rows", async () => {
   assert.equal(count(db, "entry"), 0);
 });
 
-test("deleting a vaccine entry keeps the vaccine record", async () => {
+test("deleting a vaccine entry undoes the Log Done", async () => {
+  const db = await open();
+  await logVaccinesDone(db, [{ id: "a", name: "A" }, { id: "b", name: "B" }], "2026-01-02", null, "v1");
+  await logVaccinesDone(db, [{ id: "c", name: "C" }], "2026-01-03", null, "v2");
+  await deleteEntry(db, "v1");
+  assert.deepEqual([...(await getDoneVaccineIds(db))], ["c"]);
+});
+
+test("editing a vaccine entry's date moves the logged dose", async () => {
   const db = await open();
   await logVaccinesDone(db, [{ id: "a", name: "A" }], "2026-01-02", null, "v1");
-  await deleteEntry(db, "v1");
-  const r = db.raw.prepare("SELECT * FROM vaccine_record").get() as Record<string, unknown>;
-  assert.equal(r.entry_id, null);
+  const e = (await getEntry(db, "v1"))!;
+  await saveEntry(db, { ...e, date: "2026-01-05" }, []);
+  const r = db.raw.prepare("SELECT done_date FROM vaccine_record").get() as Record<string, unknown>;
+  assert.equal(r.done_date, "2026-01-05");
 });
 
 test("failure mid-save rolls back", async () => {

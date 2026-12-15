@@ -15,6 +15,8 @@ export type VaccineSchedule = { source: string; retrieved: string; items: Vaccin
 export type DueGroup = { dueDate: string; items: VaccineItem[]; overdue: boolean };
 
 // shortcut: no schedule for "Other" until the WHO Table 1 recommendations are sourced (who.int blocks automated fetches)
+/** Countries offered in onboarding and Settings; "WHO" is shown as "Other". */
+export const COUNTRIES = ["US", "GB", "VN", "AU", "WHO"];
 const SCHEDULES = new Map<string, VaccineSchedule>([["US", us], ["VN", vn], ["GB", uk], ["AU", au]]);
 export const vaccineNames: Record<Exclude<Lang, "en">, Record<string, string>> = {
   "vi": viVaccines,

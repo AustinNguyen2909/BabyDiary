@@ -62,11 +62,16 @@ function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
 
 export default function TabsLayout() {
   const { tokens: t } = useTheme();
+  const { top } = useSafeAreaInsets();
   return (
-    <Tabs tabBar={(p) => <TabBar {...p} />} screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: t.bg } }}>
-      <Tabs.Screen name="index" options={{ title: tr("tab.home") }} />
-      <Tabs.Screen name="calendar" options={{ title: tr("tab.calendar") }} />
-    </Tabs>
+    <View style={{ flex: 1 }}>
+      <Tabs tabBar={(p) => <TabBar {...p} />} screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: t.bg } }}>
+        <Tabs.Screen name="index" options={{ title: tr("tab.home") }} />
+        <Tabs.Screen name="calendar" options={{ title: tr("tab.calendar") }} />
+      </Tabs>
+      {/* Scrolled content must not show through the transparent status bar */}
+      <View pointerEvents="none" style={{ position: "absolute", top: 0, left: 0, right: 0, height: top, backgroundColor: t.bg }} />
+    </View>
   );
 }
 

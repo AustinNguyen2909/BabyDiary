@@ -134,6 +134,7 @@ export async function saveEntry(
          note = excluded.note, milestone_tag = excluded.milestone_tag`,
       e.id, e.date, e.category, e.note, e.milestone_tag, new Date().toISOString(),
     );
+    await db.runAsync("UPDATE vaccine_record SET done_date = ? WHERE entry_id = ?", e.date, e.id); // keep a logged dose's date in step with its entry
     await db.runAsync("DELETE FROM photo WHERE entry_id = ?", e.id);
     for (let i = 0; i < e.photos.length; i++)
       await db.runAsync(
@@ -158,6 +159,7 @@ export async function deleteEntry(db: TxDb, id: string): Promise<RemovedFiles> {
     files.photos = p.map((x) => x.file_name);
     const a = await db.getAllAsync<{ file_name: string }>("SELECT file_name FROM audio WHERE entry_id = ?", id);
     files.audio = a.map((x) => x.file_name);
+    await db.runAsync("DELETE FROM vaccine_record WHERE entry_id = ?", id); // deleting the entry is how a wrong Log Done is undone
     await db.runAsync("DELETE FROM entry WHERE id = ?", id);
   });
   return files;

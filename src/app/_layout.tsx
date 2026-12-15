@@ -99,6 +99,7 @@ function Gate() {
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="day/[date]" />
           <Stack.Screen name="settings" />
+          <Stack.Screen name="book" />
           <Stack.Screen name="log-vaccine" options={{ presentation: "modal" }} />
           <Stack.Screen name="compose" options={{ presentation: "modal" }} />
         </Stack.Protected>

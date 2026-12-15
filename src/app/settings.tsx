@@ -183,6 +183,12 @@ export default function Settings() {
       )}
 
       <View style={styles.section}>
+        <Text style={styles.sectionTitle}>{tr("settings.bookTitle")}</Text>
+        <Text style={styles.body}>{tr("settings.bookHelper")}</Text>
+        <Button testID="settings-book" variant="soft" label={tr("settings.bookButton")} accessibilityLabel={tr("settings.bookButton")} onPress={() => router.push("/book")} style={styles.exportBtn} />
+      </View>
+
+      <View style={styles.section}>
         <Text style={styles.sectionTitle}>{tr("settings.exportTitle")}</Text>
         <Text style={styles.body}>{tr("settings.exportHelper")}</Text>
         {exportError && <Hint>{tr("settings.exportError")}</Hint>}

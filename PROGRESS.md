@@ -16,7 +16,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
    - App icon, adaptive icon and splash image are still the Expo template: replace in Week 8 (needs artwork).
    - Not yet checked: iOS in vi/ja (simulator language + translated permission prompts), iOS 500/600 font weights side by side, Dusk on every screen (only Home + Settings seen), es/ko/zh-Hans on device.
    - **Before release:** native-speaker review of all translations, and clinical review of the translated health content in `src/content/i18n/`.
-1. Weeks 1–6 done, W7.1 export done. Next: W7.2 PDF memory book (`docs/mvp_plan.md` §12).
+1. Weeks 1–7 done. Next: Week 8 polish + real-device tests (`docs/mvp_plan.md` build order): app icon/splash artwork, book cover/month-title polish, photo picking + photos in export/PDF on a real device, airplane mode, notification delivery (clock forward), long recordings, 12-month PDF on an older phone.
    Emulator note: this AVD's system photo picker is disabled (`PhotoPickerActivity` in disabledComponents; shell can't enable it), so "Add photos" shows "Couldn't open your photos" there. Test picking on a real device or another AVD image.
 2. E2E: boot emulator, `CI=1 npx expo run:android` (then restart Metro as `EXPO_PUBLIC_E2E=1 npx expo start --clear` so LogBox toasts don't cover taps; **never `CI=1` on Metro: it turns off file watching, so the app keeps running the JS from Metro's start and E2E tests stale code**), then run `maestro test e2e/<flow>.yaml` one at a time. A cold-booted emulator may show a "System UI isn't responding" dialog — tap Wait before running Maestro. If typed text goes missing, Gboard's "Try out your stylus" popup is eating it: `adb shell settings put secure stylus_handwriting_enabled 0`.
 
@@ -68,7 +68,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | Task | Status | Commit | Notes |
 |---|---|---|---|
 | W7.1 Export ZIP (data.json + photos + audio) | ✅ | 4ca6959 | 1 rework (unawaited write shared an empty zip). Zip built in memory (`shortcut:` comment): fine for hundreds of photos. |
-| W7.2 PDF memory book | ⬜ | — | |
+| W7.2 PDF memory book | ✅ | (this) | 1 rework. One book per year of life. **Polish in Week 8:** month 0 title reads "0 months"; cover text small; photos in the PDF only checked by unit tests. |
 
 ## Week 8
 ⬜ Polish + real-device tests (see `docs/mvp_plan.md`). App icon/splash artwork.
@@ -87,3 +87,4 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 - 2026-12-15 — POL1 done after 1 rework; native projects regenerated; full E2E green on Android + iOS. Calendar E2E fixed for iOS a11y tree.
 - 2026-12-15 — Audit before Week 7; AUD1 fixed 6 findings. Lesson: `CI=1` on Metro disables watching, so E2E silently ran stale JS.
 - 2026-12-15 — W7.1 export ZIP done (1 rework).
+- 2026-12-15 — W7.2 PDF memory book done (1 rework); Week 7 complete.

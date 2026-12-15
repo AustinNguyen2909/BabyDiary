@@ -1,7 +1,7 @@
 import { randomUUID } from "expo-crypto";
 import { Directory, File, Paths } from "expo-file-system";
 
-const audioDir = () => new Directory(Paths.document, "audio");
+export const audioDir = () => new Directory(Paths.document, "audio");
 
 /** Moves a finished recording from the cache into the document folder; returns the relative file name. */
 export async function storeRecording(cacheUri: string): Promise<string> {

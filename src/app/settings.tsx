@@ -12,6 +12,7 @@ import { t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { saveBaby } from "@/lib/db";
+import { exportAndShare } from "@/lib/export";
 import { applyThemeOverride, getThemeOverride, type ThemeOverride } from "@/lib/theme-override";
 import { ensureChannel, syncVaccineReminders } from "@/lib/reminders";
 import { COUNTRIES, scheduleFor } from "@/lib/vaccines";
@@ -34,6 +35,9 @@ export default function Settings() {
   const [error, setError] = useState(false);
   const [remind, setRemind] = useState(() => Storage.getItemSync("reminders:enabled") === "1");
   const [denied, setDenied] = useState(false);
+  const exportRef = useRef(false);
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState(false);
   const [mode, setMode] = useState<ThemeOverride>(getThemeOverride);
   const styles = useStyles();
   const { tokens: t } = useTheme();
@@ -86,6 +90,21 @@ export default function Settings() {
     syncVaccineReminders(db, baby!); // off: cancels everything scheduled
     busyRef.current = false;
     setSaving(false);
+  }
+
+  async function doExport() {
+    if (exportRef.current) return;
+    exportRef.current = true;
+    setExporting(true);
+    setExportError(false);
+    try {
+      if (!(await exportAndShare(db))) setExportError(true);
+    } catch {
+      setExportError(true);
+    } finally {
+      exportRef.current = false;
+      setExporting(false);
+    }
   }
 
   return (
@@ -163,6 +182,22 @@ export default function Settings() {
         </View>
       )}
 
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>{tr("settings.exportTitle")}</Text>
+        <Text style={styles.body}>{tr("settings.exportHelper")}</Text>
+        {exportError && <Hint>{tr("settings.exportError")}</Hint>}
+        <Button
+          testID="settings-export"
+          variant="soft"
+          label={exporting ? tr("settings.exportBusy") : tr("settings.exportButton")}
+          accessibilityLabel={exporting ? tr("settings.exportBusy") : tr("settings.exportButton")}
+          accessibilityState={{ disabled: exporting }}
+          disabled={exporting}
+          onPress={doExport}
+          style={styles.exportBtn}
+        />
+      </View>
+
       <Text style={styles.muted}>{tr("settings.stays")}</Text>
     </ScrollView>
   );
@@ -177,5 +212,7 @@ const useStyles = makeStyles((t) => ({
   muted: { ...type.caption, color: t.textMuted, marginTop: 12, textAlign: "center" },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   cta: { marginTop: 12 },
+  sectionTitle: { ...type.bodyMedium, color: t.text, marginTop: 12 },
+  exportBtn: { marginBottom: 12 },
   section: { marginTop: 12, paddingHorizontal: 16, paddingVertical: 4, gap: 8, backgroundColor: t.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: t.border, ...cardShadow(t) },
 }));

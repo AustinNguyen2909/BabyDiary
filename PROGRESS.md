@@ -16,7 +16,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
    - App icon, adaptive icon and splash image are still the Expo template: replace in Week 8 (needs artwork).
    - Not yet checked: iOS in vi/ja (simulator language + translated permission prompts), iOS 500/600 font weights side by side, Dusk on every screen (only Home + Settings seen), es/ko/zh-Hans on device.
    - **Before release:** native-speaker review of all translations, and clinical review of the translated health content in `src/content/i18n/`.
-1. Weeks 1–6 done. Next: Week 7 (PDF memory book, export ZIP incl. audio) from `docs/mvp_plan.md` §8, §12. Export button goes in Settings.
+1. Weeks 1–6 done, W7.1 export done. Next: W7.2 PDF memory book (`docs/mvp_plan.md` §12).
    Emulator note: this AVD's system photo picker is disabled (`PhotoPickerActivity` in disabledComponents; shell can't enable it), so "Add photos" shows "Couldn't open your photos" there. Test picking on a real device or another AVD image.
 2. E2E: boot emulator, `CI=1 npx expo run:android` (then restart Metro as `EXPO_PUBLIC_E2E=1 npx expo start --clear` so LogBox toasts don't cover taps; **never `CI=1` on Metro: it turns off file watching, so the app keeps running the JS from Metro's start and E2E tests stale code**), then run `maestro test e2e/<flow>.yaml` one at a time. A cold-booted emulator may show a "System UI isn't responding" dialog — tap Wait before running Maestro. If typed text goes missing, Gboard's "Try out your stylus" popup is eating it: `adb shell settings put secure stylus_handwriting_enabled 0`.
 
@@ -64,8 +64,14 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | AUD1 Pre-Week-7 audit fixes | ✅ | 1c1735a | 1 rework round. Deleting a vaccine entry now undoes its Log Done. |
 | POL1 Font, theme override, motion, haptics, splash | ✅ | 799de2a | 1 rework round. E2E 9/9 both platforms; DS1/I18N/CAL1 seen on Android device. |
 
-## Weeks 7–8
-⬜ See build order in `docs/mvp_plan.md`.
+## Week 7 — Export + memory book
+| Task | Status | Commit | Notes |
+|---|---|---|---|
+| W7.1 Export ZIP (data.json + photos + audio) | ✅ | (this) | 1 rework (unawaited write shared an empty zip). Zip built in memory (`shortcut:` comment): fine for hundreds of photos. |
+| W7.2 PDF memory book | ⬜ | — | |
+
+## Week 8
+⬜ Polish + real-device tests (see `docs/mvp_plan.md`). App icon/splash artwork.
 
 ## Log
 - 2026-12-12 — Workflow set up (Planner Opus / Worker Sonnet / Reviewer agy Neon).
@@ -80,3 +86,4 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 - 2026-12-14 — Design system + i18n track: DS1, I18N1, I18N2, CAL1 committed (unit/lint/types green, 70 tests); POL1 in rework; device validation paused for next session.
 - 2026-12-15 — POL1 done after 1 rework; native projects regenerated; full E2E green on Android + iOS. Calendar E2E fixed for iOS a11y tree.
 - 2026-12-15 — Audit before Week 7; AUD1 fixed 6 findings. Lesson: `CI=1` on Metro disables watching, so E2E silently ran stale JS.
+- 2026-12-15 — W7.1 export ZIP done (1 rework).

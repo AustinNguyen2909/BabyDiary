@@ -4,7 +4,7 @@ import * as ImageManipulator from "expo-image-manipulator";
 import * as ImagePicker from "expo-image-picker";
 
 const MAX_EDGE = 2000;
-const photosDir = () => new Directory(Paths.document, "photos");
+export const photosDir = () => new Directory(Paths.document, "photos");
 
 export type PickedPhoto = { uri: string; width: number; height: number };
 

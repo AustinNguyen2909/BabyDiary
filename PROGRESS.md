@@ -75,7 +75,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 |---|---|---|---|
 | W8.1 PDF book polish (month 0 "First month", larger cover text) | ✅ code / ⏳ device | 2dcb65a | Review approve, 0 rounds. Non-English "First month" translations need native review. |
 | W8.2 App icon + splash artwork | ✅ code / ⏳ device | 3f41816 | Rendered from SVG via headless Chrome. 1 review finding rejected (monochrome alpha verified). Needs native rebuild to show. |
-| W8.3 Real-device tests + E2E | ⏸ held by user | | Airplane mode, notification delivery, long recordings, 12-month PDF on an older phone. |
+| W8.3 Real-device tests + E2E | 🟡 E2E 11/11 Android; real-device tests held | | Airplane mode, notification delivery, long recordings, 12-month PDF on an older phone. |
 
 ## Log
 - 2026-12-12 — Workflow set up (Planner Opus / Worker Sonnet / Reviewer agy Neon).
@@ -93,3 +93,4 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 - 2026-12-15 — W7.1 export ZIP done (1 rework).
 - 2026-12-15 — W7.2 PDF memory book done (1 rework); Week 7 complete.
 - 2026-12-15 — W8.1 + W8.2 done. Device/E2E testing (W8.3) held by user.
+- 2026-12-15 — E2E 11/11 on Android after W8.1/W8.2 (book.yaml flaky on a fresh emulator).

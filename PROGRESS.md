@@ -68,7 +68,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | Task | Status | Commit | Notes |
 |---|---|---|---|
 | W7.1 Export ZIP (data.json + photos + audio) | ✅ | 4ca6959 | 1 rework (unawaited write shared an empty zip). Zip built in memory (`shortcut:` comment): fine for hundreds of photos. |
-| W7.2 PDF memory book | ✅ | (this) | 1 rework. One book per year of life. **Polish in Week 8:** month 0 title reads "0 months"; cover text small; photos in the PDF only checked by unit tests. |
+| W7.2 PDF memory book | ✅ | da1b704 | 1 rework. One book per year of life. **Polish in Week 8:** month 0 title reads "0 months"; cover text small; photos in the PDF only checked by unit tests. |
 
 ## Week 8
 ⬜ Polish + real-device tests (see `docs/mvp_plan.md`). App icon/splash artwork.

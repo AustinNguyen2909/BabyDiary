@@ -67,7 +67,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 ## Week 7 — Export + memory book
 | Task | Status | Commit | Notes |
 |---|---|---|---|
-| W7.1 Export ZIP (data.json + photos + audio) | ✅ | (this) | 1 rework (unawaited write shared an empty zip). Zip built in memory (`shortcut:` comment): fine for hundreds of photos. |
+| W7.1 Export ZIP (data.json + photos + audio) | ✅ | 4ca6959 | 1 rework (unawaited write shared an empty zip). Zip built in memory (`shortcut:` comment): fine for hundreds of photos. |
 | W7.2 PDF memory book | ⬜ | — | |
 
 ## Week 8

@@ -71,7 +71,11 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | W7.2 PDF memory book | ✅ | da1b704 | 1 rework. One book per year of life. **Polish in Week 8:** month 0 title reads "0 months"; cover text small; photos in the PDF only checked by unit tests. |
 
 ## Week 8
-⬜ Polish + real-device tests (see `docs/mvp_plan.md`). App icon/splash artwork.
+| Task | Status | Commit | Notes |
+|---|---|---|---|
+| W8.1 PDF book polish (month 0 "First month", larger cover text) | ✅ code / ⏳ device | (this) | Review approve, 0 rounds. Non-English "First month" translations need native review. |
+| W8.2 App icon + splash artwork | ⬜ | | |
+| W8.3 Real-device tests + E2E | ⏸ held by user | | Airplane mode, notification delivery, long recordings, 12-month PDF on an older phone. |
 
 ## Log
 - 2026-12-12 — Workflow set up (Planner Opus / Worker Sonnet / Reviewer agy Neon).

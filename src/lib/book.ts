@@ -130,6 +130,8 @@ h1 { font-size: 44px; line-height: 1.15; }
 h2 { font-size: 28px; }
 .meta { color: ${OLIVE}; font-size: 16px; margin: 0 0 16px; }
 .cover { text-align: center; padding-top: 80px; }
+.cover h1 { font-size: 64px; line-height: 1.1; margin-bottom: 20px; }
+.cover .meta { font-size: 22px; }
 .rule { border: 0; border-top: 2px dashed ${OLIVE}; margin: 16px 0 24px; }
 .photos { display: flex; flex-wrap: wrap; gap: 18px; margin: 20px 0; justify-content: center; }
 .polaroid { break-inside: avoid; page-break-inside: avoid; background: #fff; padding: 8px 8px 24px; box-shadow: 0 2px 6px rgba(74,63,53,.3); transform: rotate(-2deg); }
@@ -154,7 +156,7 @@ export function bookHtml(model: BookModel, tr: Translate, lang: Lang, fmt: (iso:
   };
   const polaroids = (ps: string[]) => (ps.length ? `<div class="photos">${ps.map((s) => `<div class="polaroid"><img src="${s}"></div>`).join("")}</div>` : "");
   const page = (m: BookMonth) => `<section class="page">
-<h2>${esc(formatAge({ kind: "months", months: m.k, weeks: 0 }, lang))}</h2>
+<h2>${esc(m.k === 0 ? tr("book.firstMonth") : formatAge({ kind: "months", months: m.k, weeks: 0 }, lang))}</h2>
 <p class="meta">${esc(fmt(m.from))} – ${esc(fmt(m.to))}</p><hr class="rule">
 ${m.milestones.length ? `<h3>${esc(tr("cat.milestone"))}</h3><ul>${m.milestones.map((x) => `<li>${x.tag ? `<b>${esc(tagName(x.tag))}</b>` : ""}${x.tag && x.note ? " – " : ""}${x.note ? esc(x.note) : ""}</li>`).join("")}</ul>` : ""}
 ${polaroids(m.photos)}

@@ -154,6 +154,7 @@ export const zhHans: Record<keyof typeof en, string> = {
   "book.empty": "这一年还没有可放进纪念册的内容。",
   "book.error": "暂时无法创建纪念册，请重试。",
   "book.born": "出生于 {date}",
+  "book.firstMonth": "第一个月",
   "book.dialog": "保存你的纪念册",
   "book.voice_one": "录制了 {count} 条语音",
   "book.voice_other": "录制了 {count} 条语音",

@@ -154,6 +154,7 @@ export const ja: Record<keyof typeof en, string> = {
   "book.empty": "この年にはまだ本に載せる記録がありません。",
   "book.error": "今は本を作成できませんでした。もう一度お試しください。",
   "book.born": "{date}生まれ",
+  "book.firstMonth": "最初の1か月",
   "book.dialog": "思い出の本を保存",
   "book.voice_one": "音声メモ{count}件",
   "book.voice_other": "音声メモ{count}件",

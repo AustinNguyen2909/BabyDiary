@@ -58,3 +58,10 @@ test("html escapes user text and omits empty cover", () => {
   assert.ok(html.includes("&lt;script&gt;alert(1)&lt;/script&gt; &amp; co"));
   assert.ok(!html.includes("<img"));
 });
+
+test("month 0 page says first month, month 1 keeps the age title", () => {
+  const months = bookMonths("2025-01-10", 1, "2025-12-31", [e({ date: "2025-01-12", note: "a" }), e({ date: "2025-02-12", note: "b" })]);
+  const html = bookHtml({ name: "Mia", birth: "2025-01-10", year: 1, months }, (k, p) => translate("en", k, p), "en", (d) => d);
+  assert.ok(html.includes("<h2>First month</h2>") && !html.includes("0 months"));
+  assert.ok(html.includes("<h2>1 month</h2>"));
+});

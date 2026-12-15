@@ -73,7 +73,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 ## Week 8
 | Task | Status | Commit | Notes |
 |---|---|---|---|
-| W8.1 PDF book polish (month 0 "First month", larger cover text) | ✅ code / ⏳ device | (this) | Review approve, 0 rounds. Non-English "First month" translations need native review. |
+| W8.1 PDF book polish (month 0 "First month", larger cover text) | ✅ code / ⏳ device | 2dcb65a | Review approve, 0 rounds. Non-English "First month" translations need native review. |
 | W8.2 App icon + splash artwork | ⬜ | | |
 | W8.3 Real-device tests + E2E | ⏸ held by user | | Airplane mode, notification delivery, long recordings, 12-month PDF on an older phone. |
 

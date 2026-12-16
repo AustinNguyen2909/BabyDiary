@@ -3,8 +3,7 @@ import { getLocales } from "expo-localization";
 import Storage from "expo-sqlite/kv-store";
 import { useSyncExternalStore } from "react";
 
-import { COUNTRIES } from "../lib/vaccines.ts";
-import { formatDate, isLang, resolveLang, translate, type Lang, type Params, type TKey } from "./index.ts";
+import { countryForLang, formatDate, isLang, resolveLang, translate, type Lang, type Params, type TKey } from "./index.ts";
 
 const KEY = "app:lang";
 const stored = Storage.getItemSync(KEY);
@@ -27,11 +26,8 @@ export function useLang(): Lang {
   );
 }
 
-/** Device region if we have a schedule for it, else WHO. */
-export function defaultCountry(): string {
-  const region = getLocales()[0]?.regionCode ?? "";
-  return COUNTRIES.includes(region) ? region : "WHO";
-}
+/** Vaccine-schedule country implied by the current app language (see countryForLang). */
+export const defaultCountry = () => countryForLang(lang, getLocales()[0]?.regionCode);
 
 export const t = (key: TKey, params?: Params) => translate(lang, key, params);
 export const fmtDate = (iso: string, opts: Intl.DateTimeFormatOptions) => formatDate(lang, iso, opts);

@@ -17,9 +17,9 @@ import { COUNTRIES, scheduleFor } from "@/lib/vaccines";
 import { makeStyles, radius, type, useTheme } from "@/theme";
 
 
-// Picking a language remounts the screen: this carries the step-1 form across it.
+// Picking a language remounts the screen: this carries the step-1 form across it. country stays null until picked, so it follows the language.
 const LANGS = Object.keys(LANG_NAMES) as Lang[];
-let draft: { name: string; birth: Date; hasDue: boolean; due: Date; country: string; leaps: boolean } | null = null;
+let draft: { name: string; birth: Date; hasDue: boolean; due: Date; country: string | null; leaps: boolean } | null = null;
 
 export default function Onboarding() {
   const db = useSQLiteContext();
@@ -30,7 +30,9 @@ export default function Onboarding() {
   const [birth, setBirth] = useState(() => draft?.birth ?? new Date());
   const [hasDue, setHasDue] = useState(draft?.hasDue ?? false);
   const [due, setDue] = useState(() => draft?.due ?? new Date());
-  const [country, setCountry] = useState(() => draft?.country ?? defaultCountry());
+  const [picked, setCountry] = useState<string | null>(draft?.country ?? null);
+  const [fallback] = useState(defaultCountry); // per mount: a language switch remounts this screen
+  const country = picked ?? fallback;
   const [leaps, setLeaps] = useState(draft?.leaps ?? true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(false);
@@ -109,7 +111,7 @@ export default function Onboarding() {
         options={LANGS.map((l) => ({ value: l, label: LANG_NAMES[l] }))}
         onChange={(l) => {
           if (l === lang) return; // no remount would consume the draft
-          draft = { name, birth, hasDue, due, country, leaps };
+          draft = { name, birth, hasDue, due, country: picked, leaps };
           setLang(l); // remounts the screen; the draft restores the form
         }}
       />
@@ -134,7 +136,7 @@ export default function Onboarding() {
       </Row>
       {hasDue && <DateField label={tr("common.dueDate")} testID="due-date-button" value={due} onChange={setDue} />}
 
-      <Label>{tr("common.country")}</Label>
+      <Label note={tr("common.countryWhy")}>{tr("common.country")}</Label>
       <Select
         testID="country-select"
         label={tr("common.country")}

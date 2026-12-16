@@ -228,8 +228,16 @@ export function Input({ error, style, multiline, onFocus, onBlur, ...rest }: Tex
   );
 }
 
-export function Label({ children }: { children: ReactNode }) {
-  return <Text style={useStyles().fieldLabel}>{children}</Text>;
+/** Field title; `note` adds a muted line under it saying why the field is asked for. */
+export function Label({ children, note }: { children: ReactNode; note?: string }) {
+  const s = useStyles();
+  if (!note) return <Text style={s.fieldLabel}>{children}</Text>;
+  return (
+    <View style={s.fieldLabelWrap}>
+      <Text style={s.fieldLabelNoted}>{children}</Text>
+      <Text style={s.fieldNote}>{note}</Text>
+    </View>
+  );
 }
 
 /** Inline validation / error message. */
@@ -280,6 +288,9 @@ const useStyles = makeStyles((t) => ({
   inputFocus: { borderWidth: 1.5, borderColor: t.primary },
   inputError: { borderWidth: 1.5, borderColor: t.danger, backgroundColor: t.dangerSoft },
   fieldLabel: { fontFamily: FONT, fontSize: 14, fontWeight: "600", lineHeight: 19, color: t.text, marginBottom: -6 }, // label sits 6px above its input inside 12px-gap stacks
+  fieldLabelWrap: { marginBottom: -6, gap: 2 },
+  fieldLabelNoted: { fontFamily: FONT, fontSize: 14, fontWeight: "600", lineHeight: 19, color: t.text },
+  fieldNote: { ...type.caption, color: t.textMuted },
   hint: { flexDirection: "row", alignItems: "center", gap: 6 },
   hintText: { flexShrink: 1, fontFamily: FONT, fontSize: 13, lineHeight: 18, color: t.danger },
 }));

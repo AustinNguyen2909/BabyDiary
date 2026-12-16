@@ -20,6 +20,7 @@ export const zhHans: Record<keyof typeof en, string> = {
   "country.VN": "越南",
   "country.AU": "澳大利亚",
   "common.language": "语言",
+  "common.countryWhy": "用于确定宝宝的疫苗接种计划和提醒。",
   "common.close": "关闭",
   "common.other": "其他",
   "common.leaps": "显示发育跃进期",

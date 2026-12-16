@@ -30,6 +30,12 @@ export function resolveLang(locales: readonly LocaleLike[]): Lang {
 
 /** Each language in its own name (endonym), so a reader finds theirs whatever the app is showing. */
 export const LANG_NAMES: Record<Lang, string> = { en: "English", vi: "Tiếng Việt", es: "Español", ja: "日本語", ko: "한국어", "zh-Hans": "简体中文" };
+/** Default vaccine-schedule country for a language. English is spoken in several, so the phone region breaks the tie. */
+export function countryForLang(lang: Lang, region: string | null | undefined): string {
+  if (lang === "vi") return "VN";
+  if (lang === "en" && (region === "US" || region === "GB" || region === "AU")) return region;
+  return "WHO";
+}
 export const isLang = (v: unknown): v is Lang => typeof v === "string" && Object.hasOwn(LANG_NAMES, v);
 
 export function translate(lang: Lang, key: TKey, params?: Params): string {

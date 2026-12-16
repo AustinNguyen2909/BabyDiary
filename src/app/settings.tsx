@@ -139,7 +139,7 @@ export default function Settings() {
       </Row>
       {hasDue && <DateField label={tr("common.dueDate")} testID="settings-due-date" value={due} onChange={setDue} />}
 
-      <Label>{tr("common.country")}</Label>
+      <Label note={tr("common.countryWhy")}>{tr("common.country")}</Label>
       <Select
         testID="settings-country"
         label={tr("common.country")}

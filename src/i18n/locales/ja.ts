@@ -20,6 +20,7 @@ export const ja: Record<keyof typeof en, string> = {
   "country.VN": "ベトナム",
   "country.AU": "オーストラリア",
   "common.language": "言語",
+  "common.countryWhy": "赤ちゃんの予防接種スケジュールとリマインダーを決めるために使います。",
   "common.close": "閉じる",
   "common.other": "その他",
   "common.leaps": "発達の節目の時期を表示",

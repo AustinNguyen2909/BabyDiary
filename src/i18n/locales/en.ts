@@ -19,6 +19,7 @@ export const en = {
   "country.VN": "Vietnam",
   "country.AU": "Australia",
   "common.language": "Language",
+  "common.countryWhy": "Used to pick your baby's vaccine schedule and reminders.",
   "common.close": "Close",
   "common.other": "Other",
   "common.leaps": "Show developmental leap windows",

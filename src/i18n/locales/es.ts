@@ -20,6 +20,7 @@ export const es: Record<keyof typeof en, string> = {
   "country.VN": "Vietnam",
   "country.AU": "Australia",
   "common.language": "Idioma",
+  "common.countryWhy": "Se usa para elegir el calendario de vacunas y los recordatorios de tu bebé.",
   "common.close": "Cerrar",
   "common.other": "Otro",
   "common.leaps": "Mostrar etapas de desarrollo",

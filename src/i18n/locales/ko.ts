@@ -20,6 +20,7 @@ export const ko: Record<keyof typeof en, string> = {
   "country.VN": "베트남",
   "country.AU": "호주",
   "common.language": "언어",
+  "common.countryWhy": "아기의 예방접종 일정과 알림을 정하는 데 사용됩니다.",
   "common.close": "닫기",
   "common.other": "기타",
   "common.leaps": "발달 도약기 보기",

@@ -20,6 +20,7 @@ export const vi: Record<keyof typeof en, string> = {
   "country.VN": "Việt Nam",
   "country.AU": "Úc",
   "common.language": "Ngôn ngữ",
+  "common.countryWhy": "Dùng để chọn lịch tiêm chủng và nhắc nhở cho bé.",
   "common.close": "Đóng",
   "common.other": "Khác",
   "common.leaps": "Hiển thị các giai đoạn phát triển nhảy vọt",

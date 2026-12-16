@@ -41,9 +41,12 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/react": "~19.3.0",
+    "appium": "^3.9.1",
+    "appium-uiautomator2-driver": "^8.7.3",
     "eslint": "^9.0.0",
     "eslint-config-expo": "~58.0.4",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "webdriverio": "^10.1.0"
   },
   "scripts": {
     "start": "expo start",
@@ -52,7 +55,9 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
-    "test": "node --test \"src/**/*.test.ts\""
+    "test": "node --test \"src/**/*.test.ts\"",
+    "e2e:appium": "appium --port 4723",
+    "e2e:device": "node --test e2e/appium/real-device.test.mjs"
   },
   "private": true
 }

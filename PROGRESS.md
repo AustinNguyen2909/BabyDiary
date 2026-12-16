@@ -18,7 +18,8 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
    - **Before release:** native-speaker review of all translations, and clinical review of the translated health content in `src/content/i18n/`.
 1. Weeks 1–7 done. Next: Week 8 polish + real-device tests (`docs/mvp_plan.md` build order): app icon/splash artwork, book cover/month-title polish, photo picking + photos in export/PDF on a real device, airplane mode, notification delivery (clock forward), long recordings, 12-month PDF on an older phone.
    Emulator note: this AVD's system photo picker is disabled (`PhotoPickerActivity` in disabledComponents; shell can't enable it), so "Add photos" shows "Couldn't open your photos" there. Test picking on a real device or another AVD image.
-2. E2E: boot emulator, `CI=1 npx expo run:android` (then restart Metro as `EXPO_PUBLIC_E2E=1 npx expo start --clear` so LogBox toasts don't cover taps; **never `CI=1` on Metro: it turns off file watching, so the app keeps running the JS from Metro's start and E2E tests stale code**), then run `maestro test e2e/<flow>.yaml` one at a time. A cold-booted emulator may show a "System UI isn't responding" dialog — tap Wait before running Maestro. If typed text goes missing, Gboard's "Try out your stylus" popup is eating it: `adb shell settings put secure stylus_handwriting_enabled 0`.
+2. Real-device E2E (Android): see `e2e/appium/README.md` — release build on the phone, `npm run e2e:appium`, `npm run e2e:device`. Wipes the app's data; moves the clock ≤ ~1 day and restores it.
+3. E2E: boot emulator, `CI=1 npx expo run:android` (then restart Metro as `EXPO_PUBLIC_E2E=1 npx expo start --clear` so LogBox toasts don't cover taps; **never `CI=1` on Metro: it turns off file watching, so the app keeps running the JS from Metro's start and E2E tests stale code**), then run `maestro test e2e/<flow>.yaml` one at a time. A cold-booted emulator may show a "System UI isn't responding" dialog — tap Wait before running Maestro. If typed text goes missing, Gboard's "Try out your stylus" popup is eating it: `adb shell settings put secure stylus_handwriting_enabled 0`.
 
 **iOS works (since 2026-12-14, Xcode 26.6 / Swift 6.3.3):** `npx expo run:ios --device <sim>` builds and runs on iPhone 17 (iOS 26.5); all 9 `e2e/` flows pass (`age-pill` is Android-only and skips on iOS). Needs ~20 GB free disk: the first iOS build failed with ENOSPC. Not yet on a physical iPhone.
 
@@ -75,7 +76,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 |---|---|---|---|
 | W8.1 PDF book polish (month 0 "First month", larger cover text) | ✅ code / ⏳ device | 2dcb65a | Review approve, 0 rounds. Non-English "First month" translations need native review. |
 | W8.2 App icon + splash artwork | ✅ code / ⏳ device | 3f41816 | Rendered from SVG via headless Chrome. 1 review finding rejected (monochrome alpha verified). Needs native rebuild to show. |
-| W8.3 Real-device tests + E2E | 🟡 E2E 11/11 Android + iOS sim; real-device tests held | | Airplane mode, notification delivery, long recordings, 12-month PDF on an older phone. |
+| W8.3 Real-device tests + E2E | ✅ Android device / ⏳ iPhone + older phone | | Appium suite `e2e/appium/` 4/4 on Galaxy S22 (Android 15, release build): reminder delivered after a clock jump, airplane-mode photo entry + export + book, voice note to the 2-min cap, 12-month book with 12 photos (PDF 4.3 s). Found + fixed: release export crashed on `Appearance.setColorScheme` (web server render). Reminders are inexact alarms (fire up to 1 h after 09:00). Still open: physical iPhone, an older/low-RAM Android for the PDF. |
 
 ## Log
 - 2026-12-12 — Workflow set up (Planner Opus / Worker Sonnet / Reviewer agy Neon).
@@ -95,3 +96,4 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 - 2026-12-15 — W8.1 + W8.2 done. Device/E2E testing (W8.3) held by user.
 - 2026-12-15 — E2E 11/11 on Android after W8.1/W8.2 (book.yaml flaky on a fresh emulator).
 - 2026-12-15 — E2E 11/11 on iOS simulator too.
+- 2026-12-16 — Real-device Appium suite added (`npm run e2e:appium` + `npm run e2e:device`), 4/4 on Galaxy S22. Release Android build fixed (theme override crashed the web server render during export). Lesson: Appium `terminateApp` force-stops, which cancels all the app's alarms: background with Home instead.

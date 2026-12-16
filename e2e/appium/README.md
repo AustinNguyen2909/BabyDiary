@@ -9,6 +9,7 @@ Covers the Week 8 checks that need real hardware: notification delivery with the
    `CI=1 npx expo run:android --variant release --device <serial>`
 3. `npm run e2e:appium` in one terminal, `npm run e2e:device` in another.
    - One test: `ONLY="12-month" npm run e2e:device`
+   - Language picker only: `npm run e2e:language` (phone must be in English; wipes app data)
    - Several phones: `ANDROID_SERIAL=<serial>`
 
 ## What it changes on the phone

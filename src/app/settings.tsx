@@ -8,8 +8,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DateField } from "@/components/DateField";
 import { Button, Chip, Hint, Icon, Input, Label, Row, Select, Switch } from "@/components/ui";
-import type { TKey } from "@/i18n";
-import { setLangForCountry, t as tr } from "@/i18n/device";
+import { LANG_NAMES, type Lang, type TKey } from "@/i18n";
+import { lang, setLang, t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { saveBaby } from "@/lib/db";
@@ -20,17 +20,25 @@ import { COUNTRIES, scheduleFor } from "@/lib/vaccines";
 import { parseISO } from "@/lib/compose";
 import { cardShadow, makeStyles, radius, type, useTheme, FONT } from "@/theme";
 
+const LANGS = Object.keys(LANG_NAMES) as Lang[];
+// Picking a language remounts the screen: this carries unsaved edits across it.
+let draft: { name: string; birth: Date; hasDue: boolean; due: Date; country: string; leaps: boolean } | null = null;
 
 export default function Settings() {
   const db = useSQLiteContext();
   const { baby, setBaby } = useBaby();
   const { top, bottom } = useSafeAreaInsets();
-  const [name, setName] = useState(baby?.name ?? "");
-  const [birth, setBirth] = useState(() => parseISO(baby?.birth_date) ?? new Date());
-  const [hasDue, setHasDue] = useState(!!baby?.due_date);
-  const [due, setDue] = useState(() => parseISO(baby?.due_date ?? undefined) ?? new Date());
-  const [country, setCountry] = useState(baby?.country ?? "WHO");
-  const [leaps, setLeaps] = useState(baby?.show_leaps ?? true);
+  const [initial] = useState(() => {
+    const d = draft; // consumed once, so a later visit starts from the saved baby
+    draft = null;
+    return d;
+  });
+  const [name, setName] = useState(initial?.name ?? baby?.name ?? "");
+  const [birth, setBirth] = useState(() => initial?.birth ?? parseISO(baby?.birth_date) ?? new Date());
+  const [hasDue, setHasDue] = useState(initial?.hasDue ?? !!baby?.due_date);
+  const [due, setDue] = useState(() => initial?.due ?? parseISO(baby?.due_date ?? undefined) ?? new Date());
+  const [country, setCountry] = useState(initial?.country ?? baby?.country ?? "WHO");
+  const [leaps, setLeaps] = useState(initial?.leaps ?? baby?.show_leaps ?? true);
   const [saving, setSaving] = useState(false); // also true while the reminders toggle awaits permission
   const busyRef = useRef(false); // sync guard: a same-frame double tap, or Save during the toggle, must not run twice
   const [error, setError] = useState(false);
@@ -62,9 +70,8 @@ export default function Settings() {
     try {
       await saveBaby(db, next);
       setBaby(next);
-      setLangForCountry(next.country); // before reminders, so their copy is in the new language
       await syncVaccineReminders(db, next); // swallows its own errors
-      router.back(); // a language switch remounts the screens but keeps the stack, so this still returns Home
+      router.back();
     } catch {
       setError(true);
       busyRef.current = false;
@@ -140,7 +147,20 @@ export default function Settings() {
         options={COUNTRIES.map((c) => ({ value: c, label: c === "WHO" ? tr("common.other") : tr(`country.${c}` as TKey) }))}
         onChange={setCountry}
       />
-      <Text style={styles.hint}>{tr("common.countryLangHint")}</Text>
+
+      <Label>{tr("common.language")}</Label>
+      <Select
+        testID="settings-language"
+        label={tr("common.language")}
+        value={lang}
+        options={LANGS.map((l) => ({ value: l, label: LANG_NAMES[l] }))}
+        onChange={(l) => {
+          if (l === lang) return; // no remount would consume the draft
+          draft = { name, birth, hasDue, due, country, leaps };
+          setLang(l); // remounts the screen; the draft restores the form
+          syncVaccineReminders(db, baby); // reschedule with copy in the new language; swallows its own errors
+        }}
+      />
 
       <Label>{tr("settings.appearance")}</Label>
       <View style={styles.chips}>
@@ -213,7 +233,6 @@ const useStyles = makeStyles((t) => ({
   back: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: t.surface, borderWidth: 1, borderColor: t.border, alignItems: "center", justifyContent: "center" },
   title: { ...type.display, color: t.text, marginBottom: 8 },
   body: { fontFamily: FONT, fontSize: 13, lineHeight: 18, color: t.textMuted },
-  hint: { ...type.caption, color: t.textMuted },
   muted: { ...type.caption, color: t.textMuted, marginTop: 12, textAlign: "center" },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   cta: { marginTop: 12 },

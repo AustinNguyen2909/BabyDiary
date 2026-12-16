@@ -19,7 +19,7 @@ export const zhHans: Record<keyof typeof en, string> = {
   "country.GB": "英国",
   "country.VN": "越南",
   "country.AU": "澳大利亚",
-  "common.countryLangHint": "选择越南后应用将切换为越南语，其他国家使用手机的语言。",
+  "common.language": "语言",
   "common.close": "关闭",
   "common.other": "其他",
   "common.leaps": "显示发育跃进期",

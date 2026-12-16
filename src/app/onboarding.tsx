@@ -7,8 +7,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DateField } from "@/components/DateField";
 import { Button, Hint, Icon, Input, Label, Row, Select, Switch } from "@/components/ui";
-import { defaultCountry, setLangForCountry, t as tr } from "@/i18n/device";
-import type { TKey } from "@/i18n";
+import { LANG_NAMES, type Lang, type TKey } from "@/i18n";
+import { defaultCountry, lang, setLang, t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { saveBaby } from "@/lib/db";
@@ -17,7 +17,8 @@ import { COUNTRIES, scheduleFor } from "@/lib/vaccines";
 import { makeStyles, radius, type, useTheme } from "@/theme";
 
 
-// Picking a country switches the language, which remounts the screen: this carries the step-1 form across it.
+// Picking a language remounts the screen: this carries the step-1 form across it.
+const LANGS = Object.keys(LANG_NAMES) as Lang[];
 let draft: { name: string; birth: Date; hasDue: boolean; due: Date; country: string; leaps: boolean } | null = null;
 
 export default function Onboarding() {
@@ -100,6 +101,19 @@ export default function Onboarding() {
     <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: top + 24 }]} keyboardShouldPersistTaps="handled">
       <Text style={styles.title}>{tr("onb.welcome")}</Text>
 
+      <Label>{tr("common.language")}</Label>
+      <Select
+        testID="language-select"
+        label={tr("common.language")}
+        value={lang}
+        options={LANGS.map((l) => ({ value: l, label: LANG_NAMES[l] }))}
+        onChange={(l) => {
+          if (l === lang) return; // no remount would consume the draft
+          draft = { name, birth, hasDue, due, country, leaps };
+          setLang(l); // remounts the screen; the draft restores the form
+        }}
+      />
+
       <Label>{tr("common.babyName")}</Label>
       <Input
         testID="name-input"
@@ -126,13 +140,8 @@ export default function Onboarding() {
         label={tr("common.country")}
         value={country}
         options={COUNTRIES.map((c) => ({ value: c, label: c === "WHO" ? tr("common.other") : tr(`country.${c}` as TKey) }))}
-        onChange={(c) => {
-          draft = { name, birth, hasDue, due, country: c, leaps };
-          setCountry(c);
-          setLangForCountry(c); // remounts the screen; the draft restores the form
-        }}
+        onChange={setCountry}
       />
-      <Text style={styles.hint}>{tr("common.countryLangHint")}</Text>
 
       <Row label={tr("common.leaps")}>
         <Switch accessibilityLabel={tr("common.leaps")} value={leaps} onValueChange={setLeaps} />
@@ -157,7 +166,6 @@ const useStyles = makeStyles((t) => ({
   center: { justifyContent: "center", paddingHorizontal: 20 },
   content: { paddingHorizontal: 20, paddingBottom: 40, gap: 12 },
   title: { ...type.display, color: t.text, marginBottom: 8 },
-  hint: { ...type.caption, color: t.textMuted },
   muted: { ...type.body, color: t.textMuted },
   cta: { marginTop: 12 },
   modal: { backgroundColor: t.surfaceHigh, borderRadius: radius.xl, borderWidth: 1, borderColor: t.border, padding: 20, gap: 10 },

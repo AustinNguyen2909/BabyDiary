@@ -19,7 +19,7 @@ export const ja: Record<keyof typeof en, string> = {
   "country.GB": "イギリス",
   "country.VN": "ベトナム",
   "country.AU": "オーストラリア",
-  "common.countryLangHint": "ベトナムを選ぶとアプリがベトナム語になります。その他の国ではスマートフォンの言語を使います。",
+  "common.language": "言語",
   "common.close": "閉じる",
   "common.other": "その他",
   "common.leaps": "発達の節目の時期を表示",

@@ -57,7 +57,8 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test \"src/**/*.test.ts\"",
     "e2e:appium": "appium --port 4723",
-    "e2e:device": "node --test e2e/appium/real-device.test.mjs"
+    "e2e:device": "node --test e2e/appium/real-device.test.mjs",
+    "e2e:language": "node --test e2e/appium/language.test.mjs"
   },
   "private": true
 }

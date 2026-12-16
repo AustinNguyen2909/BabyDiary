@@ -19,7 +19,7 @@ export const ko: Record<keyof typeof en, string> = {
   "country.GB": "영국",
   "country.VN": "베트남",
   "country.AU": "호주",
-  "common.countryLangHint": "베트남을 선택하면 앱이 베트남어로 바뀝니다. 다른 국가는 휴대폰 언어를 사용합니다.",
+  "common.language": "언어",
   "common.close": "닫기",
   "common.other": "기타",
   "common.leaps": "발달 도약기 보기",

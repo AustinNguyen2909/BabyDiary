@@ -19,7 +19,7 @@ export const es: Record<keyof typeof en, string> = {
   "country.GB": "Reino Unido",
   "country.VN": "Vietnam",
   "country.AU": "Australia",
-  "common.countryLangHint": "Vietnam cambia la app a vietnamita. Los demás países usan el idioma de tu teléfono.",
+  "common.language": "Idioma",
   "common.close": "Cerrar",
   "common.other": "Otro",
   "common.leaps": "Mostrar etapas de desarrollo",

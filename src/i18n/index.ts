@@ -28,8 +28,9 @@ export function resolveLang(locales: readonly LocaleLike[]): Lang {
   return "en";
 }
 
-/** Country picks the app language: Vietnam is Vietnamese, every other country follows the phone. */
-export const langForCountry = (country: string, deviceLang: Lang): Lang => (country === "VN" ? "vi" : deviceLang);
+/** Each language in its own name (endonym), so a reader finds theirs whatever the app is showing. */
+export const LANG_NAMES: Record<Lang, string> = { en: "English", vi: "Tiếng Việt", es: "Español", ja: "日本語", ko: "한국어", "zh-Hans": "简体中文" };
+export const isLang = (v: unknown): v is Lang => typeof v === "string" && Object.hasOwn(LANG_NAMES, v);
 
 export function translate(lang: Lang, key: TKey, params?: Params): string {
   let k: string = key;

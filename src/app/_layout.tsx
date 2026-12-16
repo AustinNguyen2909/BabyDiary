@@ -7,7 +7,7 @@ import { SQLiteProvider, useSQLiteContext } from "expo-sqlite";
 import { useEffect, useState } from "react";
 import { AppState, LogBox, Text, View } from "react-native";
 
-import { defaultCountry, setLangForCountry, t as tr, useLang } from "@/i18n/device";
+import { t as tr, useLang } from "@/i18n/device";
 import { applyThemeOverride, getThemeOverride } from "@/lib/theme-override";
 import { BabyContext } from "@/lib/baby-context";
 import { useTheme, FONT } from "@/theme";
@@ -59,7 +59,6 @@ function Gate() {
   useEffect(() => {
     getBaby(db)
       .then((b) => {
-        setLangForCountry(b?.country ?? defaultCountry()); // before first render and reminders
         setBaby(b);
         if (b) syncVaccineReminders(db, b); // not awaited: keeps the splash fast
       })

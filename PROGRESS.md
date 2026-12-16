@@ -78,6 +78,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | W8.2 App icon + splash artwork | ✅ code / ⏳ device | 3f41816 | Rendered from SVG via headless Chrome. 1 review finding rejected (monochrome alpha verified). Needs native rebuild to show. |
 | W8.3 Real-device tests + E2E | ✅ Android device / ⏳ iPhone + older phone | | Appium suite `e2e/appium/` 4/4 on Galaxy S22 (Android 15, release build): reminder delivered after a clock jump, airplane-mode photo entry + export + book, voice note to the 2-min cap, 12-month book with 12 photos (PDF 4.3 s). Found + fixed: release export crashed on `Appearance.setColorScheme` (web server render). Reminders are inexact alarms (fire up to 1 h after 09:00). Still open: physical iPhone, an older/low-RAM Android for the PDF. |
 | LANG1 Country dropdown drives language (VN → Vietnamese, else phone language), live switch | ✅ Android device / ⏳ Maestro + iOS | | Worker + 1 review round: reviewer's major (stuck on Settings after Save: `Stack key` remount keeps the route) was also caught on device and fixed by Planner; 4 minor fixed by Planner (Select overflow, server snapshot, lazy init, Appium tap). Selected option text uses `text`, not `primary` (too faint in Dawn). |
+| LANG2 Separate Language picker (device default, English fallback), live switch; country no longer sets language | ✅ Android device / ⏳ iOS | | Planner-implemented + 1 review round (2 major, 1 minor fixed). Supersedes LANG1's country → language rule. |
 
 ## Log
 - 2026-12-12 — Workflow set up (Planner Opus / Worker Sonnet / Reviewer agy Neon).
@@ -99,3 +100,4 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 - 2026-12-15 — E2E 11/11 on iOS simulator too.
 - 2026-12-16 — Real-device Appium suite added (`npm run e2e:appium` + `npm run e2e:device`), 4/4 on Galaxy S22. Release Android build fixed (theme override crashed the web server render during export). Lesson: Appium `terminateApp` force-stops, which cancels all the app's alarms: background with Home instead.
 - 2026-12-16 — LANG1: country is a dropdown and picks the language, switched live by remounting the root Stack (`key={lang}`; React Compiler caches `tr()` text). Lesson: that remount keeps the navigation stack, it does not reset to Home.
+- 2026-12-16 — LANG2: language is its own picker (onboarding + Settings), separate from country. Default: saved pick, else phone languages, else English. Live switch, saved in kv-store `app:lang`. `npm run e2e:language` 1/1 on device.

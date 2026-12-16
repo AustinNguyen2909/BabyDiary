@@ -19,7 +19,7 @@ export const vi: Record<keyof typeof en, string> = {
   "country.GB": "Vương quốc Anh",
   "country.VN": "Việt Nam",
   "country.AU": "Úc",
-  "common.countryLangHint": "Chọn Việt Nam để dùng ứng dụng bằng tiếng Việt. Các quốc gia khác dùng ngôn ngữ của điện thoại.",
+  "common.language": "Ngôn ngữ",
   "common.close": "Đóng",
   "common.other": "Khác",
   "common.leaps": "Hiển thị các giai đoạn phát triển nhảy vọt",

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { ageOn, formatAge } from "../lib/age.ts";
-import { DICTS, formatDate, langForCountry, resolveLang, translate, weekdayNames, type Lang } from "./index.ts";
+import { DICTS, formatDate, isLang, LANG_NAMES, resolveLang, translate, weekdayNames, type Lang } from "./index.ts";
 import { en } from "./locales/en.ts";
 
 const loc = (languageCode: string, languageScriptCode: string | null = null, regionCode: string | null = null) => ({ languageCode, languageScriptCode, regionCode });
@@ -55,8 +55,10 @@ test("every locale has exactly the keys and placeholders of en", () => {
   }
 });
 
-test("langForCountry: VN forces Vietnamese, others keep the device language", () => {
-  assert.equal(langForCountry("VN", "ja"), "vi");
-  assert.equal(langForCountry("US", "ja"), "ja");
-  assert.equal(langForCountry("WHO", "en"), "en");
+test("LANG_NAMES covers every dictionary; isLang rejects unknown codes", () => {
+  assert.deepEqual(Object.keys(LANG_NAMES).sort(), Object.keys(DICTS).sort());
+  assert.equal(isLang("ja"), true);
+  assert.equal(isLang("fr"), false);
+  assert.equal(isLang("constructor"), false);
+  assert.equal(isLang(null), false);
 });

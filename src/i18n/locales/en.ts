@@ -18,7 +18,7 @@ export const en = {
   "country.GB": "United Kingdom",
   "country.VN": "Vietnam",
   "country.AU": "Australia",
-  "common.countryLangHint": "Vietnam switches the app to Vietnamese. Other countries use your phone's language.",
+  "common.language": "Language",
   "common.close": "Close",
   "common.other": "Other",
   "common.leaps": "Show developmental leap windows",

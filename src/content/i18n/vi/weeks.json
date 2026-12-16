@@ -1,0 +1,380 @@
+[
+  {
+    "fromWeek": 0,
+    "toWeek": 3,
+    "phase": {
+      "isLeapWindow": false,
+      "title": "Làm quen với thế giới bên ngoài",
+      "summary": "Nhiều bé dành những tuần đầu để làm quen với hơi ấm, nhịp bú và âm thanh, mùi hương của những giọng nói thân quen.",
+      "notice": [
+        "Những quãng ngủ ngắn xen kẽ những lúc tỉnh táo ngắn",
+        "Quay về phía giọng nói hoặc mùi hương của bạn",
+        "Bú thường xuyên cả ngày lẫn đêm"
+      ],
+      "support": [
+        "Ôm bé da kề da để bé thấy bình yên và ấm áp",
+        "Nói chuyện hoặc hát nhẹ nhàng trong lúc cho bé bú",
+        "Bé nghỉ lúc nào, bạn cũng nghỉ lúc đó"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w0-3-safety",
+        "category": "safety_care",
+        "title": "Chuẩn bị chỗ ngủ an toàn",
+        "preview": "Đặt bé nằm ngửa trên bề mặt ngủ phẳng, chắc và trống cho mọi giấc ngủ.",
+        "detail": "Không để chăn rời, gối và thú nhồi bông trong chỗ bé ngủ. Chăm sóc vùng rốn và làn da sơ sinh theo hướng dẫn của cơ sở y tế."
+      },
+      {
+        "id": "w0-3-play",
+        "category": "play_connection",
+        "title": "Da kề da và trò chuyện nhẹ nhàng",
+        "preview": "Ôm bé da kề da và nói chậm rãi, cách mặt bé khoảng 20–25 cm.",
+        "detail": "Giọng nói và sự gần gũi của bạn là tất cả những gì bé cần. Nhiều bé thích ngắm khuôn mặt trong khi nghe những lời quen thuộc."
+      },
+      {
+        "id": "w0-3-health",
+        "category": "health_routine",
+        "title": "Tã và khám sơ sinh",
+        "preview": "Số lần bé đi tiểu, đi ngoài và việc lấy lại cân nặng thường được xem lại ở buổi khám sơ sinh.",
+        "detail": "Hãy ghi các thắc mắc về việc cho bé bú hoặc tã vào nhật ký để tiện hỏi khi đến phòng khám."
+      }
+    ]
+  },
+  {
+    "fromWeek": 4,
+    "toWeek": 5,
+    "phase": {
+      "isLeapWindow": true,
+      "title": "Giác quan bắt đầu thức tỉnh",
+      "summary": "Nhiều bé giờ đã tỉnh táo lâu hơn và nhìn khuôn mặt kỹ hơn. Bé cũng có thể khóc nhiều hơn lúc đầu, điều này khá phổ biến.",
+      "notice": [
+        "Những quãng thức và tỉnh táo dài hơn",
+        "Chú ý kỹ đến khuôn mặt và giọng nói",
+        "Khóc nhiều hơn vào đầu buổi tối"
+      ],
+      "support": [
+        "Ôm và đung đưa nhẹ nhàng khi bé quấy",
+        "Giảm đèn và giữ phòng yên tĩnh để bé thư giãn",
+        "Nhìn vào mắt bé trong những lúc bé tỉnh táo, bình tĩnh"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w4-5-safety",
+        "category": "safety_care",
+        "title": "Kiểm tra dây đai ghế ô tô",
+        "preview": "Kiểm tra lại độ cao và độ vừa của dây đai ghế ô tô. Giữ dây phẳng, không bị chùng.",
+        "detail": "Khi bé duỗi ra khỏi tư thế co người sơ sinh, độ vừa vặn sẽ thay đổi. Sách hướng dẫn ghế ô tô chỉ rõ vị trí dây đai đúng cho mẫu ghế của bạn."
+      },
+      {
+        "id": "w4-5-play",
+        "category": "play_connection",
+        "title": "Tập nằm sấp trên ngực bạn",
+        "preview": "Thử cho bé nằm sấp nhẹ nhàng trên ngực bạn và cho bé xem thẻ đen trắng tương phản cao.",
+        "detail": "Bạn nằm ngả lưng và để bé nằm lên người bạn. Những hình đen trắng vẽ tay trên giấy rất phù hợp."
+      },
+      {
+        "id": "w4-5-health",
+        "category": "health_routine",
+        "title": "Chuẩn bị khám lúc một tháng",
+        "preview": "Khám lúc một tháng tuổi khá phổ biến. Bạn có thể ghi lại những dấu hiệu đói và buồn ngủ của bé.",
+        "detail": "Nhiều bé biểu hiện đói sớm bằng cách quay đầu tìm vú hoặc mút tay. Hãy ghi lại các câu hỏi để hỏi cơ sở y tế."
+      }
+    ]
+  },
+  {
+    "fromWeek": 6,
+    "toWeek": 9,
+    "phase": {
+      "isLeapWindow": true,
+      "title": "Nụ cười giao tiếp và nhịp sinh hoạt",
+      "summary": "Bạn có thể nhận thấy bé cười đáp lại, ê a và mắt dõi theo bạn khắp phòng. Mỗi bé có nhịp phát triển riêng.",
+      "notice": [
+        "Cười lại khi nhìn thấy mặt bạn",
+        "Ê a và phát ra các âm nguyên âm",
+        "Dùng mắt dõi theo vật đang chuyển động"
+      ],
+      "support": [
+        "Dừng lại sau khi bé ê a để bé có thể đáp lại",
+        "Di chuyển chậm một miếng vải mềm từ bên này sang bên kia",
+        "Dành cho bé thời gian yên tĩnh, êm dịu nếu mọi thứ có vẻ ồn ào"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w6-9-safety",
+        "category": "safety_care",
+        "title": "Không bao giờ để bé một mình trên chỗ cao",
+        "preview": "Không bao giờ để bé một mình trên giường, ghế sofa hay bàn thay tã. Luôn giữ một tay trên người bé.",
+        "detail": "Bé có thể bất ngờ vặn người hoặc lật. Hãy luôn giữ một tay trên người bé, hoặc thay tã dưới sàn. Chuẩn bị đồ trước khi bắt đầu."
+      },
+      {
+        "id": "w6-9-play",
+        "category": "play_connection",
+        "title": "Trò \"bé nói, bạn đáp\"",
+        "preview": "Bắt chước tiếng ê a của bé rồi chờ. Nhiều bé thích trò qua lại này.",
+        "detail": "Mỉm cười, dừng lại và để bé đáp lời. Từ từ di chuyển một món đồ trong nhà như chiếc thìa gỗ cũng có thể thu hút sự chú ý của bé."
+      },
+      {
+        "id": "w6-9-health",
+        "category": "health_routine",
+        "title": "Mốc tiêm chủng lúc hai tháng",
+        "preview": "Nhiều nơi tiêm chủng định kỳ lúc hai tháng tuổi, theo lịch tiêm tại địa phương của bạn.",
+        "detail": "Hãy hỏi phòng khám về những điều có thể xảy ra sau tiêm. Ôm ấp và cho bú thêm thường giúp bé đỡ quấy sau tiêm."
+      }
+    ]
+  },
+  {
+    "fromWeek": 10,
+    "toWeek": 13,
+    "phase": {
+      "isLeapWindow": true,
+      "title": "Cử động mượt mà và sự tò mò",
+      "summary": "Nhiều bé giờ khám phá đôi tay, quơ vào đồ vật và giữ đầu vững hơn.",
+      "notice": [
+        "Nhìn và chơi với bàn tay của chính mình",
+        "Quơ vào những vật treo lủng lẳng gần đó",
+        "Giữ đầu vững hơn khi nằm sấp"
+      ],
+      "support": [
+        "Nằm cạnh bé để chơi ở tư thế nằm nghiêng",
+        "Đặt một miếng vải nhẹ, sạch vào bàn tay đang mở của bé",
+        "Kể cho bé nghe những gì bạn đang làm trong ngày"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w10-13-safety",
+        "category": "safety_care",
+        "title": "Bé có thể sắp biết lật",
+        "preview": "Hãy để ý các dấu hiệu bé sắp lật. Chuyển sang túi ngủ để hở tay hoặc ngừng quấn khăn khi bé bắt đầu lật.",
+        "detail": "Dấu hiệu gồm đung đưa sang một bên hoặc chống người lên. Không bao giờ quấn khăn cho bé đang cố lật. Giữ chỗ ngủ trống."
+      },
+      {
+        "id": "w10-13-play",
+        "category": "play_connection",
+        "title": "Chơi ở tư thế nằm nghiêng",
+        "preview": "Cho bé nằm nghiêng và đưa một món đồ nhẹ, an toàn để bé nhìn hoặc cầm.",
+        "detail": "Một chiếc tất cuộn lại hoặc miếng vải sạch là đủ. Ở gần bé và theo sự quan tâm của bé."
+      },
+      {
+        "id": "w10-13-health",
+        "category": "health_routine",
+        "title": "Thói quen thư giãn đơn giản trước khi ngủ",
+        "preview": "Một thói quen đi ngủ ngắn, lặp lại, khoảng 10 phút, có thể giúp bé dễ chịu.",
+        "detail": "Thử giảm đèn, hát một bài và ôm bé theo cùng một thứ tự mỗi tối. Thói quen sẽ hình thành theo nhịp phù hợp với bạn."
+      }
+    ]
+  },
+  {
+    "fromWeek": 14,
+    "toWeek": 19,
+    "phase": {
+      "isLeapWindow": true,
+      "title": "Nguyên nhân, kết quả và biết lật",
+      "summary": "Bạn có thể thấy bé với tay, cười thành tiếng và bắt đầu lật. Nhiều bé thử những điều này vào các thời điểm khác nhau.",
+      "notice": [
+        "Chủ động với tay lấy đồ vật",
+        "Cười thành tiếng khi thấy những khuôn mặt ngộ nghĩnh",
+        "Lật hoặc chống người lên khi chơi trên sàn"
+      ],
+      "support": [
+        "Cho bé nhiều thời gian chơi trên sàn, trên tấm chăn an toàn",
+        "Tạo những âm thanh ngộ nghĩnh và xem bé có bắt chước không",
+        "Giữ thói quen bình tĩnh khi giấc ngủ của bé thay đổi"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w14-19-safety",
+        "category": "safety_care",
+        "title": "Ngừng quấn khăn khi bé bắt đầu lật",
+        "preview": "Ngừng quấn khăn ngay khi có dấu hiệu bé biết lật. Dùng túi ngủ để hở tay và hạ thấp đệm cũi.",
+        "detail": "Luôn đặt bé nằm ngửa khi ngủ. Hạ thấp đệm cũi khi bé biết ngồi hoặc chống người lên, và giữ cũi trống."
+      },
+      {
+        "id": "w14-19-play",
+        "category": "play_connection",
+        "title": "Chơi với gương và bài hát",
+        "preview": "Cầm một chiếc gương an toàn khi bé tập nằm sấp và hát cho bé nghe. Vải trong nhà phát ra tiếng sột soạt sẽ khiến bé thích sờ.",
+        "detail": "Bé thường thích ngắm hình phản chiếu của mình. Một miếng vải sạch phát ra tiếng sột soạt mang lại cảm giác mới lạ cho bé."
+      },
+      {
+        "id": "w14-19-health",
+        "category": "health_routine",
+        "title": "Mốc bốn tháng và thay đổi giấc ngủ",
+        "preview": "Nhiều nơi có lịch tiêm chủng lúc bốn tháng quanh thời điểm này. Giấc ngủ của bé cũng có thể thay đổi một thời gian.",
+        "detail": "Giấc ngủ thay đổi tạm thời là điều thường gặp ở độ tuổi này. Hãy nói với bác sĩ về bất kỳ băn khoăn nào trong lần khám định kỳ."
+      }
+    ]
+  },
+  {
+    "fromWeek": 20,
+    "toWeek": 26,
+    "phase": {
+      "isLeapWindow": false,
+      "title": "Khám phá khoảng cách và tập ngồi",
+      "summary": "Nhiều bé bắt đầu ngồi có người đỡ, chuyền đồ chơi qua lại giữa hai tay và bập bẹ những âm mới vào khoảng thời gian này.",
+      "notice": [
+        "Ngồi với sự hỗ trợ của gối hoặc lòng bạn",
+        "Chuyền đồ vật từ tay này sang tay kia",
+        "Bập bẹ những âm như ba và da"
+      ],
+      "support": [
+        "Cho bé ngồi trong lòng bạn để chơi có người đỡ",
+        "Chơi ú òa bằng một miếng vải",
+        "Lặp lại những âm thanh bé phát ra"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w20-26-safety",
+        "category": "safety_care",
+        "title": "Rà soát an toàn sớm cho bé",
+        "preview": "Kiểm tra sàn nhà xem có dây điện và vật nhỏ không, và luôn cài tất cả dây đai ghế ăn.",
+        "detail": "Để dây điện, đồng xu và đồ vật nhỏ ngoài tầm với của bé. Bò quanh nhà ở độ cao của bé để phát hiện nguy cơ. Dùng đủ mọi dây đai của ghế ăn."
+      },
+      {
+        "id": "w20-26-play",
+        "category": "play_connection",
+        "title": "Ngồi có đỡ và trò ú òa",
+        "preview": "Thử chơi ngồi có đỡ và ú òa. Cả hai có thể giúp bé hiểu sớm rằng đồ vật vẫn còn đó dù không thấy.",
+        "detail": "Giấu mặt sau miếng vải rồi hé ra với nụ cười. Nhiều bé khúc khích cười vì bất ngờ."
+      },
+      {
+        "id": "w20-26-health",
+        "category": "health_routine",
+        "title": "Tiêm chủng sáu tháng và ăn dặm",
+        "preview": "Nhiều nơi tiêm chủng lúc sáu tháng, và một số bé có dấu hiệu sẵn sàng ăn dặm.",
+        "detail": "Dấu hiệu có thể gồm ngồi được khi có đỡ và tỏ ra quan tâm đến thức ăn. Bác sĩ nhi khoa có thể giúp bạn chọn thời điểm phù hợp."
+      }
+    ]
+  },
+  {
+    "fromWeek": 27,
+    "toWeek": 36,
+    "phase": {
+      "isLeapWindow": false,
+      "title": "Vận động và nhận biết sự xa cách",
+      "summary": "Nhiều bé giờ trườn, bò và tập cầm nắm bằng hai ngón. Bé ngại người lạ là điều thường gặp.",
+      "notice": [
+        "Trườn, bò hoặc đung đưa người trên hai tay và hai đầu gối",
+        "Nhặt những mẩu nhỏ bằng ngón cái và ngón trỏ",
+        "Quấy khi ở gần người bé không quen"
+      ],
+      "support": [
+        "Chào tạm biệt bình tĩnh và rõ ràng mỗi lần",
+        "Gọi tên những đồ vật quen thuộc khi bạn cầm chúng",
+        "Dành cho bé khoảng sàn an toàn để vận động"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w27-36-safety",
+        "category": "safety_care",
+        "title": "Đến lúc rà soát an toàn kỹ hơn",
+        "preview": "Thêm nắp che ổ điện, khóa tủ và cổng chắn cầu thang. Cố định đồ nội thất cao vào tường.",
+        "detail": "Bé biết di chuyển với tới thêm nhiều chỗ mỗi tuần. Bò quanh nhà ở độ cao của bé để phát hiện nguy cơ mới, và luôn chắn cầu thang."
+      },
+      {
+        "id": "w27-36-play",
+        "category": "play_connection",
+        "title": "Chơi với hộp đựng",
+        "preview": "Cho khối gỗ hoặc đồ mềm vào rồi lấy ra khỏi cốc, bát hoặc hộp có sẵn trong nhà.",
+        "detail": "Gọi tên từng món đồ khi chơi. Bé thường thích bỏ vào, đổ ra lặp đi lặp lại."
+      },
+      {
+        "id": "w27-36-health",
+        "category": "health_routine",
+        "title": "Kết cấu mới và chất gây dị ứng",
+        "preview": "Nhiều bé thử các kết cấu thức ăn đa dạng và các chất gây dị ứng thường gặp vào giai đoạn này, theo hướng dẫn của bác sĩ nhi khoa.",
+        "detail": "Hãy trao đổi với bác sĩ nhi khoa về điều phù hợp với bé. Ghi lại các món mới và thắc mắc vào nhật ký."
+      }
+    ]
+  },
+  {
+    "fromWeek": 37,
+    "toWeek": 46,
+    "phase": {
+      "isLeapWindow": false,
+      "title": "Vịn đứng và chỉ tay",
+      "summary": "Nhiều bé vịn đứng lên, men theo đồ nội thất, chỉ tay và hiểu vài từ đơn giản vào khoảng thời gian này.",
+      "notice": [
+        "Vịn vào đồ nội thất chắc chắn để đứng lên",
+        "Chỉ vào những thứ bé thấy thú vị",
+        "Phản ứng với những từ đơn giản như không hoặc tạm biệt"
+      ],
+      "support": [
+        "Nói tên thứ mà bé chỉ vào",
+        "Cùng nhau vỗ tay và vẫy tay",
+        "Để bé men dọc theo ghế sofa an toàn"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w37-46-safety",
+        "category": "safety_care",
+        "title": "Hạ thấp đệm cũi",
+        "preview": "Khi bé vịn đứng lên được, hãy hạ đệm cũi xuống mức thấp nhất.",
+        "detail": "Để đồ uống nóng và dây điện tránh xa mép bàn. Bé đứng được có thể với cao hơn bạn nghĩ."
+      },
+      {
+        "id": "w37-46-play",
+        "category": "play_connection",
+        "title": "Sách chỉ và gọi tên",
+        "preview": "Cùng xem sách tranh và gọi tên thứ bé chỉ vào. Các trò vỗ tay và vẫy tay cũng rất vui.",
+        "detail": "Từ ngắn, lặp lại là hiệu quả nhất. Hãy theo bé xem bé muốn dừng lại ở trang nào."
+      },
+      {
+        "id": "w37-46-health",
+        "category": "health_routine",
+        "title": "Hướng đến hai giấc ngủ ngày",
+        "preview": "Nhiều bé chuyển dần sang hai giấc ngủ ngày đều đặn. Có thể bắt đầu tập nhấp từng ngụm từ cốc.",
+        "detail": "Giấc ngủ ngày ổn định vào những thời điểm khác nhau ở mỗi bé. Hãy đỡ cho bé nhấp từng ngụm nước nhỏ từ cốc không nắp."
+      }
+    ]
+  },
+  {
+    "fromWeek": 47,
+    "toWeek": 52,
+    "phase": {
+      "isLeapWindow": false,
+      "title": "Những bước đi và từ đầu tiên",
+      "summary": "Nhiều bé đứng được một lúc, thử nói vài từ hoặc làm cử chỉ đầu tiên và rất tò mò về thế giới.",
+      "notice": [
+        "Tự đứng một vài giây",
+        "Vẫy tay, chỉ tay hoặc nói từ đầu tiên",
+        "Khám phá mọi thứ bằng tay và miệng"
+      ],
+      "support": [
+        "Reo mừng mỗi lần bé cố gắng",
+        "Gọi tên các bộ phận cơ thể khi tắm",
+        "Chơi trò xếp chồng đơn giản trên sàn"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w47-52-safety",
+        "category": "safety_care",
+        "title": "Nguy cơ nghẹn và ghế ô tô",
+        "preview": "Cắt thức ăn bốc tay nhỏ và mềm, ở bên bé khi bé ăn, và kiểm tra lại giới hạn của ghế ô tô.",
+        "detail": "Tránh hạt nguyên, nho nguyên quả và miếng cứng. Nhãn ghế ô tô ghi giới hạn chiều cao và cân nặng; chỉ chuyển sang loại khác khi bé đã vượt quá giới hạn đó."
+      },
+      {
+        "id": "w47-52-play",
+        "category": "play_connection",
+        "title": "Xếp chồng và tên các bộ phận cơ thể",
+        "preview": "Thử xếp chồng cốc hoặc hộp, và gọi tên các bộ phận cơ thể khi tắm. Nắm tay bé để tập những bước đi.",
+        "detail": "Những bước nhỏ cũng đáng kể. Gọi tên mũi, ngón chân, bụng và để bé chạm vào từng nơi. Nắm cả hai tay bé để tập bước nhẹ nhàng."
+      },
+      {
+        "id": "w47-52-health",
+        "category": "health_routine",
+        "title": "Khám lúc mười hai tháng",
+        "preview": "Khám và tiêm chủng lúc mười hai tháng khá phổ biến. Một số gia đình cũng xem xét việc bỏ dần bình sữa.",
+        "detail": "Hãy hỏi bác sĩ về việc chuyển đổi từ sữa công thức hoặc bình sữa. Ghi lại các câu hỏi về giấc ngủ, ăn uống và kỹ năng mới."
+      }
+    ]
+  }
+]

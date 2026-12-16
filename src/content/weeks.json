@@ -1,0 +1,380 @@
+[
+  {
+    "fromWeek": 0,
+    "toWeek": 3,
+    "phase": {
+      "isLeapWindow": false,
+      "title": "Adjusting to the Outside World",
+      "summary": "Many babies spend these first weeks getting used to warmth, feeding rhythms, and the sound and scent of familiar voices.",
+      "notice": [
+        "Short sleepy stretches mixed with brief alert moments",
+        "Turning toward your voice or scent",
+        "Feeding often, day and night"
+      ],
+      "support": [
+        "Hold your baby skin-to-skin for calm and warmth",
+        "Talk or sing softly during feeds",
+        "Rest whenever your baby rests"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w0-3-safety",
+        "category": "safety_care",
+        "title": "Safe Sleep Setup",
+        "preview": "Place your baby on their back on a firm, flat, empty sleep surface for every sleep.",
+        "detail": "Keep loose blankets, pillows, and soft toys out of the sleep space. Care for the umbilical area and newborn skin as your clinic advises."
+      },
+      {
+        "id": "w0-3-play",
+        "category": "play_connection",
+        "title": "Skin-to-Skin and Soft Talking",
+        "preview": "Cuddle skin-to-skin and talk slowly about 8–10 inches from your baby's face.",
+        "detail": "Your voice and closeness are all you need. Many babies love watching a face while hearing familiar words."
+      },
+      {
+        "id": "w0-3-health",
+        "category": "health_routine",
+        "title": "Diapers and Newborn Checkup",
+        "preview": "Wet and dirty diapers and weight regain are often reviewed at the newborn checkup.",
+        "detail": "Jot down feeding or diaper questions in your diary so they are handy at the clinic."
+      }
+    ]
+  },
+  {
+    "fromWeek": 4,
+    "toWeek": 5,
+    "phase": {
+      "isLeapWindow": true,
+      "title": "First Sensory Awakening",
+      "summary": "Many babies now have longer alert windows and look at faces more closely. Early tears can show up too, and that is common.",
+      "notice": [
+        "Longer awake and alert stretches",
+        "Close attention to faces and voices",
+        "More crying in the early evening"
+      ],
+      "support": [
+        "Hold and sway gently during fussy moments",
+        "Dim the lights and quiet the room to wind down",
+        "Make eye contact during calm alert times"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w4-5-safety",
+        "category": "safety_care",
+        "title": "Check Car Seat Harness Fit",
+        "preview": "Re-check the car seat harness height and snugness. Keep straps flat with no slack.",
+        "detail": "As newborn curl relaxes, the fit changes. Your car seat manual shows the correct harness position for your model."
+      },
+      {
+        "id": "w4-5-play",
+        "category": "play_connection",
+        "title": "Chest Tummy Time",
+        "preview": "Try gentle tummy time on your chest, and show high-contrast black and white cards.",
+        "detail": "Lie back and let your baby rest on you. Hand-drawn black and white shapes on paper work well."
+      },
+      {
+        "id": "w4-5-health",
+        "category": "health_routine",
+        "title": "One-Month Checkup Prep",
+        "preview": "A one-month checkup is common. It can help to note hunger and tired cues you spot.",
+        "detail": "Many babies show early hunger by rooting or sucking on hands. Write down questions to share with your clinic."
+      }
+    ]
+  },
+  {
+    "fromWeek": 6,
+    "toWeek": 9,
+    "phase": {
+      "isLeapWindow": true,
+      "title": "Social Smiles and Patterns",
+      "summary": "You might notice real social smiles, cooing, and eyes following you across the room. Every baby has their own timing.",
+      "notice": [
+        "Smiling back at your face",
+        "Cooing and making vowel sounds",
+        "Following a moving object with their eyes"
+      ],
+      "support": [
+        "Pause after cooing so your baby can answer",
+        "Move a soft cloth slowly side to side",
+        "Offer calm, quiet time if things feel busy"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w6-9-safety",
+        "category": "safety_care",
+        "title": "Never Leave Baby on Heights",
+        "preview": "Never leave your baby alone on a bed, sofa, or changing table. Keep a hand on baby.",
+        "detail": "Babies can wriggle or roll suddenly. Keep one hand on your baby, or change diapers on the floor. Gather supplies first."
+      },
+      {
+        "id": "w6-9-play",
+        "category": "play_connection",
+        "title": "Serve and Return Cooing",
+        "preview": "Copy your baby's coos and wait. Many babies enjoy this back-and-forth game.",
+        "detail": "Smile, pause, and let your baby respond. Slowly moving a household item like a wooden spoon can also hold attention."
+      },
+      {
+        "id": "w6-9-health",
+        "category": "health_routine",
+        "title": "Two-Month Vaccine Window",
+        "preview": "Many regions offer routine two-month immunizations around now, per your local schedule.",
+        "detail": "Ask your clinic what to expect afterward. Extra snuggles and feeds often help with post-vaccine fussiness."
+      }
+    ]
+  },
+  {
+    "fromWeek": 10,
+    "toWeek": 13,
+    "phase": {
+      "isLeapWindow": true,
+      "title": "Smooth Movements and Curiosity",
+      "summary": "Many babies discover their hands, bat at things, and hold their heads up more steadily around now.",
+      "notice": [
+        "Looking at and playing with their own hands",
+        "Swatting at things that dangle nearby",
+        "Holding the head steadier during tummy time"
+      ],
+      "support": [
+        "Lie beside your baby for side-lying play",
+        "Place a light, clean cloth in an open hand",
+        "Narrate what you are doing during the day"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w10-13-safety",
+        "category": "safety_care",
+        "title": "Rolling Might Be Near",
+        "preview": "Watch for signs of rolling. Switch to an arms-free sleep sack or stop swaddling once rolling starts.",
+        "detail": "Signs include rocking to the side or pushing up. Never swaddle a baby who is trying to roll. Keep the sleep space clear."
+      },
+      {
+        "id": "w10-13-play",
+        "category": "play_connection",
+        "title": "Side-Lying Play",
+        "preview": "Lie your baby on their side and offer a safe, light object to look at or hold.",
+        "detail": "A rolled sock or clean cloth works well. Stay close and follow your baby's interest."
+      },
+      {
+        "id": "w10-13-health",
+        "category": "health_routine",
+        "title": "A Simple Bedtime Wind-Down",
+        "preview": "A short, repeatable bedtime routine of about 10 minutes can feel soothing.",
+        "detail": "Try dim lights, a song, and a cuddle in the same order each night. Routines grow at the pace that suits you."
+      }
+    ]
+  },
+  {
+    "fromWeek": 14,
+    "toWeek": 19,
+    "phase": {
+      "isLeapWindow": true,
+      "title": "Cause, Effect and Rolling",
+      "summary": "You might notice reaching, big laughs, and early rolling. Many babies try these out at different times.",
+      "notice": [
+        "Reaching for things on purpose",
+        "Laughing out loud at funny faces",
+        "Rolling or pushing up during floor time"
+      ],
+      "support": [
+        "Give plenty of floor time on a safe blanket",
+        "Make silly sounds and see if baby copies",
+        "Keep calm routines when sleep shifts"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w14-19-safety",
+        "category": "safety_care",
+        "title": "Stop Swaddling When Rolling Starts",
+        "preview": "Stop swaddling at the first signs of rolling. Use an arms-free sleep sack and lower the crib mattress.",
+        "detail": "Always place baby on their back to sleep. Lower the crib mattress as baby sits up or pushes up, and keep the crib clear."
+      },
+      {
+        "id": "w14-19-play",
+        "category": "play_connection",
+        "title": "Mirror and Song Play",
+        "preview": "Hold a safe mirror at tummy time and sing songs. Crinkly household fabric is fun to touch.",
+        "detail": "Babies often enjoy their own reflection. A clean, crinkly cloth gives something new to feel."
+      },
+      {
+        "id": "w14-19-health",
+        "category": "health_routine",
+        "title": "Four-Month Window and Sleep Changes",
+        "preview": "Many regions schedule four-month vaccines around now. Sleep can shift for a while too.",
+        "detail": "Temporary sleep changes are common at this age. Mention any worries at a routine visit."
+      }
+    ]
+  },
+  {
+    "fromWeek": 20,
+    "toWeek": 26,
+    "phase": {
+      "isLeapWindow": false,
+      "title": "Exploring Distances and Sitting",
+      "summary": "Many babies begin to sit with support, pass toys between hands, and babble with new sounds around now.",
+      "notice": [
+        "Sitting with help from cushions or your lap",
+        "Passing items from one hand to the other",
+        "Babbling with sounds like ba and da"
+      ],
+      "support": [
+        "Sit your baby on your lap for supported play",
+        "Play peek-a-boo with a cloth",
+        "Repeat the sounds your baby makes"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w20-26-safety",
+        "category": "safety_care",
+        "title": "Early Baby-Proofing Sweep",
+        "preview": "Sweep the floor for cords and small objects, and always buckle the high-chair straps.",
+        "detail": "Keep cords, coins, and small items out of reach. Crawl around at baby height to spot hazards. Use every high-chair strap."
+      },
+      {
+        "id": "w20-26-play",
+        "category": "play_connection",
+        "title": "Supported Sitting and Peek-a-Boo",
+        "preview": "Try supported sitting play and peek-a-boo. Both can build early understanding that things still exist.",
+        "detail": "Hide your face behind a cloth, then reveal it with a smile. Many babies giggle at the surprise."
+      },
+      {
+        "id": "w20-26-health",
+        "category": "health_routine",
+        "title": "Six-Month Vaccines and Solids",
+        "preview": "Many regions offer six-month vaccines, and some babies show signs of readiness for solid foods.",
+        "detail": "Signs may include sitting with support and interest in food. Your pediatrician can help you choose the timing."
+      }
+    ]
+  },
+  {
+    "fromWeek": 27,
+    "toWeek": 36,
+    "phase": {
+      "isLeapWindow": false,
+      "title": "Movement and Separation Awareness",
+      "summary": "Many babies scoot, crawl, and practice a pincer grasp now. It is common to notice shyness with new faces.",
+      "notice": [
+        "Scooting, crawling, or rocking on hands and knees",
+        "Picking up small bits with finger and thumb",
+        "Fussing around people they do not know"
+      ],
+      "support": [
+        "Say goodbye calmly and clearly each time",
+        "Name everyday objects as you handle them",
+        "Give safe floor space to move"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w27-36-safety",
+        "category": "safety_care",
+        "title": "Time for Bigger Baby-Proofing",
+        "preview": "Add outlet covers, cabinet locks, and stair gates. Anchor tall furniture to the wall.",
+        "detail": "Mobile babies reach more places each week. Crawl around at baby height to spot new hazards, and keep stairs gated."
+      },
+      {
+        "id": "w27-36-play",
+        "category": "play_connection",
+        "title": "Container Play",
+        "preview": "Put blocks or soft items in and out of cups, bowls, or boxes you already have at home.",
+        "detail": "Name each item as you go. Babies often love filling and emptying again and again."
+      },
+      {
+        "id": "w27-36-health",
+        "category": "health_routine",
+        "title": "New Textures and Allergens",
+        "preview": "Many babies try varied textures and common allergens at this stage, guided by their pediatrician.",
+        "detail": "Talk with your pediatrician about what suits your baby. Jot down new foods and any questions in your diary."
+      }
+    ]
+  },
+  {
+    "fromWeek": 37,
+    "toWeek": 46,
+    "phase": {
+      "isLeapWindow": false,
+      "title": "Pulling Up and Pointing",
+      "summary": "Many babies pull to stand, cruise along furniture, point, and understand a few simple words around now.",
+      "notice": [
+        "Pulling up on sturdy furniture",
+        "Pointing at things they find interesting",
+        "Responding to simple words like no or bye"
+      ],
+      "support": [
+        "Say the name of what your baby points at",
+        "Clap and wave together",
+        "Let baby cruise along a safe sofa"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w37-46-safety",
+        "category": "safety_care",
+        "title": "Lower the Crib Mattress",
+        "preview": "Once your baby pulls to stand, lower the crib mattress to its lowest setting.",
+        "detail": "Keep hot drinks and cords away from table edges. Standing babies can reach higher than you expect."
+      },
+      {
+        "id": "w37-46-play",
+        "category": "play_connection",
+        "title": "Point-and-Name Books",
+        "preview": "Share picture books and name what your baby points to. Clapping and waving games are fun too.",
+        "detail": "Short, repeated words work best. Follow your baby's lead on which page to linger on."
+      },
+      {
+        "id": "w37-46-health",
+        "category": "health_routine",
+        "title": "Toward Two Daytime Naps",
+        "preview": "Many babies shift toward two predictable daytime naps. Practicing sips from a cup can start now.",
+        "detail": "Naps settle at different times for each baby. Offer small sips of water from an open cup with help."
+      }
+    ]
+  },
+  {
+    "fromWeek": 47,
+    "toWeek": 52,
+    "phase": {
+      "isLeapWindow": false,
+      "title": "First Steps and First Words",
+      "summary": "Many babies stand for a moment, try early words or gestures, and show big curiosity about the world.",
+      "notice": [
+        "Standing alone for a few moments",
+        "Waving, pointing, or saying a first word",
+        "Exploring everything with hands and mouth"
+      ],
+      "support": [
+        "Celebrate each try with a cheer",
+        "Name body parts during bath time",
+        "Offer simple stacking games on the floor"
+      ]
+    },
+    "focusCards": [
+      {
+        "id": "w47-52-safety",
+        "category": "safety_care",
+        "title": "Choking Hazards and Car Seat",
+        "preview": "Cut finger foods small and soft, stay with baby while eating, and re-check car seat limits.",
+        "detail": "Avoid whole nuts, whole grapes, and hard chunks. The car seat label lists height and weight limits; move up only when your baby outgrows them."
+      },
+      {
+        "id": "w47-52-play",
+        "category": "play_connection",
+        "title": "Stacking and Body-Part Names",
+        "preview": "Try stacking cups or boxes, and name body parts at bath time. Hold hands for practice steps.",
+        "detail": "Small steps count. Name a nose, toes, and tummy and let your baby touch each one. Hold both hands for gentle practice steps."
+      },
+      {
+        "id": "w47-52-health",
+        "category": "health_routine",
+        "title": "Twelve-Month Checkup",
+        "preview": "A twelve-month checkup and vaccines are common. Some families also review the move from bottles.",
+        "detail": "Ask your doctor about changes from formula or bottles. Write down questions about sleep, food, and new skills."
+      }
+    ]
+  }
+]

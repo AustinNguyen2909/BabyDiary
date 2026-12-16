@@ -1,0 +1,102 @@
+{
+  "source": "https://immunizationdata.who.int/global?topic=Vaccination-schedule (WHO/UNICEF JRF, 2025)",
+  "retrieved": "2026-12-13",
+  "items": [
+    {
+      "id": "vn-bcg",
+      "name": "BCG (tuberculosis)",
+      "ageWeeks": 0,
+      "windowWeeks": 0
+    },
+    {
+      "id": "vn-hepb-1",
+      "name": "Hepatitis B (birth dose)",
+      "ageWeeks": 0,
+      "windowWeeks": 0
+    },
+    {
+      "id": "vn-5in1-1",
+      "name": "5-in-1 DTP-HepB-Hib (dose 1)",
+      "ageWeeks": 9,
+      "windowWeeks": 0
+    },
+    {
+      "id": "vn-opv-1",
+      "name": "Oral polio (dose 1)",
+      "ageWeeks": 9,
+      "windowWeeks": 0
+    },
+    {
+      "id": "vn-5in1-2",
+      "name": "5-in-1 DTP-HepB-Hib (dose 2)",
+      "ageWeeks": 13,
+      "windowWeeks": 0
+    },
+    {
+      "id": "vn-opv-2",
+      "name": "Oral polio (dose 2)",
+      "ageWeeks": 13,
+      "windowWeeks": 0
+    },
+    {
+      "id": "vn-5in1-3",
+      "name": "5-in-1 DTP-HepB-Hib (dose 3)",
+      "ageWeeks": 17,
+      "windowWeeks": 0
+    },
+    {
+      "id": "vn-opv-3",
+      "name": "Oral polio (dose 3)",
+      "ageWeeks": 17,
+      "windowWeeks": 0
+    },
+    {
+      "id": "vn-ipv-1",
+      "name": "Injected polio (dose 1)",
+      "ageWeeks": 22,
+      "windowWeeks": 0
+    },
+    {
+      "id": "vn-ipv-2",
+      "name": "Injected polio (dose 2)",
+      "ageWeeks": 39,
+      "windowWeeks": 0
+    },
+    {
+      "id": "vn-measles-1",
+      "name": "Measles (dose 1)",
+      "ageWeeks": 39,
+      "windowWeeks": 0
+    },
+    {
+      "id": "vn-je-1",
+      "name": "Japanese encephalitis (dose 1)",
+      "ageWeeks": 52,
+      "windowWeeks": 0
+    },
+    {
+      "id": "vn-je-2",
+      "name": "Japanese encephalitis (dose 2)",
+      "ageWeeks": 54,
+      "windowWeeks": 0
+    },
+    {
+      "id": "vn-dtp-4",
+      "name": "DTP (dose 4)",
+      "ageWeeks": 78,
+      "windowWeeks": 0
+    },
+    {
+      "id": "vn-mr-2",
+      "name": "Measles-rubella (dose 2)",
+      "ageWeeks": 78,
+      "windowWeeks": 0
+    },
+    {
+      "id": "vn-je-3",
+      "name": "Japanese encephalitis (dose 3)",
+      "ageWeeks": 104,
+      "windowWeeks": 0
+    }
+  ]
+}

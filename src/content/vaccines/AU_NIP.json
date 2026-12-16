@@ -1,0 +1,90 @@
+{
+  "source": "https://immunizationdata.who.int/global?topic=Vaccination-schedule (WHO/UNICEF JRF, 2025)",
+  "retrieved": "2026-12-13",
+  "items": [
+    {
+      "id": "au-hepb-1",
+      "name": "Hepatitis B (birth dose)",
+      "ageWeeks": 0,
+      "windowWeeks": 0
+    },
+    {
+      "id": "au-6in1-1",
+      "name": "6-in-1 (dose 1)",
+      "ageWeeks": 9,
+      "windowWeeks": 0
+    },
+    {
+      "id": "au-pcv-1",
+      "name": "Pneumococcal (dose 1)",
+      "ageWeeks": 9,
+      "windowWeeks": 0
+    },
+    {
+      "id": "au-rv-1",
+      "name": "Rotavirus (dose 1)",
+      "ageWeeks": 9,
+      "windowWeeks": 0
+    },
+    {
+      "id": "au-6in1-2",
+      "name": "6-in-1 (dose 2)",
+      "ageWeeks": 17,
+      "windowWeeks": 0
+    },
+    {
+      "id": "au-pcv-2",
+      "name": "Pneumococcal (dose 2)",
+      "ageWeeks": 17,
+      "windowWeeks": 0
+    },
+    {
+      "id": "au-rv-2",
+      "name": "Rotavirus (dose 2)",
+      "ageWeeks": 17,
+      "windowWeeks": 0
+    },
+    {
+      "id": "au-6in1-3",
+      "name": "6-in-1 (dose 3)",
+      "ageWeeks": 26,
+      "windowWeeks": 0
+    },
+    {
+      "id": "au-pcv-3",
+      "name": "Pneumococcal (dose 3)",
+      "ageWeeks": 52,
+      "windowWeeks": 0
+    },
+    {
+      "id": "au-menacwy-1",
+      "name": "Meningococcal ACWY (dose 1)",
+      "ageWeeks": 52,
+      "windowWeeks": 0
+    },
+    {
+      "id": "au-mmr-1",
+      "name": "MMR (dose 1)",
+      "ageWeeks": 52,
+      "windowWeeks": 0
+    },
+    {
+      "id": "au-hib-4",
+      "name": "Hib (booster)",
+      "ageWeeks": 78,
+      "windowWeeks": 0
+    },
+    {
+      "id": "au-dtap-4",
+      "name": "DTaP (dose 4)",
+      "ageWeeks": 78,
+      "windowWeeks": 0
+    },
+    {
+      "id": "au-mmrv-2",
+      "name": "MMRV (dose 2)",
+      "ageWeeks": 78,
+      "windowWeeks": 0
+    }
+  ]
+}

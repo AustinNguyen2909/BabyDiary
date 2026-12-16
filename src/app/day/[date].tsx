@@ -1,0 +1,157 @@
+import { Image } from "expo-image";
+import { useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
+import { router, useIsFocused, useLocalSearchParams } from "expo-router";
+import { useSQLiteContext } from "expo-sqlite";
+import { useEffect, useState } from "react";
+import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { Button, Icon } from "@/components/ui";
+import { fmtDate, lang, t as tr } from "@/i18n/device";
+import { ageOn, formatAge, todayISO } from "@/lib/age";
+import { audioUri } from "@/lib/audio";
+import { useBaby } from "@/lib/baby-context";
+import { formatDuration, MILESTONES } from "@/lib/compose";
+import { CATEGORY_LABELS as LABELS, dayEntries, type Entry } from "@/lib/db";
+import { photoUri } from "@/lib/photos";
+import { cardShadow, catColor, makeStyles, radius, tint, type, useTheme, FONT } from "@/theme";
+
+export default function DayDetail() {
+  const { date } = useLocalSearchParams<{ date: string }>();
+  const { baby } = useBaby();
+  const db = useSQLiteContext();
+  const { top, bottom } = useSafeAreaInsets();
+  const [entries, setEntries] = useState<Entry[]>([]);
+  const [playingId, setPlayingId] = useState<string | null>(null);
+  const [loaded, setLoaded] = useState<string | null>(null); // file the player holds
+  const player = useAudioPlayer(null);
+  const playing = useAudioPlayerStatus(player).playing;
+  const focused = useIsFocused();
+  const styles = useStyles();
+  const { tokens: t } = useTheme();
+  useEffect(() => {
+    let cancelled = false;
+    dayEntries(db, date)
+      .then((rows) => !cancelled && setEntries(rows))
+      .catch(() => {}); // an empty list beats an error prompt
+    return () => {
+      cancelled = true;
+    };
+  }, [db, date, focused]);
+  useEffect(() => {
+    if (!focused) player.pause();
+  }, [focused, player]);
+  if (!baby) return null;
+  const toggle = async (e: Entry) => {
+    if (!e.audio) return;
+    const file = e.audio.file_name;
+    if (playingId === e.id && loaded === file) {
+      if (playing) return player.pause();
+    } else {
+      setPlayingId(e.id);
+      setLoaded(file);
+      player.replace(audioUri(file));
+    }
+    if (player.duration > 0 && player.currentTime >= player.duration - 0.05) await player.seekTo(0);
+    player.play();
+  };
+  const canAdd = date <= todayISO();
+  const add = canAdd && (
+    <Button testID="day-add" variant="soft" icon="plus" label={tr("day.add")} accessibilityLabel={tr("day.add")} onPress={() => router.push({ pathname: "/compose", params: { date } })} />
+  );
+  return (
+    <FlatList
+      style={styles.screen}
+      contentContainerStyle={[styles.content, { paddingTop: top + 16, paddingBottom: bottom + 20 }]}
+      data={entries}
+      keyExtractor={(e) => e.id}
+      ListHeaderComponent={
+        <View style={styles.header}>
+          <Pressable testID="day-back" accessibilityRole="button" accessibilityLabel={tr("common.back")} onPress={() => router.back()} hitSlop={8} style={styles.back}>
+            <Icon name="chevronLeft" size={20} color={t.text} />
+          </Pressable>
+          <Text testID="day-title" accessibilityRole="header" style={styles.title}>{fmtDate(date, { year: "numeric", month: "long", day: "numeric" })}</Text>
+          <Text testID="day-age" style={styles.muted}>
+            {date >= baby.birth_date ? tr("age.wasOld", { name: baby.name, age: formatAge(ageOn(baby.birth_date, date), lang) }) : ""}
+          </Text>
+        </View>
+      }
+      ListEmptyComponent={
+        <View style={[styles.card, styles.empty]}>
+          <View style={styles.moon}>
+            <Icon name="moon" size={20} color={t.onSecondarySoft} />
+          </View>
+          <Text testID="day-empty" style={styles.emptyTitle}>{tr("day.empty")}</Text>
+          <Text style={[styles.muted, styles.center]}>{tr("day.emptySub")}</Text>
+          {add && <View style={styles.emptyAdd}>{add}</View>}
+        </View>
+      }
+      ListFooterComponent={entries.length > 0 ? <View>{add}</View> : undefined}
+      renderItem={({ item: e }) => {
+        const color = catColor(t, e.category);
+        const category = tr(LABELS[e.category]);
+        const ms = MILESTONES.find((x) => x.tag === e.milestone_tag);
+        const tag = ms ? tr(ms.key) : e.milestone_tag;
+        const isPlaying = playingId === e.id && playing;
+        return (
+          <View style={styles.card}>
+            <Pressable testID={`day-entry-${e.id}`} accessibilityRole="button" accessibilityLabel={`${tr("day.editEntry", { category })}${tag ? `, ${tag}` : ""}${e.note ? `, ${e.note}` : ""}`} onPress={() => router.push({ pathname: "/compose", params: { id: e.id } })} style={styles.entry}>
+              <View style={[styles.badge, { backgroundColor: tint(color) }]}>
+                <View style={[styles.dot, { backgroundColor: color }]} />
+                <Text style={styles.badgeText}>{category}{tag ? ` · ${tag}` : ""}</Text>
+              </View>
+              {!!e.note && <Text style={styles.body}>{e.note}</Text>}
+              {e.photos.length > 0 && (
+                <View style={styles.photos}>
+                  {e.photos.map((f) => (
+                    <View key={f} style={styles.thumbWrap}>
+                      <Image source={{ uri: photoUri(f) }} style={styles.thumb} />
+                      <View style={[StyleSheet.absoluteFill, styles.dim]} />
+                    </View>
+                  ))}
+                </View>
+              )}
+            </Pressable>
+            {e.audio && (
+              <View style={styles.player}>
+                <Pressable testID={`day-play-${e.id}`} accessibilityRole="button" accessibilityLabel={tr(isPlaying ? "voice.pause" : "voice.play")} onPress={() => toggle(e)} style={styles.play}>
+                  <Icon name={isPlaying ? "pause" : "play"} size={16} color={t.onSecondarySoft} />
+                  <Text style={styles.playText}>{tr(isPlaying ? "common.pause" : "common.play")}</Text>
+                </Pressable>
+                <Text style={styles.duration}>{formatDuration(e.audio.duration_ms)}</Text>
+              </View>
+            )}
+          </View>
+        );
+      }}
+    />
+  );
+}
+
+const useStyles = makeStyles((t) => ({
+  screen: { flex: 1, backgroundColor: t.bg },
+  content: { paddingHorizontal: 20, gap: 16 },
+  back: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: t.surface, borderWidth: 1, borderColor: t.border, alignItems: "center", justifyContent: "center", marginBottom: 12 },
+  header: { gap: 4, marginBottom: 4 },
+  title: { ...type.title, color: t.text },
+  muted: { ...type.body, color: t.textMuted },
+  center: { textAlign: "center" },
+  card: { backgroundColor: t.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: t.border, padding: 16, gap: 14, ...cardShadow(t) },
+  entry: { gap: 14 },
+  badge: { flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill },
+  badgeText: { fontFamily: FONT, fontSize: 13, fontWeight: "600", color: t.text },
+  dot: { width: 8, height: 8, borderRadius: 4 },
+  body: { ...type.body, color: t.text },
+  photos: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  thumbWrap: { width: 96, height: 96, borderRadius: radius.md, overflow: "hidden", borderWidth: 1, borderColor: t.border },
+  thumb: { width: "100%", height: "100%" },
+  dim: { backgroundColor: t.photoDim },
+  player: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", padding: 4, paddingRight: 16, borderRadius: radius.pill, backgroundColor: t.surfaceAlt },
+  play: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 44, paddingHorizontal: 16, borderRadius: radius.pill, backgroundColor: t.secondarySoft },
+  playText: { fontFamily: FONT, fontSize: 15, fontWeight: "600", color: t.onSecondarySoft },
+  duration: { ...type.num, ...type.caption, color: t.textMuted },
+  empty: { alignItems: "center", padding: 20, gap: 8 },
+  moon: { width: 44, height: 44, borderRadius: radius.pill, backgroundColor: t.secondarySoft, alignItems: "center", justifyContent: "center", marginBottom: 4 },
+  emptyTitle: { ...type.bodyMedium, color: t.text, textAlign: "center" },
+  emptyAdd: { alignSelf: "stretch", marginTop: 8 },
+}));

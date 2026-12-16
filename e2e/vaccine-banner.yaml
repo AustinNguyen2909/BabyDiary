@@ -1,0 +1,34 @@
+appId: com.babydiary.app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: name-input
+    timeout: 90000 # dev build: first JS load from Metro can take ~40s on the emulator
+- tapOn:
+    id: name-input
+- inputText: Ava
+- hideKeyboard
+- tapOn: { id: country-select }
+- tapOn: { id: country-select-US }
+- tapOn:
+    id: continue-button
+- tapOn: { id: reminders-skip, optional: true }
+# Birth date is today: only US HepB dose 1 (week 0) is due; dose 2 is at week 4.
+- assertVisible:
+    id: vaccine-banner
+- assertVisible: "Due today"
+- tapOn:
+    id: log-done-button
+- tapOn:
+    id: log-vaccine-save
+- assertNotVisible:
+    id: vaccine-banner
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "Ava"
+    timeout: 90000
+- assertNotVisible:
+    id: vaccine-banner

@@ -1,0 +1,144 @@
+{
+  "source": "https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-notes.html",
+  "retrieved": "2026-12-13",
+  "items": [
+    {
+      "id": "us-hepb-1",
+      "name": "Hepatitis B (dose 1)",
+      "ageWeeks": 0,
+      "windowWeeks": 0
+    },
+    {
+      "id": "us-hepb-2",
+      "name": "Hepatitis B (dose 2)",
+      "ageWeeks": 4,
+      "windowWeeks": 5
+    },
+    {
+      "id": "us-rv-1",
+      "name": "Rotavirus (dose 1)",
+      "ageWeeks": 9,
+      "windowWeeks": 0
+    },
+    {
+      "id": "us-dtap-1",
+      "name": "DTaP (dose 1)",
+      "ageWeeks": 9,
+      "windowWeeks": 0
+    },
+    {
+      "id": "us-hib-1",
+      "name": "Hib (dose 1)",
+      "ageWeeks": 9,
+      "windowWeeks": 0
+    },
+    {
+      "id": "us-pcv-1",
+      "name": "Pneumococcal (dose 1)",
+      "ageWeeks": 9,
+      "windowWeeks": 0
+    },
+    {
+      "id": "us-ipv-1",
+      "name": "Polio (dose 1)",
+      "ageWeeks": 9,
+      "windowWeeks": 0
+    },
+    {
+      "id": "us-rv-2",
+      "name": "Rotavirus (dose 2)",
+      "ageWeeks": 17,
+      "windowWeeks": 0
+    },
+    {
+      "id": "us-dtap-2",
+      "name": "DTaP (dose 2)",
+      "ageWeeks": 17,
+      "windowWeeks": 0
+    },
+    {
+      "id": "us-hib-2",
+      "name": "Hib (dose 2)",
+      "ageWeeks": 17,
+      "windowWeeks": 0
+    },
+    {
+      "id": "us-pcv-2",
+      "name": "Pneumococcal (dose 2)",
+      "ageWeeks": 17,
+      "windowWeeks": 0
+    },
+    {
+      "id": "us-ipv-2",
+      "name": "Polio (dose 2)",
+      "ageWeeks": 17,
+      "windowWeeks": 0
+    },
+    {
+      "id": "us-hepb-3",
+      "name": "Hepatitis B (dose 3)",
+      "ageWeeks": 26,
+      "windowWeeks": 52
+    },
+    {
+      "id": "us-dtap-3",
+      "name": "DTaP (dose 3)",
+      "ageWeeks": 26,
+      "windowWeeks": 0
+    },
+    {
+      "id": "us-pcv-3",
+      "name": "Pneumococcal (dose 3)",
+      "ageWeeks": 26,
+      "windowWeeks": 0
+    },
+    {
+      "id": "us-ipv-3",
+      "name": "Polio (dose 3)",
+      "ageWeeks": 26,
+      "windowWeeks": 52
+    },
+    {
+      "id": "us-hib-3",
+      "name": "Hib (booster)",
+      "ageWeeks": 52,
+      "windowWeeks": 13
+    },
+    {
+      "id": "us-pcv-4",
+      "name": "Pneumococcal (dose 4)",
+      "ageWeeks": 52,
+      "windowWeeks": 13
+    },
+    {
+      "id": "us-mmr-1",
+      "name": "MMR (dose 1)",
+      "ageWeeks": 52,
+      "windowWeeks": 13
+    },
+    {
+      "id": "us-var-1",
+      "name": "Chickenpox (dose 1)",
+      "ageWeeks": 52,
+      "windowWeeks": 13
+    },
+    {
+      "id": "us-hepa-1",
+      "name": "Hepatitis A (dose 1)",
+      "ageWeeks": 52,
+      "windowWeeks": 48
+    },
+    {
+      "id": "us-dtap-4",
+      "name": "DTaP (dose 4)",
+      "ageWeeks": 65,
+      "windowWeeks": 13
+    },
+    {
+      "id": "us-hepa-2",
+      "name": "Hepatitis A (dose 2)",
+      "ageWeeks": 78,
+      "windowWeeks": 22
+    }
+  ]
+}

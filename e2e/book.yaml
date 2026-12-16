@@ -1,0 +1,56 @@
+appId: com.babydiary.app
+---
+# Memory book: one diary note, then Settings → Memory book → Create opens the share sheet with the PDF.
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: name-input
+    timeout: 90000 # dev build: first JS load from Metro can take ~40s on the emulator
+- tapOn:
+    id: name-input
+- inputText: Kai
+- hideKeyboard
+- tapOn: { id: country-select }
+- tapOn: { id: country-select-US }
+- tapOn:
+    id: continue-button
+- tapOn: { id: reminders-skip, optional: true }
+- scrollUntilVisible:
+    element:
+      id: add-entry
+- tapOn:
+    id: add-entry
+- tapOn:
+    id: compose-note
+- inputText: Book test
+- tapOn: ".*(New|Edit) entry" # dismiss the keyboard: hideKeyboard cannot close a multiline input on iOS
+- scrollUntilVisible:
+    element:
+      id: compose-save
+- tapOn:
+    id: compose-save
+- scrollUntilVisible: # Home is still scrolled down to the add-entry button
+    element:
+      id: open-settings
+    direction: UP
+- tapOn:
+    id: open-settings
+- scrollUntilVisible:
+    element:
+      id: settings-book
+- tapOn:
+    id: settings-book
+- extendedWaitUntil:
+    visible:
+      id: book-create
+    timeout: 10000
+- extendedWaitUntil:
+    notVisible:
+      id: book-empty
+    timeout: 10000
+- tapOn:
+    id: book-create
+- extendedWaitUntil:
+    visible: ".*(\\.pdf|PDF).*"
+    timeout: 60000

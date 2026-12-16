@@ -1,4 +1,3 @@
-import { getLocales } from "expo-localization";
 import * as Notifications from "expo-notifications";
 import { useSQLiteContext } from "expo-sqlite";
 import Storage from "expo-sqlite/kv-store";
@@ -7,8 +6,9 @@ import { ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DateField } from "@/components/DateField";
-import { Button, Chip, Hint, Icon, Input, Label, Row, Switch } from "@/components/ui";
-import { t as tr } from "@/i18n/device";
+import { Button, Hint, Icon, Input, Label, Row, Select, Switch } from "@/components/ui";
+import { defaultCountry, setLangForCountry, t as tr } from "@/i18n/device";
+import type { TKey } from "@/i18n";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { saveBaby } from "@/lib/db";
@@ -17,20 +17,20 @@ import { COUNTRIES, scheduleFor } from "@/lib/vaccines";
 import { makeStyles, radius, type, useTheme } from "@/theme";
 
 
+// Picking a country switches the language, which remounts the screen: this carries the step-1 form across it.
+let draft: { name: string; birth: Date; hasDue: boolean; due: Date; country: string; leaps: boolean } | null = null;
+
 export default function Onboarding() {
   const db = useSQLiteContext();
   const { setBaby } = useBaby();
   const { top } = useSafeAreaInsets();
-  const [name, setName] = useState("");
+  const [name, setName] = useState(draft?.name ?? "");
   const [touched, setTouched] = useState(false);
-  const [birth, setBirth] = useState(() => new Date());
-  const [hasDue, setHasDue] = useState(false);
-  const [due, setDue] = useState(() => new Date());
-  const [country, setCountry] = useState(() => {
-    const region = getLocales()[0]?.regionCode ?? "";
-    return COUNTRIES.includes(region) ? region : "WHO";
-  });
-  const [leaps, setLeaps] = useState(true);
+  const [birth, setBirth] = useState(() => draft?.birth ?? new Date());
+  const [hasDue, setHasDue] = useState(draft?.hasDue ?? false);
+  const [due, setDue] = useState(() => draft?.due ?? new Date());
+  const [country, setCountry] = useState(() => draft?.country ?? defaultCountry());
+  const [leaps, setLeaps] = useState(draft?.leaps ?? true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(false);
   const [step, setStep] = useState(1);
@@ -64,6 +64,7 @@ export default function Onboarding() {
       }
       Storage.setItemSync("reminders:enabled", enabled ? "1" : "0");
       await saveBaby(db, baby);
+      draft = null;
       setBaby(baby); // flips the Stack.Protected guard to the tabs
       syncVaccineReminders(db, baby); // not awaited: never blocks or throws
     } catch {
@@ -120,11 +121,18 @@ export default function Onboarding() {
       {hasDue && <DateField label={tr("common.dueDate")} testID="due-date-button" value={due} onChange={setDue} />}
 
       <Label>{tr("common.country")}</Label>
-      <View style={styles.chips}>
-        {COUNTRIES.map((c) => (
-          <Chip key={c} accessibilityLabel={tr("common.countryOption", { name: c === "WHO" ? tr("common.other") : c })} label={c === "WHO" ? tr("common.other") : c} selected={country === c} onPress={() => setCountry(c)} />
-        ))}
-      </View>
+      <Select
+        testID="country-select"
+        label={tr("common.country")}
+        value={country}
+        options={COUNTRIES.map((c) => ({ value: c, label: c === "WHO" ? tr("common.other") : tr(`country.${c}` as TKey) }))}
+        onChange={(c) => {
+          draft = { name, birth, hasDue, due, country: c, leaps };
+          setCountry(c);
+          setLangForCountry(c); // remounts the screen; the draft restores the form
+        }}
+      />
+      <Text style={styles.hint}>{tr("common.countryLangHint")}</Text>
 
       <Row label={tr("common.leaps")}>
         <Switch accessibilityLabel={tr("common.leaps")} value={leaps} onValueChange={setLeaps} />
@@ -149,8 +157,8 @@ const useStyles = makeStyles((t) => ({
   center: { justifyContent: "center", paddingHorizontal: 20 },
   content: { paddingHorizontal: 20, paddingBottom: 40, gap: 12 },
   title: { ...type.display, color: t.text, marginBottom: 8 },
+  hint: { ...type.caption, color: t.textMuted },
   muted: { ...type.body, color: t.textMuted },
-  chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   cta: { marginTop: 12 },
   modal: { backgroundColor: t.surfaceHigh, borderRadius: radius.xl, borderWidth: 1, borderColor: t.border, padding: 20, gap: 10 },
   tile: { width: 44, height: 44, borderRadius: radius.md, backgroundColor: t.secondarySoft, alignItems: "center", justifyContent: "center", marginBottom: 4 },

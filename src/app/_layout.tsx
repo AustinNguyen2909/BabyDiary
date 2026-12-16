@@ -7,7 +7,7 @@ import { SQLiteProvider, useSQLiteContext } from "expo-sqlite";
 import { useEffect, useState } from "react";
 import { AppState, LogBox, Text, View } from "react-native";
 
-import { t as tr } from "@/i18n/device";
+import { defaultCountry, setLangForCountry, t as tr, useLang } from "@/i18n/device";
 import { applyThemeOverride, getThemeOverride } from "@/lib/theme-override";
 import { BabyContext } from "@/lib/baby-context";
 import { useTheme, FONT } from "@/theme";
@@ -49,6 +49,7 @@ function Gate() {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const { tokens: t, isDark } = useTheme();
+  const lang = useLang();
 
   // Root view behind screens/modals: avoids a white flash during transitions in Dusk.
   useEffect(() => {
@@ -58,6 +59,7 @@ function Gate() {
   useEffect(() => {
     getBaby(db)
       .then((b) => {
+        setLangForCountry(b?.country ?? defaultCountry()); // before first render and reminders
         setBaby(b);
         if (b) syncVaccineReminders(db, b); // not awaited: keeps the splash fast
       })
@@ -91,7 +93,8 @@ function Gate() {
   return (
     <BabyContext.Provider value={{ baby, setBaby }}>
       {statusBar}
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg } }}>
+      {/* key: remount on language change, since React Compiler caches translated text */}
+      <Stack key={lang} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg } }}>
         <Stack.Protected guard={!baby}>
           <Stack.Screen name="onboarding" />
         </Stack.Protected>

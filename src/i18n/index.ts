@@ -28,6 +28,9 @@ export function resolveLang(locales: readonly LocaleLike[]): Lang {
   return "en";
 }
 
+/** Country picks the app language: Vietnam is Vietnamese, every other country follows the phone. */
+export const langForCountry = (country: string, deviceLang: Lang): Lang => (country === "VN" ? "vi" : deviceLang);
+
 export function translate(lang: Lang, key: TKey, params?: Params): string {
   let k: string = key;
   if (typeof params?.count === "number") {

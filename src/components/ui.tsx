@@ -1,7 +1,7 @@
 import { SymbolView } from "expo-symbols";
 import { useEffect, useState, type ReactNode } from "react";
 import {
-  Pressable, Switch as RNSwitch, Text, TextInput, View,
+  Modal, Pressable, ScrollView, StyleSheet, Switch as RNSwitch, Text, TextInput, View,
   type ColorValue, type PressableProps, type StyleProp, type SwitchProps, type TextInputProps, type ViewStyle,
 } from "react-native";
 
@@ -9,6 +9,9 @@ import Animated, {
   Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSpring, withTiming,
 } from "react-native-reanimated";
 
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { t as tr } from "@/i18n/device";
 import { makeStyles, radius, type, useTheme, FONT } from "@/theme";
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
@@ -124,6 +127,63 @@ export function Chip({ label, selected, dot, ...rest }: PressableProps & { label
   );
 }
 
+/** Dropdown: recessed pill that opens a modal sheet with one radio row per option. */
+export function Select<V extends string>({
+  label, value, options, onChange, testID,
+}: {
+  label: string; value: V; options: { value: V; label: string }[]; onChange: (v: V) => void; testID: string;
+}) {
+  const s = useStyles();
+  const { tokens: t } = useTheme();
+  const { bottom } = useSafeAreaInsets();
+  const [open, setOpen] = useState(false);
+  const press = usePressFeedback();
+  const current = options.find((o) => o.value === value)?.label ?? "";
+  return (
+    <>
+      <AnimatedPressable
+        testID={testID}
+        accessibilityRole="button"
+        accessibilityLabel={`${label}, ${current}`}
+        accessibilityState={{ expanded: open }}
+        onPress={() => setOpen(true)}
+        onPressIn={press.onPressIn}
+        onPressOut={press.onPressOut}
+        style={[s.select, press.style]}
+      >
+        <Text style={s.selectText}>{current}</Text>
+        <Chevron open={open} color={t.textMuted} />
+      </AnimatedPressable>
+      <Modal transparent animationType="fade" visible={open} onRequestClose={() => setOpen(false)}>
+        <Pressable accessibilityRole="button" accessibilityLabel={tr("common.close")} style={s.backdrop} onPress={() => setOpen(false)} />
+        <View style={s.sheetWrap} pointerEvents="box-none">
+          <View style={[s.sheet, { paddingBottom: Math.max(bottom, 12) + 8 }]}>
+            <Text style={s.sheetTitle}>{label}</Text>
+            <ScrollView>
+              {options.map((o) => {
+                const selected = o.value === value;
+                return (
+                  <Pressable
+                    key={o.value}
+                    testID={`${testID}-${o.value}`}
+                    accessibilityRole="radio"
+                    accessibilityLabel={o.label}
+                    accessibilityState={{ selected }}
+                    onPress={() => (setOpen(false), onChange(o.value))}
+                    style={[s.option, selected && s.optionOn]}
+                  >
+                    <Text style={[s.optionText, selected && s.optionTextOn]}>{o.label}</Text>
+                  </Pressable>
+                );
+              })}
+            </ScrollView>
+          </View>
+        </View>
+      </Modal>
+    </>
+  );
+}
+
 /** Settings-style row: label (+ helper) left, control right. */
 export function Row({ label, helper, children }: { label: string; helper?: string; children: ReactNode }) {
   const s = useStyles();
@@ -196,6 +256,16 @@ const useStyles = makeStyles((t) => ({
   alert: { backgroundColor: t.alert },
   label: { ...type.bodyMedium },
   labelCompact: { fontFamily: FONT, fontSize: 14 },
+  select: { minHeight: 48, alignSelf: "flex-start", maxWidth: "100%", flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 16, borderRadius: radius.pill, backgroundColor: t.surfaceAlt, borderWidth: 1, borderColor: t.border },
+  selectText: { ...type.body, color: t.text, flexShrink: 1 },
+  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: t.scrim },
+  sheetWrap: { flex: 1, justifyContent: "flex-end" },
+  sheet: { backgroundColor: t.surfaceHigh, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, borderWidth: 1, borderColor: t.border, padding: 16, maxHeight: "80%" },
+  sheetTitle: { ...type.cardTitle, color: t.text, paddingHorizontal: 8, paddingBottom: 8 },
+  option: { minHeight: 48, justifyContent: "center", paddingHorizontal: 16, borderRadius: radius.pill },
+  optionOn: { backgroundColor: t.primarySoft },
+  optionText: { ...type.body, color: t.text },
+  optionTextOn: { ...type.bodyMedium, color: t.text }, // primary on primarySoft is too faint in Dawn
   chip: { minHeight: 44, paddingHorizontal: 16, borderRadius: radius.pill, backgroundColor: t.surfaceAlt, borderWidth: 1, borderColor: t.border, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 },
   chipOn: { backgroundColor: t.primary, borderColor: t.primary },
   chipText: { ...type.caption, color: t.text },

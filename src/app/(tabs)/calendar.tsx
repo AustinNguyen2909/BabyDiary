@@ -16,7 +16,6 @@ import { CATEGORY_LABELS, monthSummary, type CalendarFilter, type DaySummary } f
 import { photoUri } from "@/lib/photos";
 import { cardShadow, catColor, makeStyles, radius, type, useTheme, FONT } from "@/theme";
 
-const WEEKDAYS = weekdayNames(lang);
 const PAD = 20;
 const GRID_PAD = 14;
 const CATS = Object.keys(CATEGORY_LABELS) as (keyof typeof CATEGORY_LABELS)[];
@@ -31,6 +30,7 @@ const FILTERS = [
 ] as const satisfies { value: CalendarFilter | "all"; label: TKey }[];
 
 export default function Calendar() {
+  const WEEKDAYS = weekdayNames(lang);
   const { baby } = useBaby();
   const db = useSQLiteContext();
   const { top } = useSafeAreaInsets();

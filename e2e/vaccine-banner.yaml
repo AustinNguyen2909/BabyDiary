@@ -10,7 +10,8 @@ appId: com.babydiary.app
     id: name-input
 - inputText: Ava
 - hideKeyboard
-- tapOn: "Country US"
+- tapOn: { id: country-select }
+- tapOn: { id: country-select-US }
 - tapOn:
     id: continue-button
 - tapOn: { id: reminders-skip, optional: true }

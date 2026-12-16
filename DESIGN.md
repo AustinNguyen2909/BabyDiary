@@ -206,7 +206,8 @@ All components below exist in BabyDiary today and must conform to these exact st
 - **Date Field (`DateField`):**
   - Android: Tappable `surfaceAlt` pill (`minHeight: 48`, `borderRadius: 9999`, `1px` `border`, calendar icon in `primary` + tabular date).
   - iOS: Native `DateTimePicker` with `themeVariant={colorScheme}` so dark/light picker chrome always matches the active theme.
-- **Selectable Chip Groups (Countries, Categories, Milestone Presets):**
+- **Select (`Select`, Country):** `surfaceAlt` pill (`minHeight: 48`, `borderRadius: 9999`, `1px` `border`) with the selected label + `textMuted` chevron. Opens a fade modal over a `scrim` backdrop with a bottom sheet (`surfaceHigh`, `radius.xl` top corners, title + one `minHeight: 48` radio row per option; selected row `primarySoft` fill + `primary` SemiBold text). Country is a Select, not a chip group; VN switches the app language to Vietnamese.
+- **Selectable Chip Groups (Categories, Milestone Presets, Theme):**
   - Wrapping flex row (`gap: 8`), `minHeight: 42–44`, `paddingHorizontal: 16`, `borderRadius: 9999`.
   - Idle: `surfaceAlt` + `1px` `border` + `text` (category chips include an `8px` category dot). Selected: `primary` + `onPrimary` SemiBold.
 - **Setting Toggle Row:**

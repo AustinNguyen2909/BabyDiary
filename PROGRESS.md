@@ -77,6 +77,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | W8.1 PDF book polish (month 0 "First month", larger cover text) | ✅ code / ⏳ device | 2dcb65a | Review approve, 0 rounds. Non-English "First month" translations need native review. |
 | W8.2 App icon + splash artwork | ✅ code / ⏳ device | 3f41816 | Rendered from SVG via headless Chrome. 1 review finding rejected (monochrome alpha verified). Needs native rebuild to show. |
 | W8.3 Real-device tests + E2E | ✅ Android device / ⏳ iPhone + older phone | | Appium suite `e2e/appium/` 4/4 on Galaxy S22 (Android 15, release build): reminder delivered after a clock jump, airplane-mode photo entry + export + book, voice note to the 2-min cap, 12-month book with 12 photos (PDF 4.3 s). Found + fixed: release export crashed on `Appearance.setColorScheme` (web server render). Reminders are inexact alarms (fire up to 1 h after 09:00). Still open: physical iPhone, an older/low-RAM Android for the PDF. |
+| LANG1 Country dropdown drives language (VN → Vietnamese, else phone language), live switch | ✅ Android device / ⏳ Maestro + iOS | | Worker + 1 review round: reviewer's major (stuck on Settings after Save: `Stack key` remount keeps the route) was also caught on device and fixed by Planner; 4 minor fixed by Planner (Select overflow, server snapshot, lazy init, Appium tap). Selected option text uses `text`, not `primary` (too faint in Dawn). |
 
 ## Log
 - 2026-12-12 — Workflow set up (Planner Opus / Worker Sonnet / Reviewer agy Neon).
@@ -97,3 +98,4 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 - 2026-12-15 — E2E 11/11 on Android after W8.1/W8.2 (book.yaml flaky on a fresh emulator).
 - 2026-12-15 — E2E 11/11 on iOS simulator too.
 - 2026-12-16 — Real-device Appium suite added (`npm run e2e:appium` + `npm run e2e:device`), 4/4 on Galaxy S22. Release Android build fixed (theme override crashed the web server render during export). Lesson: Appium `terminateApp` force-stops, which cancels all the app's alarms: background with Home instead.
+- 2026-12-16 — LANG1: country is a dropdown and picks the language, switched live by remounting the root Stack (`key={lang}`; React Compiler caches `tr()` text). Lesson: that remount keeps the navigation stack, it does not reset to Home.

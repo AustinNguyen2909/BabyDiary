@@ -10,7 +10,8 @@ appId: com.babydiary.app
     id: name-input
 - inputText: Rio
 - hideKeyboard
-- tapOn: "Country US"
+- tapOn: { id: country-select }
+- tapOn: { id: country-select-US }
 - tapOn:
     id: continue-button
 - tapOn:

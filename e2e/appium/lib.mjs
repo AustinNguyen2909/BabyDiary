@@ -53,14 +53,21 @@ export async function tapId(d, id, timeout) {
   await (await scrollToId(d, id, timeout)).click();
 }
 
+// Displayed and its center above the system navigation bar (bottom ~7%): a tap there presses Home.
+async function tappable(d, el) {
+  if (!(await el.isDisplayed().catch(() => false))) return false;
+  const [{ y, height }, win] = await Promise.all([el.getLocation().then(async (l) => ({ ...l, ...(await el.getSize()) })), d.getWindowSize()]);
+  return y + height / 2 < win.height * 0.93;
+}
+
 /** Scrolls the first scrollable view (either way) until the testID is on screen. */
 export async function scrollToId(d, id, timeout = 15_000) {
   const el = await byId(d, id);
-  if (await el.isDisplayed().catch(() => false)) return el;
+  if (await tappable(d, el)) return el;
   for (const dir of ["down", "up"]) {
     for (let i = 0; i < 8; i++) {
       await d.execute("mobile: scrollGesture", { left: 100, top: 400, width: 800, height: 1200, direction: dir, percent: 0.7 }).catch(() => {});
-      if (await el.isDisplayed().catch(() => false)) return el;
+      if (await tappable(d, el)) return el;
     }
   }
   return waitId(d, id, timeout);
@@ -107,7 +114,8 @@ export async function onboard(d, { name, birth, reminders = false }) {
     await tapId(d, "birth-date-button");
     await pickDate(d, new Date(), birth);
   }
-  await (await byDesc(d, "Country US")).click();
+  await tapId(d, "country-select");
+  await (await waitId(d, "country-select-US")).click(); // no scroll gesture: it would hit the sheet's backdrop
   await tapId(d, "continue-button");
   await tapId(d, reminders ? "reminders-yes" : "reminders-skip", 10_000);
   if (reminders) await tapIfShown(d, "Allow");

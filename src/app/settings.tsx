@@ -7,8 +7,9 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DateField } from "@/components/DateField";
-import { Button, Chip, Hint, Icon, Input, Label, Row, Switch } from "@/components/ui";
-import { t as tr } from "@/i18n/device";
+import { Button, Chip, Hint, Icon, Input, Label, Row, Select, Switch } from "@/components/ui";
+import type { TKey } from "@/i18n";
+import { setLangForCountry, t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { saveBaby } from "@/lib/db";
@@ -61,8 +62,9 @@ export default function Settings() {
     try {
       await saveBaby(db, next);
       setBaby(next);
+      setLangForCountry(next.country); // before reminders, so their copy is in the new language
       await syncVaccineReminders(db, next); // swallows its own errors
-      router.back();
+      router.back(); // a language switch remounts the screens but keeps the stack, so this still returns Home
     } catch {
       setError(true);
       busyRef.current = false;
@@ -131,18 +133,14 @@ export default function Settings() {
       {hasDue && <DateField label={tr("common.dueDate")} testID="settings-due-date" value={due} onChange={setDue} />}
 
       <Label>{tr("common.country")}</Label>
-      <View style={styles.chips}>
-        {COUNTRIES.map((c) => (
-          <Chip
-            key={c}
-            testID={`settings-country-${c}`}
-            accessibilityLabel={tr("common.countryOption", { name: c === "WHO" ? tr("common.other") : c })}
-            label={c === "WHO" ? tr("common.other") : c}
-            selected={country === c}
-            onPress={() => setCountry(c)}
-          />
-        ))}
-      </View>
+      <Select
+        testID="settings-country"
+        label={tr("common.country")}
+        value={country}
+        options={COUNTRIES.map((c) => ({ value: c, label: c === "WHO" ? tr("common.other") : tr(`country.${c}` as TKey) }))}
+        onChange={setCountry}
+      />
+      <Text style={styles.hint}>{tr("common.countryLangHint")}</Text>
 
       <Label>{tr("settings.appearance")}</Label>
       <View style={styles.chips}>
@@ -215,6 +213,7 @@ const useStyles = makeStyles((t) => ({
   back: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: t.surface, borderWidth: 1, borderColor: t.border, alignItems: "center", justifyContent: "center" },
   title: { ...type.display, color: t.text, marginBottom: 8 },
   body: { fontFamily: FONT, fontSize: 13, lineHeight: 18, color: t.textMuted },
+  hint: { ...type.caption, color: t.textMuted },
   muted: { ...type.caption, color: t.textMuted, marginTop: 12, textAlign: "center" },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   cta: { marginTop: 12 },

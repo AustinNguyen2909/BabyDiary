@@ -2,7 +2,7 @@
 
 | Role | Who | Does | Never |
 |---|---|---|---|
-| **Planner** | Claude Opus 5.5 (main Claude Code session) | Splits `docs/mvp_plan.md` into small tasks, briefs the Worker, reads the review, decides, commits | Writes feature code itself (except tiny fixes) |
+| **Planner** | Claude Opus 5.5 (main Claude Code session) | Splits `docs/phase2_plan.md` into small tasks, briefs the Worker, reads the review, decides, commits | Writes feature code itself (except tiny fixes) |
 | **Worker** | `worker` subagent, Claude Sonnet (`.claude/agents/worker.md`) | Implements one task, runs lint/typecheck/tests | Commits, expands scope |
 | **Reviewer** | `agy` with Gemini 4 Neon (`scripts/review.sh`) | Reviews uncommitted diff vs task, returns JSON verdict | Edits files, runs commands |
 
@@ -15,8 +15,8 @@
  Planner decides: ACCEPT → commit │ REWORK → back to Worker │ ESCALATE → ask user
 ```
 
-1. **Plan** — Planner picks the next task from the build order in `docs/mvp_plan.md`. A task = one feature slice that fits in one diff (e.g. "age engine + test", not "Home screen").
-2. **Brief** — Planner spawns the `worker` agent with: task goal, acceptance criteria (from the spec), files to touch, relevant section of `mvp_plan.md`, what's out of scope.
+1. **Plan** — Planner picks the next task from the build order in `docs/phase2_plan.md`. A task = one feature slice that fits in one diff (e.g. "age engine + test", not "Home screen").
+2. **Brief** — Planner spawns the `worker` agent with: task goal, acceptance criteria (from the spec), files to touch, relevant section of `phase2_plan.md`, what's out of scope.
 3. **Implement** — Worker codes, runs `npx expo lint` + `npx tsc --noEmit`, reports.
 4. **Review** — Planner runs:
    ```bash

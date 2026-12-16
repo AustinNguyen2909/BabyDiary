@@ -1,6 +1,6 @@
 # Progress
 
-Plan: `docs/mvp_plan.md` · Workflow: `docs/workflow.md` · Checks: `VALIDATION.md`
+Plan: `docs/mvp_plan.md` (MVP) → `docs/phase2_plan.md` (next, local + free) → `docs/phase3_plan.md` (online + premium) · Workflow: `docs/workflow.md` · Checks: `VALIDATION.md`
 
 Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ blocked
 
@@ -80,6 +80,14 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | LANG1 Country dropdown drives language (VN → Vietnamese, else phone language), live switch | ✅ Android device / ⏳ Maestro + iOS | | Worker + 1 review round: reviewer's major (stuck on Settings after Save: `Stack key` remount keeps the route) was also caught on device and fixed by Planner; 4 minor fixed by Planner (Select overflow, server snapshot, lazy init, Appium tap). Selected option text uses `text`, not `primary` (too faint in Dawn). |
 | LANG2 Separate Language picker (device default, English fallback), live switch; country no longer sets language | ✅ Android device / ⏳ iOS | | Planner-implemented + 1 review round (2 major, 1 minor fixed). Supersedes LANG1's country → language rule. |
 | LANG3 Country kept (vaccine schedule) with a "why" note; defaults from language (vi→VN, en→phone region US/GB/AU else WHO, others→WHO) until picked | ✅ Android device / ⏳ iOS | | Planner-implemented. A saved country never changes on a language switch. |
+
+## Phase 2 — M1 Protect memories
+| Task | Status | Commit | Notes |
+|---|---|---|---|
+| P2.1 Streaming export | 🔄 | | |
+| P2.2 Restore from export | ⬜ | | |
+| P2.3 Backup reminder | ⬜ | | |
+| P2.4 Draft auto-save | ⬜ | | |
 
 ## Log
 - 2026-12-12 — Workflow set up (Planner Opus / Worker Sonnet / Reviewer agy Neon).

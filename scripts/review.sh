@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Reviewer: runs agy (Gemini 4 Neon) read-only on the uncommitted changes and prints a JSON verdict.
-# Usage: scripts/review.sh "<task description from docs/mvp_plan.md>"
+# Usage: scripts/review.sh "<task description from docs/phase2_plan.md>"
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
@@ -21,7 +21,7 @@ SCHEMA='{"type":"object","required":["verdict","summary","findings"],"properties
   "issue":{"type":"string"},"fix":{"type":"string"}}}}}}'
 
 PROMPT="You are the Reviewer for BabyDiary (Expo SDK 58, React Native, Expo Router, offline-first, expo-sqlite).
-Read AGENTS.md and docs/mvp_plan.md for project rules. Review ONLY the diff below against this task:
+Read AGENTS.md and docs/phase2_plan.md for project rules. Review ONLY the diff below against this task:
 
 TASK: $TASK
 

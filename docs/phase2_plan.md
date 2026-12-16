@@ -35,7 +35,7 @@ M1 can ship alone as an update.
 
 ### P2.1 Streaming export
 - **Why first:** `buildZip` in `src/lib/export.ts` holds every photo in memory (it carries a `shortcut:` comment saying so). After a few years of photos the export could run out of memory, and restore is only as good as the file it reads.
-- **Do:** Write the ZIP file by file with `Zip` + `ZipPassThrough` from `fflate` (installed) into a `File.open()` handle from `expo-file-system`. Show progress.
+- **Do:** Write the ZIP file by file with `Zip` + `ZipDeflate` at `level: 0` from `fflate` (installed) into a `File.open()` handle from `expo-file-system`. Show progress. Do not use `ZipPassThrough`: Java's streaming reader rejects its ZIPs (tested 2026-12-16).
 - **Done when:** an export of 3,000 photos completes on the older test phone, and the existing `export.test.ts` assertions still pass.
 
 ### P2.2 Restore from export
@@ -43,7 +43,7 @@ M1 can ship alone as an update.
 - **Pick the file:** `File.pickFileAsync()` from `expo-file-system`. No new package is needed.
 - **Behavior:** restore **replaces** everything on the phone; it does not merge. If the phone already has entries, show what will be replaced and offer "Export first".
 - **Safe order:**
-  1. Stream-unzip into a temporary folder. Check `format`, `version` and free space.
+  1. Read the ZIP's index (central directory) at the end of the file, then unpack one entry at a time into a temporary folder by seeking with a file handle. Check each entry's size and CRC, then `format`, `version` and free space. **Do not use `fflate`'s streaming `Unzip`:** it looks for a byte pattern to find where a file ends, and silently cut a test photo from 300,000 to 1,000 bytes. Must also read MVP exports, which are stored uncompressed.
   2. Accept only file names shaped like ours (`<uuid>.jpg`, `<uuid>.m4a`). This blocks a crafted ZIP from writing outside the folder.
   3. Copy media into `photos/` and `audio/`, remembering which files are new.
   4. Replace all rows in one transaction.

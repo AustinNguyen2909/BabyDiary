@@ -46,7 +46,8 @@ export default function Settings() {
   const [denied, setDenied] = useState(false);
   const exportRef = useRef(false);
   const [exporting, setExporting] = useState(false);
-  const [exportError, setExportError] = useState(false);
+  const [exportProgress, setExportProgress] = useState<[number, number] | null>(null);
+  const [exportError, setExportError] = useState<"" | "error" | "noSpace">("");
   const [mode, setMode] = useState<ThemeOverride>(getThemeOverride);
   const styles = useStyles();
   const { tokens: t } = useTheme();
@@ -101,15 +102,23 @@ export default function Settings() {
     setSaving(false);
   }
 
+  const exportLabel = !exporting
+    ? tr("settings.exportButton")
+    : exportProgress
+      ? tr("settings.exportProgress", { n: Math.min(exportProgress[0] + 1, exportProgress[1]), total: exportProgress[1] })
+      : tr("settings.exportBusy");
+
   async function doExport() {
     if (exportRef.current) return;
     exportRef.current = true;
     setExporting(true);
-    setExportError(false);
+    setExportError("");
+    setExportProgress(null);
     try {
-      if (!(await exportAndShare(db))) setExportError(true);
+      const result = await exportAndShare(db, (done, total) => setExportProgress([done, total]));
+      if (result !== "ok") setExportError(result === "noSpace" ? "noSpace" : "error");
     } catch {
-      setExportError(true);
+      setExportError("error");
     } finally {
       exportRef.current = false;
       setExporting(false);
@@ -209,12 +218,12 @@ export default function Settings() {
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>{tr("settings.exportTitle")}</Text>
         <Text style={styles.body}>{tr("settings.exportHelper")}</Text>
-        {exportError && <Hint>{tr("settings.exportError")}</Hint>}
+        {!!exportError && <Hint>{tr(exportError === "noSpace" ? "settings.exportNoSpace" : "settings.exportError")}</Hint>}
         <Button
           testID="settings-export"
           variant="soft"
-          label={exporting ? tr("settings.exportBusy") : tr("settings.exportButton")}
-          accessibilityLabel={exporting ? tr("settings.exportBusy") : tr("settings.exportButton")}
+          label={exportLabel}
+          accessibilityLabel={exportLabel}
           accessibilityState={{ disabled: exporting }}
           disabled={exporting}
           onPress={doExport}

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
 import { unzipSync } from "fflate";
-import { buildZip, exportData } from "./export.ts";
+import { exportData, writeZip, type ZipFile } from "./export.ts";
 import { migrateDb } from "./schema.ts";
 
 test("export data and zip", async () => {
@@ -27,14 +27,41 @@ test("export data and zip", async () => {
   assert.equal(data.audio.length, 1);
   assert.equal(data.vaccineRecords.length, 1);
 
-  const a = new Uint8Array([1, 2, 3]);
-  const v = new Uint8Array([9, 8]);
-  const files = [{ path: "photos/a.jpg", bytes: a }, { path: "audio/v.m4a", bytes: v }];
-  const out = unzipSync(buildZip(data, files, ["photos/b.jpg"]));
-  assert.deepEqual([...out["photos/a.jpg"]], [1, 2, 3]);
+  const zipOf = async (files: ZipFile[], write?: (c: Uint8Array) => Promise<void>, onProgress?: (d: number, t: number) => void) => {
+    const chunks: Uint8Array[] = [];
+    await writeZip(data, files, write ?? (async (c) => void chunks.push(c)), onProgress);
+    return Buffer.concat(chunks);
+  };
+  const file = (path: string, bytes: number[]): ZipFile => ({ path, read: async () => new Uint8Array(bytes) });
+  const sig = [0x50, 0x4b, 0x07, 0x08, 0x50, 0x4b, 0x03, 0x04, 7];
+  const progress: [number, number][] = [];
+  const zip = await zipOf(
+    [file("photos/a.jpg", sig), file("audio/v.m4a", [9, 8]), { path: "photos/b.jpg", read: async () => { throw new Error("gone"); } }],
+    undefined,
+    (d, t) => progress.push([d, t]),
+  );
+  const out = unzipSync(zip);
+  assert.deepEqual([...out["photos/a.jpg"]], sig);
   assert.deepEqual([...out["audio/v.m4a"]], [9, 8]);
+  assert.equal(out["photos/b.jpg"], undefined);
   const j = JSON.parse(new TextDecoder().decode(out["data.json"]));
   assert.equal(j.format, "babydiary-export");
   assert.equal(j.photos.length, 2);
   assert.deepEqual(j.missingFiles, ["photos/b.jpg"]);
+  assert.deepEqual(progress, [[0, 3], [1, 3], [2, 3], [3, 3]]);
+
+  // bounded memory: a file is read only after every chunk of the previous one was written
+  const log: string[] = [];
+  const probe = (path: string): ZipFile => ({ path, read: async () => (log.push(`read ${path}`), new Uint8Array([1, 2, 3])) });
+  await zipOf([probe("photos/1"), probe("photos/2")], async () => {
+    await new Promise((r) => setTimeout(r, 5));
+    log.push("write");
+  });
+  const second = log.indexOf("read photos/2");
+  assert.ok(log.indexOf("read photos/1") < log.indexOf("write"));
+  assert.ok(second > 0 && log.slice(0, second).filter((x) => x === "write").length >= 1);
+  assert.ok(log.slice(log.indexOf("read photos/1") + 1, second).every((x) => x === "write"));
+
+  // a write failure rejects the whole export
+  await assert.rejects(zipOf([file("photos/a.jpg", [1])], async () => { throw new Error("disk full"); }), /disk full/);
 });

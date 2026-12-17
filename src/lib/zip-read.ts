@@ -36,6 +36,13 @@ async function readExact(r: Reader, offset: number, length: number): Promise<Uin
 
 const view = (b: Uint8Array) => new DataView(b.buffer, b.byteOffset, b.byteLength);
 
+/** Two little-endian uint32 as one number; above 2^53 it would lose bits, so it counts as damaged. */
+function u64(v: DataView, p: number): number {
+  const n = v.getUint32(p + 4, true) * 2 ** 32 + v.getUint32(p, true);
+  if (n > Number.MAX_SAFE_INTEGER) throw new ZipError("damaged", "zip64 value too big");
+  return n;
+}
+
 export async function readIndex(r: Reader): Promise<ZipEntry[]> {
   const tailLen = Math.min(r.size, 22 + 0xffff);
   if (tailLen < 22) throw new ZipError("notZip");
@@ -47,10 +54,21 @@ export async function readIndex(r: Reader): Promise<ZipEntry[]> {
     if (tv.getUint32(i, true) === 0x06054b50 && i + 22 + tv.getUint16(i + 20, true) === tailLen) { at = i; break; }
   }
   if (at < 0) throw new ZipError("notZip");
-  const count = tv.getUint16(at + 10, true);
-  const cdSize = tv.getUint32(at + 12, true);
-  const cdOffset = tv.getUint32(at + 16, true);
-  if (count === 0xffff || cdSize === 0xffffffff || cdOffset === 0xffffffff) throw new ZipError("damaged", "zip64");
+  let count = tv.getUint16(at + 10, true);
+  let cdSize = tv.getUint32(at + 12, true);
+  let cdOffset = tv.getUint32(at + 16, true);
+  // ZIP64 locator sits right before the end record; the tail buffer may not reach it, so read by absolute offset.
+  const eocdPos = r.size - tailLen + at;
+  const loc = eocdPos >= 20 ? view(await readExact(r, eocdPos - 20, 20)) : null;
+  if (loc && loc.getUint32(0, true) === 0x07064b50) {
+    const z = view(await readExact(r, u64(loc, 8), 56));
+    if (z.getUint32(0, true) !== 0x06064b50) throw new ZipError("damaged", "zip64 end record");
+    count = u64(z, 32);
+    cdSize = u64(z, 40);
+    cdOffset = u64(z, 48);
+  } else if (cdSize === 0xffffffff || cdOffset === 0xffffffff) {
+    throw new ZipError("damaged", "zip64 without locator");
+  }
   if (cdSize > MAX_DIRECTORY_BYTES) throw new ZipError("damaged", "directory too big");
   const cd = await readExact(r, cdOffset, cdSize);
   const v = view(cd);
@@ -60,14 +78,30 @@ export async function readIndex(r: Reader): Promise<ZipEntry[]> {
     if (p + 46 > cd.length || v.getUint32(p, true) !== 0x02014b50) throw new ZipError("damaged", "central directory");
     const flags = v.getUint16(p + 8, true);
     const method = v.getUint16(p + 10, true);
-    const csize = v.getUint32(p + 20, true);
-    const size = v.getUint32(p + 24, true);
+    let csize = v.getUint32(p + 20, true);
+    let size = v.getUint32(p + 24, true);
     const nameLen = v.getUint16(p + 28, true);
-    const skip = nameLen + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
-    const offset = v.getUint32(p + 42, true);
+    const extraLen = v.getUint16(p + 30, true);
+    const skip = nameLen + extraLen + v.getUint16(p + 32, true);
+    let offset = v.getUint32(p + 42, true);
     if (p + 46 + skip > cd.length) throw new ZipError("damaged", "central directory");
-    if (flags & 0x41 || (method !== 0 && method !== 8) || csize === 0xffffffff || size === 0xffffffff || offset === 0xffffffff) {
-      throw new ZipError("damaged", "unsupported entry");
+    if (flags & 0x41 || (method !== 0 && method !== 8)) throw new ZipError("damaged", "unsupported entry");
+    if (csize === 0xffffffff || size === 0xffffffff || offset === 0xffffffff) {
+      // ZIP64 extra (id 1) holds only the sentinel fields, in the order size, csize, offset; stay inside this entry's extra.
+      const x = p + 46 + nameLen;
+      let q = x;
+      while (q + 4 <= x + extraLen && v.getUint16(q, true) !== 1) q += 4 + v.getUint16(q + 2, true);
+      const end = q + 4 + (q + 4 <= x + extraLen ? v.getUint16(q + 2, true) : 0);
+      if (q + 4 > x + extraLen || end > x + extraLen) throw new ZipError("damaged", "zip64 extra");
+      q += 4;
+      const next = () => {
+        if (q + 8 > end) throw new ZipError("damaged", "zip64 extra");
+        q += 8;
+        return u64(v, q - 8);
+      };
+      if (size === 0xffffffff) size = next();
+      if (csize === 0xffffffff) csize = next();
+      if (offset === 0xffffffff) offset = next();
     }
     const name = new TextDecoder().decode(cd.subarray(p + 46, p + 46 + nameLen));
     entries.push({ name, method, crc: v.getUint32(p + 16, true), csize, size, offset });

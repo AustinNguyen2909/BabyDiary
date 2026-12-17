@@ -96,6 +96,9 @@ export function exportAndShare(db: Db, onProgress?: (done: number, total: number
   return running;
 }
 
+/** Resolves when no export is running (restore must not delete files under one). */
+export const exportSettled = (): Promise<void> => (running ?? Promise.resolve()).then(() => {}, () => {});
+
 /** Streams the zip into the cache folder, checks it is really on disk, then opens the share sheet. */
 async function runExport(db: Db, onProgress?: (done: number, total: number) => void): Promise<ExportResult> {
   const { Directory, File, FileMode, Paths } = await import("expo-file-system");

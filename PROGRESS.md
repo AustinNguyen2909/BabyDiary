@@ -19,7 +19,8 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
    - [ ] Real phones: `npm run e2e:device`, and a large export (3,000 photos) on an older Android. Note the time: the emulator took 2 to 3.5 min for 330 to 700 MB.
    - [x] Reviewer pass on the `running` guard (2026-12-17): guard correct; 1 real major fixed: a second tap that joined the running export lost its progress callback, so the button stayed on "Preparing your export…". Now the latest caller gets progress; seen on the emulator with 1,000 photos.
    - Tips: Maestro cannot tap while an export runs ("could not get idle state"); use `adb shell input` and `screencap`. A Maestro `takeScreenshot` right after tapping Export only shows the first busy text. If another project holds port 8081, see the 8082 notes in `VALIDATION.md`. To fill the app with photos on a debug build, pipe a tar into `adb shell "run-as com.babydiary.app tar -xf -"`.
-   - Then P2.2 Restore.
+   - [ ] Export over 4 GB (or 65,535 files): the ZIP format we write cannot hold it, so the export would finish and restore would reject it. Found by reading the code, not reproduced. Make the export refuse or split before that point.
+   - Then P2.2b Restore screens.
 
 0. **Design + i18n leftovers (POL1 committed 2026-12-15):**
    - App icon, adaptive icon and splash image are still the Expo template: replace in Week 8 (needs artwork).
@@ -94,7 +95,8 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | Task | Status | Commit | Notes |
 |---|---|---|---|
 | P2.1 Streaming export | ✅ code / ⏳ E2E | this commit | 1 rework: Android purged the half-written ZIP from the cache and the share sheet still opened, so the ZIP is now checked on disk before sharing. Emulator: 3,000 photos came out byte-identical. Remaining checks are in "Resume here". |
-| P2.2 Restore from export | ⬜ | | |
+| P2.2a Restore engine (ZIP reader, validation, safe replace) | ✅ code / ⏳ device with P2.2b | this commit | 1 rework: impossible dates in a backup would have crashed Home after the old diary was replaced; uppercase names could make the cleanup delete a restored file. |
+| P2.2b Restore screens (onboarding + Settings) | ⬜ | | |
 | P2.3 Backup reminder | ⬜ | | |
 | P2.4 Draft auto-save | ⬜ | | |
 

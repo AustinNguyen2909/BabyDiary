@@ -47,15 +47,17 @@ export default function Calendar() {
   const focused = useIsFocused();
   const { year, month } = cur;
   // Runs on mount too, same reason as Home: no focus event after onboarding's guard flip.
+  const babyId = baby?.id;
   useEffect(() => {
+    if (!babyId) return;
     let cancelled = false;
-    monthSummary(db, dayISO(year, month, 1), dayISO(year, month, 31), filter === "all" ? undefined : filter)
+    monthSummary(db, babyId, dayISO(year, month, 1), dayISO(year, month, 31), filter === "all" ? undefined : filter)
       .then((rows) => !cancelled && setDays(new Map(rows.map((r) => [r.date, r]))))
       .catch(() => {}); // an empty grid beats an error prompt
     return () => {
       cancelled = true;
     };
-  }, [db, focused, year, month, filter]);
+  }, [db, babyId, focused, year, month, filter]);
   if (!baby) return null;
   const idx = (y: number, m: number) => y * 12 + m;
   const canPrev = idx(year, month) > idx(+baby.birth_date.slice(0, 4), +baby.birth_date.slice(5, 7));

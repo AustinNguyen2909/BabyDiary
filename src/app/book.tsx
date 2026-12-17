@@ -24,7 +24,7 @@ export default function Book() {
   useEffect(() => {
     if (!baby || years === 0) return;
     let live = true;
-    yearHasEntries(db, baby.birth_date, year, todayISO()).then((h) => live && setHas(h), () => live && setHas(false));
+    yearHasEntries(db, baby.id, baby.birth_date, year, todayISO()).then((h) => live && setHas(h), () => live && setHas(false));
     return () => { live = false; };
   }, [db, baby, years, year]);
   const styles = useStyles();

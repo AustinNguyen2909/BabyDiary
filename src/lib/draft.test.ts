@@ -140,7 +140,8 @@ test("unreferenced never returns a file a photo or audio row uses", async () => 
     },
   };
   await migrateDb(db);
-  await saveEntry(db, { id: "e1", date: "2026-03-01", category: "diary", note: "n", milestone_tag: null, photos: [P1], audio: { file_name: A1, duration_ms: 1 } }, ["r1"], "r2");
+  raw.exec("INSERT INTO baby VALUES ('b1','Mia','2026-01-01',NULL,'US',1)");
+  await saveEntry(db, "b1", { id: "e1", date: "2026-03-01", category: "diary", note: "n", milestone_tag: null, photos: [P1], audio: { file_name: A1, duration_ms: 1 } }, ["r1"], "r2");
   const loose = "44444444-4444-4444-4444-444444444444.jpg";
   assert.deepEqual(await unreferenced(db, { photos: [P1, P2, P2, loose], audio: [A1, "55555555-5555-5555-5555-555555555555.m4a"] }), {
     photos: [P2, loose],

@@ -46,7 +46,8 @@ async function seeded() {
   const db = open();
   await migrateDb(db);
   db.raw.exec(`
-    INSERT INTO entry VALUES ('e1','2026-01-01','diary',NULL,NULL,'x');
+    INSERT INTO baby VALUES ('b1','Mia','2026-01-01',NULL,'US',1);
+    INSERT INTO entry VALUES ('e1','2026-01-01','diary',NULL,NULL,'x','b1');
     INSERT INTO photo VALUES ('p1','e1','a.jpg',0);
     INSERT INTO audio VALUES ('a1','e1','a.m4a',1000);
   `);
@@ -65,4 +66,75 @@ test("second audio for the same entry fails", async () => {
   assert.throws(() =>
     db.raw.exec("INSERT INTO audio VALUES ('a2','e1','b.m4a',5)"),
   );
+});
+
+// ---- v1 -> v2 ----
+type Row = Record<string, unknown>;
+const all = (db: ReturnType<typeof open>, sql: string) => db.raw.prepare(sql).all().map((r) => ({ ...r }) as Row);
+const without = (rows: Row[], ...cols: string[]) => rows.map((r) => Object.fromEntries(Object.entries(r).filter(([k]) => !cols.includes(k))));
+
+function v1() {
+  const db = open();
+  db.raw.exec(MIGRATIONS[0]);
+  db.raw.exec("PRAGMA user_version = 1");
+  return db;
+}
+
+function fillV1(db: ReturnType<typeof open>) {
+  db.raw.exec(`
+    INSERT INTO baby VALUES (1,'Mia','2025-12-01','2026-01-05','US',0);
+    INSERT INTO entry VALUES ('e1','2026-01-02','diary','first',NULL,'t1');
+    INSERT INTO entry VALUES ('e2','2026-01-03','milestone','smile','first_smile','t2');
+    INSERT INTO entry VALUES ('e3','2026-01-04','vaccine','A, B','','t3');
+    INSERT INTO entry VALUES ('e4','2026-01-05','health',NULL,NULL,'t4');
+    INSERT INTO photo VALUES ('p1','e1','a.jpg',0),('p2','e1','b.jpg',1),('p3','e2','c.jpg',0);
+    INSERT INTO audio VALUES ('a1','e2','v.m4a',1500),('a2','e4','w.m4a',20);
+    INSERT INTO vaccine_record VALUES ('hepb-1','2026-01-04','e3','ouch'),('dtp-1','2026-01-04','e3',NULL),('manual','2026-01-02',NULL,NULL);`);
+}
+
+const TABLES = ["baby", "entry", "photo", "audio", "vaccine_record"];
+const dump = (db: ReturnType<typeof open>) => Object.fromEntries(TABLES.map((t) => [t, all(db, `SELECT * FROM ${t} ORDER BY 1, 2`)]));
+
+test("a filled v1 database keeps every row and gets the baby's new text id", async () => {
+  const db = v1();
+  fillV1(db);
+  const before = dump(db);
+  await migrateDb(db);
+  assert.equal(version(db), 2);
+  const after = dump(db);
+  const [baby] = after.baby;
+  assert.match(String(baby.id), /^[0-9a-f]{32}$/);
+  assert.deepEqual(without(after.baby, "id"), without(before.baby, "id"));
+  assert.deepEqual(without(after.entry, "baby_id"), before.entry);
+  assert.deepEqual(after.photo, before.photo);
+  assert.deepEqual(after.audio, before.audio);
+  assert.deepEqual(without(after.vaccine_record, "baby_id").sort((a, b) => String(a.schedule_item_id).localeCompare(String(b.schedule_item_id))), [...before.vaccine_record].sort((a, b) => String(a.schedule_item_id).localeCompare(String(b.schedule_item_id))));
+  assert.ok(after.entry.every((e) => e.baby_id === baby.id));
+  assert.ok(after.vaccine_record.every((v) => v.baby_id === baby.id));
+  assert.equal(after.vaccine_record.filter((v) => v.entry_id === null).length, 1);
+  assert.deepEqual(all(db, "PRAGMA foreign_key_check"), []);
+  // the new index exists, the old one is gone, and cascades still work
+  const idx = all(db, "SELECT name FROM sqlite_master WHERE type='index'").map((r) => r.name);
+  assert.ok(idx.includes("entry_baby_date") && !idx.includes("entry_date"));
+  db.raw.exec("DELETE FROM entry WHERE id='e1'");
+  assert.equal(count(db, "photo"), 1);
+});
+
+test("an empty v1 database migrates cleanly", async () => {
+  const db = v1();
+  await migrateDb(db);
+  assert.equal(version(db), 2);
+  for (const t of TABLES) assert.equal(count(db, t), 0);
+  db.raw.exec("INSERT INTO baby VALUES ('x','K','2026-01-01',NULL,'US',1)");
+});
+
+test("a failing migration 2 leaves the v1 data and version", async () => {
+  const db = v1();
+  fillV1(db);
+  const before = dump(db);
+  // fails after the last statement, just before COMMIT
+  const broken = { raw: db.raw, getFirstAsync: db.getFirstAsync, execAsync: (sql: string) => db.execAsync(sql.includes("user_version = 2") ? sql.replace("COMMIT;", "SELECT boom_no_such_function();") : sql) };
+  await assert.rejects(migrateDb(broken));
+  assert.equal(version(db), 1);
+  assert.deepEqual(dump(db), before);
 });

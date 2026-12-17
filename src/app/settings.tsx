@@ -61,6 +61,7 @@ export default function Settings() {
     setSaving(true);
     setError(false);
     const next = {
+      id: baby.id,
       name: trimmed,
       birth_date: todayISO(birth),
       due_date: hasDue ? todayISO(due) : null,

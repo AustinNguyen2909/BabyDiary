@@ -87,15 +87,15 @@ export function bookMonths(birth: string, year: number, today: string, entries: 
 type Db = { getAllAsync<T>(sql: string, ...params: (string | number | null)[]): Promise<T[]> };
 
 /** Entries in [from, to] with photos and audio: three queries total. */
-export async function bookEntries(db: Db, from: string, to: string): Promise<Entry[]> {
-  const rows = await db.getAllAsync<Omit<Entry, "photos" | "audio">>("SELECT * FROM entry WHERE date BETWEEN ? AND ? ORDER BY date, created_at", from, to);
+export async function bookEntries(db: Db, babyId: string, from: string, to: string): Promise<Entry[]> {
+  const rows = await db.getAllAsync<Omit<Entry, "photos" | "audio">>("SELECT * FROM entry WHERE baby_id = ? AND date BETWEEN ? AND ? ORDER BY date, created_at", babyId, from, to);
   const photos = await db.getAllAsync<{ entry_id: string; file_name: string }>(
-    "SELECT p.entry_id, p.file_name FROM photo p JOIN entry e ON e.id = p.entry_id WHERE e.date BETWEEN ? AND ? ORDER BY p.position",
-    from, to,
+    "SELECT p.entry_id, p.file_name FROM photo p JOIN entry e ON e.id = p.entry_id WHERE e.baby_id = ? AND e.date BETWEEN ? AND ? ORDER BY p.position",
+    babyId, from, to,
   );
   const audio = await db.getAllAsync<{ entry_id: string; file_name: string; duration_ms: number }>(
-    "SELECT a.entry_id, a.file_name, a.duration_ms FROM audio a JOIN entry e ON e.id = a.entry_id WHERE e.date BETWEEN ? AND ?",
-    from, to,
+    "SELECT a.entry_id, a.file_name, a.duration_ms FROM audio a JOIN entry e ON e.id = a.entry_id WHERE e.baby_id = ? AND e.date BETWEEN ? AND ?",
+    babyId, from, to,
   );
   return rows.map((r) => {
     const a = audio.find((x) => x.entry_id === r.id);
@@ -104,9 +104,9 @@ export async function bookEntries(db: Db, from: string, to: string): Promise<Ent
 }
 
 /** True when the year (clipped to today) has at least one entry. */
-export async function yearHasEntries(db: Db, birth: string, year: number, today: string): Promise<boolean> {
+export async function yearHasEntries(db: Db, babyId: string, birth: string, year: number, today: string): Promise<boolean> {
   const to = addDays(addMonths(birth, 12 * year), -1);
-  const r = await db.getAllAsync<{ x: number }>("SELECT 1 AS x FROM entry WHERE date BETWEEN ? AND ? LIMIT 1", addMonths(birth, 12 * (year - 1)), to < today ? to : today);
+  const r = await db.getAllAsync<{ x: number }>("SELECT 1 AS x FROM entry WHERE baby_id = ? AND date BETWEEN ? AND ? LIMIT 1", babyId, addMonths(birth, 12 * (year - 1)), to < today ? to : today);
   return r.length > 0;
 }
 
@@ -195,7 +195,7 @@ async function embedPhoto(fileName: string): Promise<string | null> {
 }
 
 /** Builds the PDF for life year `year` and opens the share sheet. Returns "unavailable" when sharing is missing, "empty" when the year has no entries. */
-export async function createBook(db: Db, baby: { name: string; birth_date: string }, year: number, onProgress: (done: number, total: number) => void): Promise<"ok" | "empty" | "unavailable"> {
+export async function createBook(db: Db, baby: { id: string; name: string; birth_date: string }, year: number, onProgress: (done: number, total: number) => void): Promise<"ok" | "empty" | "unavailable"> {
   const Sharing = await import("expo-sharing");
   const Print = await import("expo-print");
   const { t, lang, fmtDate } = await import("../i18n/device.ts");
@@ -205,7 +205,7 @@ export async function createBook(db: Db, baby: { name: string; birth_date: strin
   const today = todayISO();
   const first = addMonths(baby.birth_date, 12 * (year - 1));
   const last = addDays(addMonths(baby.birth_date, 12 * year), -1);
-  const months = bookMonths(baby.birth_date, year, today, await bookEntries(db, first, last < today ? last : today));
+  const months = bookMonths(baby.birth_date, year, today, await bookEntries(db, baby.id, first, last < today ? last : today));
   if (!months.length) return "empty";
 
   onProgress(0, months.length);

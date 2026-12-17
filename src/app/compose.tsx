@@ -513,6 +513,7 @@ function Composer({ seq, saved, draft, dateParam, onDiscarded }: { seq: number; 
       try {
         removed = await saveEntry(
           db,
+          baby!.id,
           { id: c.entryId, date: iso, category, note: note.trim() || null, milestone_tag: category === "milestone" ? tag : null, photos: names, audio: v && audioName ? { file_name: audioName, duration_ms: v.durationMs } : null },
           names.map(() => Crypto.randomUUID()),
           Crypto.randomUUID(),

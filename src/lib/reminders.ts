@@ -34,7 +34,7 @@ export async function ensureChannel() {
 }
 
 type SyncDb = Parameters<typeof import("./db.ts").getDoneVaccineIds>[0];
-type SyncBaby = { name: string; birth_date: string; country: string };
+type SyncBaby = { id: string; name: string; birth_date: string; country: string };
 
 // Calls are chained so an app-open sync can't interleave with a Log Done sync (cancel-all + schedule is not atomic).
 let queue: Promise<void> = Promise.resolve();
@@ -54,7 +54,7 @@ async function runSync(db: SyncDb, baby: SyncBaby) {
     const schedule = scheduleFor(baby.country, lang);
     if (!schedule) return;
     await ensureChannel(); // re-created each sync so its name follows the current language
-    const plan = reminderPlan(baby.name, baby.birth_date, schedule.items, await getDoneVaccineIds(db), new Date(), t);
+    const plan = reminderPlan(baby.name, baby.birth_date, schedule.items, await getDoneVaccineIds(db, baby.id), new Date(), t);
     for (const r of plan) {
       await N.scheduleNotificationAsync({
         identifier: r.id,

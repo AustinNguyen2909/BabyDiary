@@ -9,32 +9,13 @@ export async function initDb(db: SQLiteDatabase) {
 }
 
 export type Baby = {
+  id: string;
   name: string;
   birth_date: string; // YYYY-MM-DD
   due_date: string | null;
   country: string;
   show_leaps: boolean;
 };
-
-type BabyRow = Omit<Baby, "show_leaps"> & { show_leaps: number };
-
-export async function getBaby(db: SQLiteDatabase): Promise<Baby | null> {
-  const r = await db.getFirstAsync<BabyRow>(
-    "SELECT name, birth_date, due_date, country, show_leaps FROM baby WHERE id = 1",
-  );
-  return r && { ...r, show_leaps: r.show_leaps === 1 };
-}
-
-export async function saveBaby(db: SQLiteDatabase, b: Baby) {
-  await db.runAsync(
-    "INSERT OR REPLACE INTO baby (id, name, birth_date, due_date, country, show_leaps) VALUES (1, ?, ?, ?, ?, ?)",
-    b.name,
-    b.birth_date,
-    b.due_date,
-    b.country,
-    b.show_leaps ? 1 : 0,
-  );
-}
 
 type TxDb = {
   runAsync(sql: string, ...params: (string | number | null)[]): Promise<unknown>;
@@ -43,13 +24,38 @@ type TxDb = {
   withTransactionAsync(fn: () => Promise<void>): Promise<void>;
 };
 
-export async function getDoneVaccineIds(db: TxDb): Promise<Set<string>> {
-  const rows = await db.getAllAsync<{ schedule_item_id: string }>("SELECT schedule_item_id FROM vaccine_record");
+type BabyRow = Omit<Baby, "show_leaps"> & { show_leaps: number };
+
+export async function getBaby(db: TxDb): Promise<Baby | null> {
+  const r = await db.getFirstAsync<BabyRow>(
+    "SELECT id, name, birth_date, due_date, country, show_leaps FROM baby ORDER BY rowid LIMIT 1",
+  );
+  return r && { ...r, show_leaps: r.show_leaps === 1 };
+}
+
+// Never INSERT OR REPLACE: the replace deletes the baby row first, which cascades to every entry.
+export async function saveBaby(db: TxDb, b: Baby) {
+  await db.runAsync(
+    `INSERT INTO baby (id, name, birth_date, due_date, country, show_leaps) VALUES (?, ?, ?, ?, ?, ?)
+     ON CONFLICT(id) DO UPDATE SET name = excluded.name, birth_date = excluded.birth_date,
+       due_date = excluded.due_date, country = excluded.country, show_leaps = excluded.show_leaps`,
+    b.id,
+    b.name,
+    b.birth_date,
+    b.due_date,
+    b.country,
+    b.show_leaps ? 1 : 0,
+  );
+}
+
+export async function getDoneVaccineIds(db: TxDb, babyId: string): Promise<Set<string>> {
+  const rows = await db.getAllAsync<{ schedule_item_id: string }>("SELECT schedule_item_id FROM vaccine_record WHERE baby_id = ?", babyId);
   return new Set(rows.map((r) => r.schedule_item_id));
 }
 
 export async function logVaccinesDone(
   db: TxDb,
+  babyId: string,
   items: { id: string; name: string }[],
   date: string,
   note: string | null,
@@ -59,13 +65,13 @@ export async function logVaccinesDone(
   const entryNote = items.map((i) => i.name).join(", ") + (note ? `\n${note}` : "");
   await db.withTransactionAsync(async () => {
     await db.runAsync(
-      "INSERT INTO entry (id, date, category, note, created_at) VALUES (?, ?, 'vaccine', ?, ?)",
-      id, date, entryNote, new Date().toISOString(),
+      "INSERT INTO entry (id, baby_id, date, category, note, created_at) VALUES (?, ?, ?, 'vaccine', ?, ?)",
+      id, babyId, date, entryNote, new Date().toISOString(),
     );
     for (const i of items)
       await db.runAsync(
-        "INSERT OR REPLACE INTO vaccine_record (schedule_item_id, done_date, entry_id, note) VALUES (?, ?, ?, ?)",
-        i.id, date, id, note,
+        "INSERT OR REPLACE INTO vaccine_record (baby_id, schedule_item_id, done_date, entry_id, note) VALUES (?, ?, ?, ?, ?)",
+        babyId, i.id, date, id, note,
       );
   });
 }
@@ -105,14 +111,15 @@ async function withMedia(db: TxDb, r: EntryRow | null): Promise<Entry | null> {
 export const getEntry = (db: TxDb, id: string) =>
   db.getFirstAsync<EntryRow>("SELECT * FROM entry WHERE id = ?", id).then((r) => withMedia(db, r));
 
-export const latestEntry = (db: TxDb) =>
+export const latestEntry = (db: TxDb, babyId: string) =>
   db
-    .getFirstAsync<EntryRow>("SELECT * FROM entry ORDER BY date DESC, created_at DESC LIMIT 1")
+    .getFirstAsync<EntryRow>("SELECT * FROM entry WHERE baby_id = ? ORDER BY date DESC, created_at DESC LIMIT 1", babyId)
     .then((r) => withMedia(db, r));
 
 /** Upserts the entry and replaces its photos and audio. photoIds: one row id per photo; audioId: row id for e.audio. Returns removed file names; delete those files after this resolves. */
 export async function saveEntry(
   db: TxDb,
+  babyId: string,
   e: Omit<Entry, "created_at">,
   photoIds: string[],
   audioId?: string,
@@ -129,10 +136,10 @@ export async function saveEntry(
     const oldAudio = await db.getFirstAsync<{ file_name: string }>("SELECT file_name FROM audio WHERE entry_id = ?", e.id);
     if (oldAudio && oldAudio.file_name !== e.audio?.file_name) removed.audio.push(oldAudio.file_name);
     await db.runAsync(
-      `INSERT INTO entry (id, date, category, note, milestone_tag, created_at) VALUES (?, ?, ?, ?, ?, ?)
+      `INSERT INTO entry (id, baby_id, date, category, note, milestone_tag, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT(id) DO UPDATE SET date = excluded.date, category = excluded.category,
          note = excluded.note, milestone_tag = excluded.milestone_tag`,
-      e.id, e.date, e.category, e.note, e.milestone_tag, new Date().toISOString(),
+      e.id, babyId, e.date, e.category, e.note, e.milestone_tag, new Date().toISOString(),
     );
     await db.runAsync("UPDATE vaccine_record SET done_date = ? WHERE entry_id = ?", e.date, e.id); // keep a logged dose's date in step with its entry
     await db.runAsync("DELETE FROM photo WHERE entry_id = ?", e.id);
@@ -168,15 +175,15 @@ export async function deleteEntry(db: TxDb, id: string): Promise<RemovedFiles> {
 export type DaySummary = { date: string; count: number; photo: string | null; hasAudio: boolean; categories: Category[] };
 
 /** All entries of one day by created_at, with media, in three queries. */
-export async function dayEntries(db: TxDb, date: string): Promise<Entry[]> {
-  const rows = await db.getAllAsync<EntryRow>("SELECT * FROM entry WHERE date = ? ORDER BY created_at", date);
+export async function dayEntries(db: TxDb, babyId: string, date: string): Promise<Entry[]> {
+  const rows = await db.getAllAsync<EntryRow>("SELECT * FROM entry WHERE baby_id = ? AND date = ? ORDER BY created_at", babyId, date);
   const photos = await db.getAllAsync<{ entry_id: string; file_name: string }>(
-    "SELECT p.entry_id, p.file_name FROM photo p JOIN entry e ON e.id = p.entry_id WHERE e.date = ? ORDER BY p.position",
-    date,
+    "SELECT p.entry_id, p.file_name FROM photo p JOIN entry e ON e.id = p.entry_id WHERE e.baby_id = ? AND e.date = ? ORDER BY p.position",
+    babyId, date,
   );
   const audio = await db.getAllAsync<{ entry_id: string; file_name: string; duration_ms: number }>(
-    "SELECT a.entry_id, a.file_name, a.duration_ms FROM audio a JOIN entry e ON e.id = a.entry_id WHERE e.date = ?",
-    date,
+    "SELECT a.entry_id, a.file_name, a.duration_ms FROM audio a JOIN entry e ON e.id = a.entry_id WHERE e.baby_id = ? AND e.date = ?",
+    babyId, date,
   );
   return rows.map((r) => {
     const a = audio.find((x) => x.entry_id === r.id);
@@ -191,19 +198,19 @@ export async function dayEntries(db: TxDb, date: string): Promise<Entry[]> {
 export type CalendarFilter = Category | "photos";
 
 /** One row per day with entries in [fromISO, toISO]; photo = first by entry created_at, then position. filter narrows the entries counted. */
-export const monthSummary = (db: TxDb, fromISO: string, toISO: string, filter?: CalendarFilter) => {
+export const monthSummary = (db: TxDb, babyId: string, fromISO: string, toISO: string, filter?: CalendarFilter) => {
   const cat = filter && filter !== "photos" ? filter : null;
   return db
     .getAllAsync<{ date: string; count: number; photo: string | null; has_audio: number; cats: string }>(
       `SELECT e.date AS date, COUNT(*) AS count,
-         (SELECT p.file_name FROM photo p JOIN entry e2 ON e2.id = p.entry_id WHERE e2.date = e.date${cat ? " AND e2.category = ?" : ""}
+         (SELECT p.file_name FROM photo p JOIN entry e2 ON e2.id = p.entry_id WHERE e2.baby_id = e.baby_id AND e2.date = e.date${cat ? " AND e2.category = ?" : ""}
           ORDER BY e2.created_at, p.position LIMIT 1) AS photo,
          MAX(EXISTS (SELECT 1 FROM audio a WHERE a.entry_id = e.id)) AS has_audio,
          GROUP_CONCAT(DISTINCT e.category) AS cats
-       FROM entry e WHERE e.date BETWEEN ? AND ?${
+       FROM entry e WHERE e.baby_id = ? AND e.date BETWEEN ? AND ?${
          filter === "photos" ? " AND EXISTS (SELECT 1 FROM photo p WHERE p.entry_id = e.id)" : filter ? " AND e.category = ?" : ""
        } GROUP BY e.date ORDER BY e.date`,
-      ...(cat ? [cat] : []), fromISO, toISO, ...(cat ? [cat] : []),
+      ...(cat ? [cat] : []), babyId, fromISO, toISO, ...(cat ? [cat] : []),
     )
     .then((rows) => rows.map((r) => ({ date: r.date, count: r.count, photo: r.photo, hasAudio: !!r.has_audio, categories: (Object.keys(CATEGORY_LABELS) as Category[]).filter((c) => r.cats.split(",").includes(c)) })));
 };

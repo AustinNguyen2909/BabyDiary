@@ -21,8 +21,8 @@ async function phone() {
     raw,
     failOn: (sql: string | null) => void (failOn = sql),
     async execAsync(sql: string) { raw.exec(sql); },
-    async getFirstAsync<T>(sql: string) { return (raw.prepare(sql).get() as T | undefined) ?? null; },
-    async getAllAsync<T>(sql: string) { return raw.prepare(sql).all() as T[]; },
+    async getFirstAsync<T>(sql: string, ...p: (string | number | null)[]) { return (raw.prepare(sql).get(...p) as T | undefined) ?? null; },
+    async getAllAsync<T>(sql: string, ...p: (string | number | null)[]) { return raw.prepare(sql).all(...p) as T[]; },
     async runAsync(sql: string, ...p: (string | number | null)[]) {
       if (failOn && sql.includes(failOn)) throw new Error("boom");
       return raw.prepare(sql).run(...p);
@@ -55,21 +55,25 @@ async function phone() {
   return { db: db as RestoreDb & typeof db, store };
 }
 
+type Ph = Awaited<ReturnType<typeof phone>>;
+const babyIdOf = (ph: Ph) => (ph.db.raw.prepare("SELECT id FROM baby").get() as { id: string }).id;
+const exportOf = (ph: Ph, now?: Date) => exportData(ph.db, babyIdOf(ph), now);
+
 async function seed(ph: Awaited<ReturnType<typeof phone>>) {
   ph.db.raw.exec(`
-    INSERT INTO baby VALUES (1,'Mia','2026-01-01',NULL,'US',1);
-    INSERT INTO entry VALUES ('e1','2026-01-05','diary','first',NULL,'2026-01-05T10:00:00Z');
-    INSERT INTO entry VALUES ('e2','2026-02-01','milestone','later','first_smile','2026-02-01T10:00:00Z');
+    INSERT INTO baby VALUES ('b1','Mia','2026-01-01',NULL,'US',1);
+    INSERT INTO entry VALUES ('e1','2026-01-05','diary','first',NULL,'2026-01-05T10:00:00Z','b1');
+    INSERT INTO entry VALUES ('e2','2026-02-01','milestone','later','first_smile','2026-02-01T10:00:00Z','b1');
     INSERT INTO photo VALUES ('p1','e1','${U(1)}.jpg',0),('p2','e1','${U(2)}.jpg',1);
     INSERT INTO audio VALUES ('a1','e2','${U(3)}.m4a',1000);
-    INSERT INTO vaccine_record VALUES ('hepb-1','2026-01-02','e1','n');`);
+    INSERT INTO vaccine_record VALUES ('b1','hepb-1','2026-01-02','e1','n');`);
   await ph.store.write("photos", `${U(1)}.jpg`, bytes(0x50, 0x4b, 0x03, 0x04, 1)); // zip signatures in a payload
   await ph.store.write("photos", `${U(2)}.jpg`, bytes(0x50, 0x4b, 0x07, 0x08, 2));
   await ph.store.write("audio", `${U(3)}.m4a`, bytes(3, 3, 3));
 }
 
 async function backupOf(ph: Awaited<ReturnType<typeof phone>>) {
-  const data = await exportData(ph.db, new Date("2026-03-01T00:00:00Z"));
+  const data = await exportOf(ph, new Date("2026-03-01T00:00:00Z"));
   const files = [
     ...data.photos.map((r) => ({ path: `photos/${r.file_name}`, read: async () => (await ph.store.read("photos", String(r.file_name)))! })),
     ...data.audio.map((r) => ({ path: `audio/${r.file_name}`, read: async () => (await ph.store.read("audio", String(r.file_name)))! })),
@@ -81,7 +85,7 @@ async function backupOf(ph: Awaited<ReturnType<typeof phone>>) {
 
 const code = (c: string) => (e: unknown) => e instanceof RestoreError && e.code === c;
 const snapshot = async (ph: Awaited<ReturnType<typeof phone>>) => ({
-  data: { ...(await exportData(ph.db)), exportedAt: "" },
+  data: JSON.parse(JSON.stringify({ ...(await exportOf(ph)), exportedAt: "" }).replaceAll(`"${babyIdOf(ph)}"`, '"BABY"')), // the baby id is new on every restore
   photos: ph.store.files("photos"),
   audio: ph.store.files("audio"),
 });
@@ -95,7 +99,8 @@ test("round trip: export -> restore on an empty phone -> export is the same", as
   assert.deepEqual(backup.summary, { exportedAt: "2026-03-01T00:00:00.000Z", babyName: "Mia", entries: 2, photos: 2, audio: 1, mediaBytes: 13 });
   const progress: number[] = [];
   const r = await restoreBackup(b.db, b.store, backup, (d) => progress.push(d));
-  assert.deepEqual(r, { baby: { name: "Mia", birth_date: "2026-01-01", due_date: null, country: "US", show_leaps: true }, entries: 2, photos: 2, audio: 1, vaccines: 1, missing: [] });
+  assert.equal(r.baby.id, babyIdOf(b));
+  assert.deepEqual(r, { baby: { id: r.baby.id, name: "Mia", birth_date: "2026-01-01", due_date: null, country: "US", show_leaps: true }, entries: 2, photos: 2, audio: 1, vaccines: 1, missing: [] });
   assert.deepEqual(progress, [0, 1, 2, 3]);
   assert.deepEqual(await snapshot(b), await snapshot(a));
   assert.equal(b.store.exists("tmp", ""), false);
@@ -147,10 +152,10 @@ test("a corrupt media CRC fails before anything changes", async () => {
   assert.ok(i > 0);
   zip[i + 4] ^= 1;
   const ph = await phone();
-  ph.db.raw.exec("INSERT INTO baby VALUES (1,'Old','2020-01-01',NULL,'US',1)");
+  ph.db.raw.exec("INSERT INTO baby VALUES ('old','Old','2020-01-01',NULL,'US',1)");
   await ph.store.write("photos", `${U(9)}.jpg`, bytes(9));
   await assert.rejects(restoreBackup(ph.db, ph.store, await openBackup(bufReader(zip))), code("damaged"));
-  assert.equal((await exportData(ph.db)).baby?.name, "Old");
+  assert.equal((await exportOf(ph)).baby?.name, "Old");
   assert.deepEqual(Object.keys(ph.store.files("photos")), [`${U(9)}.jpg`]);
   assert.deepEqual(ph.store.list("tmp"), []);
 });
@@ -160,12 +165,12 @@ test("failure mid-transaction keeps old rows and files, removes only new files",
   await seed(a);
   const zip = await backupOf(a);
   const ph = await phone();
-  ph.db.raw.exec("INSERT INTO baby VALUES (1,'Old','2020-01-01',NULL,'US',1); INSERT INTO entry VALUES ('o1','2020-02-02','diary','old',NULL,'t')");
+  ph.db.raw.exec("INSERT INTO baby VALUES ('old','Old','2020-01-01',NULL,'US',1); INSERT INTO entry VALUES ('o1','2020-02-02','diary','old',NULL,'t','old')");
   await ph.store.write("photos", `${U(9)}.jpg`, bytes(9));
   ph.db.failOn("INSERT INTO audio");
   await assert.rejects(restoreBackup(ph.db, ph.store, await openBackup(bufReader(zip))), /boom/);
-  assert.equal((await exportData(ph.db)).entries.length, 1);
-  assert.equal((await exportData(ph.db)).baby?.name, "Old");
+  assert.equal((await exportOf(ph)).entries.length, 1);
+  assert.equal((await exportOf(ph)).baby?.name, "Old");
   assert.deepEqual(Object.keys(ph.store.files("photos")), [`${U(9)}.jpg`]);
   assert.deepEqual(ph.store.list("audio"), []);
 });
@@ -240,4 +245,18 @@ test("one restore at a time", async () => {
   await assert.rejects(restoreBackup(ph.db, ph.store, backup), /already running/);
   await first;
   await restoreBackup(ph.db, ph.store, await openBackup(bufReader(zip)));
+});
+
+test("rows land under a fresh baby id that matches the baby table", async () => {
+  const a = await phone();
+  await seed(a);
+  const zip = await backupOf(a);
+  const ph = await phone();
+  const r = await restoreBackup(ph.db, ph.store, await openBackup(bufReader(zip)), undefined, () => U(60));
+  assert.equal(r.baby.id, U(60)); // not 'b1' from the file
+  const q = (sql: string) => ph.db.raw.prepare(sql).all().map((x) => ({ ...x }));
+  assert.deepEqual(q("SELECT id FROM baby"), [{ id: U(60) }]);
+  assert.deepEqual(q("SELECT DISTINCT baby_id FROM entry"), [{ baby_id: U(60) }]);
+  assert.deepEqual(q("SELECT baby_id FROM vaccine_record"), [{ baby_id: U(60) }]);
+  assert.equal(q("SELECT 1 FROM entry").length, 2);
 });

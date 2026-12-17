@@ -15,7 +15,7 @@ test("reads stored (MVP) and streamed (current) zips, payloads with zip signatur
   const big = Uint8Array.from({ length: 300_000 }, (_, i) => i % 251);
   const mvp = zipSync({ "a.bin": [payload, { level: 0 }], "b.bin": [big, { level: 0 }] });
   const chunks: Uint8Array[] = [];
-  const data = await exportData({ getAllAsync: async () => [] });
+  const data = await exportData({ getAllAsync: async () => [] }, 'b1');
   const files = [{ path: "a.bin", read: async () => payload }, { path: "b.bin", read: async () => big }];
   await writeZip(data, files, async (c) => void chunks.push(c));
   for (const zip of [mvp, Buffer.concat(chunks)]) {
@@ -46,7 +46,7 @@ test("rejects garbage, corrupt data, zip64, absurd sizes", async () => {
 async function manyFiles(total: number) {
   const chunks: Uint8Array[] = [];
   const files = Array.from({ length: total - 1 }, (_, i) => ({ path: `f${i}`, read: async () => new Uint8Array([i & 255]) }));
-  await writeZip(await exportData({ getAllAsync: async () => [] }), files, async (c) => void chunks.push(c));
+  await writeZip(await exportData({ getAllAsync: async () => [] }, 'b1'), files, async (c) => void chunks.push(c));
   return bufReader(Buffer.concat(chunks));
 }
 

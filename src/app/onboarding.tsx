@@ -1,4 +1,5 @@
 import * as Notifications from "expo-notifications";
+import * as Crypto from "expo-crypto";
 import { useSQLiteContext } from "expo-sqlite";
 import Storage from "expo-sqlite/kv-store";
 import { useState } from "react";
@@ -38,6 +39,7 @@ export default function Onboarding() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(false);
   const [step, setStep] = useState(1);
+  const [babyId, setBabyId] = useState(() => Crypto.randomUUID()); // stable across double taps and retries
   const [restoreBusy, setRestoreBusy] = useState(false);
   const [restored, setRestored] = useState<Baby | null>(null); // set after a restore: the reminders step then saves this baby, not the form
   const styles = useStyles();
@@ -47,6 +49,7 @@ export default function Onboarding() {
   const valid = !saving && !restoreBusy && trimmed.length > 0 && todayISO(birth) <= todayISO();
 
   const formBaby = {
+    id: babyId,
     name: trimmed,
     birth_date: todayISO(birth),
     due_date: hasDue ? todayISO(due) : null,
@@ -92,6 +95,7 @@ export default function Onboarding() {
     setError(false);
     draft = null; // a language switch must not bring the old form values back
     setRestored(b);
+    setBabyId(b.id); // saving the form later updates the restored baby instead of adding a second
     if (scheduleFor(b.country)) setStep(2);
     else save(false, b);
   }

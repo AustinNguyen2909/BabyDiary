@@ -4,6 +4,7 @@ import { DatabaseSync } from "node:sqlite";
 import { dayEntries, deleteEntry, getDoneVaccineIds, getEntry, latestEntry, monthSummary, logVaccinesDone, saveEntry } from "./db.ts";
 import { migrateDb } from "./schema.ts";
 
+const B = "b1";
 type P = (string | number | null)[];
 async function open() {
   const raw = new DatabaseSync(":memory:");
@@ -33,6 +34,7 @@ async function open() {
     },
   };
   await migrateDb(db);
+  raw.exec("INSERT INTO baby VALUES ('b1','Mia','2026-01-01',NULL,'US',1)");
   return db;
 }
 const count = (db: Awaited<ReturnType<typeof open>>, t: string) =>
@@ -42,7 +44,7 @@ const base = { id: "e1", date: "2026-01-02", category: "diary" as const, note: "
 
 test("insert keeps photo order", async () => {
   const db = await open();
-  const removed = await saveEntry(db, { ...base, photos: ["c.jpg", "a.jpg", "b.jpg"] }, ["p1", "p2", "p3"]);
+  const removed = await saveEntry(db, B, { ...base, photos: ["c.jpg", "a.jpg", "b.jpg"] }, ["p1", "p2", "p3"]);
   assert.deepEqual(removed, { photos: [], audio: [] });
   assert.deepEqual((await getEntry(db, "e1"))?.photos, ["c.jpg", "a.jpg", "b.jpg"]);
   assert.equal(await getEntry(db, "nope"), null);
@@ -50,9 +52,9 @@ test("insert keeps photo order", async () => {
 
 test("update returns removed files and keeps created_at", async () => {
   const db = await open();
-  await saveEntry(db, { ...base, photos: ["a.jpg", "b.jpg"] }, ["p1", "p2"]);
+  await saveEntry(db, B, { ...base, photos: ["a.jpg", "b.jpg"] }, ["p1", "p2"]);
   db.raw.prepare("UPDATE entry SET created_at = 'old'").run();
-  const removed = await saveEntry(db, { ...base, note: "new", photos: ["b.jpg"] }, ["p3"]);
+  const removed = await saveEntry(db, B, { ...base, note: "new", photos: ["b.jpg"] }, ["p3"]);
   assert.deepEqual(removed.photos, ["a.jpg"]);
   const e = await getEntry(db, "e1");
   assert.equal(e?.created_at, "old");
@@ -63,7 +65,7 @@ test("update returns removed files and keeps created_at", async () => {
 
 test("delete returns files and removes photo rows", async () => {
   const db = await open();
-  await saveEntry(db, { ...base, photos: ["a.jpg", "b.jpg"] }, ["p1", "p2"]);
+  await saveEntry(db, B, { ...base, photos: ["a.jpg", "b.jpg"] }, ["p1", "p2"]);
   assert.deepEqual((await deleteEntry(db, "e1")).photos, ["a.jpg", "b.jpg"]);
   assert.equal(count(db, "photo"), 0);
   assert.equal(count(db, "entry"), 0);
@@ -71,26 +73,26 @@ test("delete returns files and removes photo rows", async () => {
 
 test("deleting a vaccine entry undoes the Log Done", async () => {
   const db = await open();
-  await logVaccinesDone(db, [{ id: "a", name: "A" }, { id: "b", name: "B" }], "2026-01-02", null, "v1");
-  await logVaccinesDone(db, [{ id: "c", name: "C" }], "2026-01-03", null, "v2");
+  await logVaccinesDone(db, B, [{ id: "a", name: "A" }, { id: "b", name: "B" }], "2026-01-02", null, "v1");
+  await logVaccinesDone(db, B, [{ id: "c", name: "C" }], "2026-01-03", null, "v2");
   await deleteEntry(db, "v1");
-  assert.deepEqual([...(await getDoneVaccineIds(db))], ["c"]);
+  assert.deepEqual([...(await getDoneVaccineIds(db, B))], ["c"]);
 });
 
 test("editing a vaccine entry's date moves the logged dose", async () => {
   const db = await open();
-  await logVaccinesDone(db, [{ id: "a", name: "A" }], "2026-01-02", null, "v1");
+  await logVaccinesDone(db, B, [{ id: "a", name: "A" }], "2026-01-02", null, "v1");
   const e = (await getEntry(db, "v1"))!;
-  await saveEntry(db, { ...e, date: "2026-01-05" }, []);
+  await saveEntry(db, B, { ...e, date: "2026-01-05" }, []);
   const r = db.raw.prepare("SELECT done_date FROM vaccine_record").get() as Record<string, unknown>;
   assert.equal(r.done_date, "2026-01-05");
 });
 
 test("failure mid-save rolls back", async () => {
   const db = await open();
-  await saveEntry(db, { ...base, photos: ["a.jpg"], audio: null }, ["p1"]);
+  await saveEntry(db, B, { ...base, photos: ["a.jpg"], audio: null }, ["p1"]);
   await assert.rejects(
-    saveEntry(db, { ...base, note: "changed", photos: ["x.jpg", "y.jpg"] }, ["p9", "p9"]), // duplicate photo id
+    saveEntry(db, B, { ...base, note: "changed", photos: ["x.jpg", "y.jpg"] }, ["p9", "p9"]), // duplicate photo id
   );
   const e = await getEntry(db, "e1");
   assert.equal(e?.note, "hi");
@@ -99,18 +101,18 @@ test("failure mid-save rolls back", async () => {
 
 test("latestEntry orders by date then created_at", async () => {
   const db = await open();
-  assert.equal(await latestEntry(db), null);
-  await saveEntry(db, { ...base, id: "a", date: "2026-01-05", photos: [] }, []);
-  await saveEntry(db, { ...base, id: "b", date: "2026-01-09", photos: [] }, []);
-  await saveEntry(db, { ...base, id: "c", date: "2026-01-09", photos: [] }, []);
+  assert.equal(await latestEntry(db, B), null);
+  await saveEntry(db, B, { ...base, id: "a", date: "2026-01-05", photos: [] }, []);
+  await saveEntry(db, B, { ...base, id: "b", date: "2026-01-09", photos: [] }, []);
+  await saveEntry(db, B, { ...base, id: "c", date: "2026-01-09", photos: [] }, []);
   db.raw.prepare("UPDATE entry SET created_at = '2026-01-01' WHERE id = 'b'").run();
   db.raw.prepare("UPDATE entry SET created_at = '2026-01-02' WHERE id = 'c'").run();
-  assert.equal((await latestEntry(db))?.id, "c");
+  assert.equal((await latestEntry(db, B))?.id, "c");
 });
 
 test("mismatched photoIds throws before writing", async () => {
   const db = await open();
-  await assert.rejects(saveEntry(db, { ...base, photos: ["a.jpg", "b.jpg"] }, ["p1"]));
+  await assert.rejects(saveEntry(db, B, { ...base, photos: ["a.jpg", "b.jpg"] }, ["p1"]));
   assert.equal(count(db, "entry"), 0);
 });
 
@@ -118,20 +120,20 @@ const clip = (file_name: string) => ({ file_name, duration_ms: 3000 });
 
 test("audio saved, loaded and removed with its file reported", async () => {
   const db = await open();
-  let r = await saveEntry(db, { ...base, photos: [], audio: clip("a.m4a") }, [], "au1");
+  let r = await saveEntry(db, B, { ...base, photos: [], audio: clip("a.m4a") }, [], "au1");
   assert.deepEqual(r, { photos: [], audio: [] });
   assert.deepEqual({ ...(await getEntry(db, "e1"))?.audio }, clip("a.m4a"));
-  assert.deepEqual({ ...(await latestEntry(db))?.audio }, clip("a.m4a"));
+  assert.deepEqual({ ...(await latestEntry(db, B))?.audio }, clip("a.m4a"));
   // same file kept: nothing removed, still one row
-  r = await saveEntry(db, { ...base, note: "x", photos: [], audio: clip("a.m4a") }, [], "au2");
+  r = await saveEntry(db, B, { ...base, note: "x", photos: [], audio: clip("a.m4a") }, [], "au2");
   assert.deepEqual(r.audio, []);
   assert.equal(count(db, "audio"), 1);
   // replaced
-  r = await saveEntry(db, { ...base, photos: [], audio: clip("b.m4a") }, [], "au3");
+  r = await saveEntry(db, B, { ...base, photos: [], audio: clip("b.m4a") }, [], "au3");
   assert.deepEqual(r.audio, ["a.m4a"]);
   assert.deepEqual({ ...(await getEntry(db, "e1"))?.audio }, clip("b.m4a"));
   // removed
-  r = await saveEntry(db, { ...base, photos: [], audio: null }, []);
+  r = await saveEntry(db, B, { ...base, photos: [], audio: null }, []);
   assert.deepEqual(r.audio, ["b.m4a"]);
   assert.equal((await getEntry(db, "e1"))?.audio, null);
   assert.equal(count(db, "audio"), 0);
@@ -139,26 +141,26 @@ test("audio saved, loaded and removed with its file reported", async () => {
 
 test("deleteEntry returns the audio file and removes the row", async () => {
   const db = await open();
-  await saveEntry(db, { ...base, photos: ["a.jpg"], audio: clip("a.m4a") }, ["p1"], "au1");
+  await saveEntry(db, B, { ...base, photos: ["a.jpg"], audio: clip("a.m4a") }, ["p1"], "au1");
   assert.deepEqual(await deleteEntry(db, "e1"), { photos: ["a.jpg"], audio: ["a.m4a"] });
   assert.equal(count(db, "audio"), 0);
 });
 
 test("audio without audioId throws before writing", async () => {
   const db = await open();
-  await assert.rejects(saveEntry(db, { ...base, photos: [], audio: clip("a.m4a") }, []));
+  await assert.rejects(saveEntry(db, B, { ...base, photos: [], audio: clip("a.m4a") }, []));
   assert.equal(count(db, "entry"), 0);
 });
 
 test("monthSummary groups by date with first photo and audio flag", async () => {
   const db = await open();
-  await saveEntry(db, { ...base, id: "a", date: "2026-03-05", photos: ["x.jpg", "y.jpg"] }, ["p1", "p2"]);
+  await saveEntry(db, B, { ...base, id: "a", date: "2026-03-05", photos: ["x.jpg", "y.jpg"] }, ["p1", "p2"]);
   db.raw.prepare("UPDATE entry SET created_at = '2026-03-05T10:00'").run();
-  await saveEntry(db, { ...base, id: "b", date: "2026-03-05", photos: ["z.jpg"], audio: { file_name: "v.m4a", duration_ms: 5 } }, ["p3"], "a1");
+  await saveEntry(db, B, { ...base, id: "b", date: "2026-03-05", photos: ["z.jpg"], audio: { file_name: "v.m4a", duration_ms: 5 } }, ["p3"], "a1");
   db.raw.prepare("UPDATE entry SET created_at = '2026-03-05T09:00' WHERE id = 'b'").run(); // b was inserted later but is older: proves ORDER BY created_at
-  await saveEntry(db, { ...base, id: "c", date: "2026-03-09", photos: [] }, []);
-  await saveEntry(db, { ...base, id: "d", date: "2026-04-01", photos: [] }, []);
-  assert.deepEqual(await monthSummary(db, "2026-03-01", "2026-03-31"), [
+  await saveEntry(db, B, { ...base, id: "c", date: "2026-03-09", photos: [] }, []);
+  await saveEntry(db, B, { ...base, id: "d", date: "2026-04-01", photos: [] }, []);
+  assert.deepEqual(await monthSummary(db, B, "2026-03-01", "2026-03-31"), [
     { date: "2026-03-05", count: 2, photo: "z.jpg", hasAudio: true, categories: ["diary"] },
     { date: "2026-03-09", count: 1, photo: null, hasAudio: false, categories: ["diary"] },
   ]);
@@ -166,13 +168,13 @@ test("monthSummary groups by date with first photo and audio flag", async () => 
 
 test("monthSummary filters by category and by has-photo", async () => {
   const db = await open();
-  await saveEntry(db, { ...base, id: "a", date: "2026-03-05", category: "milestone", photos: [] }, []);
-  await saveEntry(db, { ...base, id: "b", date: "2026-03-06", photos: ["z.jpg"] }, ["p1"]);
-  const dates = async (f: Parameters<typeof monthSummary>[3]) =>
-    (await monthSummary(db, "2026-03-01", "2026-03-31", f)).map((r) => r.date);
+  await saveEntry(db, B, { ...base, id: "a", date: "2026-03-05", category: "milestone", photos: [] }, []);
+  await saveEntry(db, B, { ...base, id: "b", date: "2026-03-06", photos: ["z.jpg"] }, ["p1"]);
+  const dates = async (f: Parameters<typeof monthSummary>[4]) =>
+    (await monthSummary(db, B, "2026-03-01", "2026-03-31", f)).map((r) => r.date);
   assert.deepEqual(await dates("milestone"), ["2026-03-05"]);
-  await saveEntry(db, { ...base, id: "m", date: "2026-03-06", category: "milestone", photos: [] }, []);
-  const ms = await monthSummary(db, "2026-03-06", "2026-03-06", "milestone");
+  await saveEntry(db, B, { ...base, id: "m", date: "2026-03-06", category: "milestone", photos: [] }, []);
+  const ms = await monthSummary(db, B, "2026-03-06", "2026-03-06", "milestone");
   assert.equal(ms[0].photo, null); // the diary photo on that day must not leak into the milestone view
   assert.deepEqual(await dates("photos"), ["2026-03-06"]);
   assert.deepEqual(await dates("vaccine"), []);
@@ -181,10 +183,10 @@ test("monthSummary filters by category and by has-photo", async () => {
 
 test("monthSummary lists distinct categories in fixed order, respecting the filter", async () => {
   const db = await open();
-  await saveEntry(db, { ...base, id: "a", date: "2026-03-05", category: "health", photos: [] }, []);
-  await saveEntry(db, { ...base, id: "b", date: "2026-03-05", category: "milestone", photos: ["z.jpg"] }, ["p1"]);
-  await saveEntry(db, { ...base, id: "c", date: "2026-03-05", category: "health", photos: [] }, []);
-  const cats = async (f?: Parameters<typeof monthSummary>[3]) => (await monthSummary(db, "2026-03-01", "2026-03-31", f))[0].categories;
+  await saveEntry(db, B, { ...base, id: "a", date: "2026-03-05", category: "health", photos: [] }, []);
+  await saveEntry(db, B, { ...base, id: "b", date: "2026-03-05", category: "milestone", photos: ["z.jpg"] }, ["p1"]);
+  await saveEntry(db, B, { ...base, id: "c", date: "2026-03-05", category: "health", photos: [] }, []);
+  const cats = async (f?: Parameters<typeof monthSummary>[4]) => (await monthSummary(db, B, "2026-03-01", "2026-03-31", f))[0].categories;
   assert.deepEqual(await cats(), ["milestone", "health"]);
   assert.deepEqual(await cats("health"), ["health"]);
   assert.deepEqual(await cats("photos"), ["milestone"]);
@@ -192,15 +194,15 @@ test("monthSummary lists distinct categories in fixed order, respecting the filt
 
 test("dayEntries returns that day's entries by created_at with media", async () => {
   const db = await open();
-  await saveEntry(db, { ...base, id: "a", date: "2026-03-05", photos: ["x.jpg", "y.jpg"] }, ["p1", "p2"]);
-  await saveEntry(db, { ...base, id: "b", date: "2026-03-05", photos: [], audio: { file_name: "v.m4a", duration_ms: 5 } }, [], "a1");
-  await saveEntry(db, { ...base, id: "c", date: "2026-03-06", photos: ["q.jpg"] }, ["p3"]);
+  await saveEntry(db, B, { ...base, id: "a", date: "2026-03-05", photos: ["x.jpg", "y.jpg"] }, ["p1", "p2"]);
+  await saveEntry(db, B, { ...base, id: "b", date: "2026-03-05", photos: [], audio: { file_name: "v.m4a", duration_ms: 5 } }, [], "a1");
+  await saveEntry(db, B, { ...base, id: "c", date: "2026-03-06", photos: ["q.jpg"] }, ["p3"]);
   db.raw.prepare("UPDATE entry SET created_at = '2026-03-05T10:00' WHERE id = 'a'").run();
   db.raw.prepare("UPDATE entry SET created_at = '2026-03-05T09:00' WHERE id = 'b'").run();
-  const r = await dayEntries(db, "2026-03-05");
+  const r = await dayEntries(db, B, "2026-03-05");
   assert.deepEqual(r.map((e) => e.id), ["b", "a"]);
   assert.deepEqual(r[0].audio, { file_name: "v.m4a", duration_ms: 5 });
   assert.deepEqual(r[1].photos, ["x.jpg", "y.jpg"]);
   assert.equal(r[1].audio, null);
-  assert.deepEqual(await dayEntries(db, "2026-03-07"), []);
+  assert.deepEqual(await dayEntries(db, B, "2026-03-07"), []);
 });

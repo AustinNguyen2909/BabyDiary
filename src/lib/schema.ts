@@ -42,6 +42,38 @@ CREATE TABLE vaccine_record (
   note TEXT
 );
 `,
+  `
+-- baby first: nothing references it yet, so a rebuild is safe, and entry.baby_id needs the new text id.
+CREATE TABLE baby_new (
+  id TEXT PRIMARY KEY NOT NULL,
+  name TEXT NOT NULL,
+  birth_date TEXT NOT NULL,
+  due_date TEXT,
+  country TEXT NOT NULL,
+  show_leaps INTEGER NOT NULL DEFAULT 1
+);
+INSERT INTO baby_new (id, name, birth_date, due_date, country, show_leaps)
+  SELECT lower(hex(randomblob(16))), name, birth_date, due_date, country, show_leaps FROM baby;
+DROP TABLE baby;
+ALTER TABLE baby_new RENAME TO baby;
+-- ADD COLUMN, never rebuild entry: dropping it would cascade-delete photo and audio.
+ALTER TABLE entry ADD COLUMN baby_id TEXT REFERENCES baby(id) ON DELETE CASCADE;
+UPDATE entry SET baby_id = (SELECT id FROM baby);
+DROP INDEX entry_date;
+CREATE INDEX entry_baby_date ON entry(baby_id, date);
+CREATE TABLE vaccine_record_new (
+  baby_id TEXT NOT NULL REFERENCES baby(id) ON DELETE CASCADE,
+  schedule_item_id TEXT NOT NULL,
+  done_date TEXT NOT NULL,
+  entry_id TEXT REFERENCES entry(id) ON DELETE SET NULL,
+  note TEXT,
+  PRIMARY KEY (baby_id, schedule_item_id)
+);
+INSERT INTO vaccine_record_new (baby_id, schedule_item_id, done_date, entry_id, note)
+  SELECT (SELECT id FROM baby), schedule_item_id, done_date, entry_id, note FROM vaccine_record;
+DROP TABLE vaccine_record;
+ALTER TABLE vaccine_record_new RENAME TO vaccine_record;
+`,
 ];
 
 export async function migrateDb(db: MigrationDb): Promise<void> {

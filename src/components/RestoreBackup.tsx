@@ -151,13 +151,13 @@ export function RestoreBackup({ onRestored, disabled, onBusyChange, testID, quie
   }
 
   async function exportFirst() {
-    if (act.current || !opened.current) return; // also after a same-frame Cancel
+    if (act.current || !opened.current || !current) return; // also after a same-frame Cancel
     act.current = true;
     setExporting(true);
     setExportError("");
     setExportProgress(null);
     try {
-      const r = await exportAndShare(db, (done, total) => setExportProgress([done, total]));
+      const r = await exportAndShare(db, current.id, (done, total) => setExportProgress([done, total]));
       if (r !== "ok") setExportError(r === "noSpace" ? "noSpace" : "error");
     } catch {
       setExportError("error");

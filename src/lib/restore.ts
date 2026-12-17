@@ -238,17 +238,18 @@ async function run(db: RestoreDb, store: Store, { reader, data, media, summary }
       const n = resolve("audio", `audio/${a.file_name}`, a.entry_id, a.file_name);
       return n ? [{ ...a, file_name: n }] : [];
     });
+    const babyId = uuid(); // the file's own baby id (if any) is ignored: this phone makes a new one
     await db.withTransactionAsync(async () => {
       for (const t of ["vaccine_record", "photo", "audio", "entry", "baby"]) await db.runAsync(`DELETE FROM ${t}`);
       const b = data.baby;
-      await db.runAsync("INSERT INTO baby (id, name, birth_date, due_date, country, show_leaps) VALUES (1, ?, ?, ?, ?, ?)", b.name, b.birth_date, b.due_date, b.country, b.show_leaps);
+      await db.runAsync("INSERT INTO baby (id, name, birth_date, due_date, country, show_leaps) VALUES (?, ?, ?, ?, ?, ?)", babyId, b.name, b.birth_date, b.due_date, b.country, b.show_leaps);
       for (const e of data.entries) {
-        await db.runAsync("INSERT INTO entry (id, date, category, note, milestone_tag, created_at) VALUES (?, ?, ?, ?, ?, ?)", e.id, e.date, e.category, e.note, e.milestone_tag, e.created_at);
+        await db.runAsync("INSERT INTO entry (id, baby_id, date, category, note, milestone_tag, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)", e.id, babyId, e.date, e.category, e.note, e.milestone_tag, e.created_at);
       }
       for (const p of photos) await db.runAsync("INSERT INTO photo (id, entry_id, file_name, position) VALUES (?, ?, ?, ?)", p.id, p.entry_id, p.file_name, p.position);
       for (const a of audio) await db.runAsync("INSERT INTO audio (id, entry_id, file_name, duration_ms) VALUES (?, ?, ?, ?)", a.id, a.entry_id, a.file_name, a.duration_ms);
       for (const v of data.vaccines) {
-        await db.runAsync("INSERT INTO vaccine_record (schedule_item_id, done_date, entry_id, note) VALUES (?, ?, ?, ?)", v.schedule_item_id, v.done_date, v.entry_id, v.note);
+        await db.runAsync("INSERT INTO vaccine_record (baby_id, schedule_item_id, done_date, entry_id, note) VALUES (?, ?, ?, ?, ?)", babyId, v.schedule_item_id, v.done_date, v.entry_id, v.note);
       }
     });
 
@@ -259,7 +260,7 @@ async function run(db: RestoreDb, store: Store, { reader, data, media, summary }
         for (const name of store.list(area)) if (!used[area].has(name)) try { store.delete(area, name); } catch {}
       } catch {}
     }
-    return { baby: { ...data.baby, show_leaps: data.baby.show_leaps === 1 }, entries: data.entries.length, photos: photos.length, audio: audio.length, vaccines: data.vaccines.length, missing };
+    return { baby: { id: babyId, ...data.baby, show_leaps: data.baby.show_leaps === 1 }, entries: data.entries.length, photos: photos.length, audio: audio.length, vaccines: data.vaccines.length, missing };
   } catch (e) {
     for (const f of added) try { store.delete(f.area, f.name); } catch {}
     throw e instanceof ZipError ? new RestoreError("damaged") : e;

@@ -12,7 +12,8 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | W1.3 Onboarding + tab shell + redirect | ✅ | b2ea0d1 | 1 rework round; E2E green on Android |
 
 ## ▶ Resume here (next session)
-**Phase 2 is on branch `phase-2`. Milestone M1 (P2.1 to P2.4) is done on the iOS simulator and the Android emulator (2026-12-17). Next: M2, P2.5 Schema v2 + data layer. Left to check:**
+**Phase 2 is on branch `phase-2`. Milestone M1 (P2.1 to P2.4) and P2.5 (Schema v2) are done on the iOS simulator and the Android emulator (2026-12-17). Next: P2.6 Switcher, add and delete baby. Left to check:**
+   - [ ] **Do not release P2.6 without P2.7:** an export holds one baby until export v2, and a restore replaces everything, so a second baby would be missing from the backup and lost on restore.
    - [x] Maestro `e2e/export.yaml` and `e2e/settings.yaml` on Android (2026-12-17, Pixel 9 Pro API 35 emulator).
    - [x] iOS simulator (2026-12-17, iPhone 17, iOS 26.5): the same two flows, plus an export with 59 photos + 3 voice notes, every file byte-identical.
    - [x] Progress text ("Preparing n of total") and the "not enough free space" message in vi + ja, in Dawn (2026-12-17). Both fit the button and hint. No-space was triggered with a sparse 1 TB photo file (`truncate -s 1T` via `run-as`), so the disk is not really filled.
@@ -24,7 +25,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
    - [ ] iOS reminders on a real iPhone: they could never be turned on before 36396e6.
    - [ ] iOS share sheet: a tap outside it closes it AND presses what is under it (seen in Settings on Save and on Home, iOS 26.5 simulator). Not from our code as far as we can tell; check on a real iPhone.
    - [x] A restore clears the composer draft (its files are referenced by no row); checked by `e2e/restore.yaml`.
-   - [ ] P2.5/P2.6: the draft has no baby id. With two babies, a draft must remember whose entry it is.
+   - [ ] P2.6: the draft has no baby id. With two babies, a draft must remember whose entry it is.
    - Slow Android emulator (Mac swapping): flows time out or miss taps, and the dev build can reload itself after "Cannot connect to Expo CLI" (look for `getOrCreateReloadTask` in logcat). Run one flow at a time and shut the iOS simulator down first.
    - iOS tips: in the Files picker tap the file's icon by point, not its text; close the share sheet with a tap above it (`point`) where nothing under it is tappable; a hung Maestro start is fixed by restarting the simulator. Never `await import("react-native")`: it throws on iOS.
 
@@ -107,6 +108,11 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | P2.3 Backup reminder | ✅ iOS sim + Android emulator / ⏳ real phones | this commit | 1 rework, by Planner: closing the share sheet could start a read before the export date was saved, so the card came back. es/ko/zh-Hans not seen on a device; translations need native review. |
 | P2.4 Draft auto-save | ✅ iOS sim + Android emulator / ⏳ real phones | this commit | 2 reworks, all races between a closing composer and the next one: a just-stored photo could be deleted, a discarded draft could come back. Now a new composer waits for the old one. Swipe and Android Back keep the draft (before: deleted everything). es/ko/zh-Hans not seen on a device; Korean "Discard" (삭제) reads like "delete": ask the native reviewer. |
 
+## Phase 2 — M2 More than one baby
+| Task | Status | Commit | Notes |
+|---|---|---|---|
+| P2.5 Schema v2 + data layer | ✅ iOS sim + Android emulator / ⏳ real phones | this commit | No rework. Also dropped the old `entry_date` index (the new `(baby_id, date)` one replaces it). Kept global on purpose: `getEntry`/`deleteEntry` (entry id), `countEntries`, backup reminder, draft file check. Every restore gives the baby a new id. |
+
 ## Log
 - 2026-12-12 — Workflow set up (Planner Opus / Worker Sonnet / Reviewer agy Neon).
 - 2026-12-12 — W1.1 done. Fixed pre-existing Expo patch mismatches (6476c61).
@@ -134,3 +140,4 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 - 2026-12-17 — P2.2 restore done (2 tasks, 1 rework each). iOS: 4 bad backups left the diary untouched, real + MVP-format backups restored with every row and file matching. Android: same through the content:// picker. Found and fixed: iOS vaccine reminders never worked. Lesson: a swallowed error plus an E2E flow that only checks the next screen hid it since Week 3; assert the saved state.
 - 2026-12-17 — P2.2c + P2.3 done. Restore now reads backups over 4 GB. Home suggests an export after 10+ new entries and 30+ days; "Not now" hides it 30 days; a restore sets the last export to the backup's own date. Lesson: an `assertNotVisible` passes when another screen covers the page; assert something on the expected screen first.
 - 2026-12-17 — P2.4 draft auto-save done; M1 complete. Every file deletion in the composer now first checks that no saved entry uses the file. Lesson: work that outlives a screen (unmount cleanup, a late save) must finish before the next screen reads the same state; patching each race separately did not converge.
+- 2026-12-17 — P2.5 schema v2 done. Real v1 diaries upgraded on iOS and Android with every row and file identical; renaming the baby keeps all entries. Lesson: a failed Maestro start leaves its `xcodebuild test-without-building` running, which makes the next run fail too; stop it first.

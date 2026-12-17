@@ -29,15 +29,17 @@ export default function DayDetail() {
   const focused = useIsFocused();
   const styles = useStyles();
   const { tokens: t } = useTheme();
+  const babyId = baby?.id;
   useEffect(() => {
+    if (!babyId) return;
     let cancelled = false;
-    dayEntries(db, date)
+    dayEntries(db, babyId, date)
       .then((rows) => !cancelled && setEntries(rows))
       .catch(() => {}); // an empty list beats an error prompt
     return () => {
       cancelled = true;
     };
-  }, [db, date, focused]);
+  }, [db, babyId, date, focused]);
   useEffect(() => {
     if (!focused) player.pause();
   }, [focused, player]);

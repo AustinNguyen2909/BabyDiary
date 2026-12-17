@@ -44,12 +44,14 @@ export default function Home() {
     return () => sub.remove();
   }, []);
   // Runs on mount too: after onboarding's guard flip the tabs never get a focus event, so useFocusEffect alone misses the first load.
+  const babyId = baby?.id;
   useEffect(() => {
+    if (!babyId) return;
     let cancelled = false;
-    getDoneVaccineIds(db)
+    getDoneVaccineIds(db, babyId)
       .then((ids) => !cancelled && setDoneIds(ids))
       .catch(() => {}); // no banner if the read fails: better than showing logged doses
-    latestEntry(db)
+    latestEntry(db, babyId)
       .then((e) => !cancelled && setRecent(e))
       .catch(() => {});
     backupDue(db, Storage)
@@ -58,7 +60,7 @@ export default function Home() {
     return () => {
       cancelled = true;
     };
-  }, [db, focused, resumed]);
+  }, [db, babyId, focused, resumed]);
   if (!baby) return null;
   const today = todayISO();
   const { age, adjusted, eligible } = pillAge(baby.birth_date, baby.due_date, showAdjusted, today);

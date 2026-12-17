@@ -21,11 +21,11 @@ import { makeStyles, radius, type, useTheme } from "@/theme";
 
 // Picking a language remounts the screen: this carries the step-1 form across it. country stays null until picked, so it follows the language.
 const LANGS = Object.keys(LANG_NAMES) as Lang[];
-let draft: { name: string; birth: Date; hasDue: boolean; due: Date; country: string | null; leaps: boolean } | null = null;
+let draft: { name: string; birth: Date; hasDue: boolean; due: Date; country: string | null; leaps: boolean; restored: Baby[] | null } | null = null;
 
 export default function Onboarding() {
   const db = useSQLiteContext();
-  const { setBaby } = useBaby();
+  const { setBaby, setBabies } = useBaby();
   const { top } = useSafeAreaInsets();
   const [name, setName] = useState(draft?.name ?? "");
   const [touched, setTouched] = useState(false);
@@ -39,14 +39,14 @@ export default function Onboarding() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(false);
   const [step, setStep] = useState(1);
-  const [babyId, setBabyId] = useState(() => Crypto.randomUUID()); // stable across double taps and retries
+  const [babyId] = useState(() => Crypto.randomUUID()); // stable across double taps and retries
   const [restoreBusy, setRestoreBusy] = useState(false);
-  const [restored, setRestored] = useState<Baby | null>(null); // set after a restore: the reminders step then saves this baby, not the form
+  const [restored, setRestored] = useState<Baby[] | null>(draft?.restored ?? null); // set after a restore: the babies are already in the database, so finishing never saves the form
   const styles = useStyles();
   const { tokens: t } = useTheme();
 
   const trimmed = name.trim();
-  const valid = !saving && !restoreBusy && trimmed.length > 0 && todayISO(birth) <= todayISO();
+  const valid = !saving && !restoreBusy && (!!restored || (trimmed.length > 0 && todayISO(birth) <= todayISO()));
 
   const formBaby = {
     id: babyId,
@@ -56,9 +56,8 @@ export default function Onboarding() {
     country,
     show_leaps: leaps,
   };
-  const baby = restored ?? formBaby;
 
-  async function save(remind: boolean, target: Baby = baby) {
+  async function save(remind: boolean, done: Baby[] | null = restored) {
     if (saving) return; // double tap before the disabled state renders
     setSaving(true);
     setError(false);
@@ -73,10 +72,12 @@ export default function Onboarding() {
         }
       }
       Storage.setItemSync("reminders:enabled", enabled ? "1" : "0");
-      await saveBaby(db, target);
+      if (!done) await saveBaby(db, formBaby);
       draft = null;
-      setBaby(target); // flips the Stack.Protected guard to the tabs
-      syncVaccineReminders(db, target); // not awaited: never blocks or throws
+      // flips the Stack.Protected guard to the tabs
+      if (done) setBabies(done);
+      else setBaby(formBaby);
+      syncVaccineReminders(db, done ? done[0] : formBaby); // not awaited: never blocks or throws
     } catch {
       setError(true);
       setSaving(false);
@@ -86,18 +87,16 @@ export default function Onboarding() {
   function onContinue() {
     if (!valid) return;
     setError(false);
-    setRestored(null); // a failed restore save must not leave the restored baby in place of the form
-    if (scheduleFor(formBaby.country)) setStep(2);
-    else save(false, formBaby);
+    if (restored ? restored.some((b) => scheduleFor(b.country)) : scheduleFor(formBaby.country)) setStep(2);
+    else save(false);
   }
 
-  function onRestored(b: Baby) {
+  function onRestored(babies: Baby[]) {
     setError(false);
     draft = null; // a language switch must not bring the old form values back
-    setRestored(b);
-    setBabyId(b.id); // saving the form later updates the restored baby instead of adding a second
-    if (scheduleFor(b.country)) setStep(2);
-    else save(false, b);
+    setRestored(babies);
+    if (babies.some((b) => scheduleFor(b.country))) setStep(2);
+    else save(false, babies);
   }
 
   if (step === 2)
@@ -128,7 +127,7 @@ export default function Onboarding() {
         options={LANGS.map((l) => ({ value: l, label: LANG_NAMES[l] }))}
         onChange={(l) => {
           if (l === lang) return; // no remount would consume the draft
-          draft = { name, birth, hasDue, due, country: picked, leaps };
+          draft = { name, birth, hasDue, due, country: picked, leaps, restored };
           setLang(l); // remounts the screen; the draft restores the form
         }}
       />

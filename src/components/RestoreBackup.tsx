@@ -24,7 +24,7 @@ const longDate = (iso: string) => fmtDate(iso, { year: "numeric", month: "long",
 
 /** Button, error hint and modal for "Restore from a backup". `onRestored` runs when the user closes the final step. */
 export function RestoreBackup({ onRestored, disabled, onBusyChange, testID, quiet, style }: {
-  onRestored: (baby: Baby) => void;
+  onRestored: (babies: Baby[]) => void;
   disabled?: boolean; // the screen is busy with something else (an export)
   onBusyChange?: (busy: boolean) => void;
   testID: string;
@@ -39,7 +39,7 @@ export function RestoreBackup({ onRestored, disabled, onBusyChange, testID, quie
   const opened = useRef<OpenedBackup | null>(null);
   const act = useRef(false); // sync guard for the confirm actions; released when the flow ends or Export first finishes
   const mounted = useRef(false);
-  const restored = useRef<Baby | null>(null);
+  const restored = useRef<Baby[] | null>(null);
   const [opening, setOpening] = useState(false);
   const [step, setStep] = useState<Step>("idle");
   const [summary, setSummary] = useState<OpenedBackup["summary"] | null>(null);
@@ -116,10 +116,10 @@ export function RestoreBackup({ onRestored, disabled, onBusyChange, testID, quie
       const r = await o.restore(db, (done, total) => setProgress([done, total]));
       closeOpened();
       if (!mounted.current) {
-        onRestored(r.baby); // the screen is gone, but the restore committed: the app must not keep the old baby
+        onRestored(r.babies); // the screen is gone, but the restore committed: the app must not keep the old babies
         return;
       }
-      restored.current = r.baby;
+      restored.current = r.babies;
       setResult(r);
       setStep("done");
     } catch (e) {
@@ -157,7 +157,7 @@ export function RestoreBackup({ onRestored, disabled, onBusyChange, testID, quie
     setExportError("");
     setExportProgress(null);
     try {
-      const r = await exportAndShare(db, current.id, (done, total) => setExportProgress([done, total]));
+      const r = await exportAndShare(db, (done, total) => setExportProgress([done, total]));
       if (r !== "ok") setExportError(r === "noSpace" ? "noSpace" : "error");
     } catch {
       setExportError("error");
@@ -203,7 +203,7 @@ export function RestoreBackup({ onRestored, disabled, onBusyChange, testID, quie
                   <View style={styles.tile}><Icon name="alertCircle" size={22} color={t.onSecondarySoft} /></View>
                   <Text accessibilityRole="header" style={styles.title}>{tr("restore.confirmTitle")}</Text>
                   <Text style={styles.strong}>{tr("restore.inBackup")}</Text>
-                  <Text style={styles.text}>{tr("restore.baby", { name: summary.babyName })}</Text>
+                  <Text style={styles.text}>{tr("restore.baby", { name: summary.babyNames.join(", ") })}</Text>
                   {day && <Text style={styles.text}>{tr("restore.exported", { date: longDate(day) })}</Text>}
                   <Text style={styles.text}>{tr("restore.entries", { n: summary.entries })}</Text>
                   <Text style={styles.text}>{tr("restore.photos", { n: summary.photos })}</Text>

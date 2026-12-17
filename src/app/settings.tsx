@@ -221,9 +221,9 @@ export default function Settings() {
           onBusyChange={setRestoring}
           style={styles.exportBtn}
           onRestored={(restored) => {
-            setBabies([restored]); // a restore replaces every baby
+            setBabies(restored); // a restore replaces every baby
             router.dismissTo("/"); // at once: the form above still holds the old baby; saving it would overwrite the restored one
-            syncVaccineReminders(db, restored); // not awaited; swallows its own errors
+            syncVaccineReminders(db, restored[0]); // not awaited; swallows its own errors
           }}
         />
       </View>

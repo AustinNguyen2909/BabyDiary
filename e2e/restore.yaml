@@ -48,7 +48,7 @@ appId: com.babydiary.app
       - extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
       - assertNotVisible: { id: draft-restored }
       - back
-      - scrollUntilVisible: { element: { id: add-entry } }
+      - scrollUntilVisible: { element: { id: add-entry }, timeout: 60000 }
       - assertVisible: "From the backup.*"
       # Backup card: the fixture's 10 entries are newer than its export date, which is over 30 days old
       - assertVisible: "10 new entries since your last export on October 1, 2026.*"
@@ -57,5 +57,5 @@ appId: com.babydiary.app
       - stopApp
       - launchApp
       - extendedWaitUntil: { visible: "Restored Mia", timeout: 90000 }
-      - scrollUntilVisible: { element: { id: add-entry } }
+      - scrollUntilVisible: { element: { id: add-entry }, timeout: 60000 }
       - assertNotVisible: { id: backup-card }

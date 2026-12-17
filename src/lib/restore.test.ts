@@ -56,8 +56,7 @@ async function phone() {
 }
 
 type Ph = Awaited<ReturnType<typeof phone>>;
-const babyIdOf = (ph: Ph) => (ph.db.raw.prepare("SELECT id FROM baby").get() as { id: string }).id;
-const exportOf = (ph: Ph, now?: Date) => exportData(ph.db, babyIdOf(ph), now);
+const exportOf = (ph: Ph, now?: Date) => exportData(ph.db, now);
 
 async function seed(ph: Awaited<ReturnType<typeof phone>>) {
   ph.db.raw.exec(`
@@ -85,7 +84,7 @@ async function backupOf(ph: Awaited<ReturnType<typeof phone>>) {
 
 const code = (c: string) => (e: unknown) => e instanceof RestoreError && e.code === c;
 const snapshot = async (ph: Awaited<ReturnType<typeof phone>>) => ({
-  data: JSON.parse(JSON.stringify({ ...(await exportOf(ph)), exportedAt: "" }).replaceAll(`"${babyIdOf(ph)}"`, '"BABY"')), // the baby id is new on every restore
+  data: { ...(await exportOf(ph)), exportedAt: "" },
   photos: ph.store.files("photos"),
   audio: ph.store.files("audio"),
 });
@@ -96,11 +95,10 @@ test("round trip: export -> restore on an empty phone -> export is the same", as
   const zip = await backupOf(a);
   const b = await phone();
   const backup = await openBackup(bufReader(zip));
-  assert.deepEqual(backup.summary, { exportedAt: "2026-03-01T00:00:00.000Z", babyName: "Mia", entries: 2, photos: 2, audio: 1, mediaBytes: 13 });
+  assert.deepEqual(backup.summary, { exportedAt: "2026-03-01T00:00:00.000Z", babyNames: ["Mia"], entries: 2, photos: 2, audio: 1, mediaBytes: 13 });
   const progress: number[] = [];
   const r = await restoreBackup(b.db, b.store, backup, (d) => progress.push(d));
-  assert.equal(r.baby.id, babyIdOf(b));
-  assert.deepEqual(r, { baby: { id: r.baby.id, name: "Mia", birth_date: "2026-01-01", due_date: null, country: "US", show_leaps: true }, entries: 2, photos: 2, audio: 1, vaccines: 1, missing: [] });
+  assert.deepEqual(r, { babies: [{ id: "b1", name: "Mia", birth_date: "2026-01-01", due_date: null, country: "US", show_leaps: true }], entries: 2, photos: 2, audio: 1, vaccines: 1, missing: [] });
   assert.deepEqual(progress, [0, 1, 2, 3]);
   assert.deepEqual(await snapshot(b), await snapshot(a));
   assert.equal(b.store.exists("tmp", ""), false);
@@ -130,7 +128,7 @@ test("not a zip, truncated, newer, bad names", async () => {
     return bufReader(zipSync({ "data.json": new TextEncoder().encode(JSON.stringify(d)), ...files }));
   };
   await assert.rejects(openBackup(mk({ format: "other" })), code("notBackup"));
-  await assert.rejects(openBackup(mk({ version: 2 })), code("newer"));
+  await assert.rejects(openBackup(mk({ version: 3 })), code("newer"));
   await assert.rejects(openBackup(mk({ version: 0 })), code("damaged"));
   await assert.rejects(openBackup(mk({ baby: null })), code("damaged"));
   await assert.rejects(openBackup(mk({ photos: [{ id: "p", entry_id: "e1", file_name: "../x.jpg", position: 0 }] }, { "photos/../x.jpg": bytes(1) })), code("damaged"));
@@ -155,7 +153,7 @@ test("a corrupt media CRC fails before anything changes", async () => {
   ph.db.raw.exec("INSERT INTO baby VALUES ('old','Old','2020-01-01',NULL,'US',1)");
   await ph.store.write("photos", `${U(9)}.jpg`, bytes(9));
   await assert.rejects(restoreBackup(ph.db, ph.store, await openBackup(bufReader(zip))), code("damaged"));
-  assert.equal((await exportOf(ph)).baby?.name, "Old");
+  assert.equal((await exportOf(ph)).babies[0].name, "Old");
   assert.deepEqual(Object.keys(ph.store.files("photos")), [`${U(9)}.jpg`]);
   assert.deepEqual(ph.store.list("tmp"), []);
 });
@@ -170,7 +168,7 @@ test("failure mid-transaction keeps old rows and files, removes only new files",
   ph.db.failOn("INSERT INTO audio");
   await assert.rejects(restoreBackup(ph.db, ph.store, await openBackup(bufReader(zip))), /boom/);
   assert.equal((await exportOf(ph)).entries.length, 1);
-  assert.equal((await exportOf(ph)).baby?.name, "Old");
+  assert.equal((await exportOf(ph)).babies[0].name, "Old");
   assert.deepEqual(Object.keys(ph.store.files("photos")), [`${U(9)}.jpg`]);
   assert.deepEqual(ph.store.list("audio"), []);
 });
@@ -247,16 +245,84 @@ test("one restore at a time", async () => {
   await restoreBackup(ph.db, ph.store, await openBackup(bufReader(zip)));
 });
 
-test("rows land under a fresh baby id that matches the baby table", async () => {
-  const a = await phone();
-  await seed(a);
-  const zip = await backupOf(a);
+const E = (id: string, baby_id: unknown, date = "2026-01-05") => ({ id, baby_id, date, category: "diary", note: null, milestone_tag: null, created_at: `t${id}` });
+const B = (id: unknown, name = "K") => ({ id, name, birth_date: "2025-05-05", due_date: null, country: "VN", show_leaps: 1 });
+const V = (baby_id: unknown, schedule_item_id = "hepb-1") => ({ baby_id, schedule_item_id, done_date: "2026-01-02", entry_id: null, note: null });
+const zipOfJson = (d: unknown, files: Record<string, Uint8Array> = {}) => bufReader(zipSync({ "data.json": new TextEncoder().encode(JSON.stringify(d)), ...files }));
+const v2 = (patch: Record<string, unknown> = {}) => zipOfJson({ format: "babydiary-export", version: 2, exportedAt: "x", babies: [B("A"), B("B", "L")], entries: [E("e1", "A"), E("e2", "B")], photos: [], audio: [], vaccineRecords: [V("A"), V("B")], ...patch });
+
+test("a v1 backup restores under one fresh id, ignoring any baby_id in it", async () => {
+  const d = { format: "babydiary-export", version: 1, exportedAt: "x", baby: { ...B("old", "Kai") },
+    entries: [E("e1", "zzz"), E("e2", undefined, "2026-01-06")], photos: [], audio: [], vaccineRecords: [{ ...V("whatever"), baby_id: undefined }] };
   const ph = await phone();
-  const r = await restoreBackup(ph.db, ph.store, await openBackup(bufReader(zip)), undefined, () => U(60));
-  assert.equal(r.baby.id, U(60)); // not 'b1' from the file
+  const r = await restoreBackup(ph.db, ph.store, await openBackup(bufReader(zipSync({ "data.json": new TextEncoder().encode(JSON.stringify(d)) }))), undefined, () => U(60));
+  assert.deepEqual(r.babies.map((b) => b.id), [U(60)]);
   const q = (sql: string) => ph.db.raw.prepare(sql).all().map((x) => ({ ...x }));
   assert.deepEqual(q("SELECT id FROM baby"), [{ id: U(60) }]);
   assert.deepEqual(q("SELECT DISTINCT baby_id FROM entry"), [{ baby_id: U(60) }]);
   assert.deepEqual(q("SELECT baby_id FROM vaccine_record"), [{ baby_id: U(60) }]);
   assert.equal(q("SELECT 1 FROM entry").length, 2);
+});
+
+async function twoBabies() {
+  const a = await phone();
+  await seed(a);
+  a.db.raw.exec(`
+    INSERT INTO baby VALUES ('b2','Leo','2026-02-01','2026-01-20','VN',0);
+    INSERT INTO entry VALUES ('e3','2026-01-05','diary','leo',NULL,'2026-01-05T10:00:00Z','b2');
+    INSERT INTO photo VALUES ('p3','e3','${U(4)}.jpg',0);
+    INSERT INTO audio VALUES ('a2','e3','${U(5)}.m4a',5);
+    INSERT INTO vaccine_record VALUES ('b2','hepb-1','2026-02-02',NULL,NULL);`);
+  await a.store.write("photos", `${U(4)}.jpg`, bytes(4));
+  await a.store.write("audio", `${U(5)}.m4a`, bytes(5, 5));
+  return a;
+}
+
+test("round trip with two babies keeps ids, order and every row", async () => {
+  const a = await twoBabies();
+  const zip = await backupOf(a);
+  const backup = await openBackup(bufReader(zip));
+  assert.deepEqual(backup.summary.babyNames, ["Mia", "Leo"]);
+  const b = await phone();
+  const r = await restoreBackup(b.db, b.store, backup);
+  assert.deepEqual(r.babies.map((x) => [x.id, x.name, x.show_leaps]), [["b1", "Mia", true], ["b2", "Leo", false]]);
+  assert.deepEqual(await snapshot(b), await snapshot(a));
+  assert.equal((await exportOf(b)).vaccineRecords.length, 2); // same schedule_item_id, one per baby
+  // onto the phone that made it
+  const again = await restoreBackup(a.db, a.store, await openBackup(bufReader(zip)));
+  assert.deepEqual(again.babies.map((x) => x.id), ["b1", "b2"]);
+  assert.deepEqual(await snapshot(a), await snapshot(b));
+});
+
+test("a one-baby backup over a phone with two babies leaves only its baby; failure keeps both", async () => {
+  const one = await phone();
+  await seed(one);
+  const zip = await backupOf(one);
+  const ph = await twoBabies();
+  ph.db.failOn("INSERT INTO audio");
+  await assert.rejects(restoreBackup(ph.db, ph.store, await openBackup(bufReader(zip))), /boom/);
+  assert.deepEqual((await exportOf(ph)).babies.map((x) => x.name), ["Mia", "Leo"]);
+  ph.db.failOn(null);
+  await restoreBackup(ph.db, ph.store, await openBackup(bufReader(zip)));
+  assert.deepEqual((await exportOf(ph)).babies.map((x) => x.name), ["Mia"]);
+});
+
+test("v2 backups: damaged and valid shapes", async () => {
+  await openBackup(v2()); // valid, same schedule_item_id for two babies
+  const bad = (patch: Record<string, unknown>) => assert.rejects(openBackup(v2(patch)), code("damaged"));
+  await assert.rejects(openBackup(zipOfJson({ format: "babydiary-export", version: 2, exportedAt: "x", baby: B("A"), entries: [], photos: [], audio: [], vaccineRecords: [] })), code("damaged"));
+  await bad({ babies: undefined });
+  await bad({ babies: [] });
+  await bad({ babies: [B("A"), B("A")] });
+  await bad({ babies: [B(1)] });
+  await bad({ babies: [B("")] });
+  await bad({ babies: [B(null)] });
+  await bad({ babies: [{ ...B("A"), birth_date: "2026-02-30" }, B("B")] });
+  await bad({ entries: [E("e1", "nope")] });
+  await bad({ entries: [E("e1", undefined)] });
+  await bad({ entries: [E("e1", null)] });
+  await bad({ vaccineRecords: [V("nope")] });
+  await bad({ vaccineRecords: [V(undefined)] });
+  await bad({ vaccineRecords: [V(null)] });
+  await bad({ vaccineRecords: [V("A"), V("A")] });
 });

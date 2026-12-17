@@ -7,26 +7,26 @@ type Row = Record<string, unknown>;
 
 export type ExportData = {
   format: "babydiary-export";
-  version: 1;
+  version: 2;
   exportedAt: string;
-  baby: Row | null;
+  babies: Row[];
   entries: Row[];
   photos: Row[];
   audio: Row[];
   vaccineRecords: Row[];
 };
 
-export async function exportData(db: Db, babyId: string, now = new Date()): Promise<ExportData> {
-  const all = (sql: string) => db.getAllAsync<Row>(sql, babyId);
+export async function exportData(db: Db, now = new Date()): Promise<ExportData> {
+  const all = (sql: string) => db.getAllAsync<Row>(sql);
   return {
     format: "babydiary-export",
-    version: 1,
+    version: 2,
     exportedAt: now.toISOString(),
-    baby: (await all("SELECT * FROM baby WHERE id = ?"))[0] ?? null,
-    entries: await all("SELECT * FROM entry WHERE baby_id = ? ORDER BY date, created_at"),
-    photos: await all("SELECT p.* FROM photo p JOIN entry e ON e.id = p.entry_id WHERE e.baby_id = ? ORDER BY p.entry_id, p.position"),
-    audio: await all("SELECT a.* FROM audio a JOIN entry e ON e.id = a.entry_id WHERE e.baby_id = ? ORDER BY a.entry_id"),
-    vaccineRecords: await all("SELECT * FROM vaccine_record WHERE baby_id = ? ORDER BY done_date, schedule_item_id"),
+    babies: await all("SELECT * FROM baby ORDER BY rowid"),
+    entries: await all("SELECT * FROM entry ORDER BY date, created_at"),
+    photos: await all("SELECT * FROM photo ORDER BY entry_id, position"),
+    audio: await all("SELECT * FROM audio ORDER BY entry_id"),
+    vaccineRecords: await all("SELECT * FROM vaccine_record ORDER BY baby_id, done_date, schedule_item_id"),
   };
 }
 
@@ -88,9 +88,9 @@ let running: Promise<ExportResult> | null = null;
 let progress: ((done: number, total: number) => void) | undefined;
 
 /** One export at a time: leaving Settings and tapping again joins the running one, since two would overwrite the same zip. */
-export function exportAndShare(db: Db, babyId: string, onProgress?: (done: number, total: number) => void): Promise<ExportResult> {
+export function exportAndShare(db: Db, onProgress?: (done: number, total: number) => void): Promise<ExportResult> {
   progress = onProgress; // the latest caller (the screen on show) gets the progress
-  running ??= runExport(db, babyId, (done, total) => progress?.(done, total)).finally(() => {
+  running ??= runExport(db, (done, total) => progress?.(done, total)).finally(() => {
     running = null;
     progress = undefined;
   });
@@ -101,7 +101,7 @@ export function exportAndShare(db: Db, babyId: string, onProgress?: (done: numbe
 export const exportSettled = (): Promise<void> => (running ?? Promise.resolve()).then(() => {}, () => {});
 
 /** Streams the zip into the cache folder, checks it is really on disk, then opens the share sheet. */
-async function runExport(db: Db, babyId: string, onProgress?: (done: number, total: number) => void): Promise<ExportResult> {
+async function runExport(db: Db, onProgress?: (done: number, total: number) => void): Promise<ExportResult> {
   const { Directory, File, FileMode, Paths } = await import("expo-file-system");
   const Sharing = await import("expo-sharing");
   const KeepAwake = await import("expo-keep-awake");
@@ -111,7 +111,7 @@ async function runExport(db: Db, babyId: string, onProgress?: (done: number, tot
   if (!(await Sharing.isAvailableAsync())) return "unavailable";
 
   const now = new Date();
-  const data = await exportData(db, babyId, now);
+  const data = await exportData(db, now);
   let need = 0; // bytes of media to pack
   const toFiles = (folder: "photos" | "audio", dir: InstanceType<typeof Directory>, rows: Row[]): ZipFile[] =>
     rows.map((r) => {

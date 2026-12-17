@@ -2,13 +2,11 @@ import { useSQLiteContext } from "expo-sqlite";
 import { useRef, useState } from "react";
 
 import { t as tr } from "@/i18n/device";
-import { useBaby } from "@/lib/baby-context";
 import { exportAndShare } from "@/lib/export";
 
 /** The export button's state: ref guard against double taps, progress label, error. Shared by Settings and the backup card. */
 export function useExport(onDone?: () => void) {
   const db = useSQLiteContext();
-  const { baby } = useBaby();
   const ref = useRef(false);
   const [exporting, setExporting] = useState(false);
   const [progress, setProgress] = useState<[number, number] | null>(null);
@@ -21,13 +19,13 @@ export function useExport(onDone?: () => void) {
       : tr("settings.exportBusy");
 
   async function doExport() {
-    if (ref.current || !baby) return;
+    if (ref.current) return;
     ref.current = true;
     setExporting(true);
     setExportError("");
     setProgress(null);
     try {
-      const result = await exportAndShare(db, baby.id, (done, total) => setProgress([done, total]));
+      const result = await exportAndShare(db, (done, total) => setProgress([done, total]));
       if (result !== "ok") setExportError(result === "noSpace" ? "noSpace" : "error");
       else onDone?.();
     } catch {

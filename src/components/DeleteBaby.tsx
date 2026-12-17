@@ -65,7 +65,7 @@ export function DeleteBaby({ disabled, onBusyChange }: { disabled?: boolean; onB
     setExportError("");
     setExportProgress(null);
     try {
-      const r = await exportAndShare(db, baby.id, (done, total) => setExportProgress([done, total]));
+      const r = await exportAndShare(db, (done, total) => setExportProgress([done, total]));
       if (r !== "ok") setExportError(r === "noSpace" ? "noSpace" : "error");
     } catch {
       setExportError("error");

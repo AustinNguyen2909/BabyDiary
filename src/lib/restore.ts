@@ -14,8 +14,8 @@ export class RestoreError extends Error {
   }
 }
 
-/** Highest export version this app reads. P2.7 raises it to 2 and maps v1 rows into the new shape in `parse`. */
-const SUPPORTED_VERSION = 1;
+/** Highest export version this app reads. `parse` maps a v1 file (one baby, no ids) into the v2 shape. */
+const SUPPORTED_VERSION = 2;
 
 type Area = "photos" | "audio" | "tmp";
 export type Store = {
@@ -41,22 +41,22 @@ export type RestoreDb = {
 type Row = Record<string, unknown>;
 type Parsed = {
   exportedAt: string | null;
-  baby: { name: string; birth_date: string; due_date: string | null; country: string; show_leaps: number };
-  entries: { id: string; date: string; category: string; note: string | null; milestone_tag: string | null; created_at: string }[];
+  babies: { id: string | null; name: string; birth_date: string; due_date: string | null; country: string; show_leaps: number }[];
+  entries: { id: string; baby_id: string | null; date: string; category: string; note: string | null; milestone_tag: string | null; created_at: string }[];
   photos: { id: string; entry_id: string; file_name: string; position: number }[];
   audio: { id: string; entry_id: string; file_name: string; duration_ms: number }[];
-  vaccines: { schedule_item_id: string; done_date: string; entry_id: string | null; note: string | null }[];
+  vaccines: { baby_id: string | null; schedule_item_id: string; done_date: string; entry_id: string | null; note: string | null }[];
 };
 
 export type Backup = {
-  summary: { exportedAt: string | null; babyName: string; entries: number; photos: number; audio: number; mediaBytes: number };
+  summary: { exportedAt: string | null; babyNames: string[]; entries: number; photos: number; audio: number; mediaBytes: number };
   reader: Reader;
   data: Parsed;
   media: Map<string, ZipEntry>; // "photos/<name>" and "audio/<name>", only the ones a row refers to
 };
 
 export type RestoreResult = {
-  baby: Baby;
+  babies: Baby[];
   entries: number;
   photos: number;
   audio: number;
@@ -89,21 +89,35 @@ function parse(j: Row): Parsed {
   const v = j.version;
   if (typeof v !== "number" || !Number.isInteger(v) || v < 1) bad();
   if ((v as number) > SUPPORTED_VERSION) throw new RestoreError("newer");
-  const b = j.baby && typeof j.baby === "object" ? (j.baby as Row) : bad();
-  const baby = {
-    name: str(b.name),
-    birth_date: date(b.birth_date),
-    due_date: b.due_date === null ? null : date(b.due_date),
-    country: str(b.country),
-    show_leaps: b.show_leaps === 0 || b.show_leaps === 1 ? (b.show_leaps as number) : bad(),
+  const v1 = v === 1;
+  const babyRow = (b: unknown, id: string | null) => {
+    const r = b && typeof b === "object" ? (b as Row) : bad();
+    return {
+      id,
+      name: str(r.name),
+      birth_date: date(r.birth_date),
+      due_date: r.due_date === null ? null : date(r.due_date),
+      country: str(r.country),
+      show_leaps: r.show_leaps === 0 || r.show_leaps === 1 ? (r.show_leaps as number) : bad(),
+    };
   };
+  const babyIds = new Set<string>();
+  const babies = v1
+    ? [babyRow(j.baby, null)] // any id in a v1 file is ignored
+    : (Array.isArray(j.babies) && j.babies.length ? (j.babies as unknown[]) : bad()).map((b) => {
+        const id = b && typeof b === "object" ? (b as Row).id : null;
+        if (typeof id !== "string" || !id) bad();
+        unique(babyIds, id as string);
+        return babyRow(b, id as string);
+      });
+  const owner = (v: unknown) => (v1 ? null : babyIds.has(str(v)) ? (v as string) : bad()); // v1: any baby_id is ignored
   const ids = new Set<string>();
   const dates = new Map<string, string>();
   const entries = rows(j.entries).map((e) => {
     const id = str(e.id);
     unique(ids, id);
     if (!Object.hasOwn(CATEGORY_LABELS, str(e.category))) bad();
-    return { id, date: date(e.date), category: e.category as string, note: nstr(e.note), milestone_tag: nstr(e.milestone_tag), created_at: str(e.created_at) };
+    return { id, baby_id: owner(e.baby_id), date: date(e.date), category: e.category as string, note: nstr(e.note), milestone_tag: nstr(e.milestone_tag), created_at: str(e.created_at) };
   });
   for (const e of entries) dates.set(e.id, e.date);
   const parent = (v: unknown) => (dates.has(str(v)) ? (v as string) : bad());
@@ -121,10 +135,11 @@ function parse(j: Row): Parsed {
   });
   const vids = new Set<string>();
   const vaccines = rows(j.vaccineRecords).map((r) => {
-    unique(vids, str(r.schedule_item_id));
-    return { schedule_item_id: r.schedule_item_id as string, done_date: date(r.done_date), entry_id: r.entry_id === null ? null : parent(r.entry_id), note: nstr(r.note) };
+    const baby_id = owner(r.baby_id);
+    unique(vids, `${baby_id}\n${str(r.schedule_item_id)}`);
+    return { baby_id, schedule_item_id: r.schedule_item_id as string, done_date: date(r.done_date), entry_id: r.entry_id === null ? null : parent(r.entry_id), note: nstr(r.note) };
   });
-  return { exportedAt: typeof j.exportedAt === "string" ? j.exportedAt : null, baby, entries, photos, audio, vaccines };
+  return { exportedAt: typeof j.exportedAt === "string" ? j.exportedAt : null, babies, entries, photos, audio, vaccines };
 }
 
 /** Phase 1: reads and checks the backup. Changes nothing on the phone. */
@@ -151,7 +166,7 @@ export async function openBackup(reader: Reader): Promise<Backup> {
     return {
       summary: {
         exportedAt: data.exportedAt,
-        babyName: data.baby.name,
+        babyNames: data.babies.map((b) => b.name),
         entries: data.entries.length,
         photos: data.photos.length,
         audio: data.audio.length,
@@ -238,18 +253,21 @@ async function run(db: RestoreDb, store: Store, { reader, data, media, summary }
       const n = resolve("audio", `audio/${a.file_name}`, a.entry_id, a.file_name);
       return n ? [{ ...a, file_name: n }] : [];
     });
-    const babyId = uuid(); // the file's own baby id (if any) is ignored: this phone makes a new one
+    // v2 ids stay as in the file (per-baby settings and a later sync depend on them); a v1 baby has none and gets one new id
+    const babies = data.babies.map((b) => ({ ...b, id: b.id ?? uuid() }));
+    const v1Id = babies[0].id; // only used when the file is v1: every row then has a null baby_id
     await db.withTransactionAsync(async () => {
       for (const t of ["vaccine_record", "photo", "audio", "entry", "baby"]) await db.runAsync(`DELETE FROM ${t}`);
-      const b = data.baby;
-      await db.runAsync("INSERT INTO baby (id, name, birth_date, due_date, country, show_leaps) VALUES (?, ?, ?, ?, ?, ?)", babyId, b.name, b.birth_date, b.due_date, b.country, b.show_leaps);
+      for (const b of babies) {
+        await db.runAsync("INSERT INTO baby (id, name, birth_date, due_date, country, show_leaps) VALUES (?, ?, ?, ?, ?, ?)", b.id, b.name, b.birth_date, b.due_date, b.country, b.show_leaps);
+      }
       for (const e of data.entries) {
-        await db.runAsync("INSERT INTO entry (id, baby_id, date, category, note, milestone_tag, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)", e.id, babyId, e.date, e.category, e.note, e.milestone_tag, e.created_at);
+        await db.runAsync("INSERT INTO entry (id, baby_id, date, category, note, milestone_tag, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)", e.id, e.baby_id ?? v1Id, e.date, e.category, e.note, e.milestone_tag, e.created_at);
       }
       for (const p of photos) await db.runAsync("INSERT INTO photo (id, entry_id, file_name, position) VALUES (?, ?, ?, ?)", p.id, p.entry_id, p.file_name, p.position);
       for (const a of audio) await db.runAsync("INSERT INTO audio (id, entry_id, file_name, duration_ms) VALUES (?, ?, ?, ?)", a.id, a.entry_id, a.file_name, a.duration_ms);
       for (const v of data.vaccines) {
-        await db.runAsync("INSERT INTO vaccine_record (baby_id, schedule_item_id, done_date, entry_id, note) VALUES (?, ?, ?, ?, ?)", babyId, v.schedule_item_id, v.done_date, v.entry_id, v.note);
+        await db.runAsync("INSERT INTO vaccine_record (baby_id, schedule_item_id, done_date, entry_id, note) VALUES (?, ?, ?, ?, ?)", v.baby_id ?? v1Id, v.schedule_item_id, v.done_date, v.entry_id, v.note);
       }
     });
 
@@ -260,7 +278,7 @@ async function run(db: RestoreDb, store: Store, { reader, data, media, summary }
         for (const name of store.list(area)) if (!used[area].has(name)) try { store.delete(area, name); } catch {}
       } catch {}
     }
-    return { baby: { id: babyId, ...data.baby, show_leaps: data.baby.show_leaps === 1 }, entries: data.entries.length, photos: photos.length, audio: audio.length, vaccines: data.vaccines.length, missing };
+    return { babies: babies.map((b) => ({ ...b, show_leaps: b.show_leaps === 1 })), entries: data.entries.length, photos: photos.length, audio: audio.length, vaccines: data.vaccines.length, missing };
   } catch (e) {
     for (const f of added) try { store.delete(f.area, f.name); } catch {}
     throw e instanceof ZipError ? new RestoreError("damaged") : e;

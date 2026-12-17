@@ -81,18 +81,13 @@ test("two babies never see each other's rows", async () => {
   assert.equal(await yearHasEntries(only, "A", "2026-01-01", 1, "2026-12-31"), true);
   assert.equal(await yearHasEntries(only, "B", "2026-01-01", 1, "2026-12-31"), false);
   // export
-  const ea = await exportData(db, "A");
-  assert.equal(ea.baby?.name, "Mia");
-  assert.deepEqual(ea.entries.map((x) => x.id), ["a1", "va"]);
-  assert.deepEqual(ea.photos.map((x) => x.file_name), ["a.jpg"]);
-  assert.deepEqual(ea.audio.map((x) => x.file_name), ["a.m4a"]);
-  assert.deepEqual(ea.vaccineRecords.map((x) => x.schedule_item_id).sort(), ["both", "x"]);
-  const eb = await exportData(db, "B");
-  assert.equal(eb.baby?.name, "Leo");
-  assert.deepEqual(eb.entries.map((x) => x.id), ["b1", "b2", "vb"]);
-  assert.deepEqual(eb.photos.map((x) => x.file_name), ["b.jpg"]);
-  assert.deepEqual(eb.audio, []);
-  assert.deepEqual(eb.vaccineRecords.map((x) => x.schedule_item_id), ["both"]);
+  const all = await exportData(db);
+  assert.deepEqual(all.babies.map((x) => x.name), ["Mia", "Leo"]);
+  assert.deepEqual(all.entries.filter((x) => x.baby_id === "A").map((x) => x.id), ["a1", "va"]);
+  assert.deepEqual(all.entries.filter((x) => x.baby_id === "B").map((x) => x.id), ["b1", "b2", "vb"]);
+  assert.deepEqual(all.photos.map((x) => x.file_name).sort(), ["a.jpg", "b.jpg"]);
+  assert.deepEqual(all.audio.map((x) => x.file_name), ["a.m4a"]);
+  assert.deepEqual(all.vaccineRecords.map((x) => `${x.baby_id}:${x.schedule_item_id}`).sort(), ["A:both", "A:x", "B:both"]);
 });
 
 test("saving with another baby's id edits the entry but keeps it with its baby", async () => {

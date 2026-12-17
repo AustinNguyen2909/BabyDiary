@@ -5,6 +5,7 @@ export const en = {
   "settings.addBaby": "Add another baby",
   "addBaby.title": "Add a baby",
   "compose.forBaby": "For {name}",
+  "compose.alsoFor": "Also save for {name}",
   "common.save": "Save",
   "common.back": "Back",
   "common.delete": "Delete",

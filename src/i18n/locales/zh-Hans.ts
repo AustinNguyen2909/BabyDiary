@@ -6,6 +6,7 @@ export const zhHans: Record<keyof typeof en, string> = {
   "settings.addBaby": "再添加一位宝宝",
   "addBaby.title": "添加宝宝",
   "compose.forBaby": "{name}的记录",
+  "compose.alsoFor": "同时保存给{name}",
   "common.save": "保存",
   "common.back": "返回",
   "common.delete": "删除",

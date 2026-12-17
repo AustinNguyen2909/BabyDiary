@@ -103,16 +103,42 @@ appId: com.babydiary.app
 - scrollUntilVisible: { element: { id: compose-cancel } }
 - tapOn: { id: compose-cancel }
 
-# Delete Leo: only after typing his name. Maya stays, and the switcher goes away
-- extendedWaitUntil: { visible: { id: baby-switch }, timeout: 10000 }
+# Twins: one save, two independent entries (Maya is active)
+- extendedWaitUntil: { visible: { id: tab-add }, timeout: 10000 }
+- tapOn: { id: tab-add }
+- extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
+- tapOn: { id: compose-note }
+- inputText: Both smiled
+- tapOn: ".*New entry"
+- scrollUntilVisible: { element: { id: compose-save } }
+- assertVisible: "Also save for Leo"
+- tapOn: { id: also-for-1 }
+- tapOn: { id: compose-save }
+- scrollUntilVisible: { element: { id: recent-memory } }
+- assertVisible: ".*Both smiled.*"
+# Deleting Maya's copy leaves Leo's
+- tapOn: { id: recent-memory }
+- extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
+- scrollUntilVisible: { element: { id: compose-delete } }
+- assertNotVisible: { id: also-for-1 } # new entries only
+- tapOn: { id: compose-delete }
+- tapOn: "Delete"
+- extendedWaitUntil: { visible: { id: recent-memory }, timeout: 10000 }
+- assertVisible: ".*Maya note.*"
+- scrollUntilVisible: { element: { id: baby-switch }, direction: UP }
 - tapOn: { id: baby-switch }
 - tapOn: { id: baby-option-1 }
 - extendedWaitUntil: { visible: "Leo", timeout: 10000 }
+- scrollUntilVisible: { element: { id: recent-memory } }
+- assertVisible: ".*Both smiled.*"
+- scrollUntilVisible: { element: { id: baby-switch }, direction: UP }
+
+# Delete Leo: only after typing his name. Maya stays, and the switcher goes away
 - tapOn: { id: open-settings }
 - scrollUntilVisible: { element: { id: settings-delete-baby } }
 - tapOn: { id: settings-delete-baby }
 - extendedWaitUntil: { visible: { id: delete-baby-name }, timeout: 10000 }
-- assertVisible: "This removes 1 entry.*"
+- assertVisible: "This removes 2 entries.*"
 - tapOn: { id: delete-baby-name }
 - inputText: leo
 - tapOn: "Delete Leo's diary\\?"

@@ -6,6 +6,7 @@ export const es: Record<keyof typeof en, string> = {
   "settings.addBaby": "Añadir otro bebé",
   "addBaby.title": "Añadir un bebé",
   "compose.forBaby": "Para {name}",
+  "compose.alsoFor": "Guardar también para {name}",
   "common.save": "Guardar",
   "common.back": "Atrás",
   "common.delete": "Eliminar",

@@ -12,6 +12,9 @@ export async function storeRecording(cacheUri: string): Promise<string> {
   return name;
 }
 
+/** Copies a stored recording inside the folder. The caller picks the new name, so it can delete a half-written copy. */
+export const copyRecording = (name: string, to: string): Promise<void> => new File(audioDir(), name).copy(new File(audioDir(), to));
+
 export const audioUri = (fileName: string) => new File(audioDir(), fileName).uri;
 
 /** An error reading the file system counts as present: never drop a voice note on doubt. */

@@ -38,6 +38,9 @@ export async function storePhoto(asset: PickedPhoto): Promise<string> {
   }
 }
 
+/** Copies a stored photo inside the folder. The caller picks the new name, so it can delete a half-written copy. */
+export const copyPhoto = (name: string, to: string): Promise<void> => new File(photosDir(), name).copy(new File(photosDir(), to));
+
 export const photoUri = (fileName: string) => new File(photosDir(), fileName).uri;
 
 /** An error reading the file system counts as present: never drop a photo on doubt. */

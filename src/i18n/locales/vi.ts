@@ -6,6 +6,7 @@ export const vi: Record<keyof typeof en, string> = {
   "settings.addBaby": "Thêm bé khác",
   "addBaby.title": "Thêm bé",
   "compose.forBaby": "Cho {name}",
+  "compose.alsoFor": "Lưu cả cho {name}",
   "common.save": "Lưu",
   "common.back": "Quay lại",
   "common.delete": "Xóa",

@@ -18,17 +18,17 @@ import { Alert, AppState, Pressable, ScrollView, StyleSheet, Text, View } from "
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DateField } from "@/components/DateField";
-import { BreathingDot, Button, Chip, Hint, Icon, Input, Label } from "@/components/ui";
+import { BreathingDot, Button, Chip, Hint, Icon, Input, Label, Row, Switch } from "@/components/ui";
 import { fmtDate, t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { syncVaccineReminders } from "@/lib/reminders";
-import { canSave, formatDuration, MILESTONES, parseISO, unsavedFiles } from "@/lib/compose";
-import { CATEGORY_LABELS, deleteEntry, getEntry, saveEntry, type Baby, type Category, type OwnedEntry, type RemovedFiles } from "@/lib/db";
+import { canSave, formatDuration, MILESTONES, parseISO, twinsFor, unsavedFiles } from "@/lib/compose";
+import { CATEGORY_LABELS, deleteEntry, getEntry, saveEntries, type Baby, type Category, type EntryItem, type OwnedEntry, type RemovedFiles } from "@/lib/db";
 import { clearDraft, decideDraft, draftOwner, DRAFT_KEY, entryContent, parseDraft, writeDraft, type Content, type Draft, type Files } from "@/lib/draft";
 import { dropFiles } from "@/lib/drop-files";
-import { audioExists, audioUri, deleteUri, storeRecording } from "@/lib/audio";
-import { pickPhotos, photoExists, photoUri, storePhoto } from "@/lib/photos";
+import { audioExists, audioUri, copyRecording, deleteUri, storeRecording } from "@/lib/audio";
+import { copyPhoto, pickPhotos, photoExists, photoUri, storePhoto } from "@/lib/photos";
 import { catColor, makeStyles, radius, type, useTheme, FONT } from "@/theme";
 
 const CATEGORIES = Object.keys(CATEGORY_LABELS) as Category[];
@@ -274,6 +274,8 @@ function Composer({ baby, babies, seq, saved, draft, dateParam, onDiscarded }: {
   const [photos, setPhotos] = useState<Photo[]>(() => (src?.photos ?? []).map((name) => ({ key: name, uri: photoUri(name), name })));
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [also, setAlso] = useState<Record<string, boolean>>({}); // not in the draft: a restored draft starts with every switch off
+  const twinIds = useRef(new Map<string, string>()); // entry id per twin, stable across retries so a retry never saves twice
   // Sync guard shared by Save/Cancel/Delete/Add: state alone lags a double tap.
   const busyRef = useRef(false);
   const committedRef = useRef(false);
@@ -489,6 +491,7 @@ function Composer({ baby, babies, seq, saved, draft, dateParam, onDiscarded }: {
     if (!valid || !begin()) return;
     setError(null);
     const c = ctx.current;
+    const copies: Files = { photos: [], audio: [] }; // the twins' own files
     try {
       const wasRecording = recordingRef.current;
       await finishRecording();
@@ -509,16 +512,33 @@ function Composer({ baby, babies, seq, saved, draft, dateParam, onDiscarded }: {
           return;
         }
       }
+      const own: EntryItem = {
+        babyId: baby!.id,
+        entry: { id: c.entryId, date: iso, category, note: note.trim() || null, milestone_tag: category === "milestone" ? tag : null, photos: names, audio: v && audioName ? { file_name: audioName, duration_ms: v.durationMs } : null },
+        photoIds: names.map(() => Crypto.randomUUID()),
+        audioId: Crypto.randomUUID(),
+      };
+      const items = [own];
+      if (!saved)
+        for (const b of twinsFor(babies, baby!.id, iso).filter((x) => also[x.id])) {
+          const twin: Files = { photos: names.map(() => `${Crypto.randomUUID()}.jpg`), audio: audioName ? [`${Crypto.randomUUID()}.m4a`] : [] };
+          copies.photos.push(...twin.photos); // listed before they exist, so a half-written one is cleaned up too
+          copies.audio.push(...twin.audio);
+          for (const [i, n] of names.entries()) await copyPhoto(n, twin.photos[i]);
+          if (audioName) await copyRecording(audioName, twin.audio[0]);
+          if (!twinIds.current.has(b.id)) twinIds.current.set(b.id, Crypto.randomUUID());
+          items.push({
+            babyId: b.id,
+            entry: { ...own.entry, id: twinIds.current.get(b.id)!, photos: twin.photos, audio: own.entry.audio && { ...own.entry.audio, file_name: twin.audio[0] } },
+            photoIds: names.map(() => Crypto.randomUUID()),
+            audioId: Crypto.randomUUID(),
+          });
+        }
+      if (unmountedRef.current) return; // left while copying: the unmount path kept a draft, so don't save
       let removed: RemovedFiles;
       committedRef.current = true; // set before the write so an unmount mid-save can't delete referenced files
       try {
-        removed = await saveEntry(
-          db,
-          baby!.id,
-          { id: c.entryId, date: iso, category, note: note.trim() || null, milestone_tag: category === "milestone" ? tag : null, photos: names, audio: v && audioName ? { file_name: audioName, duration_ms: v.durationMs } : null },
-          names.map(() => Crypto.randomUUID()),
-          Crypto.randomUUID(),
-        );
+        removed = await saveEntries(db, items);
       } catch {
         committedRef.current = false; // keep the photos so Save can be retried
         // left mid-save: the unmount path was skipped, so keep the content as a draft now
@@ -544,6 +564,8 @@ function Composer({ baby, babies, seq, saved, draft, dateParam, onDiscarded }: {
     } catch {
       setError(tr("common.saveFailed"));
       end();
+    } finally {
+      if (!c.closed) await dropFiles(db, copies); // not committed: whatever the reason, no copy stays behind
     }
   }
 
@@ -688,6 +710,14 @@ function Composer({ baby, babies, seq, saved, draft, dateParam, onDiscarded }: {
         </View>
       )}
       {error && <Hint>{error}</Hint>}
+      {!saved &&
+        babies.map((b, i) =>
+          twinsFor([b], baby.id, iso).length ? (
+            <Row key={b.id} label={tr("compose.alsoFor", { name: b.name })}>
+              <Switch testID={`also-for-${i}`} accessibilityLabel={tr("compose.alsoFor", { name: b.name })} value={!!also[b.id]} disabled={busy} onValueChange={(on) => setAlso((cur) => ({ ...cur, [b.id]: on }))} />
+            </Row>
+          ) : null,
+        )}
       <Button testID="compose-save" label={tr("common.save")} accessibilityLabel={tr("common.save")} accessibilityState={{ disabled: !valid }} disabled={!valid} onPress={onSave} style={styles.save} />
       <Button testID="compose-cancel" variant="ghost" label={tr("common.cancel")} accessibilityLabel={tr("common.cancel")} disabled={busy} onPress={onCancel} />
       {saved && <Button testID="compose-delete" variant="danger" icon="trash" label={tr("compose.deleteEntry")} accessibilityLabel={tr("compose.deleteEntry")} disabled={busy} onPress={onDelete} />}

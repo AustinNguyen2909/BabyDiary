@@ -6,6 +6,7 @@ export const ko: Record<keyof typeof en, string> = {
   "settings.addBaby": "아기 더 추가",
   "addBaby.title": "아기 추가",
   "compose.forBaby": "{name}의 기록",
+  "compose.alsoFor": "{name}에게도 저장",
   "common.save": "저장",
   "common.back": "뒤로",
   "common.delete": "삭제",

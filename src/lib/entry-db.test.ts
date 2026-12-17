@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
-import { dayEntries, deleteEntry, getDoneVaccineIds, getEntry, latestEntry, monthSummary, logVaccinesDone, saveEntry } from "./db.ts";
+import { dayEntries, deleteEntry, getDoneVaccineIds, getEntry, latestEntry, monthSummary, logVaccinesDone, saveEntries, saveEntry } from "./db.ts";
 import { migrateDb } from "./schema.ts";
 
 const B = "b1";
@@ -205,4 +205,25 @@ test("dayEntries returns that day's entries by created_at with media", async () 
   assert.deepEqual(r[1].photos, ["x.jpg", "y.jpg"]);
   assert.equal(r[1].audio, null);
   assert.deepEqual(await dayEntries(db, B, "2026-03-07"), []);
+});
+
+test("saveEntries: twins are independent, atomic and idempotent", async () => {
+  const db = await open();
+  db.raw.exec("INSERT INTO baby VALUES ('b2','Leo','2026-01-01',NULL,'US',2)");
+  const a = { babyId: B, entry: { ...base, id: "e1", photos: ["a.jpg"], audio: { file_name: "a.m4a", duration_ms: 1 } }, photoIds: ["p1"], audioId: "u1" };
+  const b = { babyId: "b2", entry: { ...base, id: "e2", photos: ["b.jpg"], audio: { file_name: "b.m4a", duration_ms: 1 } }, photoIds: ["p2"], audioId: "u2" };
+  const bad = { ...b, entry: { ...b.entry, id: "e3" }, photoIds: ["p1"] }; // duplicate photo row id fails inside the transaction
+  await assert.rejects(saveEntries(db, [a, bad]));
+  assert.equal(count(db, "entry"), 0);
+  assert.deepEqual(await saveEntries(db, [a, b]), { photos: [], audio: [] });
+  await saveEntries(db, [a, b]); // retry: no duplicates
+  assert.equal(count(db, "entry"), 2);
+  assert.equal(count(db, "photo"), 2);
+  assert.equal(count(db, "audio"), 2);
+  assert.equal((await getEntry(db, "e2"))?.baby_id, "b2");
+  const edited = await saveEntry(db, B, { ...a.entry, photos: [], audio: null }, []);
+  assert.deepEqual(edited, { photos: ["a.jpg"], audio: ["a.m4a"] });
+  assert.deepEqual((await getEntry(db, "e2"))?.photos, ["b.jpg"]);
+  assert.deepEqual(await deleteEntry(db, "e1"), { photos: [], audio: [] });
+  assert.deepEqual(await deleteEntry(db, "e2"), { photos: ["b.jpg"], audio: ["b.m4a"] });
 });

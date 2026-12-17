@@ -6,6 +6,7 @@ export const ja: Record<keyof typeof en, string> = {
   "settings.addBaby": "もう1人の赤ちゃんを追加",
   "addBaby.title": "赤ちゃんを追加",
   "compose.forBaby": "{name}の記録",
+  "compose.alsoFor": "{name}にも保存",
   "common.save": "保存",
   "common.back": "戻る",
   "common.delete": "削除",

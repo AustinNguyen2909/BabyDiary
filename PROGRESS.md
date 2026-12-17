@@ -12,7 +12,8 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | W1.3 Onboarding + tab shell + redirect | ✅ | b2ea0d1 | 1 rework round; E2E green on Android |
 
 ## ▶ Resume here (next session)
-**Phase 2 is on branch `phase-2`. Milestone M1 (P2.1 to P2.4) and P2.5 (Schema v2) are done on the iOS simulator and the Android emulator (2026-12-17). Next: P2.6 Switcher, add and delete baby. Left to check:**
+**Phase 2 is on branch `phase-2`. Milestone M1 (P2.1 to P2.4), P2.5 and P2.6 are done on the iOS simulator and the Android emulator (2026-12-17). Next: P2.7 Reminders, export and book per baby. Left to check:**
+   - [ ] P2.7 must also cover: reminders follow only the active baby today, and `exportAndShare` joins a running export even when it was started for another baby.
    - [ ] **Do not release P2.6 without P2.7:** an export holds one baby until export v2, and a restore replaces everything, so a second baby would be missing from the backup and lost on restore.
    - [x] Maestro `e2e/export.yaml` and `e2e/settings.yaml` on Android (2026-12-17, Pixel 9 Pro API 35 emulator).
    - [x] iOS simulator (2026-12-17, iPhone 17, iOS 26.5): the same two flows, plus an export with 59 photos + 3 voice notes, every file byte-identical.
@@ -112,8 +113,9 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | Task | Status | Commit | Notes |
 |---|---|---|---|
 | P2.5 Schema v2 + data layer | ✅ iOS sim + Android emulator / ⏳ real phones | this commit | No rework. Also dropped the old `entry_date` index (the new `(baby_id, date)` one replaces it). Kept global on purpose: `getEntry`/`deleteEntry` (entry id), `countEntries`, backup reminder, draft file check. Every restore gives the baby a new id. |
-| P2.6a Baby list, switcher, add a baby, per-baby settings, draft owner | ✅ iOS sim / ⏳ Android, real phones | this commit | 1 rework (Planner): discarding a continued edit of the other baby's entry moved the composer to the active baby; the saved entry's `baby_id` now decides. Reviewer's "sync reminders on switch" rejected: P2.7 schedules all babies together. A new baby copies country and leaps from the active one. |
-| P2.6b Delete a baby | ✅ iOS sim / ⏳ Android, real phones | this commit | No rework; 3 minor fixed by Planner. Button says "Delete {name}'s diary", not "Delete {name}". Export first still makes a one-baby ZIP until P2.7. |
+| P2.6a Baby list, switcher, add a baby, per-baby settings, draft owner | ✅ iOS sim + Android emulator / ⏳ real phones | 8876df0 | 1 rework (Planner): discarding a continued edit of the other baby's entry moved the composer to the active baby; the saved entry's `baby_id` now decides. Reviewer's "sync reminders on switch" rejected: P2.7 schedules all babies together. A new baby copies country and leaps from the active one. |
+| P2.6b Delete a baby | ✅ iOS sim + Android emulator / ⏳ real phones | da00344 | No rework; 3 minor fixed by Planner. Button says "Delete {name}'s diary", not "Delete {name}". Export first still makes a one-baby ZIP until P2.7. |
+| P2.6c "Also save for <name>" (twins) | ✅ iOS sim + Android emulator / ⏳ real phones | this commit | 1 rework (Planner): a failed copy or save could leave orphaned photo copies; names are now listed before the files exist and one `finally` removes them unless the save committed. The switches are not kept in a draft. Not offered for Log done (vaccines). |
 
 ## Log
 - 2026-12-12 — Workflow set up (Planner Opus / Worker Sonnet / Reviewer agy Neon).
@@ -143,3 +145,4 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 - 2026-12-17 — P2.2c + P2.3 done. Restore now reads backups over 4 GB. Home suggests an export after 10+ new entries and 30+ days; "Not now" hides it 30 days; a restore sets the last export to the backup's own date. Lesson: an `assertNotVisible` passes when another screen covers the page; assert something on the expected screen first.
 - 2026-12-17 — P2.4 draft auto-save done; M1 complete. Every file deletion in the composer now first checks that no saved entry uses the file. Lesson: work that outlives a screen (unmount cleanup, a late save) must finish before the next screen reads the same state; patching each race separately did not converge.
 - 2026-12-17 — P2.5 schema v2 done. Real v1 diaries upgraded on iOS and Android with every row and file identical; renaming the baby keeps all entries. Lesson: a failed Maestro start leaves its `xcodebuild test-without-building` running, which makes the next run fail too; stop it first.
+- 2026-12-17 — P2.6 done in three slices (switcher + add, delete, twins); new flow `e2e/babies.yaml`. Lessons: a saved entry's own `baby_id` must decide whose it is, never the active baby; list a file for cleanup before creating it; on iOS Maestro's `hideKeyboard` can press a button in the middle of the screen, so tap a title instead.

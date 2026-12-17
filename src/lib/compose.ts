@@ -31,3 +31,6 @@ export const parseISO = (iso: string | undefined) => {
   const dt = new Date(y, m - 1, d);
   return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d ? dt : null;
 };
+
+/** Babies an entry dated `iso` can also be saved for: not its own, and born by then. */
+export const twinsFor = <B extends { id: string; birth_date: string }>(babies: B[], ownId: string, iso: string) => babies.filter((b) => b.id !== ownId && iso >= b.birth_date);

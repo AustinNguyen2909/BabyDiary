@@ -1,0 +1,36 @@
+appId: com.babydiary.app
+---
+# Restore (Android): replaces the diary with e2e/fixtures/babydiary-e2e.zip. First put it on the device:
+#   adb push e2e/fixtures/babydiary-e2e.zip /sdcard/Download/
+#   adb shell content call --uri content://media --method scan_volume --arg external_primary   (so the picker lists it)
+- runFlow:
+    when: { platform: Android }
+    commands:
+      - launchApp:
+          clearState: true
+      - extendedWaitUntil:
+          visible:
+            id: name-input
+          timeout: 90000 # dev build: first JS load from Metro can take ~40s on the emulator
+      - tapOn: { id: name-input }
+      - inputText: Kai
+      - hideKeyboard
+      - tapOn: { id: country-select }
+      - tapOn: { id: country-select-US }
+      - tapOn: { id: continue-button }
+      - tapOn: { id: reminders-skip }
+      - tapOn: { id: open-settings }
+      - scrollUntilVisible: { element: { id: settings-restore } }
+      - tapOn: { id: settings-restore }
+      - tapOn: "babydiary-e2e.zip"
+      - runFlow: # a slow emulator can turn the tap into a long press
+          when: { visible: "1 selected" }
+          commands:
+            - tapOn: Select
+      - extendedWaitUntil: { visible: { id: restore-replace }, timeout: 30000 }
+      - assertVisible: ".*Restored Mia.*"
+      - tapOn: { id: restore-replace }
+      - extendedWaitUntil: { visible: { id: restore-done }, timeout: 60000 }
+      - tapOn: { id: restore-done }
+      - extendedWaitUntil: { visible: "Restored Mia", timeout: 20000 }
+      - scrollUntilVisible: { element: "From the backup.*" }

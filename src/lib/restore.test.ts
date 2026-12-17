@@ -95,7 +95,7 @@ test("round trip: export -> restore on an empty phone -> export is the same", as
   assert.deepEqual(backup.summary, { exportedAt: "2026-03-01T00:00:00.000Z", babyName: "Mia", entries: 2, photos: 2, audio: 1, mediaBytes: 13 });
   const progress: number[] = [];
   const r = await restoreBackup(b.db, b.store, backup, (d) => progress.push(d));
-  assert.deepEqual(r, { entries: 2, photos: 2, audio: 1, vaccines: 1, missing: [] });
+  assert.deepEqual(r, { baby: { name: "Mia", birth_date: "2026-01-01", due_date: null, country: "US", show_leaps: true }, entries: 2, photos: 2, audio: 1, vaccines: 1, missing: [] });
   assert.deepEqual(progress, [0, 1, 2, 3]);
   assert.deepEqual(await snapshot(b), await snapshot(a));
   assert.equal(b.store.exists("tmp", ""), false);

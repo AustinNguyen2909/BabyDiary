@@ -1,6 +1,6 @@
 import { daysBetween } from "./age.ts";
 import { exportSettled } from "./export.ts";
-import { CATEGORY_LABELS } from "./db.ts";
+import { CATEGORY_LABELS, type Baby } from "./db.ts";
 import { crc32, readEntry, readIndex, ZipError, type Reader, type ZipEntry } from "./zip-read.ts";
 
 export type RestoreErrorCode = "notBackup" | "damaged" | "newer" | "noSpace";
@@ -54,6 +54,7 @@ export type Backup = {
 };
 
 export type RestoreResult = {
+  baby: Baby;
   entries: number;
   photos: number;
   audio: number;
@@ -256,7 +257,7 @@ async function run(db: RestoreDb, store: Store, { reader, data, media, summary }
         for (const name of store.list(area)) if (!used[area].has(name)) try { store.delete(area, name); } catch {}
       } catch {}
     }
-    return { entries: data.entries.length, photos: photos.length, audio: audio.length, vaccines: data.vaccines.length, missing };
+    return { baby: { ...data.baby, show_leaps: data.baby.show_leaps === 1 }, entries: data.entries.length, photos: photos.length, audio: audio.length, vaccines: data.vaccines.length, missing };
   } catch (e) {
     for (const f of added) try { store.delete(f.area, f.name); } catch {}
     throw e instanceof ZipError ? new RestoreError("damaged") : e;
@@ -318,7 +319,6 @@ export type OpenedBackup = {
 /** Shows the system file picker. Null when cancelled. Throws RestoreError for a file that is not a usable backup. */
 export async function pickAndOpenBackup(): Promise<OpenedBackup | null> {
   const { File, FileMode } = await import("expo-file-system");
-  const { Platform } = await import("react-native");
   const picked = await File.pickFileAsync({ mimeTypes: ["application/zip", "application/x-zip-compressed", "application/octet-stream"] });
   if (picked.canceled) return null;
   const file = picked.result;
@@ -326,7 +326,7 @@ export async function pickAndOpenBackup(): Promise<OpenedBackup | null> {
   let handle: ReturnType<typeof file.open> | undefined;
   const close = async () => {
     try { handle?.close(); } catch {}
-    if (Platform.OS === "ios") try { file.delete(); } catch {}
+    if (process.env.EXPO_OS === "ios") try { file.delete(); } catch {}
   };
   const reader = (h: NonNullable<typeof handle>): Reader => ({
     size: h.size ?? 0,

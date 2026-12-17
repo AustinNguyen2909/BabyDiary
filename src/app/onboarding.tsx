@@ -6,12 +6,13 @@ import { ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DateField } from "@/components/DateField";
+import { RestoreBackup } from "@/components/RestoreBackup";
 import { Button, Hint, Icon, Input, Label, Row, Select, Switch } from "@/components/ui";
 import { LANG_NAMES, type Lang, type TKey } from "@/i18n";
 import { defaultCountry, lang, setLang, t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
-import { saveBaby } from "@/lib/db";
+import { saveBaby, type Baby } from "@/lib/db";
 import { ensureChannel, syncVaccineReminders } from "@/lib/reminders";
 import { COUNTRIES, scheduleFor } from "@/lib/vaccines";
 import { makeStyles, radius, type, useTheme } from "@/theme";
@@ -37,21 +38,24 @@ export default function Onboarding() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(false);
   const [step, setStep] = useState(1);
+  const [restoreBusy, setRestoreBusy] = useState(false);
+  const [restored, setRestored] = useState<Baby | null>(null); // set after a restore: the reminders step then saves this baby, not the form
   const styles = useStyles();
   const { tokens: t } = useTheme();
 
   const trimmed = name.trim();
-  const valid = !saving && trimmed.length > 0 && todayISO(birth) <= todayISO();
+  const valid = !saving && !restoreBusy && trimmed.length > 0 && todayISO(birth) <= todayISO();
 
-  const baby = {
+  const formBaby = {
     name: trimmed,
     birth_date: todayISO(birth),
     due_date: hasDue ? todayISO(due) : null,
     country,
     show_leaps: leaps,
   };
+  const baby = restored ?? formBaby;
 
-  async function save(remind: boolean) {
+  async function save(remind: boolean, target: Baby = baby) {
     if (saving) return; // double tap before the disabled state renders
     setSaving(true);
     setError(false);
@@ -66,10 +70,10 @@ export default function Onboarding() {
         }
       }
       Storage.setItemSync("reminders:enabled", enabled ? "1" : "0");
-      await saveBaby(db, baby);
+      await saveBaby(db, target);
       draft = null;
-      setBaby(baby); // flips the Stack.Protected guard to the tabs
-      syncVaccineReminders(db, baby); // not awaited: never blocks or throws
+      setBaby(target); // flips the Stack.Protected guard to the tabs
+      syncVaccineReminders(db, target); // not awaited: never blocks or throws
     } catch {
       setError(true);
       setSaving(false);
@@ -79,8 +83,17 @@ export default function Onboarding() {
   function onContinue() {
     if (!valid) return;
     setError(false);
-    if (scheduleFor(baby.country)) setStep(2);
-    else save(false);
+    setRestored(null); // a failed restore save must not leave the restored baby in place of the form
+    if (scheduleFor(formBaby.country)) setStep(2);
+    else save(false, formBaby);
+  }
+
+  function onRestored(b: Baby) {
+    setError(false);
+    draft = null; // a language switch must not bring the old form values back
+    setRestored(b);
+    if (scheduleFor(b.country)) setStep(2);
+    else save(false, b);
   }
 
   if (step === 2)
@@ -159,6 +172,7 @@ export default function Onboarding() {
         onPress={onContinue}
         style={styles.cta}
       />
+      <RestoreBackup testID="onboarding-restore" quiet disabled={saving} onBusyChange={setRestoreBusy} onRestored={onRestored} />
     </ScrollView>
   );
 }

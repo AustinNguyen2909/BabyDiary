@@ -7,6 +7,7 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DateField } from "@/components/DateField";
+import { RestoreBackup } from "@/components/RestoreBackup";
 import { Button, Chip, Hint, Icon, Input, Label, Row, Select, Switch } from "@/components/ui";
 import { LANG_NAMES, type Lang, type TKey } from "@/i18n";
 import { lang, setLang, t as tr } from "@/i18n/device";
@@ -47,6 +48,7 @@ export default function Settings() {
   const exportRef = useRef(false);
   const [exporting, setExporting] = useState(false);
   const [exportProgress, setExportProgress] = useState<[number, number] | null>(null);
+  const [restoring, setRestoring] = useState(false);
   const [exportError, setExportError] = useState<"" | "error" | "noSpace">("");
   const [mode, setMode] = useState<ThemeOverride>(getThemeOverride);
   const styles = useStyles();
@@ -224,10 +226,26 @@ export default function Settings() {
           variant="soft"
           label={exportLabel}
           accessibilityLabel={exportLabel}
-          accessibilityState={{ disabled: exporting }}
-          disabled={exporting}
+          accessibilityState={{ disabled: exporting || restoring }}
+          disabled={exporting || restoring}
           onPress={doExport}
           style={styles.exportBtn}
+        />
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>{tr("settings.restoreTitle")}</Text>
+        <Text style={styles.body}>{tr("settings.restoreHelper")}</Text>
+        <RestoreBackup
+          testID="settings-restore"
+          disabled={exporting}
+          onBusyChange={setRestoring}
+          style={styles.exportBtn}
+          onRestored={(restored) => {
+            setBaby(restored);
+            router.dismissTo("/"); // at once: the form above still holds the old baby; saving it would overwrite the restored one
+            syncVaccineReminders(db, restored); // not awaited; swallows its own errors
+          }}
         />
       </View>
 

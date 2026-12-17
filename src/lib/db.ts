@@ -207,3 +207,6 @@ export const monthSummary = (db: TxDb, fromISO: string, toISO: string, filter?: 
     )
     .then((rows) => rows.map((r) => ({ date: r.date, count: r.count, photo: r.photo, hasAudio: !!r.has_audio, categories: (Object.keys(CATEGORY_LABELS) as Category[]).filter((c) => r.cats.split(",").includes(c)) })));
 };
+
+export const countEntries = (db: TxDb) =>
+  db.getFirstAsync<{ n: number }>("SELECT COUNT(*) AS n FROM entry").then((r) => r?.n ?? 0);

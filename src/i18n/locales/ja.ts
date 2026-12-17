@@ -139,6 +139,10 @@ export const ja: Record<keyof typeof en, string> = {
   "vaccine.notePlaceholder": "メモ（任意）",
   "vaccine.save": "記録を保存",
 
+  "backup.title": "日記のコピーを保存しましょう",
+  "backup.bodyExported": "{date}の前回のエクスポート以降、{n}件の新しい記録があります。新しいコピーを安全な場所に保存してください。",
+  "backup.bodyNever": "記録が{n}件あります。このスマートフォンをなくした場合に備えて、安全な場所にコピーを保存してください。",
+
   "onb.welcome": "ようこそ",
   "onb.continue": "次へ",
   "onb.remindTitle": "予防接種の前にお知らせしますか？",

@@ -139,6 +139,10 @@ export const zhHans: Record<keyof typeof en, string> = {
   "vaccine.notePlaceholder": "备注（选填）",
   "vaccine.save": "保存记录",
 
+  "backup.title": "保存一份日记副本",
+  "backup.bodyExported": "自 {date} 上次导出以来新增了 {n} 条记录。请将最新副本保存在安全的地方。",
+  "backup.bodyNever": "你已有 {n} 条记录。请把副本保存在安全的地方，以防这部手机丢失。",
+
   "onb.welcome": "欢迎",
   "onb.continue": "继续",
   "onb.remindTitle": "接种疫苗前提醒你吗？",

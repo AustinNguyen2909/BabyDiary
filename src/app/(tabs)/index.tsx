@@ -8,9 +8,11 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import Animated, { FadeIn, useReducedMotion } from "react-native-reanimated";
 
+import { BackupCard } from "@/components/BackupCard";
 import { Button, Chevron, Icon } from "@/components/ui";
 import { fmtDate, lang, t as tr } from "@/i18n/device";
 import { currentWeek, daysBetween, formatAge, pillAge, todayISO } from "@/lib/age";
+import { backupDue, SNOOZED_KEY, type BackupDue } from "@/lib/backup-reminder";
 import { useBaby } from "@/lib/baby-context";
 import { formatDuration } from "@/lib/compose";
 import { CATEGORY_LABELS, getDoneVaccineIds, latestEntry, type Entry } from "@/lib/db";
@@ -34,6 +36,7 @@ export default function Home() {
   const [dismissed, setDismissed] = useState<string[]>([]);
   const [showAdjusted, setShowAdjusted] = useState(() => Storage.getItemSync(KEY) === "1");
   const [recent, setRecent] = useState<Entry | null>(null);
+  const [backup, setBackup] = useState<BackupDue | null>(null);
   const focused = useIsFocused();
   const [resumed, setResumed] = useState(0); // bumps when the app returns to the foreground, so "today" isn't yesterday's
   useEffect(() => {
@@ -49,6 +52,9 @@ export default function Home() {
     latestEntry(db)
       .then((e) => !cancelled && setRecent(e))
       .catch(() => {});
+    backupDue(db, Storage)
+      .then((b) => !cancelled && setBackup(b))
+      .catch(() => !cancelled && setBackup(null)); // a failed read = no card
     return () => {
       cancelled = true;
     };
@@ -61,6 +67,10 @@ export default function Home() {
   const toggle = () => {
     Storage.setItemSync(KEY, showAdjusted ? "0" : "1");
     setShowAdjusted(!showAdjusted);
+  };
+  const hideBackup = () => {
+    setBackup(null);
+    setResumed((n) => n + 1); // closing the share sheet may have started a read before the export date was saved: re-reading cancels it
   };
   const week = currentWeek(adjusted ? baby.due_date! : baby.birth_date, today);
   const content = weekContent(week, lang);
@@ -199,6 +209,16 @@ export default function Home() {
             );
           })}
         </View>
+      )}
+      {backup && (
+        <BackupCard
+          due={backup}
+          onDone={hideBackup}
+          onLater={() => {
+            Storage.setItemSync(SNOOZED_KEY, todayISO());
+            hideBackup();
+          }}
+        />
       )}
       <View testID="recent-memory-section">
         <View style={styles.sectionRow}>

@@ -139,6 +139,10 @@ export const vi: Record<keyof typeof en, string> = {
   "vaccine.notePlaceholder": "Ghi chú (không bắt buộc)",
   "vaccine.save": "Lưu lại",
 
+  "backup.title": "Giữ một bản sao nhật ký",
+  "backup.bodyExported": "Có {n} mục mới kể từ lần xuất gần nhất {date}. Hãy lưu một bản sao mới ở nơi an toàn.",
+  "backup.bodyNever": "Bạn có {n} mục. Hãy lưu một bản sao ở nơi an toàn, phòng khi mất điện thoại này.",
+
   "onb.welcome": "Chào mừng",
   "onb.continue": "Tiếp tục",
   "onb.remindTitle": "Nhắc bạn trước lịch tiêm?",

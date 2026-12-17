@@ -139,6 +139,10 @@ export const ko: Record<keyof typeof en, string> = {
   "vaccine.notePlaceholder": "메모 (선택)",
   "vaccine.save": "기록 저장",
 
+  "backup.title": "일기 사본을 보관하세요",
+  "backup.bodyExported": "{date}의 마지막 내보내기 이후 새 기록이 {n}개 있어요. 새 사본을 안전한 곳에 저장해 두세요.",
+  "backup.bodyNever": "기록이 {n}개 있어요. 이 휴대폰을 잃어버릴 때를 대비해 사본을 안전한 곳에 저장해 두세요.",
+
   "onb.welcome": "환영해요",
   "onb.continue": "계속",
   "onb.remindTitle": "예방접종 전에 알려 드릴까요?",

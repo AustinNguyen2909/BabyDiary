@@ -139,6 +139,10 @@ export const es: Record<keyof typeof en, string> = {
   "vaccine.notePlaceholder": "Nota (opcional)",
   "vaccine.save": "Guardar registro",
 
+  "backup.title": "Guarda una copia de tu diario",
+  "backup.bodyExported": "{n} entradas nuevas desde tu última exportación del {date}. Guarda una copia nueva en un lugar seguro.",
+  "backup.bodyNever": "Tienes {n} entradas. Guarda una copia en un lugar seguro, por si pierdes este teléfono.",
+
   "onb.welcome": "Te damos la bienvenida",
   "onb.continue": "Continuar",
   "onb.remindTitle": "¿Quieres un aviso antes de las vacunas?",

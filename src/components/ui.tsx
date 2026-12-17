@@ -74,6 +74,7 @@ const ICONS = {
   trash: { ios: "trash", android: "delete" },
   moon: { ios: "moon", android: "bedtime" },
   bell: { ios: "bell", android: "notifications" },
+  archive: { ios: "archivebox", android: "archive" },
   alertCircle: { ios: "exclamationmark.circle", android: "error" },
 } as const;
 

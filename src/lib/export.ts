@@ -1,5 +1,6 @@
 import { Zip, ZipDeflate } from "fflate";
 import { todayISO } from "./age.ts";
+import { LAST_EXPORT_KEY } from "./backup-reminder.ts";
 
 type Db = { getAllAsync<T>(sql: string): Promise<T[]> };
 type Row = Record<string, unknown>;
@@ -166,5 +167,9 @@ async function runExport(db: Db, onProgress?: (done: number, total: number) => v
     if (awake) KeepAwake.deactivateKeepAwake(KEEP_AWAKE_TAG).catch(() => {});
   }
   await Sharing.shareAsync(out.uri, { mimeType: "application/zip", UTI: "public.zip-archive", dialogTitle: t("settings.exportDialog") });
+  try {
+    // `now` was taken before the data was read, so an entry written during the export still counts as new.
+    (await import("expo-sqlite/kv-store")).default.setItemSync(LAST_EXPORT_KEY, now.toISOString());
+  } catch {} // a kv-store failure must not turn a finished export into an error
   return "ok";
 }

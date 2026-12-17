@@ -138,6 +138,10 @@ export const en = {
   "vaccine.notePlaceholder": "Note (optional)",
   "vaccine.save": "Save record",
 
+  "backup.title": "Keep a copy of your diary",
+  "backup.bodyExported": "{n} new entries since your last export on {date}. Save a fresh copy somewhere safe.",
+  "backup.bodyNever": "You have {n} entries. Save a copy somewhere safe, in case this phone is lost.",
+
   "onb.welcome": "Welcome",
   "onb.continue": "Continue",
   "onb.remindTitle": "Remind me before vaccines?",

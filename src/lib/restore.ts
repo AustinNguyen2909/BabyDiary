@@ -1,3 +1,4 @@
+import { LAST_EXPORT_KEY, SNOOZED_KEY } from "./backup-reminder.ts";
 import { daysBetween } from "./age.ts";
 import { exportSettled } from "./export.ts";
 import { CATEGORY_LABELS, type Baby } from "./db.ts";
@@ -354,7 +355,16 @@ export async function pickAndOpenBackup(): Promise<OpenedBackup | null> {
         // Keep-awake is best effort and never fails the restore.
         const awake = await KeepAwake.activateKeepAwakeAsync(KEEP_AWAKE_TAG).then(() => true, () => false);
         try {
-          return await restoreBackup(db, store, backup, onProgress, (await import("expo-crypto")).randomUUID);
+          const result = await restoreBackup(db, store, backup, onProgress, (await import("expo-crypto")).randomUUID);
+          try {
+            // The diary now equals the backup, so its export time is the last export (a future value is clamped to now).
+            const kv = (await import("expo-sqlite/kv-store")).default;
+            const at = Date.parse(backup.summary.exportedAt ?? "");
+            if (Number.isNaN(at)) kv.removeItemSync(LAST_EXPORT_KEY);
+            else kv.setItemSync(LAST_EXPORT_KEY, new Date(Math.min(at, Date.now())).toISOString());
+            kv.removeItemSync(SNOOZED_KEY);
+          } catch {} // best effort: never fail a committed restore
+          return result;
         } finally {
           if (awake) KeepAwake.deactivateKeepAwake(KEEP_AWAKE_TAG).catch(() => {});
         }

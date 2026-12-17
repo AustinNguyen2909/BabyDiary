@@ -14,7 +14,7 @@ import { lang, setLang, t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { saveBaby } from "@/lib/db";
-import { exportAndShare } from "@/lib/export";
+import { useExport } from "@/lib/use-export";
 import { applyThemeOverride, getThemeOverride, type ThemeOverride } from "@/lib/theme-override";
 import { ensureChannel, syncVaccineReminders } from "@/lib/reminders";
 import { COUNTRIES, scheduleFor } from "@/lib/vaccines";
@@ -45,11 +45,8 @@ export default function Settings() {
   const [error, setError] = useState(false);
   const [remind, setRemind] = useState(() => Storage.getItemSync("reminders:enabled") === "1");
   const [denied, setDenied] = useState(false);
-  const exportRef = useRef(false);
-  const [exporting, setExporting] = useState(false);
-  const [exportProgress, setExportProgress] = useState<[number, number] | null>(null);
   const [restoring, setRestoring] = useState(false);
-  const [exportError, setExportError] = useState<"" | "error" | "noSpace">("");
+  const { exporting, exportError, exportLabel, doExport } = useExport();
   const [mode, setMode] = useState<ThemeOverride>(getThemeOverride);
   const styles = useStyles();
   const { tokens: t } = useTheme();
@@ -102,29 +99,6 @@ export default function Settings() {
     syncVaccineReminders(db, baby!); // off: cancels everything scheduled
     busyRef.current = false;
     setSaving(false);
-  }
-
-  const exportLabel = !exporting
-    ? tr("settings.exportButton")
-    : exportProgress
-      ? tr("settings.exportProgress", { n: Math.min(exportProgress[0] + 1, exportProgress[1]), total: exportProgress[1] })
-      : tr("settings.exportBusy");
-
-  async function doExport() {
-    if (exportRef.current) return;
-    exportRef.current = true;
-    setExporting(true);
-    setExportError("");
-    setExportProgress(null);
-    try {
-      const result = await exportAndShare(db, (done, total) => setExportProgress([done, total]));
-      if (result !== "ok") setExportError(result === "noSpace" ? "noSpace" : "error");
-    } catch {
-      setExportError("error");
-    } finally {
-      exportRef.current = false;
-      setExporting(false);
-    }
   }
 
   return (

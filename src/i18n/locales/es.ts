@@ -133,6 +133,13 @@ export const es: Record<keyof typeof en, string> = {
   "compose.deleteTitle": "¿Eliminar esta entrada?",
   "compose.deleteBody": "La nota, las fotos y la nota de voz se quitarán de este dispositivo.",
 
+  "draft.restored": "Borrador restaurado",
+  "draft.discard": "Descartar",
+  "draft.choiceTitle": "Tienes una entrada sin terminar",
+  "draft.choiceBody": "Del {date}. Continúala o descártala para abrir esta.",
+  "draft.continue": "Continuar borrador",
+  "draft.drop": "Descartar borrador",
+
   "vaccine.eyebrow": "Registrar vacunación",
   "vaccine.title": "Registrar vacunas puestas",
   "vaccine.dateGiven": "Fecha de aplicación",

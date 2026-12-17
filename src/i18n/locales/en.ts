@@ -132,6 +132,13 @@ export const en = {
   "compose.deleteTitle": "Delete this entry?",
   "compose.deleteBody": "The note, photos and voice note will be removed from this device.",
 
+  "draft.restored": "Draft restored",
+  "draft.discard": "Discard",
+  "draft.choiceTitle": "You have an unfinished entry",
+  "draft.choiceBody": "From {date}. Continue it, or discard it to open this one.",
+  "draft.continue": "Continue draft",
+  "draft.drop": "Discard draft",
+
   "vaccine.eyebrow": "Log immunization",
   "vaccine.title": "Log vaccines done",
   "vaccine.dateGiven": "Date given",

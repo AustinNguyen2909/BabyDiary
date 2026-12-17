@@ -133,6 +133,13 @@ export const zhHans: Record<keyof typeof en, string> = {
   "compose.deleteTitle": "删除这条记录？",
   "compose.deleteBody": "备注、照片和语音备忘将从此设备中移除。",
 
+  "draft.restored": "已恢复草稿",
+  "draft.discard": "放弃",
+  "draft.choiceTitle": "你有一条未完成的记录",
+  "draft.choiceBody": "来自{date}。继续编辑它，或放弃它后打开这一条。",
+  "draft.continue": "继续草稿",
+  "draft.drop": "放弃草稿",
+
   "vaccine.eyebrow": "记录疫苗接种",
   "vaccine.title": "记录已接种的疫苗",
   "vaccine.dateGiven": "接种日期",

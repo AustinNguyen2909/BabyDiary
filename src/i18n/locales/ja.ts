@@ -133,6 +133,13 @@ export const ja: Record<keyof typeof en, string> = {
   "compose.deleteTitle": "この記録を削除しますか？",
   "compose.deleteBody": "メモ、写真、ボイスメモがこの端末から削除されます。",
 
+  "draft.restored": "下書きを復元しました",
+  "draft.discard": "破棄",
+  "draft.choiceTitle": "書きかけの記録があります",
+  "draft.choiceBody": "{date}の記録です。続けるか、破棄してこの記録を開いてください。",
+  "draft.continue": "下書きを続ける",
+  "draft.drop": "下書きを破棄",
+
   "vaccine.eyebrow": "予防接種の記録",
   "vaccine.title": "接種済みを記録",
   "vaccine.dateGiven": "接種日",

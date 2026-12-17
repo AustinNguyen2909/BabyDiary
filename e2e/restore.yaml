@@ -19,6 +19,17 @@ appId: com.babydiary.app
       - tapOn: { id: country-select-US }
       - tapOn: { id: continue-button }
       - tapOn: { id: reminders-skip }
+      # Android Back keeps the composer's draft; the restore below must clear it
+      - tapOn: { id: tab-add }
+      - tapOn: { id: compose-note }
+      - inputText: Old draft
+      - hideKeyboard
+      - back
+      - extendedWaitUntil: { visible: { id: tab-add }, timeout: 10000 }
+      - tapOn: { id: tab-add }
+      - extendedWaitUntil: { visible: { id: draft-restored }, timeout: 10000 }
+      - back
+      - extendedWaitUntil: { visible: { id: open-settings }, timeout: 10000 }
       - tapOn: { id: open-settings }
       - scrollUntilVisible: { element: { id: settings-restore } }
       - tapOn: { id: settings-restore }
@@ -33,6 +44,10 @@ appId: com.babydiary.app
       - extendedWaitUntil: { visible: { id: restore-done }, timeout: 60000 }
       - tapOn: { id: restore-done }
       - extendedWaitUntil: { visible: "Restored Mia", timeout: 20000 }
+      - tapOn: { id: tab-add }
+      - extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
+      - assertNotVisible: { id: draft-restored }
+      - back
       - scrollUntilVisible: { element: { id: add-entry } }
       - assertVisible: "From the backup.*"
       # Backup card: the fixture's 10 entries are newer than its export date, which is over 30 days old

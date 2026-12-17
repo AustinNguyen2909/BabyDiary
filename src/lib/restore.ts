@@ -1,5 +1,6 @@
 import { LAST_EXPORT_KEY, SNOOZED_KEY } from "./backup-reminder.ts";
 import { daysBetween } from "./age.ts";
+import { DRAFT_KEY } from "./draft.ts";
 import { exportSettled } from "./export.ts";
 import { CATEGORY_LABELS, type Baby } from "./db.ts";
 import { crc32, readEntry, readIndex, ZipError, type Reader, type ZipEntry } from "./zip-read.ts";
@@ -356,14 +357,21 @@ export async function pickAndOpenBackup(): Promise<OpenedBackup | null> {
         const awake = await KeepAwake.activateKeepAwakeAsync(KEEP_AWAKE_TAG).then(() => true, () => false);
         try {
           const result = await restoreBackup(db, store, backup, onProgress, (await import("expo-crypto")).randomUUID);
-          try {
-            // The diary now equals the backup, so its export time is the last export (a future value is clamped to now).
-            const kv = (await import("expo-sqlite/kv-store")).default;
-            const at = Date.parse(backup.summary.exportedAt ?? "");
-            if (Number.isNaN(at)) kv.removeItemSync(LAST_EXPORT_KEY);
-            else kv.setItemSync(LAST_EXPORT_KEY, new Date(Math.min(at, Date.now())).toISOString());
-            kv.removeItemSync(SNOOZED_KEY);
-          } catch {} // best effort: never fail a committed restore
+          // Best effort, each on its own: one failing must not skip the others, and nothing fails a committed restore.
+          const kv = await import("expo-sqlite/kv-store").then((m) => m.default, () => null);
+          const attempt = (f: () => void) => {
+            try { f(); } catch {}
+          };
+          if (kv) {
+            attempt(() => kv.removeItemSync(DRAFT_KEY)); // the restore deleted every unreferenced file, so a draft would point at nothing
+            attempt(() => {
+              // The diary now equals the backup, so its export time is the last export (a future value is clamped to now).
+              const at = Date.parse(backup.summary.exportedAt ?? "");
+              if (Number.isNaN(at)) kv.removeItemSync(LAST_EXPORT_KEY);
+              else kv.setItemSync(LAST_EXPORT_KEY, new Date(Math.min(at, Date.now())).toISOString());
+            });
+            attempt(() => kv.removeItemSync(SNOOZED_KEY));
+          }
           return result;
         } finally {
           if (awake) KeepAwake.deactivateKeepAwake(KEEP_AWAKE_TAG).catch(() => {});

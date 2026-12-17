@@ -14,6 +14,15 @@ export async function storeRecording(cacheUri: string): Promise<string> {
 
 export const audioUri = (fileName: string) => new File(audioDir(), fileName).uri;
 
+/** An error reading the file system counts as present: never drop a voice note on doubt. */
+export const audioExists = (fileName: string) => {
+  try {
+    return new File(audioDir(), fileName).exists;
+  } catch {
+    return true;
+  }
+};
+
 /** Best effort: a missing or undeletable file is ignored. */
 export function deleteAudioFiles(fileNames: string[]) {
   for (const n of fileNames) {

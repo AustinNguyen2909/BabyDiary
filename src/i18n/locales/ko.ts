@@ -133,6 +133,13 @@ export const ko: Record<keyof typeof en, string> = {
   "compose.deleteTitle": "이 기록을 삭제할까요?",
   "compose.deleteBody": "메모, 사진, 음성 메모가 이 기기에서 삭제돼요.",
 
+  "draft.restored": "임시 저장한 내용을 불러왔어요",
+  "draft.discard": "삭제",
+  "draft.choiceTitle": "작성 중인 기록이 있어요",
+  "draft.choiceBody": "{date}에 쓰던 기록이에요. 이어서 쓰거나, 삭제하고 이 기록을 열어 주세요.",
+  "draft.continue": "이어서 쓰기",
+  "draft.drop": "임시 저장 삭제",
+
   "vaccine.eyebrow": "예방접종 기록",
   "vaccine.title": "접종 완료 기록",
   "vaccine.dateGiven": "접종일",

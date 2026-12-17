@@ -133,6 +133,13 @@ export const vi: Record<keyof typeof en, string> = {
   "compose.deleteTitle": "Xóa mục này?",
   "compose.deleteBody": "Ghi chú, ảnh và bản ghi âm sẽ bị xóa khỏi thiết bị này.",
 
+  "draft.restored": "Đã khôi phục bản nháp",
+  "draft.discard": "Bỏ",
+  "draft.choiceTitle": "Bạn có một mục chưa hoàn thành",
+  "draft.choiceBody": "Từ {date}. Hãy tiếp tục mục đó, hoặc bỏ đi để mở mục này.",
+  "draft.continue": "Tiếp tục bản nháp",
+  "draft.drop": "Bỏ bản nháp",
+
   "vaccine.eyebrow": "Ghi lại mũi tiêm",
   "vaccine.title": "Ghi các mũi đã tiêm",
   "vaccine.dateGiven": "Ngày tiêm",

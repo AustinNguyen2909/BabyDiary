@@ -10,10 +10,11 @@ import {
 import * as Crypto from "expo-crypto";
 import { Image } from "expo-image";
 import { router, useLocalSearchParams } from "expo-router";
-import { useSQLiteContext } from "expo-sqlite";
+import { useSQLiteContext, type SQLiteDatabase } from "expo-sqlite";
+import kv from "expo-sqlite/kv-store";
 import * as Haptics from "expo-haptics";
-import { useEffect, useRef, useState } from "react";
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Alert, AppState, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DateField } from "@/components/DateField";
@@ -23,47 +24,266 @@ import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { syncVaccineReminders } from "@/lib/reminders";
 import { canSave, formatDuration, MILESTONES, parseISO, unsavedFiles } from "@/lib/compose";
-import { CATEGORY_LABELS, deleteEntry, getEntry, saveEntry, type Category, type RemovedFiles } from "@/lib/db";
-import { audioUri, deleteAudioFiles, deleteUri, storeRecording } from "@/lib/audio";
-import { deletePhotoFiles, pickPhotos, photoUri, storePhoto } from "@/lib/photos";
+import { CATEGORY_LABELS, deleteEntry, getEntry, saveEntry, type Category, type Entry, type RemovedFiles } from "@/lib/db";
+import { clearDraft, decideDraft, DRAFT_KEY, entryContent, parseDraft, unreferenced, writeDraft, type Content, type Draft, type Files } from "@/lib/draft";
+import { audioExists, audioUri, deleteAudioFiles, deleteUri, storeRecording } from "@/lib/audio";
+import { deletePhotoFiles, pickPhotos, photoExists, photoUri, storePhoto } from "@/lib/photos";
 import { catColor, makeStyles, radius, type, useTheme, FONT } from "@/theme";
 
 const CATEGORIES = Object.keys(CATEGORY_LABELS) as Category[];
 const slug = (s: string) => s.toLowerCase().replace(/\s+/g, "-");
 const MAX_PHOTOS = 5;
 const MAX_VOICE_MS = 120_000;
+const SAVE_DRAFT_MS = 500;
 const IDLE_MODE = { allowsRecording: false, playsInSilentMode: true };
+const DATE_LONG = { year: "numeric", month: "long", day: "numeric" } as const;
 
-// name is set for photos already stored (edit mode); pending ones carry the store promise (null result = failed).
+// name is set for photos already stored (edit mode, or once a new one is stored); pending ones carry the store promise (null result = failed).
 type Photo = { key: string; uri: string; name?: string; pending?: Promise<string | null> };
 
 // Always a stored file: it only appears once the recording has been moved into the document folder.
 type Voice = { durationMs: number; name: string; uri: string };
 
+// What the unmount, AppState and timer code reads: mirrored from state in an effect, never during render.
+type Live = { iso: string; category: Category; tag: string | null; note: string; photos: Photo[]; voice: Voice | null };
+type Ctx = {
+  entryId: string;
+  saved: Content | null; // the saved entry, null for a new one
+  base: Files; // `added` of a restored draft: counts as this session's files
+  stored: Files; // names stored this session that have resolved
+  jobs: { photos: Promise<string | null>[]; audio: Promise<string | null>[] }; // every store started this session, including removed photos
+  names: Record<string, string>; // photo key -> stored name, known the moment a store resolves (state only learns it after a render)
+  live: Live;
+  closed: boolean; // Save, Cancel, Delete or Discard went through: nothing may write the draft any more
+  seq: number;
+};
+
+let mountSeq = 0; // bumped each time a wrapper reads the slot: tells a late unmount task that a newer composer owns it
+
+// Work that outlives a composer (leave, or a Save/Delete still running after unmount). A new wrapper waits for it before reading the slot.
+const inflight = new Set<Promise<unknown>>();
+function track<T>(p: Promise<T>): Promise<T> {
+  inflight.add(p);
+  const done = () => void inflight.delete(p);
+  p.then(done, done);
+  return p;
+}
+/** Waits for the work in flight, but never more than 5 s: a hung photo store must not block the composer. */
+const settled = () =>
+  new Promise<void>((resolve) => {
+    const timer = setTimeout(resolve, 5000);
+    Promise.allSettled([...inflight]).then(() => {
+      clearTimeout(timer);
+      resolve();
+    });
+  });
+/** The wrapper's read of the slot: it becomes the owner. A broken store means no draft. */
+function takeSlot() {
+  let draft: Draft | null = null;
+  try {
+    draft = parseDraft(kv.getItemSync(DRAFT_KEY));
+  } catch {}
+  return { draft, seq: ++mountSeq };
+}
+
+const isName = (n: string | null): n is string => !!n;
+const uniq = (a: string[]) => [...new Set(a)];
+const nameOf = (c: Ctx, p: Photo) => p.name ?? c.names[p.key];
+const known = (c: Ctx) => c.live.photos.flatMap((p) => nameOf(c, p) ?? []);
+
+/** The only way a session or draft file is deleted: names a photo or audio row still uses are kept. */
+async function dropFiles(db: SQLiteDatabase, f: Files) {
+  const u = await unreferenced(db, f);
+  deletePhotoFiles(u.photos);
+  deleteAudioFiles(u.audio);
+}
+
+const filesOf = (c: Ctx, more: Files = { photos: [], audio: [] }): Files => ({
+  photos: uniq([...c.base.photos, ...c.stored.photos, ...more.photos]),
+  audio: uniq([...c.base.audio, ...c.stored.audio, ...more.audio]),
+});
+
+/** `all` = every file of the session; with `onlyUsed`, `added` keeps just the ones the content references. */
+function buildDraft(c: Ctx, photos: string[], all: Files, onlyUsed: boolean): Draft {
+  const l = c.live;
+  const voice = l.voice ? { name: l.voice.name, durationMs: l.voice.durationMs } : null;
+  const added = onlyUsed ? { photos: all.photos.filter((n) => photos.includes(n)), audio: all.audio.filter((n) => n === voice?.name) } : all;
+  return { v: 1, entryId: c.entryId, isNew: !c.saved, date: l.iso, category: l.category, tag: l.tag, note: l.note, photos, voice, added };
+}
+
+/** "failed" (a refused write or a kv error) is not "nothing to keep": the content's files must stay. */
+const writeSlot = (c: Ctx, d: Draft): "written" | "removed" | "failed" => {
+  try {
+    const r = writeDraft(kv, d, c.saved);
+    return r === "refused" ? "failed" : r;
+  } catch {
+    return "failed";
+  }
+};
+const clearSlot = (c: Ctx) => {
+  try {
+    clearDraft(kv, c.entryId);
+  } catch {}
+};
+
+/** Timer and AppState: write what is known now (photos still being stored join the next write). */
+function saveNow(c: Ctx) {
+  if (!c.closed) writeSlot(c, buildDraft(c, known(c), filesOf(c), false));
+}
+
+/**
+ * Left without Save/Cancel/Delete/Discard: keep the content as a draft and delete the session files it does not use.
+ * Photos still being stored are added once they finish, unless a newer composer has taken over meanwhile.
+ */
+async function leave(db: SQLiteDatabase, c: Ctx) {
+  if (c.seq !== mountSeq || c.closed) return; // a newer composer owns the slot and may use the same files: touch nothing
+  const early = filesOf(c);
+  const first = buildDraft(c, known(c), early, true);
+  const kept = writeSlot(c, first) === "removed" ? null : first; // only really-nothing-to-keep frees the content's files
+  await dropFiles(db, { photos: early.photos.filter((n) => !kept?.photos.includes(n)), audio: early.audio.filter((n) => n !== kept?.voice?.name) });
+  const lateP = (await Promise.all(c.jobs.photos)).filter(isName).filter((n) => !early.photos.includes(n));
+  const lateA = (await Promise.all(c.jobs.audio)).filter(isName).filter((n) => !early.audio.includes(n)); // a voice note is never in the draft if it finished after leaving
+  if (!lateP.length && !lateA.length) return;
+  if (c.seq !== mountSeq || c.closed) return dropFiles(db, { photos: lateP, audio: lateA }); // not the owner of the slot any more
+  const photos = (await Promise.all(c.live.photos.map((p) => nameOf(c, p) ?? p.pending ?? null))).filter(isName);
+  const all = filesOf(c, { photos: lateP, audio: lateA });
+  const last = buildDraft(c, photos, all, true);
+  const keep = writeSlot(c, last) === "removed" ? null : last;
+  await dropFiles(db, { photos: all.photos.filter((n) => !keep?.photos.includes(n)), audio: all.audio.filter((n) => n !== keep?.voice?.name) });
+}
+
+type ViewState =
+  | { kind: "loading" }
+  | { kind: "error" }
+  | { kind: "form"; n: number; seq: number; saved: Entry | null; draft: Draft | null }
+  | { kind: "choice"; seq: number; draft: Draft; draftEntry: Entry | null; saved: Entry | null };
+
+/** Photo and voice files named in a draft that no longer exist are dropped from it. */
+const present = (d: Draft): Draft => ({ ...d, photos: d.photos.filter(photoExists), voice: d.voice && audioExists(d.voice.name) ? d.voice : null });
+
 export default function Compose() {
   const db = useSQLiteContext();
   const { top, bottom } = useSafeAreaInsets();
-  const { baby } = useBaby();
   const { id, date: dateParam } = useLocalSearchParams<{ id?: string; date?: string }>();
-  const [date, setDate] = useState(() => (parseISO(dateParam) ?? new Date()));
-  const [category, setCategory] = useState<Category>("diary");
-  const [tag, setTag] = useState<string | null>(null);
-  const [note, setNote] = useState("");
-  const [photos, setPhotos] = useState<Photo[]>([]);
+  const styles = useStyles();
+  // Nothing in flight: read the slot now, so a new entry without a draft renders at once. Otherwise wait first.
+  const [first] = useState(() => (inflight.size ? null : takeSlot()));
+  const [view, setView] = useState<ViewState>(() => (first && !id && !first.draft ? { kind: "form", n: 0, seq: first.seq, saved: null, draft: null } : { kind: "loading" }));
+  const alive = useRef(true);
+  const chose = useRef(false); // one choice only, also on a same-frame double tap
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (first && !id && !first.draft) return;
+    let cancelled = false;
+    (async () => {
+      let owner = first;
+      if (!owner) {
+        await settled();
+        if (cancelled) return;
+        owner = takeSlot();
+      }
+      const { draft: slot, seq } = owner;
+      const saved = id ? await getEntry(db, id) : null;
+      const draftEntry = !slot ? null : slot.entryId === id ? saved : await getEntry(db, slot.entryId);
+      const how = decideDraft(slot, id ?? null, draftEntry ? entryContent(draftEntry) : null);
+      if (cancelled) return;
+      if (how === "stale") {
+        // The save went through but the app died before the slot was cleared: it is done. Best effort, never a load error.
+        try {
+          clearDraft(kv, slot!.entryId);
+        } catch {}
+        await dropFiles(db, slot!.added);
+      }
+      if (cancelled) return;
+      if (how === "restore") return setView({ kind: "form", n: 1, seq, saved: draftEntry, draft: present(slot!) });
+      if (how === "choice") return setView({ kind: "choice", seq, draft: slot!, draftEntry, saved });
+      if (id && !saved) return router.back();
+      setView({ kind: "form", n: 1, seq, saved, draft: null });
+    })().catch(() => !cancelled && setView({ kind: "error" }));
+    return () => {
+      cancelled = true;
+    };
+  }, [db, id, first]);
+
+  const shell = (children: ReactNode) => (
+    <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: top + 20, paddingBottom: bottom + 20 }]}>
+      {children}
+    </ScrollView>
+  );
+  if (view.kind === "loading") return shell(null);
+  if (view.kind === "error")
+    return shell(
+      <>
+        <Text style={styles.title}>{tr(id ? "compose.edit" : "compose.new")}</Text>
+        <Hint>{tr("compose.errLoad")}</Hint>
+        <Button testID="compose-cancel" variant="ghost" label={tr("common.cancel")} accessibilityLabel={tr("common.cancel")} onPress={() => router.back()} />
+      </>,
+    );
+  if (view.kind === "choice") {
+    const { draft, draftEntry, saved, seq } = view;
+    const choose = () => {
+      if (chose.current) return false;
+      return (chose.current = true);
+    };
+    const asked = (): ViewState => ({ kind: "form", n: 1, seq, saved, draft: null });
+    return shell(
+      <View testID="draft-choice" style={styles.choice}>
+        <Text accessibilityRole="header" style={styles.title}>{tr("draft.choiceTitle")}</Text>
+        <Text style={styles.body}>{tr("draft.choiceBody", { date: fmtDate(draft.date, DATE_LONG) })}</Text>
+        {draft.note.trim() !== "" && <Text numberOfLines={2} style={styles.muted}>{draft.note.trim()}</Text>}
+        <Button testID="draft-continue" label={tr("draft.continue")} accessibilityLabel={tr("draft.continue")} onPress={() => choose() && setView({ kind: "form", n: 1, seq, saved: draftEntry, draft: present(draft) })} />
+        <Button
+          testID="draft-drop"
+          variant="ghost"
+          label={tr("draft.drop")}
+          accessibilityLabel={tr("draft.drop")}
+          onPress={async () => {
+            if (!choose()) return;
+            setView({ kind: "loading" });
+            try {
+              clearDraft(kv, draft.entryId);
+              await dropFiles(db, draft.added);
+            } catch {}
+            if (!alive.current) return;
+            if (id && !saved) return router.back();
+            setView(asked());
+          }}
+        />
+        <Button testID="draft-later" variant="quiet" label={tr("onb.notNow")} accessibilityLabel={tr("onb.notNow")} onPress={() => choose() && router.back()} />
+      </View>,
+    );
+  }
+  return <Composer key={view.n} seq={view.seq} saved={view.saved} draft={view.draft} dateParam={dateParam} onDiscarded={() => setView({ kind: "form", n: view.n + 1, seq: view.seq, saved: view.saved, draft: null })} />;
+}
+
+function Composer({ seq, saved, draft, dateParam, onDiscarded }: { seq: number; saved: Entry | null; draft: Draft | null; dateParam?: string; onDiscarded: () => void }) {
+  const db = useSQLiteContext();
+  const { top, bottom } = useSafeAreaInsets();
+  const { baby } = useBaby();
+  const src = draft ?? (saved ? entryContent(saved) : null);
+  const [date, setDate] = useState(() => parseISO(src?.date ?? dateParam) ?? new Date());
+  const [category, setCategory] = useState<Category>(src?.category ?? "diary");
+  const [tag, setTag] = useState<string | null>(src?.tag ?? null);
+  const [note, setNote] = useState(src?.note ?? "");
+  const [photos, setPhotos] = useState<Photo[]>(() => (src?.photos ?? []).map((name) => ({ key: name, uri: photoUri(name), name })));
   const [error, setError] = useState<string | null>(null);
-  const [ready, setReady] = useState(!id);
   const [busy, setBusy] = useState(false);
   // Sync guard shared by Save/Cancel/Delete/Add: state alone lags a double tap.
   const busyRef = useRef(false);
   const committedRef = useRef(false);
   const unmountedRef = useRef(false);
-  // Every storePhoto started this session, including photos removed later: all of them need cleanup.
-  const session = useRef<Promise<string | null>[]>([]);
-  const audioSession = useRef<Promise<string | null>[]>([]);
-  const [voice, setVoiceState] = useState<Voice | null>(null);
-  const voiceRef = useRef<Voice | null>(null); // mirror: Save reads it right after stopping a recording
+  const [initVoice] = useState<Voice | null>(() => (src?.voice ? { durationMs: src.voice.durationMs, name: src.voice.name, uri: audioUri(src.voice.name) } : null));
+  const [voice, setVoiceState] = useState<Voice | null>(initVoice);
+  const voiceRef = useRef<Voice | null>(initVoice); // mirror: Save reads it right after stopping a recording
   const setVoice = (v: Voice | null) => {
     voiceRef.current = v;
+    ctx.current.live.voice = v; // synchronously: leave() may run before the next render
     setVoiceState(v);
   };
   const [recording, setRecording] = useState(false);
@@ -74,61 +294,72 @@ export default function Compose() {
   const recState = useAudioRecorderState(recorder, 250);
   const player = useAudioPlayer(voice?.uri ?? null);
   const playing = useAudioPlayerStatus(player).playing;
-  const entryId = useRef(id ?? Crypto.randomUUID());
+  const iso = todayISO(date);
+  const ctx = useRef<Ctx>({
+    entryId: draft?.entryId ?? saved?.id ?? Crypto.randomUUID(),
+    saved: saved ? entryContent(saved) : null,
+    base: { photos: draft?.added.photos ?? [], audio: draft?.added.audio ?? [] },
+    stored: { photos: [], audio: [] },
+    jobs: { photos: [], audio: [] },
+    names: {},
+    live: { iso, category, tag, note, photos, voice },
+    closed: false,
+    seq, // from the wrapper that read the slot
+  });
   const styles = useStyles();
   const { tokens: t } = useTheme();
 
-  // Dismissed without Save/Delete (Cancel, Android back, iOS swipe): drop the files stored this session.
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    ctx.current.live = { iso, category, tag, note, photos, voice: voiceRef.current }; // the ref is ahead of a render already under way
+  });
+
+  // Draft: 500 ms after the last change...
+  useEffect(() => {
+    const timer = setTimeout(() => saveNow(ctx.current), SAVE_DRAFT_MS);
+    return () => clearTimeout(timer);
+  }, [iso, category, tag, note, photos, voice]);
+
+  // ...and at once when the app leaves the foreground.
+  useEffect(() => {
+    const sub = AppState.addEventListener("change", (s) => s !== "active" && saveNow(ctx.current));
+    return () => sub.remove();
+  }, []);
+
+  // Dismissed without Save/Cancel/Delete/Discard (iOS swipe, Android back, a tapped notification): keep a draft.
+  useEffect(() => {
+    const c = ctx.current; // the object is only mutated, never replaced
+    const rec = recorderRef.current;
+    return () => {
       unmountedRef.current = true;
       if (recordingRef.current) {
         // left mid-recording: stop and throw the file away
         recordingRef.current = false;
-        const rec = recorderRef.current;
         const uri = rec.uri; // read now: the hook releases the recorder on unmount
         rec.stop().catch(() => {}).finally(() => uri && deleteUri(uri));
         setAudioModeAsync(IDLE_MODE).catch(() => {});
       }
-      if (committedRef.current) return;
-      Promise.all(session.current).then((n) => deletePhotoFiles(n.filter((x): x is string => !!x)));
-      Promise.all(audioSession.current).then((n) => deleteAudioFiles(n.filter((x): x is string => !!x)));
-    },
-    [],
-  );
-
-  useEffect(() => {
-    if (!id) return;
-    let cancelled = false;
-    getEntry(db, id)
-      .then((e) => {
-        if (cancelled) return;
-        if (!e) return router.back();
-        setDate(parseISO(e.date) ?? new Date());
-        setCategory(e.category);
-        setTag(e.milestone_tag);
-        setNote(e.note ?? "");
-        setPhotos(e.photos.map((name) => ({ key: name, uri: photoUri(name), name })));
-        if (e.audio) setVoice({ durationMs: e.audio.duration_ms, name: e.audio.file_name, uri: audioUri(e.audio.file_name) });
-        setReady(true);
-      })
-      .catch(() => !cancelled && setError(tr("compose.errLoad")));
-    return () => {
-      cancelled = true;
+      if (committedRef.current || c.closed) return;
+      track(leave(db, c).catch(() => {}));
     };
-  }, [db, id]);
+  }, [db]);
 
   useEffect(() => {
     if (recording && recState.isRecording && recState.durationMillis >= MAX_VOICE_MS) onStop();
   });
 
   if (!baby) return null;
-  const iso = todayISO(date);
   const inRange = iso <= todayISO() && iso >= baby.birth_date;
-  const valid = ready && !busy && canSave(note, photos.length, !!voice || recording, inRange);
+  const valid = !busy && canSave(note, photos.length, !!voice || recording, inRange);
 
-  const sessionFiles = async () => (await Promise.all(session.current)).filter((n): n is string => !!n);
-  const audioSessionFiles = async () => (await Promise.all(audioSession.current)).filter((n): n is string => !!n);
+  const sessionFiles = async () => (await Promise.all(ctx.current.jobs.photos)).filter(isName);
+  const audioSessionFiles = async () => (await Promise.all(ctx.current.jobs.audio)).filter(isName);
+  /** Cancel, Discard, Delete: the draft is gone, then every session file and the draft's `added` files that no row uses. */
+  const closeAndDrop = async (extra: Files = { photos: [], audio: [] }) => {
+    const c = ctx.current;
+    c.closed = true;
+    clearSlot(c);
+    await dropFiles(db, { photos: [...extra.photos, ...c.base.photos, ...(await sessionFiles())], audio: [...extra.audio, ...c.base.audio, ...(await audioSessionFiles())] });
+  };
 
   const begin = () => {
     if (busyRef.current) return false;
@@ -142,14 +373,23 @@ export default function Compose() {
   };
 
   async function onAdd() {
-    if (!ready || !begin()) return; // also blocks a second picker from a double tap
+    if (!begin()) return; // also blocks a second picker from a double tap
     try {
       const free = MAX_PHOTOS - photos.length;
       const picked = (await pickPhotos(free)).slice(0, free);
+      if (unmountedRef.current) return; // left while the picker was open: store nothing
       const added = picked.map((p): Photo => {
+        const key = Crypto.randomUUID();
         const pending = storePhoto(p).catch(() => null);
-        session.current.push(pending);
-        return { key: Crypto.randomUUID(), uri: p.uri, pending };
+        ctx.current.jobs.photos.push(pending);
+        pending.then((name) => {
+          if (!name) return;
+          ctx.current.stored.photos.push(name);
+          ctx.current.names[key] = name; // known at once; state learns it after a render
+          // the name goes into state so the next draft write includes it
+          if (!unmountedRef.current) setPhotos((cur) => cur.map((x) => (x.key === key ? { ...x, name } : x)));
+        });
+        return { key, uri: p.uri, pending };
       });
       setPhotos((cur) => [...cur, ...added].slice(0, MAX_PHOTOS));
     } catch {
@@ -168,7 +408,7 @@ export default function Compose() {
   };
 
   async function onRecord() {
-    if (!ready || recordingRef.current || voiceRef.current || !begin()) return; // begin(): everything else is blocked while preparing
+    if (recordingRef.current || voiceRef.current || !begin()) return; // begin(): everything else is blocked while preparing
     let started = false;
     let didPrepare = false;
     try {
@@ -217,13 +457,14 @@ export default function Compose() {
     if (!file) return setError(tr("compose.errRecordSave"));
     if (unmountedRef.current) return deleteUri(file);
     const pending = storeRecording(file).catch(() => null);
-    audioSession.current.push(pending);
+    ctx.current.jobs.audio.push(pending);
     const name = await pending;
     if (!name) {
       deleteUri(file);
       return setError(tr("compose.errRecordSave"));
     }
-    if (unmountedRef.current) return void (committedRef.current || deleteAudioFiles([name])); // left during the store: the unmount cleanup missed this file
+    if (unmountedRef.current) return void (committedRef.current || dropFiles(db, { photos: [], audio: [name] })); // left during the store: the unmount cleanup missed this file
+    ctx.current.stored.audio.push(name);
     setVoice({ durationMs: ms, name, uri: audioUri(name) });
   }
 
@@ -242,21 +483,25 @@ export default function Compose() {
     player.play();
   }
 
-  async function onSave() {
+  const onSave = () => track(doSave());
+  async function doSave() {
     if (!valid || !begin()) return;
     setError(null);
+    const c = ctx.current;
     try {
       const wasRecording = recordingRef.current;
       await finishRecording();
-      const v = voiceRef.current;
+      const v0 = voiceRef.current;
+      const v = v0 && audioExists(v0.name) ? v0 : null; // a row must never point to a file that is already gone
       const audioName = v?.name ?? null;
-      const resolved = await Promise.all(photos.map(async (p) => p.name ?? (await p.pending)));
-      if (unmountedRef.current) return; // dismissed while photos were processing: cleanup already deleted them, so don't save
-      const names = resolved.filter((n): n is string => !!n);
+      const resolved = (await Promise.all(photos.map(async (p) => p.name ?? (await p.pending)))).map((n) => (n && photoExists(n) ? n : null));
+      if (unmountedRef.current) return; // dismissed while photos were processing: the unmount path kept them as a draft, so don't save
+      const names = resolved.filter(isName);
       const failed = resolved.length - names.length;
-      const audioFailed = wasRecording && !v;
+      const audioFailed = (wasRecording && !v0) || (!!v0 && !v);
       if (failed || audioFailed) {
         if (failed) setPhotos(photos.filter((_, i) => resolved[i]));
+        if (v0 && !v) setVoice(null);
         if (!note.trim() && names.length === 0 && !audioName) {
           setError(tr("compose.errMedia"));
           end();
@@ -268,23 +513,24 @@ export default function Compose() {
       try {
         removed = await saveEntry(
           db,
-          { id: entryId.current, date: iso, category, note: note.trim() || null, milestone_tag: category === "milestone" ? tag : null, photos: names, audio: v && audioName ? { file_name: audioName, duration_ms: v.durationMs } : null },
+          { id: c.entryId, date: iso, category, note: note.trim() || null, milestone_tag: category === "milestone" ? tag : null, photos: names, audio: v && audioName ? { file_name: audioName, duration_ms: v.durationMs } : null },
           names.map(() => Crypto.randomUUID()),
           Crypto.randomUUID(),
         );
       } catch {
-        committedRef.current = false; // keep the photos so Save can be retried; unmount cleanup removes them if the user leaves
-        if (unmountedRef.current) {
-          // left mid-save: the unmount cleanup was skipped
-          deletePhotoFiles(await sessionFiles());
-          deleteAudioFiles(await audioSessionFiles());
-        }
+        committedRef.current = false; // keep the photos so Save can be retried
+        // left mid-save: the unmount path was skipped, so keep the content as a draft now
+        if (unmountedRef.current) await leave(db, c).catch(() => {}); // awaited: a new composer waits for this
         setError(tr("common.saveFailed"));
         end();
         return;
       }
-      deletePhotoFiles([...removed.photos, ...unsavedFiles(await sessionFiles(), names)]);
-      deleteAudioFiles([...removed.audio, ...unsavedFiles(await audioSessionFiles(), audioName ? [audioName] : [])]);
+      c.closed = true; // committed: the draft is done. Order: commit, clear the slot, delete files.
+      clearSlot(c);
+      await dropFiles(db, {
+        photos: [...removed.photos, ...unsavedFiles([...c.base.photos, ...(await sessionFiles())], names)],
+        audio: [...removed.audio, ...unsavedFiles([...c.base.audio, ...(await audioSessionFiles())], audioName ? [audioName] : [])],
+      });
       if (failed || audioFailed) {
         const msg = failed && audioFailed ? tr("compose.partialBoth", { count: failed }) : failed ? tr("compose.partialPhotos", { count: failed }) : tr("compose.partialVoice");
         Alert.alert(tr("compose.savedTitle"), msg);
@@ -299,12 +545,28 @@ export default function Compose() {
     }
   }
 
-  async function onCancel() {
+  /** Before anything async: no timer or AppState write, and no composer opened meanwhile, may bring the draft back. */
+  const closeDraft = () => {
+    ctx.current.closed = true;
+    clearSlot(ctx.current);
+  };
+
+  const onCancel = () => track(doCancel());
+  async function doCancel() {
     if (!begin()) return;
+    closeDraft();
     await finishRecording(); // a recording in progress is stored, then removed with the rest of the session files
-    deletePhotoFiles(await sessionFiles());
-    deleteAudioFiles(await audioSessionFiles());
+    await closeAndDrop();
     if (!unmountedRef.current) router.back();
+  }
+
+  const onDiscardDraft = () => track(doDiscard());
+  async function doDiscard() {
+    if (!begin()) return;
+    closeDraft();
+    await finishRecording();
+    await closeAndDrop();
+    if (!unmountedRef.current) onDiscarded(); // remounts the form in its undrafted state
   }
 
   function onDelete() {
@@ -314,33 +576,39 @@ export default function Compose() {
       {
         text: tr("common.delete"),
         style: "destructive",
-        onPress: async () => {
-          if (!begin()) return;
-          try {
-            await finishRecording();
-            committedRef.current = true;
-            const gone = await deleteEntry(db, id!);
-            syncVaccineReminders(db, baby!); // a deleted vaccine entry brings its dose's reminders back; swallows its own errors
-            deletePhotoFiles([...gone.photos, ...(await sessionFiles())]);
-            deleteAudioFiles([...gone.audio, ...(await audioSessionFiles())]);
-            if (!unmountedRef.current) router.back();
-          } catch {
-            committedRef.current = false;
-            if (unmountedRef.current) {
-              deletePhotoFiles(await sessionFiles());
-              deleteAudioFiles(await audioSessionFiles());
-            }
-            setError(tr("compose.errDelete"));
-            end();
-          }
-        },
+        onPress: () => track(doDelete()),
       },
     ]);
   }
 
+  async function doDelete() {
+    if (!begin()) return;
+    const c = ctx.current;
+    try {
+      await finishRecording();
+      if (unmountedRef.current) return; // left meanwhile: the content was kept as a draft, nothing is deleted
+      committedRef.current = true;
+      const gone = await deleteEntry(db, saved!.id);
+      syncVaccineReminders(db, baby!); // a deleted vaccine entry brings its dose's reminders back; swallows its own errors
+      await closeAndDrop(gone);
+      if (!unmountedRef.current) router.back();
+    } catch {
+      committedRef.current = false;
+      if (unmountedRef.current) await leave(db, c).catch(() => {});
+      setError(tr("compose.errDelete"));
+      end();
+    }
+  }
+
   return (
     <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: top + 20, paddingBottom: bottom + 20 }]} keyboardShouldPersistTaps="handled">
-      <Text style={styles.title}>{tr(id ? "compose.edit" : "compose.new")}</Text>
+      <Text style={styles.title}>{tr(saved ? "compose.edit" : "compose.new")}</Text>
+      {draft && (
+        <View style={styles.banner}>
+          <Text testID="draft-restored" style={styles.bannerText}>{tr("draft.restored")}</Text>
+          <Button testID="draft-discard" variant="ghost" label={tr("draft.discard")} accessibilityLabel={tr("draft.discard")} disabled={busy} onPress={onDiscardDraft} />
+        </View>
+      )}
       <Label>{tr("common.date")}</Label>
       <DateField label={tr("common.date")} testID="compose-date" value={date} maximumDate={new Date()} onChange={setDate} />
       {!inRange && <Hint>{tr("common.dateRange", { from: fmtDate(baby.birth_date, { year: "numeric", month: "long", day: "numeric" }) })}</Hint>}
@@ -376,7 +644,7 @@ export default function Compose() {
           </View>
         ))}
         {photos.length < MAX_PHOTOS && (
-          <Pressable testID="compose-add-photos" accessibilityRole="button" accessibilityLabel={tr("compose.addPhotos")} disabled={busy || !ready} onPress={onAdd} style={[styles.addTile, (busy || !ready) && styles.disabled]}>
+          <Pressable testID="compose-add-photos" accessibilityRole="button" accessibilityLabel={tr("compose.addPhotos")} disabled={busy} onPress={onAdd} style={[styles.addTile, busy && styles.disabled]}>
             <Icon name="camera" size={22} color={t.textMuted} />
             <Text style={styles.addText}>{tr("compose.addPhotos")}</Text>
           </Pressable>
@@ -402,7 +670,7 @@ export default function Compose() {
           </Pressable>
         </View>
       ) : (
-        <Pressable testID="voice-record" accessibilityRole="button" accessibilityLabel={tr("compose.record")} disabled={busy || !ready} onPress={onRecord} style={[styles.voice, (busy || !ready) && styles.disabled]}>
+        <Pressable testID="voice-record" accessibilityRole="button" accessibilityLabel={tr("compose.record")} disabled={busy} onPress={onRecord} style={[styles.voice, busy && styles.disabled]}>
           <Icon name="mic" size={20} color={t.primary} />
           <Text style={styles.voiceLabel}>{tr("compose.record")}</Text>
           <Text style={[styles.muted, styles.voiceEnd]}>{tr("compose.tapToStart")}</Text>
@@ -419,7 +687,7 @@ export default function Compose() {
       {error && <Hint>{error}</Hint>}
       <Button testID="compose-save" label={tr("common.save")} accessibilityLabel={tr("common.save")} accessibilityState={{ disabled: !valid }} disabled={!valid} onPress={onSave} style={styles.save} />
       <Button testID="compose-cancel" variant="ghost" label={tr("common.cancel")} accessibilityLabel={tr("common.cancel")} disabled={busy} onPress={onCancel} />
-      {id && <Button testID="compose-delete" variant="danger" icon="trash" label={tr("compose.deleteEntry")} accessibilityLabel={tr("compose.deleteEntry")} disabled={busy || !ready} onPress={onDelete} />}
+      {saved && <Button testID="compose-delete" variant="danger" icon="trash" label={tr("compose.deleteEntry")} accessibilityLabel={tr("compose.deleteEntry")} disabled={busy} onPress={onDelete} />}
     </ScrollView>
   );
 }
@@ -450,4 +718,8 @@ const useStyles = makeStyles((t) => ({
   denied: { flexDirection: "row", alignItems: "center", gap: 10, padding: 12, borderRadius: radius.md, backgroundColor: t.dangerSoft },
   deniedText: { flexShrink: 1, fontFamily: FONT, fontSize: 13, lineHeight: 18, color: t.text },
   save: { marginTop: 8 },
+  banner: { flexDirection: "row", alignItems: "center", gap: 12, paddingLeft: 14, paddingVertical: 4, paddingRight: 4, borderRadius: radius.md, backgroundColor: t.surfaceAlt },
+  bannerText: { ...type.bodyMedium, color: t.text, flexShrink: 1 },
+  choice: { gap: 12 },
+  body: { ...type.body, color: t.text },
 }));

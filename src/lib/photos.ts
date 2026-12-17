@@ -40,6 +40,15 @@ export async function storePhoto(asset: PickedPhoto): Promise<string> {
 
 export const photoUri = (fileName: string) => new File(photosDir(), fileName).uri;
 
+/** An error reading the file system counts as present: never drop a photo on doubt. */
+export const photoExists = (fileName: string) => {
+  try {
+    return new File(photosDir(), fileName).exists;
+  } catch {
+    return true;
+  }
+};
+
 /** Best effort: a missing or undeletable file is ignored. */
 export function deletePhotoFiles(fileNames: string[]) {
   for (const n of fileNames) {

@@ -13,12 +13,12 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 
 ## ▶ Resume here (next session)
 **Phase 2 is on branch `phase-2`. P2.1 E2E is paused by the user (2026-12-16); the code is done. Left to check:**
-   - [ ] Maestro `e2e/export.yaml` and `e2e/settings.yaml` on Android.
+   - [x] Maestro `e2e/export.yaml` and `e2e/settings.yaml` on Android (2026-12-17, Pixel 9 Pro API 35 emulator).
    - [ ] iOS simulator: the same two flows, plus an export with photos. File writing is separate native code there and has not run yet.
-   - [ ] Progress text ("Preparing n of total") and the "not enough free space" message in vi + ja: only the first busy text was seen, in Dusk.
+   - [x] Progress text ("Preparing n of total") and the "not enough free space" message in vi + ja, in Dawn (2026-12-17). Both fit the button and hint. No-space was triggered with a sparse 1 TB photo file (`truncate -s 1T` via `run-as`), so the disk is not really filled.
    - [ ] Real phones: `npm run e2e:device`, and a large export (3,000 photos) on an older Android. Note the time: the emulator took 2 to 3.5 min for 330 to 700 MB.
-   - [ ] Reviewer pass on the last Planner edit (`running` guard in `src/lib/export.ts`: a second tap joins the running export). Checked on the emulator, not reviewed.
-   - Tips: if another project holds port 8081, see the 8082 notes in `VALIDATION.md`. To fill the app with photos on a debug build, pipe a tar into `adb shell "run-as com.babydiary.app tar -xf -"`.
+   - [x] Reviewer pass on the `running` guard (2026-12-17): guard correct; 1 real major fixed: a second tap that joined the running export lost its progress callback, so the button stayed on "Preparing your export…". Now the latest caller gets progress; seen on the emulator with 1,000 photos.
+   - Tips: Maestro cannot tap while an export runs ("could not get idle state"); use `adb shell input` and `screencap`. A Maestro `takeScreenshot` right after tapping Export only shows the first busy text. If another project holds port 8081, see the 8082 notes in `VALIDATION.md`. To fill the app with photos on a debug build, pipe a tar into `adb shell "run-as com.babydiary.app tar -xf -"`.
    - Then P2.2 Restore.
 
 0. **Design + i18n leftovers (POL1 committed 2026-12-15):**
@@ -121,3 +121,4 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 - 2026-12-16 — LANG2: language is its own picker (onboarding + Settings), separate from country. Default: saved pick, else phone languages, else English. Live switch, saved in kv-store `app:lang`. `npm run e2e:language` 1/1 on device.
 - 2026-12-16 — LANG3: Country stays (it picks the vaccine schedule), now defaults from the language and explains why under its label. Note: es/ja/ko/zh-Hans default to "Other", which has no schedule yet (WHO default still unsourced).
 - 2026-12-16 — Phase 2 and 3 planned. P2.1 streaming export coded on `phase-2`; remaining E2E left for later. Lessons: a file in the cache folder can vanish while you write it, so check it before sharing; `npx expo install` stripped 25 unrelated lockfile entries, so check the lockfile diff.
+- 2026-12-17 — P2.1 E2E on the Android emulator: export + settings flows green, progress and no-space text checked in vi + ja, reviewer pass on the export guard (1 fix: joining caller gets progress). Left: iOS simulator, real phones.

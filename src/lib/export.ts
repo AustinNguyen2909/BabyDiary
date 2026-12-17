@@ -84,10 +84,15 @@ const KEEP_AWAKE_TAG = "babydiary-export";
 export type ExportResult = "ok" | "unavailable" | "noSpace";
 
 let running: Promise<ExportResult> | null = null;
+let progress: ((done: number, total: number) => void) | undefined;
 
 /** One export at a time: leaving Settings and tapping again joins the running one, since two would overwrite the same zip. */
 export function exportAndShare(db: Db, onProgress?: (done: number, total: number) => void): Promise<ExportResult> {
-  running ??= runExport(db, onProgress).finally(() => (running = null));
+  progress = onProgress; // the latest caller (the screen on show) gets the progress
+  running ??= runExport(db, (done, total) => progress?.(done, total)).finally(() => {
+    running = null;
+    progress = undefined;
+  });
   return running;
 }
 

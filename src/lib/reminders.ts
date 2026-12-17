@@ -27,8 +27,8 @@ export function reminderPlan(babyName: string, birth: string, items: VaccineItem
 // Expo imports are dynamic so the pure part above stays runnable under `node --test`.
 export async function ensureChannel() {
   const N = await import("expo-notifications");
-  const { Platform } = await import("react-native");
-  if (Platform.OS !== "android") return;
+  // Never `await import("react-native")`: it runs every getter of the package, and on iOS PushNotificationIOS throws.
+  if (process.env.EXPO_OS !== "android") return;
   const { t } = await import("../i18n/device.ts");
   await N.setNotificationChannelAsync("vaccines", { name: t("reminder.channel"), importance: N.AndroidImportance.DEFAULT });
 }

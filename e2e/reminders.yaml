@@ -20,3 +20,7 @@ appId: com.babydiary.app
     text: Allow
     optional: true
 - assertVisible: Rio
+# The permission answer must really be saved as "on" (iOS once failed here silently).
+- tapOn: { id: open-settings }
+- scrollUntilVisible: { element: { id: settings-reminders }, centerElement: true }
+- assertVisible: { id: settings-reminders, checked: true }

@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { DeleteBaby } from "@/components/DeleteBaby";
 import { DateField } from "@/components/DateField";
 import { RestoreBackup } from "@/components/RestoreBackup";
 import { Button, Chip, Hint, Icon, Input, Label, Row, Select, Switch } from "@/components/ui";
@@ -46,6 +47,7 @@ export default function Settings() {
   const [remind, setRemind] = useState(() => Storage.getItemSync("reminders:enabled") === "1");
   const [denied, setDenied] = useState(false);
   const [restoring, setRestoring] = useState(false);
+  const [deleting, setDeleting] = useState(false); // the delete dialog is open
   const { exporting, exportError, exportLabel, doExport } = useExport();
   const [mode, setMode] = useState<ThemeOverride>(getThemeOverride);
   const styles = useStyles();
@@ -53,7 +55,7 @@ export default function Settings() {
   if (!baby) return null;
 
   const trimmed = name.trim();
-  const valid = !saving && trimmed.length > 0 && todayISO(birth) <= todayISO();
+  const valid = !saving && !deleting && trimmed.length > 0 && todayISO(birth) <= todayISO();
 
   async function save() {
     if (!valid || !baby || busyRef.current) return;
@@ -225,6 +227,8 @@ export default function Settings() {
           }}
         />
       </View>
+
+      <DeleteBaby disabled={exporting || restoring} onBusyChange={setDeleting} />
 
       <Text style={styles.muted}>{tr("settings.stays")}</Text>
     </ScrollView>

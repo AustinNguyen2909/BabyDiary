@@ -215,5 +215,21 @@ export const monthSummary = (db: TxDb, babyId: string, fromISO: string, toISO: s
     .then((rows) => rows.map((r) => ({ date: r.date, count: r.count, photo: r.photo, hasAudio: !!r.has_audio, categories: (Object.keys(CATEGORY_LABELS) as Category[]).filter((c) => r.cats.split(",").includes(c)) })));
 };
 
-export const countEntries = (db: TxDb) =>
-  db.getFirstAsync<{ n: number }>("SELECT COUNT(*) AS n FROM entry").then((r) => r?.n ?? 0);
+export const countEntries = (db: TxDb, babyId?: string) =>
+  db.getFirstAsync<{ n: number }>(babyId ? "SELECT COUNT(*) AS n FROM entry WHERE baby_id = ?" : "SELECT COUNT(*) AS n FROM entry", ...(babyId ? [babyId] : [])).then((r) => r?.n ?? 0);
+
+/** Removes the baby with all its entries, photos, voice notes and vaccine records (by cascade). Refuses the only baby. Delete the returned files only after this resolves. */
+export async function deleteBaby(db: TxDb, id: string): Promise<RemovedFiles> {
+  const files: RemovedFiles = { photos: [], audio: [] };
+  await db.withTransactionAsync(async () => {
+    const n = await db.getFirstAsync<{ n: number }>("SELECT COUNT(*) AS n FROM baby");
+    if ((n?.n ?? 0) < 2) throw new Error("cannot delete the only baby");
+    if (!(await db.getFirstAsync("SELECT 1 FROM baby WHERE id = ?", id))) throw new Error("unknown baby");
+    const p = await db.getAllAsync<{ file_name: string }>("SELECT file_name FROM photo WHERE entry_id IN (SELECT id FROM entry WHERE baby_id = ?)", id);
+    files.photos = p.map((x) => x.file_name);
+    const a = await db.getAllAsync<{ file_name: string }>("SELECT file_name FROM audio WHERE entry_id IN (SELECT id FROM entry WHERE baby_id = ?)", id);
+    files.audio = a.map((x) => x.file_name);
+    await db.runAsync("DELETE FROM baby WHERE id = ?", id);
+  });
+  return files;
+}

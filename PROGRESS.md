@@ -113,6 +113,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 |---|---|---|---|
 | P2.5 Schema v2 + data layer | ✅ iOS sim + Android emulator / ⏳ real phones | this commit | No rework. Also dropped the old `entry_date` index (the new `(baby_id, date)` one replaces it). Kept global on purpose: `getEntry`/`deleteEntry` (entry id), `countEntries`, backup reminder, draft file check. Every restore gives the baby a new id. |
 | P2.6a Baby list, switcher, add a baby, per-baby settings, draft owner | ✅ iOS sim / ⏳ Android, real phones | this commit | 1 rework (Planner): discarding a continued edit of the other baby's entry moved the composer to the active baby; the saved entry's `baby_id` now decides. Reviewer's "sync reminders on switch" rejected: P2.7 schedules all babies together. A new baby copies country and leaps from the active one. |
+| P2.6b Delete a baby | ✅ iOS sim / ⏳ Android, real phones | this commit | No rework; 3 minor fixed by Planner. Button says "Delete {name}'s diary", not "Delete {name}". Export first still makes a one-baby ZIP until P2.7. |
 
 ## Log
 - 2026-12-12 — Workflow set up (Planner Opus / Worker Sonnet / Reviewer agy Neon).

@@ -25,9 +25,10 @@ import { useBaby } from "@/lib/baby-context";
 import { syncVaccineReminders } from "@/lib/reminders";
 import { canSave, formatDuration, MILESTONES, parseISO, unsavedFiles } from "@/lib/compose";
 import { CATEGORY_LABELS, deleteEntry, getEntry, saveEntry, type Baby, type Category, type OwnedEntry, type RemovedFiles } from "@/lib/db";
-import { clearDraft, decideDraft, draftOwner, DRAFT_KEY, entryContent, parseDraft, unreferenced, writeDraft, type Content, type Draft, type Files } from "@/lib/draft";
-import { audioExists, audioUri, deleteAudioFiles, deleteUri, storeRecording } from "@/lib/audio";
-import { deletePhotoFiles, pickPhotos, photoExists, photoUri, storePhoto } from "@/lib/photos";
+import { clearDraft, decideDraft, draftOwner, DRAFT_KEY, entryContent, parseDraft, writeDraft, type Content, type Draft, type Files } from "@/lib/draft";
+import { dropFiles } from "@/lib/drop-files";
+import { audioExists, audioUri, deleteUri, storeRecording } from "@/lib/audio";
+import { pickPhotos, photoExists, photoUri, storePhoto } from "@/lib/photos";
 import { catColor, makeStyles, radius, type, useTheme, FONT } from "@/theme";
 
 const CATEGORIES = Object.keys(CATEGORY_LABELS) as Category[];
@@ -91,13 +92,6 @@ const isName = (n: string | null): n is string => !!n;
 const uniq = (a: string[]) => [...new Set(a)];
 const nameOf = (c: Ctx, p: Photo) => p.name ?? c.names[p.key];
 const known = (c: Ctx) => c.live.photos.flatMap((p) => nameOf(c, p) ?? []);
-
-/** The only way a session or draft file is deleted: names a photo or audio row still uses are kept. */
-async function dropFiles(db: SQLiteDatabase, f: Files) {
-  const u = await unreferenced(db, f);
-  deletePhotoFiles(u.photos);
-  deleteAudioFiles(u.audio);
-}
 
 const filesOf = (c: Ctx, more: Files = { photos: [], audio: [] }): Files => ({
   photos: uniq([...c.base.photos, ...c.stored.photos, ...more.photos]),

@@ -1,6 +1,6 @@
 // Composer draft: one slot in kv-store. Pure logic only (no native imports), so it runs under node --test.
 import { parseISO } from "./compose.ts";
-import type { Category, Entry } from "./db.ts";
+import type { Baby, Category, Entry } from "./db.ts";
 
 export const DRAFT_KEY = "draft:compose";
 const CATEGORIES: string[] = ["diary", "milestone", "vaccine", "health"] satisfies Category[];
@@ -22,6 +22,8 @@ export type Draft = Content & {
   v: 1;
   entryId: string;
   isNew: boolean;
+  /** The baby it was written for; null in drafts written before babies were tracked (see draftOwner). */
+  babyId: string | null;
   /** Files stored while the draft was being written; never the files an edited entry already had. */
   added: Files;
 };
@@ -51,6 +53,7 @@ export function parseDraft(raw: string | null): Draft | null {
     v: 1,
     entryId: j.entryId,
     isNew: j.isNew,
+    babyId: typeof j.babyId === "string" ? j.babyId : null,
     date: j.date,
     category: j.category,
     tag: typeof j.tag === "string" ? j.tag : null,
@@ -60,6 +63,9 @@ export function parseDraft(raw: string | null): Draft | null {
     added: { photos: names(j.added?.photos, PHOTO_NAME), audio: names(j.added?.audio, AUDIO_NAME) },
   };
 }
+
+/** The baby a draft belongs to: the one it names, else the first baby. */
+export const draftOwner = (d: Draft, babies: Baby[]): Baby | null => babies.find((b) => b.id === d.babyId) ?? babies[0] ?? null;
 
 export const entryContent = (e: Entry): Content => ({
   date: e.date,
@@ -114,13 +120,14 @@ export type DraftChoice = "none" | "stale" | "restore" | "choice";
  * An edit draft whose entry is gone counts as a new-entry draft. An edit draft that no longer differs from its saved entry
  * is stale too (the app died after the edit's save, before the slot was cleared).
  * draftEntry: the saved content of the draft's entry, null when it does not exist.
+ * owner / active: ids of the draft's baby and the active baby; a new entry never silently restores another baby's draft.
  */
-export function decideDraft(draft: Draft | null, id: string | null, draftEntry: Content | null): DraftChoice {
+export function decideDraft(draft: Draft | null, id: string | null, draftEntry: Content | null, owner: string | null = null, active: string | null = null): DraftChoice {
   if (!draft) return "none";
   const draftEntryExists = !!draftEntry;
   if (draft.isNew && draftEntryExists) return "stale";
   if (!draft.isNew && draftEntry && !worthKeeping(draft, draftEntry)) return "stale";
-  const same = id ? draft.entryId === id : draft.isNew || !draftEntryExists;
+  const same = id ? draft.entryId === id : (draft.isNew || !draftEntryExists) && owner === active;
   return same ? "restore" : "choice";
 }
 

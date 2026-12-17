@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
 import { saveEntry } from "./db.ts";
-import { clearDraft, decideDraft, DRAFT_KEY, parseDraft, unreferenced, worthKeeping, writeDraft, type Content, type Draft } from "./draft.ts";
+import { clearDraft, decideDraft, draftOwner, DRAFT_KEY, parseDraft, unreferenced, worthKeeping, writeDraft, type Content, type Draft } from "./draft.ts";
 import { migrateDb } from "./schema.ts";
 
 const P1 = "11111111-1111-1111-1111-111111111111.jpg";
@@ -10,7 +10,7 @@ const P2 = "22222222-2222-2222-2222-222222222222.jpg";
 const A1 = "33333333-3333-3333-3333-333333333333.m4a";
 
 const empty: Content = { date: "2026-03-01", category: "diary", tag: null, note: "", photos: [], voice: null };
-const draft = (o: Partial<Draft> = {}): Draft => ({ ...empty, v: 1, entryId: "e1", isNew: true, added: { photos: [], audio: [] }, note: "hi", ...o });
+const draft = (o: Partial<Draft> = {}): Draft => ({ ...empty, v: 1, entryId: "e1", isNew: true, babyId: null, added: { photos: [], audio: [] }, note: "hi", ...o });
 
 function store(initial: string | null = null) {
   let v = initial;
@@ -90,6 +90,29 @@ test("clearDraft only clears the slot of the same entry id", () => {
   const g = store("garbage");
   clearDraft(g, "e1");
   assert.equal(g.get(), "garbage");
+});
+
+test("parseDraft babyId: kept, or null for older drafts", () => {
+  const d = draft({ babyId: "b1" });
+  assert.equal(parseDraft(JSON.stringify(d))?.babyId, "b1");
+  const { babyId: _, ...old } = d;
+  assert.equal(parseDraft(JSON.stringify(old))?.babyId, null);
+  assert.equal(parseDraft(JSON.stringify({ ...d, babyId: 5 }))?.babyId, null);
+});
+
+test("decideDraft: a new entry for another baby asks, same baby restores", () => {
+  const newD = draft({ isNew: true });
+  assert.equal(decideDraft(newD, null, null, "A", "A"), "restore");
+  assert.equal(decideDraft(newD, null, null, "A", "B"), "choice");
+  assert.equal(decideDraft(newD, "e1", null, "A", "B"), "restore"); // exactly the entry the draft is for
+  assert.equal(decideDraft(newD, null, draft().date ? ({ ...empty } as Content) : null, "A", "B"), "stale");
+});
+
+test("draftOwner: named baby, else the first", () => {
+  const bs = [{ id: "a" }, { id: "b" }] as any[];
+  assert.equal(draftOwner(draft({ babyId: "b" }), bs)?.id, "b");
+  assert.equal(draftOwner(draft({ babyId: null }), bs)?.id, "a");
+  assert.equal(draftOwner(draft({ babyId: "gone" }), bs)?.id, "a");
 });
 
 test("decideDraft table", () => {

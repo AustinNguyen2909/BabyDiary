@@ -3,7 +3,11 @@ import type { Baby } from "./db";
 
 export const BabyContext = createContext<{
   baby: Baby | null;
+  babies: Baby[];
+  /** Adds or replaces b in the list (by id) and makes it the active baby. */
   setBaby: (b: Baby) => void;
-}>({ baby: null, setBaby: () => {} });
+  /** Replaces the whole list; the first baby becomes active. */
+  setBabies: (list: Baby[]) => void;
+}>({ baby: null, babies: [], setBaby: () => {}, setBabies: () => {} });
 
 export const useBaby = () => useContext(BabyContext);

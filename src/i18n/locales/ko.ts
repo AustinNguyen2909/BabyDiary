@@ -2,6 +2,10 @@ import type { en } from "./en.ts";
 
 export const ko: Record<keyof typeof en, string> = {
   "common.cancel": "취소",
+  "home.switchHint": "아기 전환",
+  "settings.addBaby": "아기 더 추가",
+  "addBaby.title": "아기 추가",
+  "compose.forBaby": "{name}의 기록",
   "common.save": "저장",
   "common.back": "뒤로",
   "common.delete": "삭제",

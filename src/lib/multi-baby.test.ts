@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
 import { bookEntries, yearHasEntries } from "./book.ts";
-import { dayEntries, getBaby, getDoneVaccineIds, getEntry, latestEntry, logVaccinesDone, monthSummary, saveBaby, saveEntry, type Baby } from "./db.ts";
+import { dayEntries, getBabies, getDoneVaccineIds, getEntry, latestEntry, logVaccinesDone, monthSummary, saveBaby, saveEntry, type Baby } from "./db.ts";
 import { exportData } from "./export.ts";
 import { migrateDb } from "./schema.ts";
 
@@ -33,7 +33,7 @@ test("saveBaby edits keep the entries, photos and vaccine records", async () => 
   await saveEntry(db, "A", e("e1", "2026-02-01", { photos: ["a.jpg"], audio: { file_name: "v.m4a", duration_ms: 1 } }), ["p1"], "au1");
   await logVaccinesDone(db, "A", [{ id: "hepb-1", name: "HepB" }], "2026-02-02", null, "v1");
   await saveBaby(db, { ...mia, name: "Mia Rose", show_leaps: false });
-  assert.deepEqual(await getBaby(db), { ...mia, name: "Mia Rose", show_leaps: false });
+  assert.deepEqual(await getBabies(db), [{ ...mia, name: "Mia Rose", show_leaps: false }]);
   const n = (t: string) => (db.raw.prepare(`SELECT COUNT(*) c FROM ${t}`).get() as { c: number }).c;
   assert.deepEqual(["baby", "entry", "photo", "audio", "vaccine_record"].map(n), [1, 2, 1, 1, 1]);
 });
@@ -99,6 +99,16 @@ test("saving with another baby's id edits the entry but keeps it with its baby",
   const db = await two();
   await saveEntry(db, "B", e("a1", "2026-03-05", { note: "edited" }), []);
   assert.equal((await getEntry(db, "a1"))?.note, "edited");
+  assert.equal((await getEntry(db, "a1"))?.baby_id, "A");
   assert.deepEqual((await dayEntries(db, "A", "2026-03-05")).map((x) => x.id), ["a1"]);
   assert.deepEqual((await dayEntries(db, "B", "2026-03-05")).map((x) => x.id), ["b1"]);
+});
+
+test("getBabies returns every baby in insertion order", async () => {
+  const db = await open();
+  assert.deepEqual(await getBabies(db), []);
+  await saveBaby(db, leo);
+  await saveBaby(db, mia);
+  await saveBaby(db, { ...leo, name: "Leo 2" });
+  assert.deepEqual((await getBabies(db)).map((b) => b.name), ["Leo 2", "Mia"]);
 });

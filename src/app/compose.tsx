@@ -24,8 +24,8 @@ import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { syncVaccineReminders } from "@/lib/reminders";
 import { canSave, formatDuration, MILESTONES, parseISO, unsavedFiles } from "@/lib/compose";
-import { CATEGORY_LABELS, deleteEntry, getEntry, saveEntry, type Category, type Entry, type RemovedFiles } from "@/lib/db";
-import { clearDraft, decideDraft, DRAFT_KEY, entryContent, parseDraft, unreferenced, writeDraft, type Content, type Draft, type Files } from "@/lib/draft";
+import { CATEGORY_LABELS, deleteEntry, getEntry, saveEntry, type Baby, type Category, type OwnedEntry, type RemovedFiles } from "@/lib/db";
+import { clearDraft, decideDraft, draftOwner, DRAFT_KEY, entryContent, parseDraft, unreferenced, writeDraft, type Content, type Draft, type Files } from "@/lib/draft";
 import { audioExists, audioUri, deleteAudioFiles, deleteUri, storeRecording } from "@/lib/audio";
 import { deletePhotoFiles, pickPhotos, photoExists, photoUri, storePhoto } from "@/lib/photos";
 import { catColor, makeStyles, radius, type, useTheme, FONT } from "@/theme";
@@ -54,6 +54,7 @@ type Ctx = {
   jobs: { photos: Promise<string | null>[]; audio: Promise<string | null>[] }; // every store started this session, including removed photos
   names: Record<string, string>; // photo key -> stored name, known the moment a store resolves (state only learns it after a render)
   live: Live;
+  babyId: string; // the baby this composer works for
   closed: boolean; // Save, Cancel, Delete or Discard went through: nothing may write the draft any more
   seq: number;
 };
@@ -108,7 +109,7 @@ function buildDraft(c: Ctx, photos: string[], all: Files, onlyUsed: boolean): Dr
   const l = c.live;
   const voice = l.voice ? { name: l.voice.name, durationMs: l.voice.durationMs } : null;
   const added = onlyUsed ? { photos: all.photos.filter((n) => photos.includes(n)), audio: all.audio.filter((n) => n === voice?.name) } : all;
-  return { v: 1, entryId: c.entryId, isNew: !c.saved, date: l.iso, category: l.category, tag: l.tag, note: l.note, photos, voice, added };
+  return { v: 1, entryId: c.entryId, isNew: !c.saved, babyId: c.babyId, date: l.iso, category: l.category, tag: l.tag, note: l.note, photos, voice, added };
 }
 
 /** "failed" (a refused write or a kv error) is not "nothing to keep": the content's files must stay. */
@@ -155,8 +156,8 @@ async function leave(db: SQLiteDatabase, c: Ctx) {
 type ViewState =
   | { kind: "loading" }
   | { kind: "error" }
-  | { kind: "form"; n: number; seq: number; saved: Entry | null; draft: Draft | null }
-  | { kind: "choice"; seq: number; draft: Draft; draftEntry: Entry | null; saved: Entry | null };
+  | { kind: "form"; n: number; seq: number; saved: OwnedEntry | null; draft: Draft | null }
+  | { kind: "choice"; seq: number; draft: Draft; draftEntry: OwnedEntry | null; saved: OwnedEntry | null };
 
 /** Photo and voice files named in a draft that no longer exist are dropped from it. */
 const present = (d: Draft): Draft => ({ ...d, photos: d.photos.filter(photoExists), voice: d.voice && audioExists(d.voice.name) ? d.voice : null });
@@ -169,6 +170,8 @@ export default function Compose() {
   // Nothing in flight: read the slot now, so a new entry without a draft renders at once. Otherwise wait first.
   const [first] = useState(() => (inflight.size ? null : takeSlot()));
   const [view, setView] = useState<ViewState>(() => (first && !id && !first.draft ? { kind: "form", n: 0, seq: first.seq, saved: null, draft: null } : { kind: "loading" }));
+  const context = useBaby();
+  const [{ baby: active, babies }] = useState(context); // frozen on open: a baby switched underneath must never get this entry
   const alive = useRef(true);
   const chose = useRef(false); // one choice only, also on a same-frame double tap
   useEffect(() => {
@@ -191,7 +194,7 @@ export default function Compose() {
       const { draft: slot, seq } = owner;
       const saved = id ? await getEntry(db, id) : null;
       const draftEntry = !slot ? null : slot.entryId === id ? saved : await getEntry(db, slot.entryId);
-      const how = decideDraft(slot, id ?? null, draftEntry ? entryContent(draftEntry) : null);
+      const how = decideDraft(slot, id ?? null, draftEntry ? entryContent(draftEntry) : null, slot && draftOwner(slot, babies)?.id || null, active?.id ?? null);
       if (cancelled) return;
       if (how === "stale") {
         // The save went through but the app died before the slot was cleared: it is done. Best effort, never a load error.
@@ -209,7 +212,10 @@ export default function Compose() {
     return () => {
       cancelled = true;
     };
-  }, [db, id, first]);
+  }, [db, id, first, babies, active?.id]);
+
+  /** A saved entry belongs to its own baby, a new one to its draft's baby, else to the active one. */
+  const ownerOf = (saved: OwnedEntry | null, draft: Draft | null) => (saved && babies.find((b) => b.id === saved.baby_id)) || (draft && draftOwner(draft, babies)) || active;
 
   const shell = (children: ReactNode) => (
     <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: top + 20, paddingBottom: bottom + 20 }]}>
@@ -235,6 +241,7 @@ export default function Compose() {
     return shell(
       <View testID="draft-choice" style={styles.choice}>
         <Text accessibilityRole="header" style={styles.title}>{tr("draft.choiceTitle")}</Text>
+        {babies.length > 1 && <Text style={styles.muted}>{tr("compose.forBaby", { name: ownerOf(draftEntry, draft)?.name ?? "" })}</Text>}
         <Text style={styles.body}>{tr("draft.choiceBody", { date: fmtDate(draft.date, DATE_LONG) })}</Text>
         {draft.note.trim() !== "" && <Text numberOfLines={2} style={styles.muted}>{draft.note.trim()}</Text>}
         <Button testID="draft-continue" label={tr("draft.continue")} accessibilityLabel={tr("draft.continue")} onPress={() => choose() && setView({ kind: "form", n: 1, seq, saved: draftEntry, draft: present(draft) })} />
@@ -259,13 +266,12 @@ export default function Compose() {
       </View>,
     );
   }
-  return <Composer key={view.n} seq={view.seq} saved={view.saved} draft={view.draft} dateParam={dateParam} onDiscarded={() => setView({ kind: "form", n: view.n + 1, seq: view.seq, saved: view.saved, draft: null })} />;
+  return <Composer key={view.n} baby={ownerOf(view.saved, view.draft)} babies={babies} seq={view.seq} saved={view.saved} draft={view.draft} dateParam={dateParam} onDiscarded={() => setView({ kind: "form", n: view.n + 1, seq: view.seq, saved: view.saved, draft: null })} />;
 }
 
-function Composer({ seq, saved, draft, dateParam, onDiscarded }: { seq: number; saved: Entry | null; draft: Draft | null; dateParam?: string; onDiscarded: () => void }) {
+function Composer({ baby, babies, seq, saved, draft, dateParam, onDiscarded }: { baby: Baby | null; babies: Baby[]; seq: number; saved: OwnedEntry | null; draft: Draft | null; dateParam?: string; onDiscarded: () => void }) {
   const db = useSQLiteContext();
   const { top, bottom } = useSafeAreaInsets();
-  const { baby } = useBaby();
   const src = draft ?? (saved ? entryContent(saved) : null);
   const [date, setDate] = useState(() => parseISO(src?.date ?? dateParam) ?? new Date());
   const [category, setCategory] = useState<Category>(src?.category ?? "diary");
@@ -304,6 +310,7 @@ function Composer({ seq, saved, draft, dateParam, onDiscarded }: { seq: number; 
     names: {},
     live: { iso, category, tag, note, photos, voice },
     closed: false,
+    babyId: baby?.id ?? "",
     seq, // from the wrapper that read the slot
   });
   const styles = useStyles();
@@ -604,6 +611,7 @@ function Composer({ seq, saved, draft, dateParam, onDiscarded }: { seq: number; 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: top + 20, paddingBottom: bottom + 20 }]} keyboardShouldPersistTaps="handled">
       <Text style={styles.title}>{tr(saved ? "compose.edit" : "compose.new")}</Text>
+      {babies.length > 1 && <Text style={styles.muted}>{tr("compose.forBaby", { name: baby.name })}</Text>}
       {draft && (
         <View style={styles.banner}>
           <Text testID="draft-restored" style={styles.bannerText}>{tr("draft.restored")}</Text>

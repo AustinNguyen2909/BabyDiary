@@ -9,10 +9,11 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated, { FadeIn, useReducedMotion } from "react-native-reanimated";
 
 import { BackupCard } from "@/components/BackupCard";
-import { Button, Chevron, Icon } from "@/components/ui";
+import { Button, Chevron, Chip, Icon } from "@/components/ui";
 import { fmtDate, lang, t as tr } from "@/i18n/device";
 import { currentWeek, daysBetween, formatAge, pillAge, todayISO } from "@/lib/age";
 import { backupDue, SNOOZED_KEY, type BackupDue } from "@/lib/backup-reminder";
+import { babyKey, readBabyKey } from "@/lib/babies";
 import { useBaby } from "@/lib/baby-context";
 import { formatDuration } from "@/lib/compose";
 import { CATEGORY_LABELS, getDoneVaccineIds, latestEntry, type Entry } from "@/lib/db";
@@ -23,8 +24,14 @@ import { cardShadow, catColor, makeStyles, radius, tint, type, useTheme, FONT } 
 
 const KEY = "agePill:adjusted";
 
-export default function Home() {
+export default function HomeRoute() {
   const { baby } = useBaby();
+  return baby ? <Home key={baby.id} /> : null; // remount per baby: never one frame of the previous baby's data
+}
+
+function Home() {
+  const { baby, babies, setBaby } = useBaby();
+  const [switching, setSwitching] = useState(false);
   const db = useSQLiteContext();
   const { top } = useSafeAreaInsets();
   const styles = useStyles();
@@ -34,7 +41,7 @@ export default function Home() {
   const [open, setOpen] = useState<string | null>(null);
   const [phaseOpen, setPhaseOpen] = useState(false);
   const [dismissed, setDismissed] = useState<string[]>([]);
-  const [showAdjusted, setShowAdjusted] = useState(() => Storage.getItemSync(KEY) === "1");
+  const [showAdjusted, setShowAdjusted] = useState(() => !!baby && readBabyKey(Storage, KEY, baby.id) === "1");
   const [recent, setRecent] = useState<Entry | null>(null);
   const [backup, setBackup] = useState<BackupDue | null>(null);
   const focused = useIsFocused();
@@ -67,7 +74,7 @@ export default function Home() {
   const text = adjusted ? tr("age.adjusted", { age: formatAge(age, lang) }) : formatAge(age, lang);
   const date = (iso: string) => fmtDate(iso, { year: "numeric", month: "long", day: "numeric" });
   const toggle = () => {
-    Storage.setItemSync(KEY, showAdjusted ? "0" : "1");
+    Storage.setItemSync(babyKey(KEY, baby.id), showAdjusted ? "0" : "1");
     setShowAdjusted(!showAdjusted);
   };
   const hideBackup = () => {
@@ -76,10 +83,10 @@ export default function Home() {
   };
   const week = currentWeek(adjusted ? baby.due_date! : baby.birth_date, today);
   const content = weekContent(week, lang);
-  const key = (c: FocusCard) => `dismissed:${week}:${c.id}`;
-  const cards = content?.focusCards.filter((c) => !dismissed.includes(key(c)) && Storage.getItemSync(key(c)) !== "1") ?? [];
+  const key = (c: FocusCard) => `dismissed:${week}:${c.id}`; // old key; per-baby via babyKey/readBabyKey
+  const cards = content?.focusCards.filter((c) => !dismissed.includes(key(c)) && readBabyKey(Storage, key(c), baby.id) !== "1") ?? [];
   const dismiss = (c: FocusCard) => {
-    Storage.setItemSync(key(c), "1");
+    Storage.setItemSync(babyKey(key(c), baby.id), "1");
     setDismissed((d) => [...d, key(c)]); // state, not just kv-store, so React Compiler sees the change
     setOpen(null);
   };
@@ -91,7 +98,22 @@ export default function Home() {
     <ScrollView style={styles.screen} contentContainerStyle={{ paddingTop: top + 16, paddingBottom: 32, paddingHorizontal: 20 }}>
       <View style={styles.header} testID="home-header">
         <View style={styles.headerText}>
-          <Text style={styles.name}>{baby.name}</Text>
+          {babies.length > 1 ? (
+            <Pressable
+              testID="baby-switch"
+              style={styles.switch}
+              onPress={() => setSwitching(!switching)}
+              accessibilityRole="button"
+              accessibilityLabel={baby.name}
+              accessibilityHint={tr("home.switchHint")}
+              accessibilityState={{ expanded: switching }}
+            >
+              <Text style={styles.name}>{baby.name}</Text>
+              <Chevron open={switching} color={t.textMuted} />
+            </Pressable>
+          ) : (
+            <Text style={styles.name}>{baby.name}</Text>
+          )}
           {eligible ? (
             <Pressable
               style={styles.pill}
@@ -122,6 +144,23 @@ export default function Home() {
           <Icon name="settings" color={t.text} />
         </Pressable>
       </View>
+      {switching && (
+        <View style={styles.options}>
+          {babies.map((b, i) => (
+            <Chip
+              key={b.id}
+              testID={`baby-option-${i}`}
+              label={b.name}
+              accessibilityLabel={b.name}
+              selected={b.id === baby.id}
+              onPress={() => {
+                if (b.id !== baby.id) setBaby(b);
+                setSwitching(false);
+              }}
+            />
+          ))}
+        </View>
+      )}
       {vaccine && (
         <View style={styles.banner} testID="vaccine-banner">
           <View style={styles.bannerWell}>
@@ -294,6 +333,8 @@ const useStyles = makeStyles((t) => ({
   screen: { flex: 1, backgroundColor: t.bg },
   header: { flexDirection: "row", alignItems: "center", gap: 12 },
   headerText: { flex: 1, flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 10 },
+  switch: { flexShrink: 1, flexDirection: "row", alignItems: "center", gap: 6, minHeight: 48 },
+  options: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 16 },
   name: { ...type.display, color: t.text, flexShrink: 1 },
   pill: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 40, paddingHorizontal: 14, borderRadius: radius.pill, backgroundColor: t.secondarySoft },
   pillText: { ...type.num, fontSize: 13, fontWeight: "600", color: t.onSecondarySoft },

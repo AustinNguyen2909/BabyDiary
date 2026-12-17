@@ -27,7 +27,7 @@ let draft: { name: string; birth: Date; hasDue: boolean; due: Date; country: str
 
 export default function Settings() {
   const db = useSQLiteContext();
-  const { baby, setBaby } = useBaby();
+  const { baby, setBaby, setBabies } = useBaby();
   const { top, bottom } = useSafeAreaInsets();
   const [initial] = useState(() => {
     const d = draft; // consumed once, so a later visit starts from the saved baby
@@ -177,6 +177,8 @@ export default function Settings() {
         style={styles.cta}
       />
 
+      <Button testID="settings-add-baby" variant="soft" label={tr("settings.addBaby")} accessibilityLabel={tr("settings.addBaby")} onPress={() => router.push("/add-baby")} />
+
       {scheduleFor(country) && (
         <View style={styles.section}>
           <Row label={tr("settings.reminders")} helper={tr("settings.remindersHelper")}>
@@ -217,7 +219,7 @@ export default function Settings() {
           onBusyChange={setRestoring}
           style={styles.exportBtn}
           onRestored={(restored) => {
-            setBaby(restored);
+            setBabies([restored]); // a restore replaces every baby
             router.dismissTo("/"); // at once: the form above still holds the old baby; saving it would overwrite the restored one
             syncVaccineReminders(db, restored); // not awaited; swallows its own errors
           }}

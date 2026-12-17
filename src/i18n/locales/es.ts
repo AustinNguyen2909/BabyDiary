@@ -2,6 +2,10 @@ import type { en } from "./en.ts";
 
 export const es: Record<keyof typeof en, string> = {
   "common.cancel": "Cancelar",
+  "home.switchHint": "Cambiar de bebé",
+  "settings.addBaby": "Añadir otro bebé",
+  "addBaby.title": "Añadir un bebé",
+  "compose.forBaby": "Para {name}",
   "common.save": "Guardar",
   "common.back": "Atrás",
   "common.delete": "Eliminar",

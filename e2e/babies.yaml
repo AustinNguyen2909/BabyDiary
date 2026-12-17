@@ -1,0 +1,102 @@
+appId: com.babydiary.app
+---
+# Two babies: add one, switch on Home, entries stay apart, and a draft goes back to the baby it was written for.
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: name-input
+    timeout: 90000 # dev build: first JS load from Metro can take ~40s on the emulator
+- tapOn: { id: name-input }
+- inputText: Maya
+- hideKeyboard
+- tapOn: { id: country-select }
+- tapOn: { id: country-select-US }
+- tapOn: { id: continue-button }
+- tapOn: { id: reminders-skip, optional: true }
+- extendedWaitUntil: { visible: { id: open-settings }, timeout: 10000 }
+- assertNotVisible: { id: baby-switch } # one baby: no switcher
+
+- tapOn: { id: tab-add }
+- extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
+- tapOn: { id: compose-note }
+- inputText: Maya note
+- tapOn: ".*New entry"
+- assertNotVisible: "For Maya"
+- scrollUntilVisible: { element: { id: compose-save } }
+- tapOn: { id: compose-save }
+- extendedWaitUntil: { visible: { id: open-settings }, timeout: 10000 }
+
+# Add a second baby: it becomes the active one, with an empty diary
+- tapOn: { id: open-settings }
+- scrollUntilVisible: { element: { id: settings-add-baby } }
+- tapOn: { id: settings-add-baby }
+- extendedWaitUntil: { visible: { id: add-baby-name }, timeout: 10000 }
+- tapOn: { id: add-baby-name }
+- inputText: Leo
+- tapOn: "Add a baby" # not hideKeyboard: its gesture presses Save on iOS
+- tapOn: { id: add-baby-save }
+- extendedWaitUntil: { visible: { id: baby-switch }, timeout: 10000 }
+- assertVisible: "Leo"
+- scrollUntilVisible: { element: { id: add-entry } }
+- assertNotVisible: ".*Maya note.*"
+
+# A draft for Leo, then the app is killed: Leo is still active
+- tapOn: { id: tab-add }
+- extendedWaitUntil: { visible: "For Leo", timeout: 10000 }
+- tapOn: { id: compose-note }
+- inputText: Leo note
+- tapOn: ".*New entry"
+- pressKey: Home
+- stopApp
+- launchApp
+- extendedWaitUntil: { visible: { id: baby-switch }, timeout: 90000 }
+- assertVisible: "Leo"
+
+# Switch to Maya: her diary is back, and a new entry asks before touching Leo's draft
+- tapOn: { id: baby-switch }
+- tapOn: { id: baby-option-0 }
+- extendedWaitUntil: { visible: "Maya", timeout: 10000 }
+- assertNotVisible: { id: baby-option-1 }
+- scrollUntilVisible: { element: { id: recent-memory } }
+- assertVisible: ".*Maya note.*"
+- tapOn: { id: tab-add }
+- extendedWaitUntil: { visible: { id: draft-continue }, timeout: 10000 }
+- assertVisible: "For Leo"
+- tapOn: { id: draft-continue }
+- extendedWaitUntil: { visible: { id: draft-restored }, timeout: 10000 }
+- assertVisible: "For Leo"
+- scrollUntilVisible: { element: { id: compose-save } }
+- tapOn: { id: compose-save }
+
+# Saved to Leo, not to Maya
+- scrollUntilVisible: { element: { id: recent-memory } }
+- assertVisible: ".*Maya note.*"
+- scrollUntilVisible: { element: { id: baby-switch }, direction: UP }
+- tapOn: { id: baby-switch }
+- tapOn: { id: baby-option-1 }
+- extendedWaitUntil: { visible: "Leo", timeout: 10000 }
+- scrollUntilVisible: { element: { id: recent-memory } }
+- assertVisible: ".*Leo note.*"
+
+# An unfinished edit of Leo's entry, continued while Maya is active: it stays Leo's, also after Discard
+- tapOn: { id: recent-memory }
+- extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
+- tapOn: { id: compose-note }
+- inputText: " edited"
+- tapOn: ".*Edit entry"
+- pressKey: Home
+- stopApp
+- launchApp
+- extendedWaitUntil: { visible: { id: baby-switch }, timeout: 90000 }
+- tapOn: { id: baby-switch }
+- tapOn: { id: baby-option-0 }
+- extendedWaitUntil: { visible: "Maya", timeout: 10000 }
+- tapOn: { id: tab-add }
+- extendedWaitUntil: { visible: { id: draft-continue }, timeout: 10000 }
+- tapOn: { id: draft-continue }
+- extendedWaitUntil: { visible: { id: draft-discard }, timeout: 10000 }
+- tapOn: { id: draft-discard }
+- extendedWaitUntil: { notVisible: { id: draft-restored }, timeout: 10000 }
+- assertVisible: "For Leo"
+- assertVisible: { id: compose-note, text: "Leo note" }

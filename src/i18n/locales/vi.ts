@@ -2,6 +2,10 @@ import type { en } from "./en.ts";
 
 export const vi: Record<keyof typeof en, string> = {
   "common.cancel": "Hủy",
+  "home.switchHint": "Đổi bé",
+  "settings.addBaby": "Thêm bé khác",
+  "addBaby.title": "Thêm bé",
+  "compose.forBaby": "Cho {name}",
   "common.save": "Lưu",
   "common.back": "Quay lại",
   "common.delete": "Xóa",

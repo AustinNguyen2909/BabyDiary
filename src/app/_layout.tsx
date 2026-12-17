@@ -4,6 +4,7 @@ import { StatusBar } from "expo-status-bar";
 import * as SystemUI from "expo-system-ui";
 import * as SplashScreen from "expo-splash-screen";
 import { SQLiteProvider, useSQLiteContext } from "expo-sqlite";
+import Storage from "expo-sqlite/kv-store";
 import { useEffect, useState } from "react";
 import { AppState, LogBox, Text, View } from "react-native";
 
@@ -12,7 +13,8 @@ import { applyThemeOverride, getThemeOverride } from "@/lib/theme-override";
 import { BabyContext } from "@/lib/baby-context";
 import { useTheme, FONT } from "@/theme";
 import { syncVaccineReminders } from "@/lib/reminders";
-import { Baby, DB_NAME, getBaby, initDb } from "@/lib/db";
+import { Baby, DB_NAME, getBabies, initDb } from "@/lib/db";
+import { ACTIVE_KEY, pickActive, upsertBaby } from "@/lib/babies";
 
 SplashScreen.preventAutoHideAsync();
 applyThemeOverride(getThemeOverride()); // before the first render, so Dusk/Dawn is right from frame one
@@ -45,7 +47,9 @@ function onDbError(e: Error): never {
 
 function Gate() {
   const db = useSQLiteContext();
-  const [baby, setBaby] = useState<Baby | null>(null);
+  const [babies, setBabyList] = useState<Baby[]>([]);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const baby = pickActive(babies, activeId);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const { tokens: t, isDark } = useTheme();
@@ -56,10 +60,31 @@ function Gate() {
     SystemUI.setBackgroundColorAsync(t.bg).catch(() => {});
   }, [t.bg]);
 
+  const activate = (id: string) => {
+    setActiveId(id);
+    try {
+      Storage.setItemSync(ACTIVE_KEY, id); // best effort: a kv failure never breaks the UI
+    } catch {}
+  };
+  const setBaby = (b: Baby) => {
+    setBabyList((l) => upsertBaby(l, b));
+    activate(b.id);
+  };
+  const setBabies = (list: Baby[]) => {
+    setBabyList(list);
+    if (list[0]) activate(list[0].id);
+  };
+
   useEffect(() => {
-    getBaby(db)
-      .then((b) => {
-        setBaby(b);
+    getBabies(db)
+      .then((list) => {
+        let stored: string | null = null;
+        try {
+          stored = Storage.getItemSync(ACTIVE_KEY);
+        } catch {}
+        const b = pickActive(list, stored);
+        setBabyList(list);
+        setActiveId(b?.id ?? null);
         if (b) syncVaccineReminders(db, b); // not awaited: keeps the splash fast
       })
       .catch(() => setFailed(true))
@@ -90,7 +115,7 @@ function Gate() {
       </View>
     );
   return (
-    <BabyContext.Provider value={{ baby, setBaby }}>
+    <BabyContext.Provider value={{ baby, babies, setBaby, setBabies }}>
       {statusBar}
       {/* key: remount on language change, since React Compiler caches translated text */}
       <Stack key={lang} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg } }}>
@@ -102,6 +127,7 @@ function Gate() {
           <Stack.Screen name="day/[date]" />
           <Stack.Screen name="settings" />
           <Stack.Screen name="book" />
+          <Stack.Screen name="add-baby" />
           <Stack.Screen name="log-vaccine" options={{ presentation: "modal" }} />
           <Stack.Screen name="compose" options={{ presentation: "modal" }} />
         </Stack.Protected>

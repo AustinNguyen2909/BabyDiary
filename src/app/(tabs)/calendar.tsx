@@ -29,7 +29,12 @@ const FILTERS = [
   { value: "photos", label: "cal.filterPhotos" },
 ] as const satisfies { value: CalendarFilter | "all"; label: TKey }[];
 
-export default function Calendar() {
+export default function CalendarRoute() {
+  const { baby } = useBaby();
+  return baby ? <Calendar key={baby.id} /> : null; // remount per baby: never one frame of the previous baby's month
+}
+
+function Calendar() {
   const WEEKDAYS = weekdayNames(lang);
   const { baby } = useBaby();
   const db = useSQLiteContext();

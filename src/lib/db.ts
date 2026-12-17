@@ -26,11 +26,9 @@ type TxDb = {
 
 type BabyRow = Omit<Baby, "show_leaps"> & { show_leaps: number };
 
-export async function getBaby(db: TxDb): Promise<Baby | null> {
-  const r = await db.getFirstAsync<BabyRow>(
-    "SELECT id, name, birth_date, due_date, country, show_leaps FROM baby ORDER BY rowid LIMIT 1",
-  );
-  return r && { ...r, show_leaps: r.show_leaps === 1 };
+export async function getBabies(db: TxDb): Promise<Baby[]> {
+  const rows = await db.getAllAsync<BabyRow>("SELECT id, name, birth_date, due_date, country, show_leaps FROM baby ORDER BY rowid");
+  return rows.map((r) => ({ ...r, show_leaps: r.show_leaps === 1 }));
 }
 
 // Never INSERT OR REPLACE: the replace deletes the baby row first, which cascades to every entry.
@@ -95,7 +93,7 @@ export type RemovedFiles = { photos: string[]; audio: string[] };
 
 type EntryRow = Omit<Entry, "photos" | "audio">;
 
-async function withMedia(db: TxDb, r: EntryRow | null): Promise<Entry | null> {
+async function withMedia<R extends EntryRow>(db: TxDb, r: R | null): Promise<(R & Pick<Entry, "photos" | "audio">) | null> {
   if (!r) return null;
   const p = await db.getAllAsync<{ file_name: string }>(
     "SELECT file_name FROM photo WHERE entry_id = ? ORDER BY position",
@@ -108,8 +106,10 @@ async function withMedia(db: TxDb, r: EntryRow | null): Promise<Entry | null> {
   return { ...r, photos: p.map((x) => x.file_name), audio: a };
 }
 
-export const getEntry = (db: TxDb, id: string) =>
-  db.getFirstAsync<EntryRow>("SELECT * FROM entry WHERE id = ?", id).then((r) => withMedia(db, r));
+/** An entry read by id, with the baby it belongs to. */
+export type OwnedEntry = Entry & { baby_id: string };
+export const getEntry = (db: TxDb, id: string): Promise<OwnedEntry | null> =>
+  db.getFirstAsync<EntryRow & { baby_id: string }>("SELECT * FROM entry WHERE id = ?", id).then((r) => withMedia(db, r));
 
 export const latestEntry = (db: TxDb, babyId: string) =>
   db

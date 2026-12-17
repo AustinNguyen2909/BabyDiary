@@ -25,7 +25,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
    - [ ] iOS reminders on a real iPhone: they could never be turned on before 36396e6.
    - [ ] iOS share sheet: a tap outside it closes it AND presses what is under it (seen in Settings on Save and on Home, iOS 26.5 simulator). Not from our code as far as we can tell; check on a real iPhone.
    - [x] A restore clears the composer draft (its files are referenced by no row); checked by `e2e/restore.yaml`.
-   - [ ] P2.6: the draft has no baby id. With two babies, a draft must remember whose entry it is.
+   - [ ] Bug, older than P2.6: with the phone in light mode and the app set to Dark (Dusk), the iOS status bar text turns dark on dark in Settings and stays so on Home (seen on the simulator 2026-12-17).
    - Slow Android emulator (Mac swapping): flows time out or miss taps, and the dev build can reload itself after "Cannot connect to Expo CLI" (look for `getOrCreateReloadTask` in logcat). Run one flow at a time and shut the iOS simulator down first.
    - iOS tips: in the Files picker tap the file's icon by point, not its text; close the share sheet with a tap above it (`point`) where nothing under it is tappable; a hung Maestro start is fixed by restarting the simulator. Never `await import("react-native")`: it throws on iOS.
 
@@ -112,6 +112,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | Task | Status | Commit | Notes |
 |---|---|---|---|
 | P2.5 Schema v2 + data layer | ✅ iOS sim + Android emulator / ⏳ real phones | this commit | No rework. Also dropped the old `entry_date` index (the new `(baby_id, date)` one replaces it). Kept global on purpose: `getEntry`/`deleteEntry` (entry id), `countEntries`, backup reminder, draft file check. Every restore gives the baby a new id. |
+| P2.6a Baby list, switcher, add a baby, per-baby settings, draft owner | ✅ iOS sim / ⏳ Android, real phones | this commit | 1 rework (Planner): discarding a continued edit of the other baby's entry moved the composer to the active baby; the saved entry's `baby_id` now decides. Reviewer's "sync reminders on switch" rejected: P2.7 schedules all babies together. A new baby copies country and leaps from the active one. |
 
 ## Log
 - 2026-12-12 — Workflow set up (Planner Opus / Worker Sonnet / Reviewer agy Neon).

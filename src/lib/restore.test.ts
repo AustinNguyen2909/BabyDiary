@@ -66,7 +66,8 @@ async function seed(ph: Awaited<ReturnType<typeof phone>>) {
     INSERT INTO photo VALUES ('p1','e1','${U(1)}.jpg',0),('p2','e1','${U(2)}.jpg',1);
     INSERT INTO audio VALUES ('a1','e2','${U(3)}.m4a',1000);
     INSERT INTO vaccine_record VALUES ('b1','hepb-1','2026-01-02','e1','n');
-    INSERT INTO health_log VALUES ('h1','b1','2026-01-06T14:05','temperature',37.5,NULL,'after nap'),('h2','b1','2026-01-06T09:00','medicine',NULL,'drops',NULL);`);
+    INSERT INTO health_log VALUES ('h1','b1','2026-01-06T14:05','temperature',37.5,NULL,'after nap'),('h2','b1','2026-01-06T09:00','medicine',NULL,'drops',NULL);
+    INSERT INTO food VALUES ('f1','b1','Pear','2026-01-07',1,'rash');`);
   await ph.store.write("photos", `${U(1)}.jpg`, bytes(0x50, 0x4b, 0x03, 0x04, 1)); // zip signatures in a payload
   await ph.store.write("photos", `${U(2)}.jpg`, bytes(0x50, 0x4b, 0x07, 0x08, 2));
   await ph.store.write("audio", `${U(3)}.m4a`, bytes(3, 3, 3));
@@ -337,12 +338,25 @@ test("v2 backups: damaged and valid shapes", async () => {
   await bad({ healthLog: [H({ at: "2026-01-06T25:00" })] });
   await bad({ healthLog: [H({ temp_c: "37" })] });
   await bad({ healthLog: [H({ text: 5 })] });
+  const F = (o: Record<string, unknown> = {}) => ({ id: "f1", baby_id: "A", name: "Pear", first_date: "2026-01-07", reaction: 0, note: null, ...o });
+  await openBackup(v2({ food: [F(), F({ id: "f2", reaction: 1, note: "n" })] }));
+  await bad({ food: "x" });
+  await bad({ food: [F(), F()] });
+  await bad({ food: [F({ baby_id: "nope" })] });
+  await bad({ food: [F({ name: "  " })] });
+  await bad({ food: [F({ name: 3 })] });
+  await bad({ food: [F({ first_date: "2026-02-30" })] });
+  await bad({ food: [F({ reaction: 2 })] });
+  await bad({ food: [F({ reaction: true })] });
+  await bad({ food: [F({ note: 5 })] });
 });
 
 test("a backup from before the health log restores with an empty log and clears the old one", async () => {
   const ph = await phone();
   ph.db.raw.exec(`INSERT INTO baby VALUES ('old','Z','2026-01-01',NULL,'US',1);
-    INSERT INTO health_log VALUES ('h9','old','2026-01-06T14:05','visit',NULL,NULL,'x');`);
+    INSERT INTO health_log VALUES ('h9','old','2026-01-06T14:05','visit',NULL,NULL,'x');
+    INSERT INTO food VALUES ('f9','old','Rice','2026-01-06',0,NULL);`);
   await restoreBackup(ph.db, ph.store, await openBackup(v2())); // v2() has no healthLog key
   assert.equal(ph.db.raw.prepare("SELECT COUNT(*) c FROM health_log").get()!.c, 0);
+  assert.equal(ph.db.raw.prepare("SELECT COUNT(*) c FROM food").get()!.c, 0);
 });

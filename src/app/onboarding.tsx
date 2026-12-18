@@ -116,7 +116,7 @@ export default function Onboarding() {
     );
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: top + 24 }]} keyboardShouldPersistTaps="handled">
+    <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: top + 24 }]} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
       <Text style={styles.title}>{tr("onb.welcome")}</Text>
 
       <Label>{tr("common.language")}</Label>

@@ -6,13 +6,14 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Button, Chip, Icon, type IconName } from "@/components/ui";
 import { fmtDate, fmtTime, lang, t as tr } from "@/i18n/device";
+import { listFood, type Food } from "@/lib/food";
 import { useBaby } from "@/lib/baby-context";
 import { dateOfAt, groupByDay, HEALTH_KINDS, listHealth, listHealthDay, type HealthItem, type HealthKind } from "@/lib/health";
 import { cardShadow, makeStyles, radius, type, useTheme } from "@/theme";
 
 const KIND_ICON: Record<HealthKind, IconName> = { temperature: "thermometer", symptom: "note", medicine: "pill", visit: "health" };
 
-// Foods, growth and vaccines join this screen as more sections later.
+// Growth and vaccines join this screen as more sections later.
 export default function HealthRoute() {
   const { baby } = useBaby();
   return baby ? <Health key={baby.id} babyId={baby.id} /> : null;
@@ -26,6 +27,8 @@ function Health({ babyId }: { babyId: string }) {
   const focused = useIsFocused();
   const { date } = useLocalSearchParams<{ date?: string }>();
   const [items, setItems] = useState<HealthItem[]>([]);
+  const [foods, setFoods] = useState<Food[]>([]);
+  const [onlyReaction, setOnlyReaction] = useState(false);
   useEffect(() => {
     if (!focused) return;
     let cancelled = false;
@@ -36,6 +39,16 @@ function Health({ babyId }: { babyId: string }) {
       cancelled = true;
     };
   }, [db, babyId, focused, date]);
+  useEffect(() => {
+    if (!focused) return;
+    let cancelled = false;
+    listFood(db, babyId, onlyReaction)
+      .then((r) => !cancelled && setFoods(r))
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [db, babyId, focused, onlyReaction]);
   const sections = groupByDay(items).map((g) => ({ date: g.date, data: g.items }));
   const num = new Intl.NumberFormat(lang);
   return (
@@ -72,6 +85,37 @@ function Health({ babyId }: { babyId: string }) {
             </View>
           )}
         </View>
+      }
+      ListFooterComponent={
+        date ? undefined : (
+          <View style={styles.foods}>
+            <Text accessibilityRole="header" style={styles.day}>{tr("food.title")}</Text>
+            <View style={styles.adds}>
+              <Button testID="food-add" variant="soft" icon="plus" label={tr("food.add")} accessibilityLabel={tr("food.add")} onPress={() => router.push("/food-entry")} style={styles.add} />
+              <Chip testID="food-filter-reaction" label={tr("food.reaction")} selected={onlyReaction} onPress={() => setOnlyReaction((v) => !v)} />
+            </View>
+            {foods.length === 0 && <Text testID="food-empty" style={styles.empty}>{tr(onlyReaction ? "food.emptyReaction" : "food.empty")}</Text>}
+            {foods.map((f) => {
+              const when = fmtDate(f.first_date, { year: "numeric", month: "long", day: "numeric" });
+              return (
+                <Pressable
+                  key={f.id}
+                  testID={`food-row-${f.id}`}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${f.name}, ${when}${f.reaction ? `, ${tr("food.reaction")}` : ""}${f.note ? `, ${f.note}` : ""}`}
+                  onPress={() => router.push({ pathname: "/food-entry", params: { id: f.id } })}
+                  style={styles.card}
+                >
+                  <View style={styles.body}>
+                    <Text style={styles.value}>{f.name}</Text>
+                    <Text style={styles.meta}>{f.reaction ? `${when} · ${tr("food.reaction")}` : when}</Text>
+                    {!!f.note && <Text style={styles.noteText}>{f.note}</Text>}
+                  </View>
+                </Pressable>
+              );
+            })}
+          </View>
+        )
       }
       ListEmptyComponent={<Text testID="health-empty" style={styles.empty}>{tr("health.empty")}</Text>}
       renderSectionHeader={({ section }) => (
@@ -119,5 +163,6 @@ const useStyles = makeStyles((t) => ({
   meta: { ...type.caption, fontVariant: ["tabular-nums"], color: t.textMuted },
   value: { ...type.bodyMedium, color: t.text },
   noteText: { ...type.body, color: t.text },
+  foods: { marginTop: 8 }, // cards carry their own marginBottom
   empty: { ...type.body, color: t.textMuted, textAlign: "center", paddingVertical: 24 },
 }));

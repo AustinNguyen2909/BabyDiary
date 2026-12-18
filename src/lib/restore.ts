@@ -48,6 +48,7 @@ type Parsed = {
   audio: { id: string; entry_id: string; file_name: string; duration_ms: number }[];
   vaccines: { baby_id: string | null; schedule_item_id: string; done_date: string; entry_id: string | null; note: string | null }[];
   healthLog: { id: string; baby_id: string | null; at: string; kind: HealthKind; temp_c: number | null; text: string | null; note: string | null }[];
+  food: { id: string; baby_id: string | null; name: string; first_date: string; reaction: number; note: string | null }[];
 };
 
 export type Backup = {
@@ -151,7 +152,15 @@ function parse(j: Row): Parsed {
     const temp_c = h.temp_c === null ? null : typeof h.temp_c === "number" && Number.isFinite(h.temp_c) ? h.temp_c : bad();
     return { id: h.id as string, baby_id: owner(h.baby_id), at, kind: h.kind as HealthKind, temp_c, text: nstr(h.text), note: nstr(h.note) };
   });
-  return { exportedAt: typeof j.exportedAt === "string" ? j.exportedAt : null, babies, entries, photos, audio, vaccines, healthLog };
+  const fids = new Set<string>();
+  const food = (j.food === undefined ? [] : rows(j.food)).map((f) => { // files from before first foods have no key
+    unique(fids, str(f.id));
+    const name = str(f.name);
+    if (!name.trim()) bad();
+    const reaction = f.reaction === 0 || f.reaction === 1 ? (f.reaction as number) : bad();
+    return { id: f.id as string, baby_id: owner(f.baby_id), name, first_date: date(f.first_date), reaction, note: nstr(f.note) };
+  });
+  return { exportedAt: typeof j.exportedAt === "string" ? j.exportedAt : null, babies, entries, photos, audio, vaccines, healthLog, food };
 }
 
 /** Phase 1: reads and checks the backup. Changes nothing on the phone. */
@@ -269,7 +278,7 @@ async function run(db: RestoreDb, store: Store, { reader, data, media, summary }
     const babies = data.babies.map((b) => ({ ...b, id: b.id ?? uuid() }));
     const v1Id = babies[0].id; // only used when the file is v1: every row then has a null baby_id
     await db.withTransactionAsync(async () => {
-      for (const t of ["health_log", "vaccine_record", "photo", "audio", "entry", "baby"]) await db.runAsync(`DELETE FROM ${t}`);
+      for (const t of ["food", "health_log", "vaccine_record", "photo", "audio", "entry", "baby"]) await db.runAsync(`DELETE FROM ${t}`);
       for (const b of babies) {
         await db.runAsync("INSERT INTO baby (id, name, birth_date, due_date, country, show_leaps) VALUES (?, ?, ?, ?, ?, ?)", b.id, b.name, b.birth_date, b.due_date, b.country, b.show_leaps);
       }
@@ -283,6 +292,9 @@ async function run(db: RestoreDb, store: Store, { reader, data, media, summary }
       }
       for (const h of data.healthLog) {
         await db.runAsync("INSERT INTO health_log (id, baby_id, at, kind, temp_c, text, note) VALUES (?, ?, ?, ?, ?, ?, ?)", h.id, h.baby_id ?? v1Id, h.at, h.kind, h.temp_c, h.text, h.note);
+      }
+      for (const f of data.food) {
+        await db.runAsync("INSERT INTO food (id, baby_id, name, first_date, reaction, note) VALUES (?, ?, ?, ?, ?, ?)", f.id, f.baby_id ?? v1Id, f.name, f.first_date, f.reaction, f.note);
       }
     });
 

@@ -50,7 +50,7 @@ export default function LogVaccine() {
   }
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: top + 20, paddingBottom: bottom + 20 }]} keyboardShouldPersistTaps="handled">
+    <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: top + 20, paddingBottom: bottom + 20 }]} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
       <View style={styles.modal}>
         <Text style={styles.eyebrow}>{tr("vaccine.eyebrow")}</Text>
         <Text style={styles.title}>{tr("vaccine.title")}</Text>

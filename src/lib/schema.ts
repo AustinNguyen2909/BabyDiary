@@ -86,6 +86,17 @@ CREATE TABLE health_log (
 );
 CREATE INDEX health_log_baby_at ON health_log(baby_id, at);
 `,
+  `
+CREATE TABLE food (
+  id TEXT PRIMARY KEY,
+  baby_id TEXT NOT NULL REFERENCES baby(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  first_date TEXT NOT NULL,
+  reaction INTEGER NOT NULL DEFAULT 0,
+  note TEXT
+);
+CREATE INDEX food_baby_date ON food(baby_id, first_date);
+`,
 ];
 
 export async function migrateDb(db: MigrationDb): Promise<void> {

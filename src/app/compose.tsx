@@ -625,7 +625,7 @@ function Composer({ baby, babies, seq, saved, draft, dateParam, onDiscarded }: {
   }
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: top + 20, paddingBottom: bottom + 20 }]} keyboardShouldPersistTaps="handled">
+    <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: top + 20, paddingBottom: bottom + 20 }]} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
       <Text style={styles.title}>{tr(saved ? "compose.edit" : "compose.new")}</Text>
       {babies.length > 1 && <Text style={styles.muted}>{tr("compose.forBaby", { name: baby.name })}</Text>}
       {draft && (

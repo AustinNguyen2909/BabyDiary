@@ -115,6 +115,13 @@ export const ja: Record<keyof typeof en, string> = {
   "cal.entries_one": "{count}件",
   "cal.entries_other": "{count}件",
 
+  "search.title": "検索",
+  "search.placeholder": "メモとできたことを検索",
+  "search.open": "検索",
+  "search.age": "月齢",
+  "search.anyAge": "すべての月齢",
+  "search.empty": "一致する記録はありません",
+
   "day.empty": "この日の記録はまだありません。",
   "day.emptySub": "おだやかな日も、成長の一部です。",
   "day.add": "この日に追加",

@@ -115,6 +115,13 @@ export const ko: Record<keyof typeof en, string> = {
   "cal.entries_one": "기록 {count}개",
   "cal.entries_other": "기록 {count}개",
 
+  "search.title": "검색",
+  "search.placeholder": "메모와 성장 기록 검색",
+  "search.open": "검색",
+  "search.age": "월령",
+  "search.anyAge": "모든 월령",
+  "search.empty": "일치하는 기록이 없어요",
+
   "day.empty": "이 날은 아직 저장된 기록이 없어요.",
   "day.emptySub": "조용한 날도 자라는 시간의 일부예요.",
   "day.add": "이 날에 추가",

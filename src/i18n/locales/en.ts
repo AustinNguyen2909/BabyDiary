@@ -114,6 +114,13 @@ export const en = {
   "cal.entries_one": "{count} entry",
   "cal.entries_other": "{count} entries",
 
+  "search.title": "Search",
+  "search.placeholder": "Search notes and milestones",
+  "search.open": "Search",
+  "search.age": "Age",
+  "search.anyAge": "Any age",
+  "search.empty": "No entries match",
+
   "day.empty": "Nothing saved for this day yet.",
   "day.emptySub": "Quiet days are part of growing too.",
   "day.add": "Add to this day",

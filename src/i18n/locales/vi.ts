@@ -115,6 +115,13 @@ export const vi: Record<keyof typeof en, string> = {
   "cal.entries_one": "{count} mục",
   "cal.entries_other": "{count} mục",
 
+  "search.title": "Tìm kiếm",
+  "search.placeholder": "Tìm trong ghi chú và cột mốc",
+  "search.open": "Tìm kiếm",
+  "search.age": "Độ tuổi",
+  "search.anyAge": "Mọi độ tuổi",
+  "search.empty": "Không có mục nào phù hợp",
+
   "day.empty": "Ngày này chưa có gì được lưu.",
   "day.emptySub": "Những ngày yên ả cũng là một phần của việc lớn lên.",
   "day.add": "Thêm vào ngày này",

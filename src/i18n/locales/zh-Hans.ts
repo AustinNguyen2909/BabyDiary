@@ -115,6 +115,13 @@ export const zhHans: Record<keyof typeof en, string> = {
   "cal.entries_one": "{count}条记录",
   "cal.entries_other": "{count}条记录",
 
+  "search.title": "搜索",
+  "search.placeholder": "搜索备注和里程碑",
+  "search.open": "搜索",
+  "search.age": "月龄",
+  "search.anyAge": "所有月龄",
+  "search.empty": "没有匹配的记录",
+
   "day.empty": "这一天还没有保存任何内容。",
   "day.emptySub": "平静的日子也是成长的一部分。",
   "day.add": "添加到这一天",

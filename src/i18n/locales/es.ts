@@ -115,6 +115,13 @@ export const es: Record<keyof typeof en, string> = {
   "cal.entries_one": "{count} entrada",
   "cal.entries_other": "{count} entradas",
 
+  "search.title": "Buscar",
+  "search.placeholder": "Buscar notas e hitos",
+  "search.open": "Buscar",
+  "search.age": "Edad",
+  "search.anyAge": "Cualquier edad",
+  "search.empty": "Ninguna entrada coincide",
+
   "day.empty": "Todavía no hay nada guardado para este día.",
   "day.emptySub": "Los días tranquilos también son parte de crecer.",
   "day.add": "Añadir a este día",

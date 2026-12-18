@@ -130,6 +130,20 @@ export const memoryEntries = (db: TxDb, babyId: string, dates: string[]) =>
       )
     : Promise.resolve([]);
 
+export type SearchEntry = MemoryEntry & { has_audio: number };
+
+/** Every entry of the baby, newest first, for in-memory search; photo = first photo's file name. */
+export const searchEntries = (db: TxDb, babyId: string) =>
+  db.getAllAsync<SearchEntry>(
+    `SELECT e.id, e.date, e.category, e.note, e.milestone_tag,
+       p.file_name AS photo, a.entry_id IS NOT NULL AS has_audio
+     FROM entry e
+     LEFT JOIN (SELECT entry_id, file_name, ROW_NUMBER() OVER (PARTITION BY entry_id ORDER BY position) AS rn FROM photo) p ON p.entry_id = e.id AND p.rn = 1
+     LEFT JOIN audio a ON a.entry_id = e.id
+     WHERE e.baby_id = ? ORDER BY e.date DESC, e.created_at DESC`,
+    babyId,
+  );
+
 export type EntryItem = { babyId: string; entry: Omit<Entry, "created_at">; photoIds: string[]; audioId?: string };
 
 function check({ entry: e, photoIds, audioId }: EntryItem) {

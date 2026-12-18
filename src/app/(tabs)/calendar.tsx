@@ -76,6 +76,9 @@ function Calendar() {
           <Text style={styles.eyebrow}>{tr("cal.eyebrow")}</Text>
           <Text testID="cal-month-title" style={styles.title} accessibilityRole="header">{fmtDate(dayISO(year, month, 1), { month: "long", year: "numeric" })}</Text>
         </View>
+        <Pressable testID="open-search" onPress={() => router.push("/search")} hitSlop={8} accessibilityRole="button" accessibilityLabel={tr("search.open")} style={styles.search}>
+          <Icon name="search" size={20} color={t.text} />
+        </Pressable>
         <Pressable testID="cal-prev" disabled={!canPrev} onPress={() => go(-1)} hitSlop={8} accessibilityRole="button" accessibilityLabel={tr("cal.prev")} accessibilityState={{ disabled: !canPrev }} style={[styles.nav, !canPrev && styles.dim]}>
           <Icon name="chevronLeft" size={20} color={t.text} />
         </Pressable>
@@ -171,6 +174,7 @@ const useStyles = makeStyles((t) => ({
   eyebrow: { ...type.eyebrow, color: t.textMuted },
   title: { fontSize: 20, fontWeight: "700", lineHeight: 26, color: t.text, ...type.num },
   nav: { width: 44, height: 44, borderRadius: radius.pill, backgroundColor: t.surfaceAlt, borderWidth: 1, borderColor: t.border, alignItems: "center", justifyContent: "center" },
+  search: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: t.surfaceAlt, borderWidth: 1, borderColor: t.border, alignItems: "center", justifyContent: "center" },
   dim: { opacity: 0.3 },
   filters: { flexGrow: 0, marginBottom: 16, marginHorizontal: -PAD },
   filterRow: { gap: 8, paddingHorizontal: PAD },

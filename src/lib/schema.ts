@@ -74,6 +74,18 @@ INSERT INTO vaccine_record_new (baby_id, schedule_item_id, done_date, entry_id, 
 DROP TABLE vaccine_record;
 ALTER TABLE vaccine_record_new RENAME TO vaccine_record;
 `,
+  `
+CREATE TABLE health_log (
+  id TEXT PRIMARY KEY,
+  baby_id TEXT NOT NULL REFERENCES baby(id) ON DELETE CASCADE,
+  at TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  temp_c REAL,
+  text TEXT,
+  note TEXT
+);
+CREATE INDEX health_log_baby_at ON health_log(baby_id, at);
+`,
 ];
 
 export async function migrateDb(db: MigrationDb): Promise<void> {

@@ -3,6 +3,7 @@ import { daysBetween } from "./age.ts";
 import { DRAFT_KEY } from "./draft.ts";
 import { exportSettled } from "./export.ts";
 import { CATEGORY_LABELS, type Baby } from "./db.ts";
+import { HEALTH_KINDS, type HealthKind } from "./health.ts";
 import { crc32, readEntry, readIndex, ZipError, type Reader, type ZipEntry } from "./zip-read.ts";
 
 export type RestoreErrorCode = "notBackup" | "damaged" | "newer" | "noSpace";
@@ -46,6 +47,7 @@ type Parsed = {
   photos: { id: string; entry_id: string; file_name: string; position: number }[];
   audio: { id: string; entry_id: string; file_name: string; duration_ms: number }[];
   vaccines: { baby_id: string | null; schedule_item_id: string; done_date: string; entry_id: string | null; note: string | null }[];
+  healthLog: { id: string; baby_id: string | null; at: string; kind: HealthKind; temp_c: number | null; text: string | null; note: string | null }[];
 };
 
 export type Backup = {
@@ -139,7 +141,17 @@ function parse(j: Row): Parsed {
     unique(vids, `${baby_id}\n${str(r.schedule_item_id)}`);
     return { baby_id, schedule_item_id: r.schedule_item_id as string, done_date: date(r.done_date), entry_id: r.entry_id === null ? null : parent(r.entry_id), note: nstr(r.note) };
   });
-  return { exportedAt: typeof j.exportedAt === "string" ? j.exportedAt : null, babies, entries, photos, audio, vaccines };
+  const hids = new Set<string>();
+  const healthLog = (j.healthLog === undefined ? [] : rows(j.healthLog)).map((h) => { // files from before the health log have no key
+    unique(hids, str(h.id));
+    const at = str(h.at);
+    if (!/^\d{4}-\d{2}-\d{2}T([01]\d|2[0-3]):[0-5]\d$/.test(at)) bad();
+    date(at.slice(0, 10));
+    if (!HEALTH_KINDS.includes(h.kind as HealthKind)) bad();
+    const temp_c = h.temp_c === null ? null : typeof h.temp_c === "number" && Number.isFinite(h.temp_c) ? h.temp_c : bad();
+    return { id: h.id as string, baby_id: owner(h.baby_id), at, kind: h.kind as HealthKind, temp_c, text: nstr(h.text), note: nstr(h.note) };
+  });
+  return { exportedAt: typeof j.exportedAt === "string" ? j.exportedAt : null, babies, entries, photos, audio, vaccines, healthLog };
 }
 
 /** Phase 1: reads and checks the backup. Changes nothing on the phone. */
@@ -257,7 +269,7 @@ async function run(db: RestoreDb, store: Store, { reader, data, media, summary }
     const babies = data.babies.map((b) => ({ ...b, id: b.id ?? uuid() }));
     const v1Id = babies[0].id; // only used when the file is v1: every row then has a null baby_id
     await db.withTransactionAsync(async () => {
-      for (const t of ["vaccine_record", "photo", "audio", "entry", "baby"]) await db.runAsync(`DELETE FROM ${t}`);
+      for (const t of ["health_log", "vaccine_record", "photo", "audio", "entry", "baby"]) await db.runAsync(`DELETE FROM ${t}`);
       for (const b of babies) {
         await db.runAsync("INSERT INTO baby (id, name, birth_date, due_date, country, show_leaps) VALUES (?, ?, ?, ?, ?, ?)", b.id, b.name, b.birth_date, b.due_date, b.country, b.show_leaps);
       }
@@ -268,6 +280,9 @@ async function run(db: RestoreDb, store: Store, { reader, data, media, summary }
       for (const a of audio) await db.runAsync("INSERT INTO audio (id, entry_id, file_name, duration_ms) VALUES (?, ?, ?, ?)", a.id, a.entry_id, a.file_name, a.duration_ms);
       for (const v of data.vaccines) {
         await db.runAsync("INSERT INTO vaccine_record (baby_id, schedule_item_id, done_date, entry_id, note) VALUES (?, ?, ?, ?, ?)", v.baby_id ?? v1Id, v.schedule_item_id, v.done_date, v.entry_id, v.note);
+      }
+      for (const h of data.healthLog) {
+        await db.runAsync("INSERT INTO health_log (id, baby_id, at, kind, temp_c, text, note) VALUES (?, ?, ?, ?, ?, ?, ?)", h.id, h.baby_id ?? v1Id, h.at, h.kind, h.temp_c, h.text, h.note);
       }
     });
 

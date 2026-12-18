@@ -31,7 +31,7 @@ test("fresh db migrates to latest with all tables", async () => {
       .prepare("SELECT name FROM sqlite_master WHERE type='table'")
       .all() as { name: string }[]
   ).map((r) => r.name);
-  for (const t of ["baby", "entry", "photo", "audio", "vaccine_record"])
+  for (const t of ["baby", "entry", "photo", "audio", "vaccine_record", "health_log"])
     assert.ok(names.includes(t), t);
 });
 
@@ -100,7 +100,7 @@ test("a filled v1 database keeps every row and gets the baby's new text id", asy
   fillV1(db);
   const before = dump(db);
   await migrateDb(db);
-  assert.equal(version(db), 2);
+  assert.equal(version(db), MIGRATIONS.length);
   const after = dump(db);
   const [baby] = after.baby;
   assert.match(String(baby.id), /^[0-9a-f]{32}$/);
@@ -123,7 +123,7 @@ test("a filled v1 database keeps every row and gets the baby's new text id", asy
 test("an empty v1 database migrates cleanly", async () => {
   const db = v1();
   await migrateDb(db);
-  assert.equal(version(db), 2);
+  assert.equal(version(db), MIGRATIONS.length);
   for (const t of TABLES) assert.equal(count(db, t), 0);
   db.raw.exec("INSERT INTO baby VALUES ('x','K','2026-01-01',NULL,'US',1)");
 });
@@ -137,4 +137,26 @@ test("a failing migration 2 leaves the v1 data and version", async () => {
   await assert.rejects(migrateDb(broken));
   assert.equal(version(db), 1);
   assert.deepEqual(dump(db), before);
+});
+
+// ---- v2 -> v3 ----
+test("a filled v2 database keeps its data and gains an empty health_log", async () => {
+  const db = open();
+  db.raw.exec(MIGRATIONS[0]);
+  db.raw.exec(MIGRATIONS[1]);
+  db.raw.exec("PRAGMA user_version = 2");
+  db.raw.exec(`
+    INSERT INTO baby VALUES ('b1','Mia','2026-01-01',NULL,'US',1);
+    INSERT INTO entry VALUES ('e1','2026-01-02','diary','x',NULL,'t','b1');
+    INSERT INTO photo VALUES ('p1','e1','a.jpg',0);
+    INSERT INTO vaccine_record VALUES ('b1','hepb-1','2026-01-04',NULL,NULL);`);
+  const before = dump(db);
+  await migrateDb(db);
+  assert.equal(version(db), 3);
+  assert.deepEqual(dump(db), before);
+  assert.equal(count(db, "health_log"), 0);
+  db.raw.exec("INSERT INTO health_log VALUES ('h1','b1','2026-01-02T10:00','temperature',37.5,NULL,NULL)");
+  assert.ok(all(db, "SELECT name FROM sqlite_master WHERE type='index'").some((r) => r.name === "health_log_baby_at"));
+  db.raw.exec("DELETE FROM baby WHERE id='b1'");
+  assert.equal(count(db, "health_log"), 0);
 });

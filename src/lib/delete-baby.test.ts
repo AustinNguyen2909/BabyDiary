@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
 import { deleteBaby, getBabies, logVaccinesDone, saveBaby, saveEntry, countEntries, type Baby } from "./db.ts";
+import { addHealth } from "./health.ts";
 import { removeBaby } from "./delete-baby.ts";
 import { DRAFT_KEY, unreferenced, type Draft, type Files } from "./draft.ts";
 import { nameMatches } from "./delete-baby-name.ts";
@@ -35,6 +36,8 @@ async function two() {
   await saveEntry(db, "B", e("b1", "2026-03-05", { photos: ["b.jpg"], audio: { file_name: "b.m4a", duration_ms: 1 } }), ["pb"], "ab");
   await logVaccinesDone(db, "A", [{ id: "x", name: "X" }], "2026-03-07", null, "va");
   await logVaccinesDone(db, "B", [{ id: "x", name: "X" }], "2026-03-07", null, "vb");
+  await addHealth(db, { id: "ha", baby_id: "A", at: "2026-03-07T10:00", kind: "symptom", temp_c: null, text: "cough", note: null });
+  await addHealth(db, { id: "hb", baby_id: "B", at: "2026-03-07T10:00", kind: "symptom", temp_c: null, text: "cough", note: null });
   return db;
 }
 const dump = (db: Awaited<ReturnType<typeof open>>) =>
@@ -51,6 +54,7 @@ test("deleteBaby removes only that baby's rows and returns its files", async () 
   assert.deepEqual(db.raw.prepare("SELECT file_name FROM photo").all().map((r) => r.file_name), ["b.jpg"]);
   assert.deepEqual(db.raw.prepare("SELECT file_name FROM audio").all().map((r) => r.file_name), ["b.m4a"]);
   assert.deepEqual(db.raw.prepare("SELECT * FROM vaccine_record").all(), vrB.filter((r: any) => r.baby_id === "B"));
+  assert.deepEqual(db.raw.prepare("SELECT id FROM health_log").all().map((r) => r.id), ["hb"]); // by cascade
   assert.deepEqual(db.raw.prepare("PRAGMA foreign_key_check").all(), []);
 });
 

@@ -31,3 +31,4 @@ export const defaultCountry = () => countryForLang(lang, getLocales()[0]?.region
 
 export const t = (key: TKey, params?: Params) => translate(lang, key, params);
 export const fmtDate = (iso: string, opts: Intl.DateTimeFormatOptions) => formatDate(lang, iso, opts);
+export const fmtTime = (d: Date) => new Intl.DateTimeFormat(lang, { hour: "numeric", minute: "2-digit" }).format(d);

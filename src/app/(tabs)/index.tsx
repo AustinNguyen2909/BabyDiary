@@ -135,6 +135,16 @@ function Home() {
           )}
         </View>
         <Pressable
+          testID="open-health"
+          accessibilityRole="button"
+          accessibilityLabel={tr("home.health")}
+          hitSlop={8}
+          onPress={() => router.push("/health")}
+          style={styles.iconButton}
+        >
+          <Icon name="health" color={t.text} />
+        </Pressable>
+        <Pressable
           testID="open-settings"
           accessibilityRole="button"
           accessibilityLabel={tr("home.settings")}

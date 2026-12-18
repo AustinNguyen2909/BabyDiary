@@ -1,0 +1,123 @@
+import { router, useIsFocused, useLocalSearchParams } from "expo-router";
+import { useSQLiteContext } from "expo-sqlite";
+import { useEffect, useState } from "react";
+import { Pressable, SectionList, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { Button, Chip, Icon, type IconName } from "@/components/ui";
+import { fmtDate, fmtTime, lang, t as tr } from "@/i18n/device";
+import { useBaby } from "@/lib/baby-context";
+import { dateOfAt, groupByDay, HEALTH_KINDS, listHealth, listHealthDay, type HealthItem, type HealthKind } from "@/lib/health";
+import { cardShadow, makeStyles, radius, type, useTheme } from "@/theme";
+
+const KIND_ICON: Record<HealthKind, IconName> = { temperature: "thermometer", symptom: "note", medicine: "pill", visit: "health" };
+
+// Foods, growth and vaccines join this screen as more sections later.
+export default function HealthRoute() {
+  const { baby } = useBaby();
+  return baby ? <Health key={baby.id} babyId={baby.id} /> : null;
+}
+
+function Health({ babyId }: { babyId: string }) {
+  const db = useSQLiteContext();
+  const { top, bottom } = useSafeAreaInsets();
+  const styles = useStyles();
+  const { tokens: t } = useTheme();
+  const focused = useIsFocused();
+  const { date } = useLocalSearchParams<{ date?: string }>();
+  const [items, setItems] = useState<HealthItem[]>([]);
+  useEffect(() => {
+    if (!focused) return;
+    let cancelled = false;
+    (date ? listHealthDay(db, babyId, date) : listHealth(db, babyId))
+      .then((r) => !cancelled && setItems(r))
+      .catch(() => {}); // an empty list beats an error prompt
+    return () => {
+      cancelled = true;
+    };
+  }, [db, babyId, focused, date]);
+  const sections = groupByDay(items).map((g) => ({ date: g.date, data: g.items }));
+  const num = new Intl.NumberFormat(lang);
+  return (
+    <SectionList
+      style={styles.screen}
+      contentContainerStyle={[styles.content, { paddingTop: top + 16, paddingBottom: bottom + 20 }]}
+      sections={sections}
+      keyExtractor={(h) => h.id}
+      stickySectionHeadersEnabled={false}
+      ListHeaderComponent={
+        <View style={styles.header}>
+          <Pressable testID="health-back" accessibilityRole="button" accessibilityLabel={tr("common.back")} onPress={() => router.back()} hitSlop={8} style={styles.back}>
+            <Icon name="chevronLeft" size={20} color={t.text} />
+          </Pressable>
+          <Text accessibilityRole="header" style={styles.title}>{tr("health.title")}</Text>
+          <View style={styles.adds}>
+            {HEALTH_KINDS.map((k) => (
+              <Button
+                key={k}
+                testID={`health-add-${k}`}
+                variant="soft"
+                icon={KIND_ICON[k]}
+                label={tr(`health.${k}`)}
+                accessibilityLabel={`${tr("health.add")}: ${tr(`health.${k}`)}`}
+                onPress={() => router.push({ pathname: "/health-entry", params: { kind: k } })}
+                style={styles.add}
+              />
+            ))}
+          </View>
+          {date && (
+            <View style={styles.adds}>
+              <Text style={styles.day}>{fmtDate(date, { year: "numeric", month: "long", day: "numeric" })}</Text>
+              <Chip testID="health-all-days" label={tr("health.allDays")} selected={false} onPress={() => router.setParams({ date: "" })} />
+            </View>
+          )}
+        </View>
+      }
+      ListEmptyComponent={<Text testID="health-empty" style={styles.empty}>{tr("health.empty")}</Text>}
+      renderSectionHeader={({ section }) => (
+        <Text style={styles.day}>{fmtDate(section.date, { weekday: "short", year: "numeric", month: "long", day: "numeric" })}</Text>
+      )}
+      renderItem={({ item: h }) => {
+        const label = tr(`health.${h.kind}`);
+        const value = h.kind === "temperature" && h.temp_c !== null ? tr("health.tempValue", { value: num.format(h.temp_c) }) : h.text;
+        const time = fmtTime(dateOfAt(h.at));
+        return (
+          <Pressable
+            testID={`health-row-${h.id}`}
+            accessibilityRole="button"
+            accessibilityLabel={`${label}, ${time}${value ? `, ${value}` : ""}${h.note ? `, ${h.note}` : ""}`}
+            onPress={() => router.push({ pathname: "/health-entry", params: { id: h.id } })}
+            style={styles.card}
+          >
+            <View style={styles.icon}>
+              <Icon name={KIND_ICON[h.kind]} size={20} color={t.textMuted} />
+            </View>
+            <View style={styles.body}>
+              <Text style={styles.meta}>{label} · {time}</Text>
+              {!!value && <Text style={styles.value}>{value}</Text>}
+              {!!h.note && <Text style={styles.noteText}>{h.note}</Text>}
+            </View>
+          </Pressable>
+        );
+      }}
+    />
+  );
+}
+
+const useStyles = makeStyles((t) => ({
+  screen: { flex: 1, backgroundColor: t.bg },
+  content: { paddingHorizontal: 20 },
+  back: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: t.surface, borderWidth: 1, borderColor: t.border, alignItems: "center", justifyContent: "center" },
+  header: { gap: 12, marginBottom: 8 },
+  title: { ...type.title, color: t.text },
+  adds: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  add: { minHeight: 48, paddingHorizontal: 14 },
+  day: { ...type.section, color: t.text, marginTop: 16, marginBottom: 8 },
+  card: { flexDirection: "row", gap: 12, minHeight: 48, marginBottom: 8, backgroundColor: t.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: t.border, padding: 14, ...cardShadow(t) },
+  icon: { width: 36, height: 36, borderRadius: radius.pill, backgroundColor: t.surfaceAlt, alignItems: "center", justifyContent: "center" },
+  body: { flex: 1, gap: 4 },
+  meta: { ...type.caption, fontVariant: ["tabular-nums"], color: t.textMuted },
+  value: { ...type.bodyMedium, color: t.text },
+  noteText: { ...type.body, color: t.text },
+  empty: { ...type.body, color: t.textMuted, textAlign: "center", paddingVertical: 24 },
+}));

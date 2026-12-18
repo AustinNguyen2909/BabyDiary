@@ -2,15 +2,15 @@ import DateTimePicker, { DateTimePickerAndroid } from "@react-native-community/d
 import { Platform, Pressable, Text } from "react-native";
 
 import { Icon } from "@/components/ui";
-import { fmtDate, lang } from "@/i18n/device";
+import { fmtDate, fmtTime, lang } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { makeStyles, radius, type, useTheme } from "@/theme";
 
 // Android's picker is an imperative dialog; iOS renders inline.
 export function DateField({
-  label, testID, value, onChange, maximumDate,
+  label, testID, value, onChange, maximumDate, mode = "date",
 }: {
-  label: string; testID: string; value: Date; onChange: (d: Date) => void; maximumDate?: Date;
+  label: string; testID: string; value: Date; onChange: (d: Date) => void; maximumDate?: Date; mode?: "date" | "time";
 }) {
   const styles = useStyles();
   const { tokens: t, isDark } = useTheme();
@@ -19,7 +19,7 @@ export function DateField({
       <DateTimePicker
         accessibilityLabel={label}
         value={value}
-        mode="date"
+        mode={mode}
         maximumDate={maximumDate}
         onValueChange={(_, d) => onChange(d)}
         themeVariant={isDark ? "dark" : "light"}
@@ -37,12 +37,12 @@ export function DateField({
       style={styles.dateButton}
       onPress={() =>
         DateTimePickerAndroid.open({
-          value, mode: "date", maximumDate, onValueChange: (_, d) => onChange(d),
+          value, mode, maximumDate, onValueChange: (_, d) => onChange(d),
         })
       }
     >
-      <Icon name="calendar" size={18} color={t.primary} />
-      <Text style={styles.body}>{fmtDate(todayISO(value), { year: "numeric", month: "long", day: "numeric" })}</Text>
+      <Icon name={mode === "time" ? "clock" : "calendar"} size={18} color={t.primary} />
+      <Text style={styles.body}>{mode === "time" ? fmtTime(value) : fmtDate(todayISO(value), { year: "numeric", month: "long", day: "numeric" })}</Text>
     </Pressable>
   );
 }

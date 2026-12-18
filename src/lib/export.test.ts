@@ -23,7 +23,8 @@ test("export data and zip", async () => {
   raw.exec(`
     INSERT INTO baby VALUES ('b2','Leo','2026-02-01',NULL,'VN',0);
     INSERT INTO entry VALUES ('e3','2026-01-05','diary','leo',NULL,'2026-01-05T11:00:00Z','b2');
-    INSERT INTO vaccine_record VALUES ('b2','hepb-1','2026-02-02',NULL,NULL);`);
+    INSERT INTO vaccine_record VALUES ('b2','hepb-1','2026-02-02',NULL,NULL);
+    INSERT INTO health_log VALUES ('h2','b1','2026-01-06T15:00','symptom',NULL,'cough',NULL),('h1','b1','2026-01-06T09:00','temperature',37.5,NULL,'n');`);
   const data = await exportData(db, new Date("2026-03-01T00:00:00Z"));
   assert.equal(data.version, 2);
   assert.deepEqual(data.babies.map((b) => b.id), ["b1", "b2"]); // insertion order
@@ -31,6 +32,7 @@ test("export data and zip", async () => {
   assert.deepEqual(data.photos.map((p) => p.file_name), ["a.jpg", "b.jpg"]);
   assert.equal(data.audio.length, 1);
   assert.deepEqual(data.vaccineRecords.map((v) => v.baby_id), ["b1", "b2"]);
+  assert.deepEqual(data.healthLog.map((h) => [h.id, h.temp_c]), [["h1", 37.5], ["h2", null]]);
 
   const zipOf = async (files: ZipFile[], write?: (c: Uint8Array) => Promise<void>, onProgress?: (d: number, t: number) => void) => {
     const chunks: Uint8Array[] = [];

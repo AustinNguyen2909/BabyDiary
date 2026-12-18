@@ -138,6 +138,8 @@ function Gate() {
           <Stack.Screen name="day/[date]" />
           <Stack.Screen name="search" />
           <Stack.Screen name="firsts" />
+          <Stack.Screen name="health" />
+          <Stack.Screen name="health-entry" options={{ presentation: "modal" }} />
           <Stack.Screen name="share-card" />
           <Stack.Screen name="settings" />
           <Stack.Screen name="book" />

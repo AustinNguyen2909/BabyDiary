@@ -13,6 +13,7 @@ import { audioUri } from "@/lib/audio";
 import { useBaby } from "@/lib/baby-context";
 import { formatDuration, MILESTONES } from "@/lib/compose";
 import { CATEGORY_LABELS as LABELS, dayEntries, type Entry } from "@/lib/db";
+import { countHealthDay } from "@/lib/health";
 import { photoUri } from "@/lib/photos";
 import { isShareable } from "@/lib/share-card";
 import { cardShadow, catColor, makeStyles, radius, tint, type, useTheme, FONT } from "@/theme";
@@ -23,6 +24,7 @@ export default function DayDetail() {
   const db = useSQLiteContext();
   const { top, bottom } = useSafeAreaInsets();
   const [entries, setEntries] = useState<Entry[]>([]);
+  const [healthCount, setHealthCount] = useState(0);
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [loaded, setLoaded] = useState<string | null>(null); // file the player holds
   const player = useAudioPlayer(null);
@@ -37,6 +39,9 @@ export default function DayDetail() {
     dayEntries(db, babyId, date)
       .then((rows) => !cancelled && setEntries(rows))
       .catch(() => {}); // an empty list beats an error prompt
+    countHealthDay(db, babyId, date)
+      .then((n) => !cancelled && setHealthCount(n))
+      .catch(() => {});
     return () => {
       cancelled = true;
     };
@@ -77,6 +82,12 @@ export default function DayDetail() {
           <Text testID="day-age" style={styles.muted}>
             {date >= baby.birth_date ? tr("age.wasOld", { name: baby.name, age: formatAge(ageOn(baby.birth_date, date), lang) }) : ""}
           </Text>
+          {healthCount > 0 && (
+            <Pressable testID="day-health" accessibilityRole="button" onPress={() => router.push({ pathname: "/health", params: { date } })} style={styles.healthLine}>
+              <Icon name="health" size={18} color={t.textMuted} />
+              <Text style={styles.muted}>{tr("health.dayCount", { count: healthCount })}</Text>
+            </Pressable>
+          )}
         </View>
       }
       ListEmptyComponent={
@@ -143,6 +154,7 @@ const useStyles = makeStyles((t) => ({
   header: { gap: 4, marginBottom: 4 },
   title: { ...type.title, color: t.text },
   muted: { ...type.body, color: t.textMuted },
+  healthLine: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 48 },
   center: { textAlign: "center" },
   card: { backgroundColor: t.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: t.border, padding: 16, gap: 14, ...cardShadow(t) },
   entry: { gap: 14 },

@@ -14,6 +14,7 @@ export type ExportData = {
   photos: Row[];
   audio: Row[];
   vaccineRecords: Row[];
+  healthLog: Row[]; // absent in older v2 files
 };
 
 export async function exportData(db: Db, now = new Date()): Promise<ExportData> {
@@ -27,6 +28,7 @@ export async function exportData(db: Db, now = new Date()): Promise<ExportData> 
     photos: await all("SELECT * FROM photo ORDER BY entry_id, position"),
     audio: await all("SELECT * FROM audio ORDER BY entry_id"),
     vaccineRecords: await all("SELECT * FROM vaccine_record ORDER BY baby_id, done_date, schedule_item_id"),
+    healthLog: await all("SELECT * FROM health_log ORDER BY baby_id, at, id"),
   };
 }
 

@@ -49,7 +49,7 @@ export default function AddBaby() {
     try {
       await saveBaby(db, next);
       setBaby(next);
-      syncVaccineReminders(db, next); // not awaited; swallows its own errors
+      syncVaccineReminders(db); // not awaited; swallows its own errors
       router.dismissTo("/"); // Settings underneath still holds the old baby's form: saving it would overwrite the wrong baby
     } catch {
       setError(true);

@@ -77,7 +77,7 @@ export default function Onboarding() {
       // flips the Stack.Protected guard to the tabs
       if (done) setBabies(done);
       else setBaby(formBaby);
-      syncVaccineReminders(db, done ? done[0] : formBaby); // not awaited: never blocks or throws
+      syncVaccineReminders(db); // not awaited: never blocks or throws
     } catch {
       setError(true);
       setSaving(false);

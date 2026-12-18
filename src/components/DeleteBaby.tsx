@@ -93,7 +93,7 @@ export function DeleteBaby({ disabled, onBusyChange }: { disabled?: boolean; onB
     }
     act.current = false;
     setBabies(remaining); // even when the screen is gone: the app must not keep the deleted baby
-    syncVaccineReminders(db, remaining[0]); // not awaited; cancels everything first, so the deleted baby's reminders go
+    syncVaccineReminders(db); // not awaited; cancels everything first, so the deleted baby's reminders go
     if (!mounted.current) return;
     setDeleting(false);
     setOpen(false);

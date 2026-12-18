@@ -613,7 +613,7 @@ function Composer({ baby, babies, seq, saved, draft, dateParam, onDiscarded }: {
       if (unmountedRef.current) return; // left meanwhile: the content was kept as a draft, nothing is deleted
       committedRef.current = true;
       const gone = await deleteEntry(db, saved!.id);
-      syncVaccineReminders(db, baby!); // a deleted vaccine entry brings its dose's reminders back; swallows its own errors
+      syncVaccineReminders(db); // a deleted vaccine entry brings its dose's reminders back; swallows its own errors
       await closeAndDrop(gone);
       if (!unmountedRef.current) router.back();
     } catch {

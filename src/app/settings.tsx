@@ -28,7 +28,7 @@ let draft: { name: string; birth: Date; hasDue: boolean; due: Date; country: str
 
 export default function Settings() {
   const db = useSQLiteContext();
-  const { baby, setBaby, setBabies } = useBaby();
+  const { baby, babies, setBaby, setBabies } = useBaby();
   const { top, bottom } = useSafeAreaInsets();
   const [initial] = useState(() => {
     const d = draft; // consumed once, so a later visit starts from the saved baby
@@ -73,7 +73,7 @@ export default function Settings() {
     try {
       await saveBaby(db, next);
       setBaby(next);
-      await syncVaccineReminders(db, next); // swallows its own errors
+      await syncVaccineReminders(db); // swallows its own errors
       router.back();
     } catch {
       setError(true);
@@ -99,7 +99,7 @@ export default function Settings() {
     }
     Storage.setItemSync("reminders:enabled", enabled ? "1" : "0");
     setRemind(enabled);
-    syncVaccineReminders(db, baby!); // off: cancels everything scheduled
+    syncVaccineReminders(db); // off: cancels everything scheduled
     busyRef.current = false;
     setSaving(false);
   }
@@ -146,7 +146,7 @@ export default function Settings() {
           if (l === lang) return; // no remount would consume the draft
           draft = { name, birth, hasDue, due, country, leaps };
           setLang(l); // remounts the screen; the draft restores the form
-          syncVaccineReminders(db, baby); // reschedule with copy in the new language; swallows its own errors
+          syncVaccineReminders(db); // reschedule with copy in the new language; swallows its own errors
         }}
       />
 
@@ -181,7 +181,7 @@ export default function Settings() {
 
       <Button testID="settings-add-baby" variant="soft" label={tr("settings.addBaby")} accessibilityLabel={tr("settings.addBaby")} onPress={() => router.push("/add-baby")} />
 
-      {scheduleFor(country) && (
+      {(scheduleFor(country) || babies.some((b) => b.id !== baby.id && scheduleFor(b.country))) && (
         <View style={styles.section}>
           <Row label={tr("settings.reminders")} helper={tr("settings.remindersHelper")}>
             <Switch testID="settings-reminders" accessibilityLabel={tr("settings.reminders")} value={remind} disabled={saving} onValueChange={toggleReminders} />
@@ -223,7 +223,7 @@ export default function Settings() {
           onRestored={(restored) => {
             setBabies(restored); // a restore replaces every baby
             router.dismissTo("/"); // at once: the form above still holds the old baby; saving it would overwrite the restored one
-            syncVaccineReminders(db, restored[0]); // not awaited; swallows its own errors
+            syncVaccineReminders(db); // not awaited; swallows its own errors
           }}
         />
       </View>

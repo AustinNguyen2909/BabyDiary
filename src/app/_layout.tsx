@@ -1,18 +1,18 @@
 import * as Notifications from "expo-notifications";
-import { router, Stack } from "expo-router";
+import { router, Stack, useRootNavigationState } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import * as SystemUI from "expo-system-ui";
 import * as SplashScreen from "expo-splash-screen";
 import { SQLiteProvider, useSQLiteContext } from "expo-sqlite";
 import Storage from "expo-sqlite/kv-store";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AppState, LogBox, Text, View } from "react-native";
 
 import { t as tr, useLang } from "@/i18n/device";
 import { applyThemeOverride, getThemeOverride } from "@/lib/theme-override";
 import { BabyContext } from "@/lib/baby-context";
 import { useTheme, FONT } from "@/theme";
-import { syncVaccineReminders } from "@/lib/reminders";
+import { syncVaccineReminders, tappedBabyId } from "@/lib/reminders";
 import { Baby, DB_NAME, getBabies, initDb } from "@/lib/db";
 import { ACTIVE_KEY, pickActive, upsertBaby } from "@/lib/babies";
 
@@ -26,16 +26,25 @@ Notifications.setNotificationHandler({
   handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false }),
 });
 
-/** A tapped vaccine reminder opens Home, where the banner's Log Done is. */
-function ReminderTapOpensHome() {
+/**
+ * A tapped vaccine reminder opens that baby's Home. The hook covers a warm tap and a cold start (the response is kept until cleared).
+ * Mounted only once the babies are loaded and the navigator exists; every decision clears the response, so it is handled once.
+ */
+function ReminderTapOpensBaby({ babies, onOpen }: { babies: Baby[]; onOpen: (id: string) => void }) {
   const r = Notifications.useLastNotificationResponse();
+  const navReady = !!useRootNavigationState()?.key;
+  const handled = useRef<unknown>(null); // guards a re-run before the cleared value reaches the hook
   useEffect(() => {
-    if (!r || r.actionIdentifier !== Notifications.DEFAULT_ACTION_IDENTIFIER || !r.notification.request.identifier.startsWith("vaccine-")) return;
-    router.dismissTo("/"); // pops pushed screens/modals back to the existing tabs; navigate would stack a second (tabs)
+    if (!navReady || !r || r.actionIdentifier !== Notifications.DEFAULT_ACTION_IDENTIFIER || handled.current === r) return;
+    handled.current = r;
+    const id = tappedBabyId(r.notification.request.content.data, babies);
     try {
-      Notifications.clearLastNotificationResponse(); // so a cold start doesn't replay an old tap
+      Notifications.clearLastNotificationResponse(); // also resets the hook value, so nothing replays on re-render or next start
     } catch {}
-  }, [r]);
+    if (!id) return;
+    onOpen(id);
+    router.dismissTo("/"); // pops pushed screens/modals back to the existing tabs; navigate would stack a second (tabs)
+  }, [r, navReady, babies, onOpen]);
   return null;
 }
 
@@ -50,6 +59,7 @@ function Gate() {
   const [babies, setBabyList] = useState<Baby[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
   const baby = pickActive(babies, activeId);
+  const hasBabies = babies.length > 0;
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const { tokens: t, isDark } = useTheme();
@@ -85,7 +95,7 @@ function Gate() {
         const b = pickActive(list, stored);
         setBabyList(list);
         setActiveId(b?.id ?? null);
-        if (b) syncVaccineReminders(db, b); // not awaited: keeps the splash fast
+        if (b) syncVaccineReminders(db); // not awaited: keeps the splash fast
       })
       .catch(() => setFailed(true))
       .finally(() => setLoaded(true));
@@ -93,10 +103,10 @@ function Gate() {
 
   // Reminders are a rolling window (next 10 due dates): refresh it whenever the app comes back.
   useEffect(() => {
-    if (!baby) return;
-    const sub = AppState.addEventListener("change", (s) => s === "active" && syncVaccineReminders(db, baby));
+    if (!hasBabies) return; // not during onboarding
+    const sub = AppState.addEventListener("change", (s) => s === "active" && syncVaccineReminders(db));
     return () => sub.remove();
-  }, [db, baby]);
+  }, [db, hasBabies]);
 
   useEffect(() => {
     if (loaded) SplashScreen.hideAsync();
@@ -132,7 +142,7 @@ function Gate() {
           <Stack.Screen name="compose" options={{ presentation: "modal" }} />
         </Stack.Protected>
       </Stack>
-      {baby && <ReminderTapOpensHome />}
+      {baby && <ReminderTapOpensBaby babies={babies} onOpen={activate} />}
     </BabyContext.Provider>
   );
 }

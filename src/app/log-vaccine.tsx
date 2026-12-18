@@ -40,7 +40,7 @@ export default function LogVaccine() {
     setError(false);
     try {
       await logVaccinesDone(db, baby!.id, items, iso, note.trim() || null, Crypto.randomUUID());
-      await syncVaccineReminders(db, baby!); // swallows its own errors
+      await syncVaccineReminders(db); // swallows its own errors
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
       router.back();
     } catch {

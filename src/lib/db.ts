@@ -116,6 +116,20 @@ export const latestEntry = (db: TxDb, babyId: string) =>
     .getFirstAsync<EntryRow>("SELECT * FROM entry WHERE baby_id = ? ORDER BY date DESC, created_at DESC LIMIT 1", babyId)
     .then((r) => withMedia(db, r));
 
+export type MemoryEntry = { id: string; date: string; category: Category; note: string | null; milestone_tag: string | null; photo: string | null };
+
+/** The baby's diary and milestone entries on these dates (a sick day or vaccine never comes back as a memory); photo = first photo's file name. */
+export const memoryEntries = (db: TxDb, babyId: string, dates: string[]) =>
+  dates.length
+    ? db.getAllAsync<MemoryEntry>(
+        `SELECT e.id, e.date, e.category, e.note, e.milestone_tag,
+           (SELECT p.file_name FROM photo p WHERE p.entry_id = e.id ORDER BY p.position LIMIT 1) AS photo
+         FROM entry e WHERE e.baby_id = ? AND e.category IN ('diary', 'milestone') AND e.date IN (${dates.map(() => "?").join(",")})
+         ORDER BY e.date, e.created_at`,
+        babyId, ...dates,
+      )
+    : Promise.resolve([]);
+
 export type EntryItem = { babyId: string; entry: Omit<Entry, "created_at">; photoIds: string[]; audioId?: string };
 
 function check({ entry: e, photoIds, audioId }: EntryItem) {

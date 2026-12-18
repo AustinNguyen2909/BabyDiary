@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
 import { bookEntries, yearHasEntries } from "./book.ts";
-import { dayEntries, getBabies, getDoneVaccineIds, getEntry, latestEntry, logVaccinesDone, monthSummary, saveBaby, saveEntry, type Baby } from "./db.ts";
+import { dayEntries, getBabies, getDoneVaccineIds, getEntry, latestEntry, logVaccinesDone, memoryEntries, monthSummary, saveBaby, saveEntry, type Baby } from "./db.ts";
 import { exportData } from "./export.ts";
 import { migrateDb } from "./schema.ts";
 
@@ -106,4 +106,19 @@ test("getBabies returns every baby in insertion order", async () => {
   await saveBaby(db, mia);
   await saveBaby(db, { ...leo, name: "Leo 2" });
   assert.deepEqual((await getBabies(db)).map((b) => b.name), ["Leo 2", "Mia"]);
+});
+
+test("memoryEntries returns only this baby's diary and milestone entries on the dates", async () => {
+  const db = await open();
+  await saveBaby(db, mia);
+  await saveBaby(db, leo);
+  await saveEntry(db, "A", e("d1", "2026-02-01", { photos: ["x.jpg", "y.jpg"] }), ["p1", "p2"]);
+  await saveEntry(db, "A", e("m1", "2026-02-01", { category: "milestone", milestone_tag: "first_smile" }), []);
+  await saveEntry(db, "A", e("h1", "2026-02-01", { category: "health" }), []);
+  await saveEntry(db, "A", e("v1", "2026-02-01", { category: "vaccine" }), []);
+  await saveEntry(db, "A", e("d2", "2026-03-01"), []);
+  await saveEntry(db, "B", e("b1", "2026-02-01", { photos: ["z.jpg"] }), ["p3"]);
+  const rows = await memoryEntries(db, "A", ["2026-02-01", "2026-04-01"]);
+  assert.deepEqual(rows.map((r) => [r.id, r.photo]), [["d1", "x.jpg"], ["m1", null]]);
+  assert.deepEqual(await memoryEntries(db, "A", []), []);
 });

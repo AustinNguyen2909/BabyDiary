@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated, { FadeIn, useReducedMotion } from "react-native-reanimated";
 
 import { BackupCard } from "@/components/BackupCard";
+import { MemoryCards } from "@/components/MemoryCards";
 import { Button, Chevron, Chip, Icon } from "@/components/ui";
 import { fmtDate, lang, t as tr } from "@/i18n/device";
 import { currentWeek, daysBetween, formatAge, pillAge, todayISO } from "@/lib/age";
@@ -183,6 +184,7 @@ function Home() {
           />
         </View>
       )}
+      <MemoryCards key={baby.id} babyId={baby.id} name={baby.name} birth={baby.birth_date} today={today} refresh={`${focused}:${resumed}`} />
       {baby.show_leaps && content && (
         <View style={[styles.card, styles.phase]} testID="phase-card">
           <Text style={[styles.eyebrow, { color: t.secondary }]}>{tr("home.phaseEyebrow", { week })}</Text>

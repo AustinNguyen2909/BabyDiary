@@ -12,7 +12,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | W1.3 Onboarding + tab shell + redirect | ✅ | b2ea0d1 | 1 rework round; E2E green on Android |
 
 ## ▶ Resume here (next session)
-**Phase 2 is on branch `phase-2`. Done on the iOS simulator and the Android emulator: M1 (P2.1 to P2.4) and M2 (P2.5 to P2.7, 2026-12-18). Next: M3, P2.8 On this day + month-birthday. Left to check:**
+**Phase 2 is on branch `phase-2`. Done on the iOS simulator and the Android emulator: M1 (P2.1 to P2.4) and M2 (P2.5 to P2.7, 2026-12-18), P2.8. Next: P2.9 Search. Left to check:**
    - How to test reminders: in `runSync` (`src/lib/reminders.ts`), just before the `for (const r of plan)` loop, temporarily set each baby's first reminder to `Date.now() + 40000` (stagger babies by 15 s). Every sync (app start or return) restarts it. Remove before committing. Android: close the app with `run-as com.babydiary.app kill -9 <pid>` (`am kill` left it running). iOS simulator: Maestro cannot see or tap notifications (it can open Notification Center and expand a stack by `point`, but its tap does not open the app); a person must click the reminder.
    - Known limit: Android bundles reminders that arrive together. A tap on the closed bundle only opens the app on the last baby; open the bundle and tap one reminder to go to that baby.
    - [x] Maestro `e2e/export.yaml` and `e2e/settings.yaml` on Android (2026-12-17, Pixel 9 Pro API 35 emulator).
@@ -117,7 +117,12 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 | P2.6b Delete a baby | ✅ iOS sim + Android emulator / ⏳ real phones | da00344 | No rework; 3 minor fixed by Planner. Button says "Delete {name}'s diary", not "Delete {name}". Export first still makes a one-baby ZIP until P2.7. |
 | P2.6c "Also save for <name>" (twins) | ✅ iOS sim + Android emulator / ⏳ real phones | 81b7fde | 1 rework (Planner): a failed copy or save could leave orphaned photo copies; names are now listed before the files exist and one `finally` removes them unless the save committed. The switches are not kept in a draft. Not offered for Log done (vaccines). |
 | P2.7a Export v2 + restore of all babies | ✅ iOS sim + Android emulator / ⏳ real phones | 4717a1c | Old (v1) backups still restore. Declined: refusing a backup whose vaccine record points to another baby's entry (the app never writes one; losing an only backup is worse). |
-| P2.7b Reminders for every baby, tap opens that baby | ✅ iOS sim + Android emulator / ⏳ real phones | this commit | No rework; 2 minors fixed by Planner. At most 60 reminders are scheduled, nearest first (iOS keeps 64). See "Resume here". |
+| P2.7b Reminders for every baby, tap opens that baby | ✅ iOS sim + Android emulator / ⏳ real phones | 7e00844 | No rework; 2 minors fixed by Planner. At most 60 reminders are scheduled, nearest first (iOS keeps 64). See "Resume here". |
+
+## Phase 2 — M3 Reasons to open the app
+| Task | Status | Commit | Notes |
+|---|---|---|---|
+| P2.8 On this day + month-birthday | ✅ iOS sim / ⏳ Android emulator, real phones | this commit | No rework; review approve, 2 minors fixed by Planner (Dusk photo dimming, milestone name when there is no note). Planner added `key={baby.id}` so a switch never shows the other baby's memory. A look-back date clamped to a shorter month is skipped (no repeat on Mar 29/30/31). Photo in the card not seen on device. |
 
 ## Log
 - 2026-12-12 — Workflow set up (Planner Opus / Worker Sonnet / Reviewer agy Neon).
@@ -149,3 +154,4 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 - 2026-12-17 — P2.5 schema v2 done. Real v1 diaries upgraded on iOS and Android with every row and file identical; renaming the baby keeps all entries. Lesson: a failed Maestro start leaves its `xcodebuild test-without-building` running, which makes the next run fail too; stop it first.
 - 2026-12-17 — P2.6 done in three slices (switcher + add, delete, twins); new flow `e2e/babies.yaml`. Lessons: a saved entry's own `baby_id` must decide whose it is, never the active baby; list a file for cleanup before creating it; on iOS Maestro's `hideKeyboard` can press a button in the middle of the screen, so tap a title instead.
 - 2026-12-18 — P2.7b done; M2 complete. iOS: US + UK babies each got their own reminder; a warm tap on Leo from Maya's Home and a cold tap on Maya both opened that baby; no replay on restart. Books for two babies stay apart. Lesson: a hung `simctl` means a stuck simulator; shut it down and boot again.
+- 2026-12-18 — P2.8 done (iOS simulator): "On this day" + month-birthday cards on Home, checked with seeded dates in Dawn, Dusk, vi and ja.

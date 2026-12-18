@@ -260,4 +260,11 @@ export const es: Record<keyof typeof en, string> = {
   "reminder.title": "Vacunas próximas",
   "reminder.bodyWeek": "Las vacunas de {name} son la próxima semana: {names}",
   "reminder.bodyDay": "Las vacunas de {name} son mañana: {names}",
+  "share.title": "Compartir recuerdo",
+  "share.open": "Compartir este recuerdo",
+  "share.name": "Mostrar nombre",
+  "share.age": "Mostrar edad",
+  "share.go": "Compartir",
+  "share.error": "No se pudo compartir este recuerdo. Inténtalo de nuevo.",
+  "share.mark": "BabyDiary",
 };

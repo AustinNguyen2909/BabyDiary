@@ -260,4 +260,11 @@ export const vi: Record<keyof typeof en, string> = {
   "reminder.title": "Sắp đến lịch tiêm",
   "reminder.bodyWeek": "Tuần sau bé {name} đến lịch tiêm: {names}",
   "reminder.bodyDay": "Ngày mai bé {name} đến lịch tiêm: {names}",
+  "share.title": "Chia sẻ kỷ niệm",
+  "share.open": "Chia sẻ kỷ niệm này",
+  "share.name": "Hiện tên",
+  "share.age": "Hiện tuổi",
+  "share.go": "Chia sẻ",
+  "share.error": "Chưa chia sẻ được kỷ niệm này. Bạn thử lại nhé.",
+  "share.mark": "BabyDiary",
 };

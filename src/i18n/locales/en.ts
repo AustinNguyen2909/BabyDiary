@@ -259,4 +259,11 @@ export const en = {
   "reminder.title": "Vaccines coming up",
   "reminder.bodyWeek": "{name}'s vaccines are coming up next week: {names}",
   "reminder.bodyDay": "{name}'s vaccines are tomorrow: {names}",
+  "share.title": "Share memory",
+  "share.open": "Share this memory",
+  "share.name": "Show name",
+  "share.age": "Show age",
+  "share.go": "Share",
+  "share.error": "Couldn't share this memory. Please try again.",
+  "share.mark": "BabyDiary",
 } as const;

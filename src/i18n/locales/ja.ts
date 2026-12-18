@@ -260,4 +260,11 @@ export const ja: Record<keyof typeof en, string> = {
   "reminder.title": "もうすぐ予防接種です",
   "reminder.bodyWeek": "{name}の予防接種が来週です：{names}",
   "reminder.bodyDay": "{name}の予防接種は明日です：{names}",
+  "share.title": "思い出をシェア",
+  "share.open": "この思い出をシェア",
+  "share.name": "名前を表示",
+  "share.age": "月齢を表示",
+  "share.go": "シェア",
+  "share.error": "この思い出をシェアできませんでした。もう一度お試しください。",
+  "share.mark": "BabyDiary",
 };

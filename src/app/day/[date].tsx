@@ -14,6 +14,7 @@ import { useBaby } from "@/lib/baby-context";
 import { formatDuration, MILESTONES } from "@/lib/compose";
 import { CATEGORY_LABELS as LABELS, dayEntries, type Entry } from "@/lib/db";
 import { photoUri } from "@/lib/photos";
+import { isShareable } from "@/lib/share-card";
 import { cardShadow, catColor, makeStyles, radius, tint, type, useTheme, FONT } from "@/theme";
 
 export default function DayDetail() {
@@ -114,6 +115,11 @@ export default function DayDetail() {
                 </View>
               )}
             </Pressable>
+            {isShareable(e.category) && (
+              <Pressable testID={`share-${e.id}`} accessibilityRole="button" accessibilityLabel={tr("share.open")} onPress={() => router.push({ pathname: "/share-card", params: { id: e.id } })} hitSlop={4} style={styles.share}>
+                <Icon name="share" size={18} color={t.text} />
+              </Pressable>
+            )}
             {e.audio && (
               <View style={styles.player}>
                 <Pressable testID={`day-play-${e.id}`} accessibilityRole="button" accessibilityLabel={tr(isPlaying ? "voice.pause" : "voice.play")} onPress={() => toggle(e)} style={styles.play}>
@@ -148,6 +154,7 @@ const useStyles = makeStyles((t) => ({
   thumbWrap: { width: 96, height: 96, borderRadius: radius.md, overflow: "hidden", borderWidth: 1, borderColor: t.border },
   thumb: { width: "100%", height: "100%" },
   dim: { backgroundColor: t.photoDim },
+  share: { width: 44, height: 44, borderRadius: radius.pill, backgroundColor: t.surfaceAlt, alignItems: "center", justifyContent: "center", alignSelf: "flex-end" },
   player: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", padding: 4, paddingRight: 16, borderRadius: radius.pill, backgroundColor: t.surfaceAlt },
   play: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 44, paddingHorizontal: 16, borderRadius: radius.pill, backgroundColor: t.secondarySoft },
   playText: { fontFamily: FONT, fontSize: 15, fontWeight: "600", color: t.onSecondarySoft },

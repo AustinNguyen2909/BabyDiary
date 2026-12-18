@@ -260,4 +260,11 @@ export const ko: Record<keyof typeof en, string> = {
   "reminder.title": "곧 예방접종 시기예요",
   "reminder.bodyWeek": "{name}의 예방접종이 다음 주예요: {names}",
   "reminder.bodyDay": "{name}의 예방접종이 내일이에요: {names}",
+  "share.title": "추억 공유",
+  "share.open": "이 추억 공유하기",
+  "share.name": "이름 표시",
+  "share.age": "나이 표시",
+  "share.go": "공유",
+  "share.error": "이 추억을 공유하지 못했어요. 다시 시도해 주세요.",
+  "share.mark": "BabyDiary",
 };

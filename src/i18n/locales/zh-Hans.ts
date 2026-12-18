@@ -260,4 +260,11 @@ export const zhHans: Record<keyof typeof en, string> = {
   "reminder.title": "疫苗接种时间快到了",
   "reminder.bodyWeek": "{name}的疫苗下周接种：{names}",
   "reminder.bodyDay": "{name}的疫苗明天接种：{names}",
+  "share.title": "分享回忆",
+  "share.open": "分享这条回忆",
+  "share.name": "显示名字",
+  "share.age": "显示年龄",
+  "share.go": "分享",
+  "share.error": "无法分享这条回忆，请重试。",
+  "share.mark": "BabyDiary",
 };

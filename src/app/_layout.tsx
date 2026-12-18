@@ -138,6 +138,7 @@ function Gate() {
           <Stack.Screen name="day/[date]" />
           <Stack.Screen name="search" />
           <Stack.Screen name="firsts" />
+          <Stack.Screen name="share-card" />
           <Stack.Screen name="settings" />
           <Stack.Screen name="book" />
           <Stack.Screen name="add-baby" />

@@ -71,14 +71,19 @@ function Calendar() {
   const go = (d: number) => setCur(addMonths(year, month, d));
   return (
     <ScrollView style={styles.screen} contentContainerStyle={{ paddingTop: top + 16, paddingHorizontal: PAD, paddingBottom: 24 }}>
-      <View style={styles.header}>
-        <View style={styles.headerText}>
-          <Text style={styles.eyebrow}>{tr("cal.eyebrow")}</Text>
-          <Text testID="cal-month-title" style={styles.title} accessibilityRole="header">{fmtDate(dayISO(year, month, 1), { month: "long", year: "numeric" })}</Text>
-        </View>
+      <View style={styles.topRow}>
+        <Text style={[styles.eyebrow, styles.grow]}>{tr("cal.eyebrow")}</Text>
         <Pressable testID="open-search" onPress={() => router.push("/search")} hitSlop={8} accessibilityRole="button" accessibilityLabel={tr("search.open")} style={styles.search}>
           <Icon name="search" size={20} color={t.text} />
         </Pressable>
+        <Pressable testID="open-firsts" onPress={() => router.push("/firsts")} hitSlop={8} accessibilityRole="button" accessibilityLabel={tr("firsts.open")} style={styles.search}>
+          <Icon name="star" size={20} color={t.text} />
+        </Pressable>
+      </View>
+      <View style={styles.header}>
+        <View style={styles.headerText}>
+          <Text testID="cal-month-title" style={styles.title} accessibilityRole="header">{fmtDate(dayISO(year, month, 1), { month: "long", year: "numeric" })}</Text>
+        </View>
         <Pressable testID="cal-prev" disabled={!canPrev} onPress={() => go(-1)} hitSlop={8} accessibilityRole="button" accessibilityLabel={tr("cal.prev")} accessibilityState={{ disabled: !canPrev }} style={[styles.nav, !canPrev && styles.dim]}>
           <Icon name="chevronLeft" size={20} color={t.text} />
         </Pressable>
@@ -169,6 +174,8 @@ function Calendar() {
 
 const useStyles = makeStyles((t) => ({
   screen: { flex: 1, backgroundColor: t.bg },
+  topRow: { flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 4 },
+  grow: { flex: 1 },
   header: { flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 16 },
   headerText: { flex: 1, gap: 2 },
   eyebrow: { ...type.eyebrow, color: t.textMuted },

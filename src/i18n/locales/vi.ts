@@ -121,6 +121,9 @@ export const vi: Record<keyof typeof en, string> = {
   "search.age": "Độ tuổi",
   "search.anyAge": "Mọi độ tuổi",
   "search.empty": "Không có mục nào phù hợp",
+  "firsts.title": "Lần đầu tiên",
+  "firsts.open": "Lần đầu tiên",
+  "firsts.empty": "Những cột mốc bạn ghi lại sẽ xuất hiện ở đây, theo thứ tự thời gian.",
 
   "day.empty": "Ngày này chưa có gì được lưu.",
   "day.emptySub": "Những ngày yên ả cũng là một phần của việc lớn lên.",

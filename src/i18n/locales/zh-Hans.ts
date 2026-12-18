@@ -121,6 +121,9 @@ export const zhHans: Record<keyof typeof en, string> = {
   "search.age": "月龄",
   "search.anyAge": "所有月龄",
   "search.empty": "没有匹配的记录",
+  "firsts.title": "第一次",
+  "firsts.open": "第一次",
+  "firsts.empty": "你记录的里程碑会按时间顺序出现在这里。",
 
   "day.empty": "这一天还没有保存任何内容。",
   "day.emptySub": "平静的日子也是成长的一部分。",

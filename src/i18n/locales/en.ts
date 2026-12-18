@@ -120,6 +120,9 @@ export const en = {
   "search.age": "Age",
   "search.anyAge": "Any age",
   "search.empty": "No entries match",
+  "firsts.title": "Firsts",
+  "firsts.open": "Firsts",
+  "firsts.empty": "Milestones you log will appear here, oldest first.",
 
   "day.empty": "Nothing saved for this day yet.",
   "day.emptySub": "Quiet days are part of growing too.",

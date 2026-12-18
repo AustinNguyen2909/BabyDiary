@@ -121,6 +121,9 @@ export const ja: Record<keyof typeof en, string> = {
   "search.age": "月齢",
   "search.anyAge": "すべての月齢",
   "search.empty": "一致する記録はありません",
+  "firsts.title": "できたこと",
+  "firsts.open": "できたこと",
+  "firsts.empty": "記録したできたことがここに並びます。",
 
   "day.empty": "この日の記録はまだありません。",
   "day.emptySub": "おだやかな日も、成長の一部です。",

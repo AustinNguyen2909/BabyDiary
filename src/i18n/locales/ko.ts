@@ -121,6 +121,9 @@ export const ko: Record<keyof typeof en, string> = {
   "search.age": "월령",
   "search.anyAge": "모든 월령",
   "search.empty": "일치하는 기록이 없어요",
+  "firsts.title": "성장 기록",
+  "firsts.open": "성장 기록",
+  "firsts.empty": "기록한 성장 기록이 여기에 시간순으로 나타나요.",
 
   "day.empty": "이 날은 아직 저장된 기록이 없어요.",
   "day.emptySub": "조용한 날도 자라는 시간의 일부예요.",

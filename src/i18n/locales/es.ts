@@ -121,6 +121,9 @@ export const es: Record<keyof typeof en, string> = {
   "search.age": "Edad",
   "search.anyAge": "Cualquier edad",
   "search.empty": "Ninguna entrada coincide",
+  "firsts.title": "Primeras veces",
+  "firsts.open": "Primeras veces",
+  "firsts.empty": "Los hitos que registres aparecerán aquí, una pequeña historia de primeras veces.",
 
   "day.empty": "Todavía no hay nada guardado para este día.",
   "day.emptySub": "Los días tranquilos también son parte de crecer.",

@@ -65,6 +65,7 @@ const ICONS = {
   mic: { ios: "mic", android: "mic" },
   micOff: { ios: "mic.slash", android: "mic_off" },
   search: { ios: "magnifyingglass", android: "search" },
+  star: { ios: "star", android: "star" },
   plus: { ios: "plus", android: "add" },
   home: { ios: "house", android: "home" },
   calendar: { ios: "calendar", android: "calendar_month" },

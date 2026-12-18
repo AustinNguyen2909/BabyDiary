@@ -1,6 +1,7 @@
 {
   "ios": {
     "NSPhotoLibraryUsageDescription": "BabyDiary dùng ảnh của bạn để thêm vào nhật ký. Ảnh chỉ nằm trên điện thoại này.",
-    "NSMicrophoneUsageDescription": "BabyDiary dùng micro để bạn ghi âm lời nhắn. Bản ghi chỉ nằm trên điện thoại này."
+    "NSMicrophoneUsageDescription": "BabyDiary dùng micro để bạn ghi âm lời nhắn. Bản ghi chỉ nằm trên điện thoại này.",
+    "NSFaceIDUsageDescription": "BabyDiary dùng Face ID để mở khóa nhật ký khi bạn bật khóa ứng dụng."
   }
 }

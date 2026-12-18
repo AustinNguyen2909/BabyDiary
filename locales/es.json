@@ -1,6 +1,7 @@
 {
   "ios": {
     "NSPhotoLibraryUsageDescription": "BabyDiary usa tus fotos para que las añadas a las entradas del diario. Se quedan en este teléfono.",
-    "NSMicrophoneUsageDescription": "BabyDiary usa el micrófono para que grabes notas de voz. Se quedan en este teléfono."
+    "NSMicrophoneUsageDescription": "BabyDiary usa el micrófono para que grabes notas de voz. Se quedan en este teléfono.",
+    "NSFaceIDUsageDescription": "BabyDiary usa Face ID para desbloquear tu diario cuando el bloqueo de la app está activado."
   }
 }

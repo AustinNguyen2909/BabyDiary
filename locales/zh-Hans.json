@@ -1,6 +1,7 @@
 {
   "ios": {
     "NSPhotoLibraryUsageDescription": "BabyDiary 会访问你的照片，方便你把照片添加到日记中。照片只保存在这部手机上。",
-    "NSMicrophoneUsageDescription": "BabyDiary 会使用麦克风，方便你录制语音备忘。录音只保存在这部手机上。"
+    "NSMicrophoneUsageDescription": "BabyDiary 会使用麦克风，方便你录制语音备忘。录音只保存在这部手机上。",
+    "NSFaceIDUsageDescription": "开启应用锁后，BabyDiary 会使用面容 ID 解锁你的日记。"
   }
 }

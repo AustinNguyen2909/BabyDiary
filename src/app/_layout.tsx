@@ -8,6 +8,7 @@ import Storage from "expo-sqlite/kv-store";
 import { useEffect, useRef, useState } from "react";
 import { AppState, LogBox, Text, View } from "react-native";
 
+import { AppLock } from "@/components/AppLock";
 import { t as tr, useLang } from "@/i18n/device";
 import { applyThemeOverride, getThemeOverride } from "@/lib/theme-override";
 import { BabyContext } from "@/lib/baby-context";
@@ -153,6 +154,7 @@ export default function RootLayout() {
   return (
     <SQLiteProvider databaseName={DB_NAME} onInit={initDb} onError={onDbError}>
       <Gate />
+      <AppLock />
     </SQLiteProvider>
   );
 }

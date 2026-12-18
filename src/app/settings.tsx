@@ -13,6 +13,7 @@ import { Button, Chip, Hint, Icon, Input, Label, Row, Select, Switch } from "@/c
 import { LANG_NAMES, type Lang, type TKey } from "@/i18n";
 import { lang, setLang, t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
+import { authenticate, isLockEnabled, setLockEnabled } from "@/lib/app-lock-auth";
 import { useBaby } from "@/lib/baby-context";
 import { saveBaby } from "@/lib/db";
 import { useExport } from "@/lib/use-export";
@@ -46,6 +47,8 @@ export default function Settings() {
   const [error, setError] = useState(false);
   const [remind, setRemind] = useState(() => Storage.getItemSync("reminders:enabled") === "1");
   const [denied, setDenied] = useState(false);
+  const [lock, setLock] = useState(isLockEnabled);
+  const [noPasscode, setNoPasscode] = useState(false);
   const [restoring, setRestoring] = useState(false);
   const [deleting, setDeleting] = useState(false); // the delete dialog is open
   const { exporting, exportError, exportLabel, doExport } = useExport();
@@ -102,6 +105,21 @@ export default function Settings() {
     syncVaccineReminders(db); // off: cancels everything scheduled
     busyRef.current = false;
     setSaving(false);
+  }
+
+  async function toggleLock(on: boolean) {
+    if (busyRef.current) return;
+    busyRef.current = true;
+    setNoPasscode(false);
+    try {
+      const r = await authenticate(tr("lock.prompt"), tr("common.cancel"), !on);
+      if (r === "ok") {
+        setLockEnabled(on);
+        setLock(on);
+      } else if (r === "unavailable") setNoPasscode(true);
+    } finally {
+      busyRef.current = false;
+    }
   }
 
   return (
@@ -189,6 +207,13 @@ export default function Settings() {
           {denied && <Text style={styles.body}>{tr("settings.notifOff")}</Text>}
         </View>
       )}
+
+      <View style={styles.section}>
+        <Row label={tr("lock.setting")} helper={tr("lock.limit")}>
+          <Switch testID="lock-switch" accessibilityLabel={tr("lock.setting")} value={lock} onValueChange={toggleLock} />
+        </Row>
+        {noPasscode && <Hint>{tr("lock.noPasscode")}</Hint>}
+      </View>
 
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>{tr("settings.bookTitle")}</Text>

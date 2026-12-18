@@ -116,6 +116,12 @@
           }
         }
       ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "BabyDiary uses Face ID to unlock your diary when the app lock is on."
+        }
+      ],
       "expo-sharing"
     ],
     "experiments": {

@@ -31,7 +31,7 @@ test("fresh db migrates to latest with all tables", async () => {
       .prepare("SELECT name FROM sqlite_master WHERE type='table'")
       .all() as { name: string }[]
   ).map((r) => r.name);
-  for (const t of ["baby", "entry", "photo", "audio", "vaccine_record", "health_log", "food"])
+  for (const t of ["baby", "entry", "photo", "audio", "vaccine_record", "health_log", "food", "growth"])
     assert.ok(names.includes(t), t);
 });
 
@@ -172,11 +172,33 @@ test("a filled v3 database keeps its data and gains an empty food table", async 
     INSERT INTO health_log VALUES ('h1','b1','2026-01-02T10:00','symptom',NULL,'cough',NULL);`);
   const before = [...TABLES, "health_log"].map((t) => all(db, `SELECT * FROM ${t} ORDER BY 1, 2`));
   await migrateDb(db);
-  assert.equal(version(db), 4);
+  assert.equal(version(db), MIGRATIONS.length);
   assert.deepEqual([...TABLES, "health_log"].map((t) => all(db, `SELECT * FROM ${t} ORDER BY 1, 2`)), before);
   assert.equal(count(db, "food"), 0);
   db.raw.exec("INSERT INTO food VALUES ('f1','b1','Pear','2026-07-01',0,NULL)");
   assert.ok(all(db, "SELECT name FROM sqlite_master WHERE type='index'").some((r) => r.name === "food_baby_date"));
   db.raw.exec("DELETE FROM baby WHERE id='b1'");
   assert.equal(count(db, "food"), 0);
+});
+
+// ---- v4 -> v5 ----
+test("a filled v4 database keeps its data and gains an empty growth table", async () => {
+  const db = open();
+  for (let i = 0; i < 4; i++) db.raw.exec(MIGRATIONS[i]);
+  db.raw.exec("PRAGMA user_version = 4");
+  db.raw.exec(`
+    INSERT INTO baby VALUES ('b1','Mia','2026-01-01',NULL,'US',1);
+    INSERT INTO food VALUES ('f1','b1','Pear','2026-07-01',0,NULL);
+    INSERT INTO health_log VALUES ('h1','b1','2026-01-02T10:00','symptom',NULL,'cough',NULL);`);
+  const tables = [...TABLES, "health_log", "food"];
+  const before = tables.map((t) => all(db, `SELECT * FROM ${t} ORDER BY 1, 2`));
+  await migrateDb(db);
+  assert.equal(version(db), 5);
+  assert.deepEqual(tables.map((t) => all(db, `SELECT * FROM ${t} ORDER BY 1, 2`)), before);
+  assert.equal(count(db, "growth"), 0);
+  assert.throws(() => db.raw.exec("INSERT INTO growth VALUES ('g0','b1','2026-02-01',NULL,NULL,NULL,NULL)")); // needs a value
+  db.raw.exec("INSERT INTO growth VALUES ('g1','b1','2026-02-01',3500,NULL,NULL,NULL)");
+  assert.ok(all(db, "SELECT name FROM sqlite_master WHERE type='index'").some((r) => r.name === "growth_baby_date"));
+  db.raw.exec("DELETE FROM baby WHERE id='b1'");
+  assert.equal(count(db, "growth"), 0);
 });

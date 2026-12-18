@@ -141,6 +141,7 @@ function Gate() {
           <Stack.Screen name="health" />
           <Stack.Screen name="health-entry" options={{ presentation: "modal" }} />
           <Stack.Screen name="food-entry" options={{ presentation: "modal" }} />
+          <Stack.Screen name="growth-entry" options={{ presentation: "modal" }} />
           <Stack.Screen name="share-card" />
           <Stack.Screen name="settings" />
           <Stack.Screen name="book" />

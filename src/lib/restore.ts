@@ -49,6 +49,7 @@ type Parsed = {
   vaccines: { baby_id: string | null; schedule_item_id: string; done_date: string; entry_id: string | null; note: string | null }[];
   healthLog: { id: string; baby_id: string | null; at: string; kind: HealthKind; temp_c: number | null; text: string | null; note: string | null }[];
   food: { id: string; baby_id: string | null; name: string; first_date: string; reaction: number; note: string | null }[];
+  growth: { id: string; baby_id: string | null; date: string; weight_g: number | null; length_mm: number | null; head_mm: number | null; note: string | null }[];
 };
 
 export type Backup = {
@@ -160,7 +161,15 @@ function parse(j: Row): Parsed {
     const reaction = f.reaction === 0 || f.reaction === 1 ? (f.reaction as number) : bad();
     return { id: f.id as string, baby_id: owner(f.baby_id), name, first_date: date(f.first_date), reaction, note: nstr(f.note) };
   });
-  return { exportedAt: typeof j.exportedAt === "string" ? j.exportedAt : null, babies, entries, photos, audio, vaccines, healthLog, food };
+  const gids = new Set<string>();
+  const posInt = (v: unknown) => (v === null ? null : Number.isInteger(v) && (v as number) > 0 ? (v as number) : bad());
+  const growth = (j.growth === undefined ? [] : rows(j.growth)).map((r) => { // files from before the growth log have no key
+    unique(gids, str(r.id));
+    const weight_g = posInt(r.weight_g), length_mm = posInt(r.length_mm), head_mm = posInt(r.head_mm);
+    if (weight_g === null && length_mm === null && head_mm === null) bad();
+    return { id: r.id as string, baby_id: owner(r.baby_id), date: date(r.date), weight_g, length_mm, head_mm, note: nstr(r.note) };
+  });
+  return { exportedAt: typeof j.exportedAt === "string" ? j.exportedAt : null, babies, entries, photos, audio, vaccines, healthLog, food, growth };
 }
 
 /** Phase 1: reads and checks the backup. Changes nothing on the phone. */
@@ -278,7 +287,7 @@ async function run(db: RestoreDb, store: Store, { reader, data, media, summary }
     const babies = data.babies.map((b) => ({ ...b, id: b.id ?? uuid() }));
     const v1Id = babies[0].id; // only used when the file is v1: every row then has a null baby_id
     await db.withTransactionAsync(async () => {
-      for (const t of ["food", "health_log", "vaccine_record", "photo", "audio", "entry", "baby"]) await db.runAsync(`DELETE FROM ${t}`);
+      for (const t of ["growth", "food", "health_log", "vaccine_record", "photo", "audio", "entry", "baby"]) await db.runAsync(`DELETE FROM ${t}`);
       for (const b of babies) {
         await db.runAsync("INSERT INTO baby (id, name, birth_date, due_date, country, show_leaps) VALUES (?, ?, ?, ?, ?, ?)", b.id, b.name, b.birth_date, b.due_date, b.country, b.show_leaps);
       }
@@ -295,6 +304,9 @@ async function run(db: RestoreDb, store: Store, { reader, data, media, summary }
       }
       for (const f of data.food) {
         await db.runAsync("INSERT INTO food (id, baby_id, name, first_date, reaction, note) VALUES (?, ?, ?, ?, ?, ?)", f.id, f.baby_id ?? v1Id, f.name, f.first_date, f.reaction, f.note);
+      }
+      for (const r of data.growth) {
+        await db.runAsync("INSERT INTO growth (id, baby_id, date, weight_g, length_mm, head_mm, note) VALUES (?, ?, ?, ?, ?, ?, ?)", r.id, r.baby_id ?? v1Id, r.date, r.weight_g, r.length_mm, r.head_mm, r.note);
       }
     });
 

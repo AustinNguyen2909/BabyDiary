@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Pressable, SectionList, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { GrowthTab } from "@/components/GrowthTab";
 import { Button, Chip, Icon, type IconName } from "@/components/ui";
 import { fmtDate, fmtTime, lang, t as tr } from "@/i18n/device";
 import { listFood, type Food } from "@/lib/food";
@@ -13,7 +14,10 @@ import { cardShadow, makeStyles, radius, type, useTheme } from "@/theme";
 
 const KIND_ICON: Record<HealthKind, IconName> = { temperature: "thermometer", symptom: "note", medicine: "pill", visit: "health" };
 
-// Growth and vaccines join this screen as more sections later.
+// Three tabs: Log, Foods, Growth. Vaccines join as another section later.
+type Tab = "log" | "foods" | "growth";
+const TABS: Tab[] = ["log", "foods", "growth"];
+
 export default function HealthRoute() {
   const { baby } = useBaby();
   return baby ? <Health key={baby.id} babyId={baby.id} /> : null;
@@ -26,6 +30,8 @@ function Health({ babyId }: { babyId: string }) {
   const { tokens: t } = useTheme();
   const focused = useIsFocused();
   const { date } = useLocalSearchParams<{ date?: string }>();
+  const [tab, setTab] = useState<Tab>("log");
+  const active: Tab = date ? "log" : tab; // a day filter always shows the log
   const [items, setItems] = useState<HealthItem[]>([]);
   const [foods, setFoods] = useState<Food[]>([]);
   const [onlyReaction, setOnlyReaction] = useState(false);
@@ -55,7 +61,7 @@ function Health({ babyId }: { babyId: string }) {
     <SectionList
       style={styles.screen}
       contentContainerStyle={[styles.content, { paddingTop: top + 16, paddingBottom: bottom + 20 }]}
-      sections={sections}
+      sections={active === "log" ? sections : []}
       keyExtractor={(h) => h.id}
       stickySectionHeadersEnabled={false}
       ListHeaderComponent={
@@ -64,6 +70,21 @@ function Health({ babyId }: { babyId: string }) {
             <Icon name="chevronLeft" size={20} color={t.text} />
           </Pressable>
           <Text accessibilityRole="header" style={styles.title}>{tr("health.title")}</Text>
+          <View style={styles.adds}>
+            {TABS.map((k) => (
+              <Chip
+                key={k}
+                testID={`health-tab-${k}`}
+                label={tr(`health.tab.${k}`)}
+                selected={active === k}
+                onPress={() => {
+                  setTab(k);
+                  if (date) router.setParams({ date: "" });
+                }}
+              />
+            ))}
+          </View>
+          {active === "log" && (
           <View style={styles.adds}>
             {HEALTH_KINDS.map((k) => (
               <Button
@@ -78,6 +99,7 @@ function Health({ babyId }: { babyId: string }) {
               />
             ))}
           </View>
+          )}
           {date && (
             <View style={styles.adds}>
               <Text style={styles.day}>{fmtDate(date, { year: "numeric", month: "long", day: "numeric" })}</Text>
@@ -87,7 +109,7 @@ function Health({ babyId }: { babyId: string }) {
         </View>
       }
       ListFooterComponent={
-        date ? undefined : (
+        active === "growth" ? <GrowthTab babyId={babyId} /> : active === "log" ? undefined : (
           <View style={styles.foods}>
             <Text accessibilityRole="header" style={styles.day}>{tr("food.title")}</Text>
             <View style={styles.adds}>
@@ -117,7 +139,7 @@ function Health({ babyId }: { babyId: string }) {
           </View>
         )
       }
-      ListEmptyComponent={<Text testID="health-empty" style={styles.empty}>{tr("health.empty")}</Text>}
+      ListEmptyComponent={active === "log" ? <Text testID="health-empty" style={styles.empty}>{tr("health.empty")}</Text> : undefined}
       renderSectionHeader={({ section }) => (
         <Text style={styles.day}>{fmtDate(section.date, { weekday: "short", year: "numeric", month: "long", day: "numeric" })}</Text>
       )}

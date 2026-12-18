@@ -16,6 +16,7 @@ export type ExportData = {
   vaccineRecords: Row[];
   healthLog: Row[]; // absent in older v2 files
   food: Row[]; // absent in older v2 files
+  growth: Row[]; // absent in older v2 files
 };
 
 export async function exportData(db: Db, now = new Date()): Promise<ExportData> {
@@ -31,6 +32,7 @@ export async function exportData(db: Db, now = new Date()): Promise<ExportData> 
     vaccineRecords: await all("SELECT * FROM vaccine_record ORDER BY baby_id, done_date, schedule_item_id"),
     healthLog: await all("SELECT * FROM health_log ORDER BY baby_id, at, id"),
     food: await all("SELECT * FROM food ORDER BY baby_id, first_date, rowid"),
+    growth: await all("SELECT * FROM growth ORDER BY baby_id, date, rowid"),
   };
 }
 

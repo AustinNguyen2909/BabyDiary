@@ -97,6 +97,19 @@ CREATE TABLE food (
 );
 CREATE INDEX food_baby_date ON food(baby_id, first_date);
 `,
+  `
+CREATE TABLE growth (
+  id TEXT PRIMARY KEY,
+  baby_id TEXT NOT NULL REFERENCES baby(id) ON DELETE CASCADE,
+  date TEXT NOT NULL,
+  weight_g INTEGER,
+  length_mm INTEGER,
+  head_mm INTEGER,
+  note TEXT,
+  CHECK (weight_g IS NOT NULL OR length_mm IS NOT NULL OR head_mm IS NOT NULL)
+);
+CREATE INDEX growth_baby_date ON growth(baby_id, date);
+`,
 ];
 
 export async function migrateDb(db: MigrationDb): Promise<void> {

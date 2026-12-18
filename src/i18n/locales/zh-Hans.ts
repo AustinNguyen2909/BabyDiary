@@ -328,4 +328,12 @@ export const zhHans: Record<keyof typeof en, string> = {
   "growth.unit.lb": "磅",
   "growth.unit.cm": "cm",
   "growth.unit.in": "英寸",
+  "summary.open": "给医生看",
+  "summary.loadError": "无法加载摘要，请重试。",
+  "summary.nothing": "没有记录",
+  "summary.days_one": "{count}天",
+  "summary.days_other": "{count}天",
+  "summary.range": "{from} 至 {to}",
+  "summary.foods": "有反应的食物",
+  "summary.vaccines": "已接种的疫苗",
 };

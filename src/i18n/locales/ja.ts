@@ -328,4 +328,12 @@ export const ja: Record<keyof typeof en, string> = {
   "growth.unit.lb": "lb",
   "growth.unit.cm": "cm",
   "growth.unit.in": "インチ",
+  "summary.open": "医師に見せる",
+  "summary.loadError": "概要を読み込めませんでした。もう一度お試しください。",
+  "summary.nothing": "記録なし",
+  "summary.days_one": "{count}日",
+  "summary.days_other": "{count}日",
+  "summary.range": "{from}〜{to}",
+  "summary.foods": "反応があった食べ物",
+  "summary.vaccines": "接種したワクチン",
 };

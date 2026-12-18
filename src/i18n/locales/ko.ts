@@ -328,4 +328,12 @@ export const ko: Record<keyof typeof en, string> = {
   "growth.unit.lb": "lb",
   "growth.unit.cm": "cm",
   "growth.unit.in": "인치",
+  "summary.open": "의사에게 보여주기",
+  "summary.loadError": "요약을 불러오지 못했어요. 다시 시도해 주세요.",
+  "summary.nothing": "기록 없음",
+  "summary.days_one": "{count}일",
+  "summary.days_other": "{count}일",
+  "summary.range": "{from} ~ {to}",
+  "summary.foods": "반응이 있었던 음식",
+  "summary.vaccines": "접종한 백신",
 };

@@ -328,4 +328,12 @@ export const vi: Record<keyof typeof en, string> = {
   "growth.unit.lb": "lb",
   "growth.unit.cm": "cm",
   "growth.unit.in": "inch",
+  "summary.open": "Cho bác sĩ xem",
+  "summary.loadError": "Không thể tải bản tóm tắt. Vui lòng thử lại.",
+  "summary.nothing": "Chưa ghi gì",
+  "summary.days_one": "{count} ngày",
+  "summary.days_other": "{count} ngày",
+  "summary.range": "{from} đến {to}",
+  "summary.foods": "Món ăn có phản ứng",
+  "summary.vaccines": "Vắc-xin đã tiêm",
 };

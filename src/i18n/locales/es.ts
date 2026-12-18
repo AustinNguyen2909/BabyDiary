@@ -328,4 +328,12 @@ export const es: Record<keyof typeof en, string> = {
   "growth.unit.lb": "lb",
   "growth.unit.cm": "cm",
   "growth.unit.in": "pulg",
+  "summary.open": "Mostrar al médico",
+  "summary.loadError": "No se pudo cargar el resumen. Inténtalo de nuevo.",
+  "summary.nothing": "Nada registrado",
+  "summary.days_one": "{count} día",
+  "summary.days_other": "{count} días",
+  "summary.range": "Del {from} al {to}",
+  "summary.foods": "Alimentos con reacción",
+  "summary.vaccines": "Vacunas puestas",
 };

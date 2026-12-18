@@ -327,4 +327,12 @@ export const en = {
   "growth.unit.lb": "lb",
   "growth.unit.cm": "cm",
   "growth.unit.in": "in",
+  "summary.open": "Show the doctor",
+  "summary.loadError": "Couldn't load the summary. Please try again.",
+  "summary.nothing": "Nothing recorded",
+  "summary.days_one": "{count} day",
+  "summary.days_other": "{count} days",
+  "summary.range": "{from} to {to}",
+  "summary.foods": "Foods with a reaction",
+  "summary.vaccines": "Vaccines given",
 } as const;

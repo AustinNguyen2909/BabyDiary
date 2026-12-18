@@ -70,6 +70,7 @@ function Health({ babyId }: { babyId: string }) {
             <Icon name="chevronLeft" size={20} color={t.text} />
           </Pressable>
           <Text accessibilityRole="header" style={styles.title}>{tr("health.title")}</Text>
+          <Button testID="health-doctor-summary" variant="secondary" icon="health" label={tr("summary.open")} accessibilityLabel={tr("summary.open")} onPress={() => router.push("/doctor-summary")} style={styles.add} />
           <View style={styles.adds}>
             {TABS.map((k) => (
               <Chip

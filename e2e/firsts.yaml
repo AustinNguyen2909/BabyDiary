@@ -1,0 +1,41 @@
+appId: com.babydiary.app
+# Firsts timeline (P2.10): empty state, then a milestone shows and a plain diary entry does not.
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil: { visible: { id: name-input }, timeout: 90000 } # dev build: first JS load from Metro can take ~40s on the emulator
+- tapOn: { id: name-input }
+- inputText: Kai
+- hideKeyboard
+- tapOn: { id: country-select }
+- tapOn: { id: country-select-US }
+- tapOn: { id: continue-button }
+- tapOn: { id: reminders-skip, optional: true }
+- extendedWaitUntil: { visible: { id: open-settings }, timeout: 10000 }
+- tapOn: { id: tab-calendar }
+- tapOn: { id: open-firsts }
+- extendedWaitUntil: { visible: { id: firsts-empty }, timeout: 10000 }
+- tapOn: { id: firsts-back }
+- tapOn: { id: tab-add }
+- extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
+- tapOn: { id: compose-note }
+- inputText: Plain day
+- tapOn: ".*New entry" # dismiss the keyboard: hideKeyboard cannot close a multiline input on iOS
+- scrollUntilVisible: { element: { id: compose-save } }
+- tapOn: { id: compose-save }
+- tapOn: { id: tab-add }
+- extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
+- tapOn: { id: compose-note }
+- inputText: First bath
+- tapOn: ".*New entry" # dismiss the keyboard: hideKeyboard cannot close a multiline input on iOS
+- tapOn: { id: category-milestone }
+- tapOn: { id: milestone-first-smile }
+- scrollUntilVisible: { element: { id: compose-save } }
+- tapOn: { id: compose-save }
+- tapOn: { id: tab-calendar }
+- tapOn: { id: open-firsts }
+- extendedWaitUntil: { visible: ".*First bath.*", timeout: 10000 }
+- assertNotVisible: ".*Plain day.*"
+- assertNotVisible: { id: firsts-empty }
+- tapOn: { id: first-.* }
+- extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 } # opens the entry to edit

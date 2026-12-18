@@ -65,14 +65,14 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "BabyDiary uses your photos so you can add them to diary entries. They stay on this phone.",
+          "photosPermission": "BabyDiary uses your photos so you can add them to diary entries. BabyDiary doesn't upload them.",
           "cameraPermission": false
         }
       ],
       [
         "expo-audio",
         {
-          "microphonePermission": "BabyDiary uses the microphone so you can record voice notes. They stay on this phone.",
+          "microphonePermission": "BabyDiary uses the microphone so you can record voice notes. BabyDiary doesn't upload them.",
           "enableBackgroundRecording": false,
           "enableBackgroundPlayback": false
         }

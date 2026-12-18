@@ -1,0 +1,50 @@
+appId: com.babydiary.app
+# Search (P2.9): text, category chip and the empty state.
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil: { visible: { id: name-input }, timeout: 90000 } # dev build: first JS load from Metro can take ~40s on the emulator
+- tapOn: { id: name-input }
+- inputText: Kai
+- hideKeyboard
+- tapOn: { id: country-select }
+- tapOn: { id: country-select-US }
+- tapOn: { id: continue-button }
+- tapOn: { id: reminders-skip, optional: true }
+- extendedWaitUntil: { visible: { id: open-settings }, timeout: 10000 }
+- tapOn: { id: tab-add }
+- extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
+- tapOn: { id: compose-note }
+- inputText: Pear puree
+- tapOn: ".*New entry" # dismiss the keyboard: hideKeyboard cannot close a multiline input on iOS
+- scrollUntilVisible: { element: { id: compose-save } }
+- tapOn: { id: compose-save }
+- tapOn: { id: tab-add }
+- extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
+- tapOn: { id: compose-note }
+- inputText: Big smile
+- tapOn: ".*New entry" # dismiss the keyboard: hideKeyboard cannot close a multiline input on iOS
+- tapOn: { id: category-milestone }
+- tapOn: { id: milestone-first-smile }
+- scrollUntilVisible: { element: { id: compose-save } }
+- tapOn: { id: compose-save }
+- tapOn: { id: tab-calendar }
+- tapOn: { id: open-search }
+- extendedWaitUntil: { visible: { id: search-input }, timeout: 10000 }
+- assertVisible: ".*Pear puree.*"
+- assertVisible: ".*Big smile.*"
+- tapOn: { id: search-input }
+- inputText: pear
+- assertVisible: ".*Pear puree.*"
+- assertNotVisible: ".*Big smile.*"
+- eraseText: 20
+- inputText: zzzz
+- assertVisible: { id: search-empty }
+- eraseText: 20
+- tapOn: { id: search-cat-milestone }
+- assertVisible: ".*Big smile.*"
+- assertNotVisible: ".*Pear puree.*"
+- tapOn: { id: search-cat-all }
+- assertVisible: ".*Pear puree.*"
+- tapOn: { id: search-back }
+- assertVisible: { id: open-search }

@@ -178,7 +178,7 @@ export const vi: Record<keyof typeof en, string> = {
   "onb.welcome": "Chào mừng",
   "onb.continue": "Tiếp tục",
   "onb.remindTitle": "Nhắc bạn trước lịch tiêm?",
-  "onb.remindBody": "Chúng tôi sẽ nhắc nhẹ nhàng trước một tuần và trước một ngày. Mọi thứ chỉ nằm trên điện thoại này.",
+  "onb.remindBody": "Chúng tôi sẽ nhắc nhẹ nhàng trước một tuần và trước một ngày. Lời nhắc được đặt trên điện thoại này và không có gì được gửi cho chúng tôi.",
   "onb.remindYes": "Có, hãy nhắc tôi",
   "onb.notNow": "Để sau",
 
@@ -200,7 +200,7 @@ export const vi: Record<keyof typeof en, string> = {
   "book.dialog": "Lưu sách kỷ niệm",
   "book.voice_one": "Đã ghi {count} ghi âm",
   "book.voice_other": "Đã ghi {count} ghi âm",
-  "settings.stays": "Nhật ký của bạn chỉ lưu trên điện thoại này.",
+  "settings.stays": "Nhật ký của bạn được lưu trên điện thoại này. BabyDiary không có tài khoản và không gửi nhật ký đi đâu cả. Bản sao lưu của chính điện thoại có thể bao gồm nhật ký.",
   "lock.setting": "Khóa ứng dụng",
   "lock.limit": "Đây chỉ là khóa màn hình. Nó không mã hóa nhật ký hay các bản sao lưu đã xuất.",
   "lock.noPasscode": "Hãy đặt mật mã cho điện thoại trước, rồi bạn có thể bật khóa ứng dụng.",

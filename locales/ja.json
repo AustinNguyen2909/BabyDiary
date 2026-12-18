@@ -1,7 +1,7 @@
 {
   "ios": {
-    "NSPhotoLibraryUsageDescription": "日記に写真を追加するために、写真へのアクセスを使用します。写真はこのスマートフォンの中だけに保存されます。",
-    "NSMicrophoneUsageDescription": "ボイスメモを録音するために、マイクを使用します。録音はこのスマートフォンの中だけに保存されます。",
+    "NSPhotoLibraryUsageDescription": "日記に写真を追加するために、写真へのアクセスを使用します。BabyDiaryがアップロードすることはありません。",
+    "NSMicrophoneUsageDescription": "ボイスメモを録音するために、マイクを使用します。BabyDiaryがアップロードすることはありません。",
     "NSFaceIDUsageDescription": "アプリのロックがオンのとき、BabyDiaryはFace IDで日記のロックを解除します。"
   }
 }

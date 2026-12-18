@@ -177,7 +177,7 @@ export const en = {
   "onb.welcome": "Welcome",
   "onb.continue": "Continue",
   "onb.remindTitle": "Remind me before vaccines?",
-  "onb.remindBody": "We'll send a gentle note a week before and the day before. Everything stays on this phone.",
+  "onb.remindBody": "We'll send a gentle note a week before and the day before. Reminders are set on this phone and nothing is sent to us.",
   "onb.remindYes": "Yes, remind me",
   "onb.notNow": "Not now",
 
@@ -199,7 +199,7 @@ export const en = {
   "book.dialog": "Save your memory book",
   "book.voice_one": "{count} voice note recorded",
   "book.voice_other": "{count} voice notes recorded",
-  "settings.stays": "Your diary stays on this phone.",
+  "settings.stays": "Your diary is kept on this phone. BabyDiary has no account and never sends it anywhere. Your phone's own backup may include it.",
   "lock.setting": "App lock",
   "lock.limit": "This is a screen lock only. It does not encrypt your diary or exported backups.",
   "lock.noPasscode": "Set a passcode on this phone first, then you can turn on the app lock.",

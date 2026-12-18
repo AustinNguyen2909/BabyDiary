@@ -1,0 +1,133 @@
+appId: com.babydiary.app
+# Health log (P2.13): empty state, a typo is blocked, four kinds, edit/delete, and the day detail line.
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil: { visible: { id: name-input }, timeout: 90000 } # dev build: first JS load from Metro can take ~40s on the emulator
+- tapOn: { id: name-input }
+- inputText: Kai
+- hideKeyboard
+- tapOn: { id: country-select }
+- tapOn: { id: country-select-US }
+- tapOn: { id: continue-button }
+- tapOn: { id: reminders-skip, optional: true }
+- extendedWaitUntil: { visible: { id: open-settings }, timeout: 10000 }
+- tapOn: { id: tab-add }
+- extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
+- tapOn: { id: compose-note }
+- inputText: Health day
+- tapOn: ".*New entry" # dismiss the keyboard: hideKeyboard cannot close a multiline input on iOS
+- scrollUntilVisible: { element: { id: compose-save } }
+- tapOn: { id: compose-save }
+# local date from the host JS engine; can differ from the device date only around midnight
+- evalScript: ${output.today = (function () { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); })()}
+- tapOn: { id: open-health }
+- extendedWaitUntil: { visible: { id: health-empty }, timeout: 10000 }
+# temperature: 385 is a typo and does not save; 38,5 does
+- tapOn: { id: health-add-temperature }
+- extendedWaitUntil: { visible: { id: health-temp }, timeout: 10000 }
+- tapOn: { id: health-temp }
+- inputText: "385"
+- runFlow: # dismiss the keyboard: hideKeyboard fails on iOS number pads; tapping the label opens the date picker on Android
+    when: { platform: iOS }
+    commands: [ { tapOn: "Date" } ]
+- runFlow:
+    when: { platform: Android }
+    commands: [ hideKeyboard ]
+- assertVisible: "Please check this number"
+- tapOn: { id: health-save }
+- assertVisible: { id: health-temp } # still on the form
+- tapOn: { id: health-temp }
+- eraseText: 10
+- inputText: "38,5"
+- runFlow: # dismiss the keyboard: hideKeyboard fails on iOS number pads; tapping the label opens the date picker on Android
+    when: { platform: iOS }
+    commands: [ { tapOn: "Date" } ]
+- runFlow:
+    when: { platform: Android }
+    commands: [ hideKeyboard ]
+- assertNotVisible: "Please check this number"
+- scrollUntilVisible: { element: { id: health-save } }
+- swipe: { start: "50%,60%", end: "50%,20%" } # iOS: with the keyboard open the button can sit under it
+- waitForAnimationToEnd
+- tapOn: { id: health-save }
+- extendedWaitUntil: { visible: ".*38\\.5.*", timeout: 10000 }
+- assertNotVisible: { id: health-empty }
+# symptom
+- tapOn: { id: health-add-symptom }
+- tapOn: { id: health-text }
+- inputText: Cough
+- runFlow: # dismiss the keyboard: hideKeyboard fails on iOS number pads; tapping the label opens the date picker on Android
+    when: { platform: iOS }
+    commands: [ { tapOn: "Date" } ]
+- runFlow:
+    when: { platform: Android }
+    commands: [ hideKeyboard ]
+- scrollUntilVisible: { element: { id: health-save } }
+- swipe: { start: "50%,60%", end: "50%,20%" } # iOS: with the keyboard open the button can sit under it
+- waitForAnimationToEnd
+- tapOn: { id: health-save }
+- extendedWaitUntil: { visible: ".*Cough.*", timeout: 10000 }
+# medicine, free text as typed
+- tapOn: { id: health-add-medicine }
+- tapOn: { id: health-text }
+- inputText: Vitamin D drops
+- runFlow: # dismiss the keyboard: hideKeyboard fails on iOS number pads; tapping the label opens the date picker on Android
+    when: { platform: iOS }
+    commands: [ { tapOn: "Date" } ]
+- runFlow:
+    when: { platform: Android }
+    commands: [ hideKeyboard ]
+- scrollUntilVisible: { element: { id: health-save } }
+- swipe: { start: "50%,60%", end: "50%,20%" } # iOS: with the keyboard open the button can sit under it
+- waitForAnimationToEnd
+- tapOn: { id: health-save }
+- extendedWaitUntil: { visible: ".*Vitamin D drops.*", timeout: 10000 }
+# doctor visit
+- tapOn: { id: health-add-visit }
+- tapOn: { id: health-note }
+- inputText: All fine
+- runFlow: # dismiss the keyboard: hideKeyboard fails on iOS number pads; tapping the label opens the date picker on Android
+    when: { platform: iOS }
+    commands: [ { tapOn: "Date" } ]
+- runFlow:
+    when: { platform: Android }
+    commands: [ hideKeyboard ]
+- scrollUntilVisible: { element: { id: health-save } }
+- swipe: { start: "50%,60%", end: "50%,20%" } # iOS: with the keyboard open the button can sit under it
+- waitForAnimationToEnd
+- tapOn: { id: health-save }
+- extendedWaitUntil: { visible: ".*All fine.*", timeout: 10000 }
+# cancel adds nothing
+- tapOn: { id: health-add-symptom }
+- tapOn: { id: health-cancel }
+- extendedWaitUntil: { visible: { id: health-add-symptom }, timeout: 10000 }
+- assertNotVisible: ".*Cough.*Cough.*"
+# edit and delete the symptom
+- tapOn: ".*Cough.*"
+- extendedWaitUntil: { visible: { id: health-delete }, timeout: 10000 }
+- tapOn: { id: health-delete }
+- runFlow:
+    when: { platform: iOS }
+    commands:
+      - tapOn: { text: Delete, above: { id: health-delete } } # the alert button; the screen's own Delete sits below it
+- runFlow:
+    when: { platform: Android }
+    commands:
+      - tapOn: Delete
+- extendedWaitUntil: { visible: { id: health-back }, timeout: 10000 }
+- assertNotVisible: ".*Cough.*"
+- assertVisible: ".*Vitamin D drops.*"
+# the day detail shows one line that opens that day's log
+- tapOn: { id: health-back }
+- tapOn: { id: tab-calendar }
+- tapOn:
+    id: cal-day-${output.today}
+- extendedWaitUntil: { visible: { id: day-health }, timeout: 10000 }
+- assertVisible: ".*3 health notes.*"
+- tapOn: { id: day-health }
+- extendedWaitUntil: { visible: { id: health-all-days }, timeout: 10000 }
+- assertVisible: ".*Vitamin D drops.*"
+- tapOn: { id: health-all-days }
+- assertNotVisible: { id: health-all-days }
+- assertVisible: ".*Vitamin D drops.*"

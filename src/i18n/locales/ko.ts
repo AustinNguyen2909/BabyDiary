@@ -178,7 +178,7 @@ export const ko: Record<keyof typeof en, string> = {
   "onb.welcome": "환영해요",
   "onb.continue": "계속",
   "onb.remindTitle": "예방접종 전에 알려 드릴까요?",
-  "onb.remindBody": "일주일 전과 하루 전에 부드럽게 알려 드려요. 모든 정보는 이 휴대폰에만 저장돼요.",
+  "onb.remindBody": "일주일 전과 하루 전에 부드럽게 알려 드려요. 알림은 이 휴대폰에서 설정되며 저희에게 전송되는 정보는 없어요.",
   "onb.remindYes": "네, 알려 주세요",
   "onb.notNow": "나중에",
 
@@ -200,7 +200,7 @@ export const ko: Record<keyof typeof en, string> = {
   "book.dialog": "추억 책 저장",
   "book.voice_one": "음성 메모 {count}개 녹음됨",
   "book.voice_other": "음성 메모 {count}개 녹음됨",
-  "settings.stays": "일기는 이 휴대폰에만 저장돼요.",
+  "settings.stays": "일기는 이 휴대폰에 저장돼요. BabyDiary에는 계정이 없고 일기를 어디로도 보내지 않아요. 휴대폰 자체 백업에는 포함될 수 있어요.",
   "lock.setting": "앱 잠금",
   "lock.limit": "화면 잠금일 뿐입니다. 일기와 내보낸 백업은 암호화되지 않습니다.",
   "lock.noPasscode": "먼저 이 휴대폰에 암호를 설정한 뒤 앱 잠금을 켤 수 있어요.",

@@ -178,7 +178,7 @@ export const ja: Record<keyof typeof en, string> = {
   "onb.welcome": "ようこそ",
   "onb.continue": "次へ",
   "onb.remindTitle": "予防接種の前にお知らせしますか？",
-  "onb.remindBody": "1週間前と前日に、やさしくお知らせします。データはすべてこのスマートフォンの中にあります。",
+  "onb.remindBody": "1週間前と前日に、やさしくお知らせします。お知らせはこのスマートフォンで設定され、私たちには何も送信されません。",
   "onb.remindYes": "お知らせする",
   "onb.notNow": "今はしない",
 
@@ -200,7 +200,7 @@ export const ja: Record<keyof typeof en, string> = {
   "book.dialog": "思い出の本を保存",
   "book.voice_one": "音声メモ{count}件",
   "book.voice_other": "音声メモ{count}件",
-  "settings.stays": "日記はこのスマートフォンの中だけに保存されます。",
+  "settings.stays": "日記はこのスマートフォンに保存されます。BabyDiaryにアカウントはなく、日記をどこにも送信しません。スマートフォン自体のバックアップに含まれることがあります。",
   "lock.setting": "アプリロック",
   "lock.limit": "画面ロックのみです。日記や書き出したバックアップは暗号化されません。",
   "lock.noPasscode": "先にこのスマートフォンにパスコードを設定すると、アプリロックを使えます。",

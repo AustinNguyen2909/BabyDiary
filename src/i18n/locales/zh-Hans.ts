@@ -178,7 +178,7 @@ export const zhHans: Record<keyof typeof en, string> = {
   "onb.welcome": "欢迎",
   "onb.continue": "继续",
   "onb.remindTitle": "接种疫苗前提醒你吗？",
-  "onb.remindBody": "我们会在一周前和前一天轻轻提醒你。所有内容都只保存在这部手机上。",
+  "onb.remindBody": "我们会在一周前和前一天轻轻提醒你。提醒在这部手机上设置，不会向我们发送任何内容。",
   "onb.remindYes": "好，提醒我",
   "onb.notNow": "暂不需要",
 
@@ -200,7 +200,7 @@ export const zhHans: Record<keyof typeof en, string> = {
   "book.dialog": "保存你的纪念册",
   "book.voice_one": "录制了 {count} 条语音",
   "book.voice_other": "录制了 {count} 条语音",
-  "settings.stays": "你的日记只保存在这部手机上。",
+  "settings.stays": "你的日记保存在这部手机上。BabyDiary 没有账号，也不会把日记发送到任何地方。手机自带的备份可能会包含它。",
   "lock.setting": "应用锁",
   "lock.limit": "这只是屏幕锁，不会加密你的日记或导出的备份。",
   "lock.noPasscode": "请先为这部手机设置密码，之后才能开启应用锁。",

@@ -178,7 +178,7 @@ export const es: Record<keyof typeof en, string> = {
   "onb.welcome": "Te damos la bienvenida",
   "onb.continue": "Continuar",
   "onb.remindTitle": "¿Quieres un aviso antes de las vacunas?",
-  "onb.remindBody": "Te enviaremos un recordatorio suave una semana antes y el día anterior. Todo se queda en este teléfono.",
+  "onb.remindBody": "Te enviaremos un recordatorio suave una semana antes y el día anterior. Los recordatorios se programan en este teléfono y no se nos envía nada.",
   "onb.remindYes": "Sí, avísame",
   "onb.notNow": "Ahora no",
 
@@ -200,7 +200,7 @@ export const es: Record<keyof typeof en, string> = {
   "book.dialog": "Guardar tu libro de recuerdos",
   "book.voice_one": "{count} nota de voz grabada",
   "book.voice_other": "{count} notas de voz grabadas",
-  "settings.stays": "Tu diario se queda en este teléfono.",
+  "settings.stays": "Tu diario se guarda en este teléfono. BabyDiary no tiene cuentas y nunca lo envía a ningún sitio. La copia de seguridad del propio teléfono puede incluirlo.",
   "lock.setting": "Bloqueo de la app",
   "lock.limit": "Es solo un bloqueo de pantalla. No cifra tu diario ni las copias de seguridad exportadas.",
   "lock.noPasscode": "Primero configura un código en este teléfono y luego podrás activar el bloqueo.",

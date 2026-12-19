@@ -2,7 +2,7 @@ import { Image } from "expo-image";
 import { router, useIsFocused } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import { useEffect, useMemo, useState } from "react";
-import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
+import { FlatList, Keyboard, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Chip, Icon, Input, Select } from "@/components/ui";
@@ -46,6 +46,17 @@ function Search({ birth, babyId }: { birth: string; babyId: string }) {
       cancelled = true;
     };
   }, [db, babyId, focused]);
+  // Android draws edge to edge, so the keyboard covers the list instead of shrinking it: pad by its height so every result can scroll above it.
+  const [keyboard, setKeyboard] = useState(0);
+  useEffect(() => {
+    if (Platform.OS !== "android") return;
+    const show = Keyboard.addListener("keyboardDidShow", (e) => setKeyboard(e.endCoordinates.height));
+    const hide = Keyboard.addListener("keyboardDidHide", () => setKeyboard(0));
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
   const ageOptions = useMemo(() => {
     const last = monthsOfLife(birth, todayISO());
     return [{ value: "any", label: tr("search.anyAge") }, ...Array.from({ length: last + 1 }, (_, n) => ({ value: String(n), label: tr("age.month", { count: n }) }))];
@@ -57,11 +68,12 @@ function Search({ birth, babyId }: { birth: string; babyId: string }) {
   return (
     <FlatList
       style={styles.screen}
-      contentContainerStyle={[styles.content, { paddingTop: top + 16, paddingBottom: bottom + 20 }]}
+      contentContainerStyle={[styles.content, { paddingTop: top + 16, paddingBottom: bottom + 20 + keyboard }]}
       data={shown}
       keyExtractor={(e) => e.id}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"
+      automaticallyAdjustKeyboardInsets
       ListHeaderComponent={
         <View style={styles.header}>
           <Pressable testID="search-back" accessibilityRole="button" accessibilityLabel={tr("common.back")} onPress={() => router.back()} hitSlop={8} style={styles.back}>

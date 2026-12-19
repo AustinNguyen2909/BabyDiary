@@ -7,7 +7,9 @@ BabyDiary is a multi-platform workspace. Each part is its own project with its o
 | `admin/` | Admin portal: reports, bug list, feature requests, health links | Static site on Cloudflare Pages, behind Cloudflare Access | `admin/README.md` (not built yet) |
 | `web/` | Public website and blog (SEO), privacy and support pages | Astro on Cloudflare Pages | `web/README.md` (not built yet) |
 
-Shared at the root: `docs/` (product spec, plans, store texts), `DESIGN.md` (design system for every part), `PROGRESS.md`, `VALIDATION.md`, `scripts/` (review), `.claude/` (agents).
+Each folder has its own `DESIGN.md`, `PROGRESS.md` and `VALIDATION.md` (drafts for the parts not built yet). The root `DESIGN.md`, `PROGRESS.md` and `VALIDATION.md` are overviews that link to them and hold the rules shared by every part.
+
+Shared at the root: `docs/` (product spec, plans, store texts), the three overview files, `scripts/` (review), `.claude/` (agents).
 
 Paths in `docs/` plans written before 2026-12-19 (`src/…`, `e2e/…`, `app.json`) are relative to `mobile/`.
 
@@ -18,7 +20,7 @@ Paths in `docs/` plans written before 2026-12-19 (`src/…`, `e2e/…`, `app.jso
 
 ## Rules for every part
 - **Privacy:** no diary content, photos, voice notes, baby details or health data ever leaves the phone through monitoring, feedback or the backend. See section 0 of `docs/prerelease_plan.md`.
-- **Design:** follow `DESIGN.md` ("Dusk & Lullaby", dark and light) and the visual reference `docs/babydiary_dusk_lullaby_design_system_ui_component_kit.html`.
+- **Design:** follow the folder's `DESIGN.md`; brand tokens come from `mobile/DESIGN.md` ("Dusk & Lullaby", dark and light; see `DESIGN.md`) and the visual reference `docs/babydiary_dusk_lullaby_design_system_ui_component_kit.html`.
 - **Languages:** user-facing text ships in English, Vietnamese, Spanish, Japanese, Korean and Simplified Chinese. The admin portal is English only.
 - **Secrets:** never commit keys, tokens or `.dev.vars`; use Wrangler secrets and EAS secrets.
 

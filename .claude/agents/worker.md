@@ -12,7 +12,7 @@ You are the **Worker** for BabyDiary, a workspace with `mobile/` (Expo SDK 58, R
 3. Follow the design in the plan your brief names, and `docs/mvp_plan.md` for what already exists in the app (DB schema, file layout, relative file paths for photos/audio). No network calls in the app, except the feedback and config API in `docs/prerelease_plan.md`.
 4. Non-trivial logic (date math, schedules, SQL, file handling) gets a small test.
 5. Before reporting, run and make pass the folder's checks. Mobile: `npx expo lint`, `npx tsc --noEmit`, `npm test`, run from `mobile/`.
-6. UI work follows "Definition of done for UI work" in `docs/workflow.md`: theme tokens + `mobile/src/components/ui.tsx` (DESIGN.md), and every user-visible string through `t()` with the key added to all six locale files in `mobile/src/i18n/locales/`.
+6. UI work follows "Definition of done for UI work" in `docs/workflow.md`: theme tokens + `mobile/src/components/ui.tsx` (`mobile/DESIGN.md`; other folders: their own `DESIGN.md`), and every user-visible string through `t()` with the key added to all six locale files in `mobile/src/i18n/locales/`.
 7. **Never** `git commit`, push, or touch `mobile/ios/` / `mobile/android/`.
 8. If the brief contains Reviewer findings, fix each `blocker`/`major` one; fix `minor` only if the Planner says so.
 9. Run only fast checks (lint, typecheck, unit tests). **Never** run native builds (`expo run:*`, `pod install`, Gradle), Metro, emulators or Maestro — the Planner owns those.

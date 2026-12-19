@@ -42,7 +42,7 @@ Docs: https://docs.expo.dev/eas/index.md
 
 ## Design System
 
-All UI work MUST follow `../DESIGN.md` ("Dusk & Lullaby" dual-mode Dark/Light system) and match the interactive visual reference at `../docs/babydiary_dusk_lullaby_design_system_ui_component_kit.html`. Never hardcode hex colors in screens/components, support both Dusk (Dark) and Dawn (Light) via semantic theme tokens, and preserve all existing `testID` and accessibility props.
+All UI work MUST follow `DESIGN.md` ("Dusk & Lullaby" dual-mode Dark/Light system) and match the interactive visual reference at `../docs/babydiary_dusk_lullaby_design_system_ui_component_kit.html`. Never hardcode hex colors in screens/components, support both Dusk (Dark) and Dawn (Light) via semantic theme tokens, and preserve all existing `testID` and accessibility props.
 
 ## Localization
 
@@ -50,4 +50,4 @@ The app ships in English, Vietnamese, Spanish, Japanese, Korean and Simplified C
 
 ## Team workflow
 
-See `../AGENTS.md` and `../docs/workflow.md`.
+See `../AGENTS.md` and `../docs/workflow.md`. Checks for this app: `VALIDATION.md`; progress log: `PROGRESS.md` (both in `mobile/`).

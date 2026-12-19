@@ -153,7 +153,7 @@ Same workflow as Phase 2 (`docs/workflow.md`): one task at a time, worker → re
 
 | Step | What | Folder | Size | Depends on | Done when |
 |---|---|---|---|---|---|
-| **R0** | Finish Phase 2 M6: Android ↔ iPhone move, hand checks on the iPhone, new iOS bundle ID | mobile | M | – | All M6 items ✅ in `PROGRESS.md` |
+| **R0** | Finish Phase 2 M6: Android ↔ iPhone move, hand checks on the iPhone, new iOS bundle ID | mobile | M | – | All M6 items ✅ in `mobile/PROGRESS.md` |
 | **R0.1** | Workspace layout: app moved to `mobile/`, empty `web/`, `admin/`, `backend/` | all | S | – | ✅ 2026-12-19 |
 | **R1** | Confirm domain; create Firebase, Cloudflare and email-sending accounts owned by the project (not a client team) | – | S | – | Accounts exist, owner has the logins |
 | **R2** | Website v1 (Astro): home, features, privacy, support, press kit, 6 languages | web | M | R1 | Live; URLs added to `docs/store_listing.md` |

@@ -12,7 +12,7 @@ Size: **S** = one task, **M** = two or three tasks, **L** = four or more.
 
 ## Before starting
 
-Open MVP items that Phase 2 should not bury (`PROGRESS.md`): a physical iPhone run, the 12-month PDF on an older Android phone, native-speaker review of translations, and clinical review of the weekly content and vaccine schedules. Those reviews cover content the MVP already shows. Phase 2 adds no health content, so it needs no clinical reviewer.
+Open MVP items that Phase 2 should not bury (`mobile/PROGRESS.md`): a physical iPhone run, the 12-month PDF on an older Android phone, native-speaker review of translations, and clinical review of the weekly content and vaccine schedules. Those reviews cover content the MVP already shows. Phase 2 adds no health content, so it needs no clinical reviewer.
 
 ## Build order
 

@@ -62,5 +62,6 @@ appId: com.babydiary.app
 - assertVisible: ".*Cough.*"
 - tapOn: { id: summary-30 }
 - assertVisible: ".*Cough.*"
+- scrollUntilVisible: { element: { id: summary-back }, direction: UP } # a shorter phone has scrolled it off
 - tapOn: { id: summary-back }
 - assertVisible: { id: health-doctor-summary }

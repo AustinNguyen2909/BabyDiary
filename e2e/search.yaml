@@ -45,6 +45,10 @@ appId: com.babydiary.app
 - assertVisible: ".*Big smile.*"
 - assertNotVisible: ".*Pear puree.*"
 - tapOn: { id: search-cat-all }
+- runFlow: # a tall keyboard (Samsung) covers the second result, and a short list cannot scroll it into view
+    when: { platform: Android }
+    commands:
+      - pressKey: back
 - assertVisible: ".*Pear puree.*"
 - tapOn: { id: search-back }
 - assertVisible: { id: open-search }

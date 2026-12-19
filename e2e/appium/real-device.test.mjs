@@ -75,7 +75,10 @@ run("notification is delivered when the clock reaches the reminder", { timeout: 
   try {
     adb("shell", "settings", "put", "global", "auto_time", "0");
     adb("shell", "cmd", "alarm", "set-time", String(when + window + 5_000)); // past the window end: must fire now
-    await d.openNotifications();
+    // A swipe from the top, not d.openNotifications(): that did not open the shade on a Galaxy S22 (One UI).
+    const [w, h] = [...adb("shell", "wm", "size").matchAll(/(\d+)x(\d+)/g)].at(-1).slice(1).map(Number); // last = "Override size" when scaled
+    const x = String(Math.round(w / 2));
+    adb("shell", "input", "swipe", x, "5", x, String(Math.round(h * 0.8)), "300");
     await (await byText(d, ".*Nova.*")).waitForDisplayed({ timeout: 120_000, timeoutMsg: "reminder not in the shade" });
   } finally {
     adb("shell", "cmd", "statusbar", "collapse");
@@ -158,8 +161,8 @@ run("restore: a backup file brings back the entry with its photo and the health 
 const PIN = "2468";
 let pinSet = false;
 run("app lock: cold start and a 65 s background lock the diary, the device PIN unlocks it", { timeout: 420_000 }, async () => {
+  setPin(PIN); // throws on a phone that already has a lock, and then nothing must try to clear it
   pinSet = true;
-  setPin(PIN);
   try {
     await onboard(d, { name: "Kai" });
     await tapId(d, "open-settings");

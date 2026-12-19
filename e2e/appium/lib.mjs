@@ -120,7 +120,7 @@ export async function onboard(d, { name, birth, reminders = false }) {
   await (await waitId(d, "country-select-US")).click(); // no scroll gesture: it would hit the sheet's backdrop
   await tapId(d, "continue-button");
   await tapId(d, reminders ? "reminders-yes" : "reminders-skip", 10_000);
-  if (reminders) await tapIfShown(d, "Allow");
+  if (reminders) await tapIfShown(d, "Allow", 15_000); // the system dialog can take several seconds on a real phone
   await waitId(d, "home-header");
 }
 

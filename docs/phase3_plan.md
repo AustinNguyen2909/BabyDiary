@@ -103,6 +103,18 @@ These come from store listings and help pages found on 2026-12-16 and vary by co
 - **When Plus ends:** syncing stops and the cloud copy is kept for 90 days with reminders by email, then deleted. Downloading it stays possible throughout.
 - **Local-only users** see no account prompts beyond one Settings row and the existing backup card.
 
+## Deferred from the pre-release plan (decide later)
+
+Proposed in `docs/prerelease_plan.md` section 4 on 2026-12-19 and held back for a decision here.
+
+| # | Idea | Why it helps | Cost | Notes |
+|---|---|---|---|---|
+| 2 | **EAS Update** for JavaScript fixes, with a rollback channel | Fix a crash in hours instead of waiting for store review | S | Native changes still need a store build; decide before the first paid release |
+| 7 | **Public roadmap / feature voting** on the website | Users see they were heard; shows what Plus should include | M | Feature requests are private by decision (2026-12-19); only if that changes |
+| 8 | **Beta group** (TestFlight + Play closed testing), "Join beta" link in the app | Catches problems on more phones before a public release | S | Useful before 3A and 3B |
+| 9 | **One-time in-app survey** (NPS + "would you pay for backup or sharing?") | Feeds the go / no-go above | S | Needs the feedback API (R3); 2 to 4 weeks after launch |
+| 10 | **Home-screen widget** (today's memory, quick add) | Brings users back daily | L | Native code (iOS WidgetKit, Android Glance) through a config plugin |
+
 ## Privacy and store rules
 
 | Rule | What it means for us |
@@ -130,7 +142,7 @@ These come from store listings and help pages found on 2026-12-16 and vary by co
 | 5 | Who answers support and handles a data incident? | Needs a named person before 3A leaves beta |
 
 ## What to measure
-Use server and store data only; add no tracking to the app.
+Use server and store data, plus the opt-in analytics from `docs/prerelease_plan.md` (option B: off until the user agrees, never diary content, no advertising ID).
 - Share of backups that restore fully in weekly automated tests. Anything under 100% stops new work.
 - Families with a second person active after 30 days.
 - Trial to paid, and yearly renewal.

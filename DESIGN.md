@@ -2,7 +2,7 @@
 
 > **Single Source of Truth** for all UI design and implementation (Expo / React Native). Every screen, modal, and component MUST consume semantic tokens from this system and support both **Dark Mode ("Dusk")** and **Light Mode ("Dawn")** automatically.
 >
-> **Interactive Visual Reference:** [`docs/babydiary_dusk_lullaby_design_system_ui_component_kit.html`](docs/babydiary_dusk_lullaby_design_system_ui_component_kit.html) — live dual-mode specimen of every token, button, form input, voice recorder state, Home card, calendar grid, day detail card, and modal. *(Follow the HTML kit for visual design; keep actual product copy faithful to `src/app/` and the product spec, e.g., vaccine reminders fire 7 days and 1 day before.)*
+> **Interactive Visual Reference:** [`docs/babydiary_dusk_lullaby_design_system_ui_component_kit.html`](docs/babydiary_dusk_lullaby_design_system_ui_component_kit.html) — live dual-mode specimen of every token, button, form input, voice recorder state, Home card, calendar grid, day detail card, and modal. *(Follow the HTML kit for visual design; keep actual product copy faithful to `mobile/src/app/` and the product spec, e.g., vaccine reminders fire 7 days and 1 day before.)*
 
 ---
 
@@ -147,13 +147,13 @@ All components below exist in BabyDiary today and must conform to these exact st
   - `48px × 48px` (`44px × 44px` compact calendar arrows with `hitSlop={8}`), `borderRadius: 9999`, `surface` (header actions) or `surfaceAlt` (calendar nav) + `1px` `border`, `1.75px` stroke line icons (`expo-symbols` / crisp vector icons — never raw emoji or mismatched text glyphs `⚙︎`).
 
 ### 5.2 Navigation Chrome
-- **Floating Bottom Tab Bar** (`src/app/(tabs)/_layout.tsx`)
+- **Floating Bottom Tab Bar** (`mobile/src/app/(tabs)/_layout.tsx`)
   - Floating capsule (`surfaceHigh` fill, `1px` `border`, `borderRadius: 9999`, subtle modal shadow; optional `expo-glass-effect` on supported iOS).
   - Items: **Home** (left, `minHeight: 48`, `minWidth: 92`), centered **Quick Add (`+`)** circular button (`56px × 56px`, gently protruding `-12px` vertically, `primary` fill, `onPrimary` `2px`-stroke plus icon, soft warm elevation), **Calendar** (right).
   - Active tab: `primary` icon + `12px` SemiBold label; Inactive tab: `textMuted`.
   - *Note:* Always render proper vector/SF Symbol icons on both iOS and Android (no empty box fallbacks).
 
-### 5.3 Home Screen Components (`src/app/(tabs)/index.tsx`)
+### 5.3 Home Screen Components (`mobile/src/app/(tabs)/index.tsx`)
 - **Home Header:**
   - Left: Baby's name (`display` `28px` Bold) + inline **Age Pill** (`secondarySoft` fill, `onSecondarySoft` `13px` SemiBold tabular-nums, `minHeight: 40`, `borderRadius: 9999`). Include swap arrows icon (`⇄`, `1.75px` stroke) when adjusted age is eligible.
   - Right: `48×48` circular Settings icon button (`surface` fill, `1px` `border`, `text` icon).
@@ -177,7 +177,7 @@ All components below exist in BabyDiary today and must conform to these exact st
   - Photo (if present): Edge-to-edge top hero (`height: 176`), dark-mode dimming veil (`photoDimOpacity`), subtle bottom scrim (`rgba(23, 21, 36, 0.45)`), frosted bottom-left category pill (`rgba(23, 21, 36, 0.68)`, `#ECE7F5`).
   - Content (`padding: 16`, `gap: 14`): 2-line `16px` note, recessed interactive Voice Note pill (`minHeight: 44`, mic icon in `primary` + `"Voice note · 0:18"`), and full-width `primarySoft` `"+ Add today's note"` pill button.
 
-### 5.4 Calendar & Day Detail Components (`src/app/(tabs)/calendar.tsx`, `src/app/day/[date].tsx`)
+### 5.4 Calendar & Day Detail Components (`mobile/src/app/(tabs)/calendar.tsx`, `mobile/src/app/day/[date].tsx`)
 - **Month Switcher Header:** Left-aligned eyebrow (`MONTHLY MEMORY GRID`) + `Month YYYY` (`20px` Bold tabular-nums) with right-aligned `44×44` circular `<` / `>` `surfaceAlt` buttons (`opacity: 0.3` when disabled).
 - **Horizontal Filter Chip Bar:** Scrollable row (`gap: 8`), `minHeight: 42` (`borderRadius: 9999`). Idle: `surfaceAlt` + `1px` `border` + `text`. Selected: `primary` fill + `onPrimary` SemiBold text.
 - **Monthly Calendar Grid:**
@@ -243,14 +243,14 @@ All components below exist in BabyDiary today and must conform to these exact st
 
 Every coding agent modifying UI files MUST follow these rules:
 
-1. **Single Theme Hook (`useTheme()`):** Never import a static light-only `theme` object in screens. Expose `darkTheme`, `lightTheme`, and `useTheme()` backed by React Native's `useColorScheme()` (respecting `app.json` `"userInterfaceStyle": "automatic"`). Optionally support a user override in Settings (`System` / `Dark (Dusk)` / `Light (Dawn)`).
-2. **Zero Hardcoded Hex Colors in Screens:** Never write `#FFFFFF`, `#000000`, `#B3483F`, etc. inside `src/app/**` or `src/components/**`. Every color MUST come from `tokens.<role>`.
+1. **Single Theme Hook (`useTheme()`):** Never import a static light-only `theme` object in screens. Expose `darkTheme`, `lightTheme`, and `useTheme()` backed by React Native's `useColorScheme()` (respecting `mobile/app.json` `"userInterfaceStyle": "automatic"`). Optionally support a user override in Settings (`System` / `Dark (Dusk)` / `Light (Dawn)`).
+2. **Zero Hardcoded Hex Colors in Screens:** Never write `#FFFFFF`, `#000000`, `#B3483F`, etc. inside `mobile/src/app/**` or `mobile/src/components/**`. Every color MUST come from `tokens.<role>`.
 3. **System Chrome Sync:**
    - Render `<StatusBar style={isDark ? "light" : "dark"} />` from `expo-status-bar`.
    - Sync Expo Router / React Navigation container background with `tokens.bg` so screen transitions never flash white in dark mode.
    - Pass `themeVariant={isDark ? "dark" : "light"}` to iOS `DateTimePicker` and proper `trackColor` / `thumbColor` to `Switch`.
 4. **Photo Glare Protection in Dark Mode:** When displaying bright baby photos on `Dusk` dark surfaces, frame them with a `1px` `border` (`#312D48`) and subtle dim scrim (`rgba(23, 21, 36, 0.14)` via `photoDimOpacity`) so 2 AM viewing stays gentle on the eyes (`0` in Light Mode).
-5. **Preserve Existing `testID` & Accessibility Props:** Visual redesigns MUST keep every existing `testID`, `accessibilityRole`, `accessibilityLabel`, and `accessibilityState` intact so Maestro E2E flows (`e2e/*.yaml`) and screen readers continue passing without regressions.
+5. **Preserve Existing `testID` & Accessibility Props:** Visual redesigns MUST keep every existing `testID`, `accessibilityRole`, `accessibilityLabel`, and `accessibilityState` intact so Maestro E2E flows (`mobile/e2e/*.yaml`) and screen readers continue passing without regressions.
 
 ---
 

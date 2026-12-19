@@ -1,11 +1,13 @@
 // Real-device checks from docs/mvp_plan.md Week 8. Run: npm run e2e:device (see README.md).
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
-  adb, addDays, addMonths, APP, byDesc, byId, byText, newSession, onboard, pickDate, pushPhoto,
-  removePhotos, scrollToId, TEST_PHOTO_DESC, sleep, tapId, tapIfShown, typeInto, waitId,
+  adb, addDays, addMonths, APP, BACKUP_NAME, byDesc, byId, byText, clearPin, enterPin, newSession, onboard, pickDate, pushBackup,
+  pushPhoto, removeBackup, removePhotos, setPin, scrollToId, TEST_PHOTO_DESC, sleep, tapId, tapIfShown, typeInto, waitId,
 } from "./lib.mjs";
 
 const PHOTO = fileURLToPath(new URL("fixtures/photo.jpg", import.meta.url));
@@ -17,8 +19,12 @@ before(async () => {
   pushPhoto(PHOTO, "e2e-photo.jpg");
 });
 after(async () => {
-  removePhotos();
-  adb("shell", "cmd", "connectivity", "airplane-mode", "disable");
+  // Each step on its own, so one failure does not leave the rest on the phone.
+  const tryIt = (fn) => { try { fn(); } catch {} };
+  if (pinSet) tryIt(() => clearPin(PIN)); // again here: a timed-out test can skip its own finally. Only if we set it: never touch the owner's own lock
+  tryIt(removePhotos);
+  tryIt(removeBackup);
+  tryIt(() => adb("shell", "cmd", "connectivity", "airplane-mode", "disable"));
   await d?.deleteSession();
 });
 
@@ -124,4 +130,64 @@ run("12-month memory book with a photo every month", { timeout: 1_800_000 }, asy
   await expectShareSheet(600_000);
   console.log(`12-month PDF ready in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   assert.equal(await (await byId(d, "book-error")).isExisting(), false);
+});
+
+run("restore: a backup file brings back the entry with its photo and the health note", { timeout: 300_000 }, async () => {
+  // Not a round trip through the app's own export: the share sheet cannot save a file for the test, so the backup is built in the export format.
+  pushBackup(join(tmpdir(), BACKUP_NAME), PHOTO);
+  await onboard(d, { name: "Kai" });
+  await tapId(d, "open-settings");
+  await tapId(d, "settings-restore");
+  await (await byText(d, BACKUP_NAME)).waitForDisplayed({ timeout: 20_000, timeoutMsg: "backup not listed in the file picker" });
+  await (await byText(d, BACKUP_NAME)).click();
+  await tapIfShown(d, "(?i)select", 3_000); // a slow phone can turn the tap into a selection
+  await waitId(d, "restore-replace", 30_000);
+  assert.ok(await (await byText(d, ".*Restored Kai.*")).isDisplayed(), "backup summary does not name the baby");
+  await tapId(d, "restore-replace");
+  await tapId(d, "restore-done", 60_000);
+  await (await byText(d, "Restored Kai")).waitForDisplayed({ timeout: 20_000 });
+  await scrollToId(d, "recent-memory", 20_000);
+  assert.ok(await (await byDesc(d, ".*From the backup.*")).isDisplayed(), "restored note not on Home"); // the card is one button: its text is in the label
+  await tapId(d, "recent-memory");
+  await waitId(d, "photo-thumb-0", 20_000); // the photo came back with the entry
+  await d.back();
+  await tapId(d, "open-health");
+  await (await byText(d, ".*Vitamin D drops.*")).waitForDisplayed({ timeout: 15_000, timeoutMsg: "health note not restored" });
+});
+
+const PIN = "2468";
+let pinSet = false;
+run("app lock: cold start and a 65 s background lock the diary, the device PIN unlocks it", { timeout: 420_000 }, async () => {
+  pinSet = true;
+  setPin(PIN);
+  try {
+    await onboard(d, { name: "Kai" });
+    await tapId(d, "open-settings");
+    await tapId(d, "lock-switch");
+    await enterPin(d, PIN);
+    await d.waitUntil(async () => (await (await byId(d, "lock-switch")).getAttribute("checked")) === "true", { timeout: 10_000, timeoutMsg: "lock did not turn on" });
+
+    // cold start: covered, and the system prompt opens by itself (enterPin waits for it, so no race with the cover)
+    await d.terminateApp(APP);
+    await d.activateApp(APP);
+    await enterPin(d, PIN);
+    await waitId(d, "home-header");
+    assert.equal(await (await byId(d, "lock-cover")).isExisting(), false);
+
+    // background for more than a minute: locked again, and the PIN opens it
+    adb("shell", "input", "keyevent", "3"); // Home
+    await sleep(65_000);
+    await d.activateApp(APP);
+    await enterPin(d, PIN);
+    await waitId(d, "home-header");
+
+    // turn the lock off again
+    await tapId(d, "open-settings");
+    await tapId(d, "lock-switch");
+    await enterPin(d, PIN);
+    await d.waitUntil(async () => (await (await byId(d, "lock-switch")).getAttribute("checked")) === "false", { timeout: 10_000, timeoutMsg: "lock did not turn off" });
+  } finally {
+    clearPin(PIN); // always: a phone left with a PIN breaks the next run
+    pinSet = false;
+  }
 });

@@ -1,5 +1,7 @@
 // Appium (UiAutomator2) helpers for real-device tests. See e2e/appium/README.md.
 import { execFileSync } from "node:child_process";
+import { readFileSync, writeFileSync } from "node:fs";
+import { zipSync } from "fflate";
 import { remote } from "webdriverio";
 
 export const APP = "com.babydiary.app";
@@ -138,3 +140,58 @@ export function removePhotos() {
 }
 // The scan broadcast is a no-op since Android 10; this asks MediaProvider directly.
 const scanMedia = () => adb("shell", "content", "call", "--uri", "content://media", "--method", "scan_volume", "--arg", "external_primary");
+
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+export const BACKUP_DIR = "/sdcard/Download";
+export const BACKUP_NAME = "babydiary-appium.zip";
+
+/**
+ * Writes a backup ZIP in the app's own export format (src/lib/export.ts, version 2) and pushes it to Downloads:
+ * one baby, one entry with a photo, one health note. Built here because the share sheet cannot save a file for the test.
+ */
+export function pushBackup(tmpPath, photoPath, { baby = "Restored Kai", note = "From the backup", health = "Vitamin D drops" } = {}) {
+  const today = new Date();
+  const photo = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jpg";
+  const data = {
+    format: "babydiary-export",
+    version: 2,
+    exportedAt: today.toISOString(),
+    babies: [{ id: "baby-1", name: baby, birth_date: iso(addDays(today, -30)), due_date: null, country: "US", show_leaps: 1 }],
+    entries: [{ id: "entry-1", baby_id: "baby-1", date: iso(today), category: "diary", note, milestone_tag: null, created_at: today.toISOString() }],
+    photos: [{ id: "photo-1", entry_id: "entry-1", file_name: photo, position: 0 }],
+    audio: [],
+    vaccineRecords: [],
+    healthLog: [{ id: "health-1", baby_id: "baby-1", at: `${iso(today)}T09:30`, kind: "medicine", temp_c: null, text: health, note: null }],
+    food: [],
+    growth: [],
+  };
+  const enc = new TextEncoder();
+  writeFileSync(tmpPath, zipSync({ "data.json": enc.encode(JSON.stringify(data)), [`photos/${photo}`]: [readFileSync(photoPath), { level: 0 }] }));
+  adb("push", tmpPath, `${BACKUP_DIR}/${BACKUP_NAME}`);
+  scanMedia(); // so the document picker lists it
+}
+export const removeBackup = () => {
+  adb("shell", "rm", "-f", `${BACKUP_DIR}/${BACKUP_NAME}`);
+  scanMedia();
+};
+
+// ---- device PIN, for the app lock test ----
+export const setPin = (pin) => adb("shell", "locksettings", "set-pin", pin);
+export const clearPin = (pin) => adb("shell", "locksettings", "clear", "--old", pin);
+
+/** Types the PIN into the system credential prompt (the app is behind it), then waits for the app to be back in front. */
+export async function enterPin(d, pin) {
+  // The prompt is a SystemUI window over the app (the app stays the focused activity), so watch window focus, not the package.
+  const prompt = () => /mCurrentFocus=.*BiometricPrompt/.test(adb("shell", "dumpsys", "window", "displays")); // the full dump can pass execFileSync's 1 MB buffer on a busy phone
+  await d.waitUntil(async () => prompt(), { timeout: 30_000, interval: 500, timeoutMsg: "system credential prompt did not open" }); // a cold start on a busy phone takes ~10 s
+  // The field takes focus a moment after the prompt appears (longer on a just-booted phone), so type again if it stays open.
+  for (let i = 0; i < 3; i++) {
+    await sleep(1_000);
+    if (i > 0) adb("shell", "input", "keyevent", ...Array(8).fill("67")); // Delete: drop a half-typed PIN from the try that missed
+    adb("shell", "input", "text", pin);
+    adb("shell", "input", "keyevent", "66"); // Enter
+    // A starved emulator takes ~3 s per key, so give each try long enough to finish before typing again.
+    if (await d.waitUntil(async () => !prompt(), { timeout: 20_000, interval: 500 }).catch(() => false)) return;
+  }
+  throw new Error("the prompt did not close after the PIN");
+}

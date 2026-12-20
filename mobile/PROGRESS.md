@@ -31,7 +31,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
    - iOS tips: in the Files picker tap the file's icon by point, not its text; close the share sheet with a tap above it (`point`) where nothing under it is tappable; a hung Maestro start is fixed by restarting the simulator. Never `await import("react-native")`: it throws on iOS.
 
 0. **Design + i18n leftovers (POL1 committed 2026-12-15):**
-   - App icon, adaptive icon and splash image are still the Expo template: replace in Week 8 (needs artwork).
+   - (done 2026-12-21) App icon, Android adaptive + monochrome icon, splash and favicon: baby on a notebook (Gemini, watermark and green key removed). Seen on the S22 launcher (squircle), splash in Dusk + Dawn, and on the iPhone. Not seen: Android themed icon, iOS dark/tinted icon styles checked by the owner only.
    - Not yet checked: iOS in vi/ja (simulator language + translated permission prompts), iOS 500/600 font weights side by side, Dusk on every screen (only Home + Settings seen), es/ko/zh-Hans on device.
    - **Before release:** native-speaker review of all translations, and clinical review of the translated health content in `src/content/i18n/`.
 1. Weeks 1–7 done. Next: Week 8 polish + real-device tests (`../docs/mvp_plan.md` build order): app icon/splash artwork, book cover/month-title polish, photo picking + photos in export/PDF on a real device, airplane mode, notification delivery (clock forward), long recordings, 12-month PDF on an older phone.

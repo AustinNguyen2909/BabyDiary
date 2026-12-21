@@ -41,6 +41,7 @@ label.check{flex-direction:row;align-items:center}
 textarea{width:100%;min-height:80px}
 button,.btn{font:600 14px/20px var(--font);min-height:36px;padding:0 var(--space-xl);border:0;border-radius:var(--radius-pill);background:var(--primary);color:var(--on-primary);cursor:pointer}
 pre.text{white-space:pre-wrap;font:inherit;margin:0;overflow-wrap:anywhere}
+img.shot{max-width:480px;width:100%;height:auto;border-radius:var(--radius-sm)}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:var(--space-xs) var(--space-lg);margin:0}
 dt{color:var(--text-muted)}dd{margin:0}
 `);

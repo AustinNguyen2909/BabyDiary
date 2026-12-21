@@ -12,7 +12,7 @@ One Cloudflare Worker (TypeScript), D1 for data, R2 for screenshots. Served on `
 | Method and path | Caller | Body / answer |
 |---|---|---|
 | `POST /v1/reports` | app, web | `{ kind: "problem" \| "feature", title ≤ 120, body ≤ 2000, steps? ≤ 2000, email?, device?: { app, build, os, osVersion, model, lang, theme, babies, entries }, installId }` → `201 { id, code }` |
-| `PUT /v1/reports/:id/screenshot` | app, web | JPEG/PNG/WebP ≤ 1 MB, once per report, within 1 h of creating it, same `installId` → `204` |
+| `PUT /v1/reports/:id/screenshot` | app, web | raw image bytes, `Content-Type` image/jpeg, image/png or image/webp, header `X-Install-Id` = the report's `installId`; ≤ 1 MiB, once per report, within 1 h of creating it → `204`. Metadata (EXIF/GPS, XMP, IPTC, comments) is stripped before storing |
 | `GET /v1/config?platform=ios\|android&version=1.2.0` | app | `{ minVersion, updateMessage?: {lang: text}, announcement?: {lang: text}, flags: {} }` (`minVersion` for the asked platform), cached 5 min at the edge |
 
 - Unknown fields are rejected, not ignored. Lengths are counted in characters after trimming.
@@ -20,7 +20,7 @@ One Cloudflare Worker (TypeScript), D1 for data, R2 for screenshots. Served on `
 - `installId`: a random UUID made on first send and kept on the phone; not linked to a person.
 
 ## 4. Errors
-JSON `{ error: { code, message } }` with `400 invalid`, `413 too_large`, `429 rate_limited` (with `Retry-After`), `500 internal`. The app treats 4xx (except 429) as final and drops the report from its outbox after telling the user; 429 and 5xx are retried with back-off.
+JSON `{ error: { code, message } }` with `400 invalid`, `404 not_found` (also for a wrong `X-Install-Id`), `409 conflict` (upload window closed, screenshot already uploaded), `413 too_large`, `429 rate_limited` (with `Retry-After`), `500 internal`. The app treats 4xx (except 429) as final and drops the report from its outbox after telling the user; 429 and 5xx are retried with back-off.
 
 ## 5. Data (D1)
 ```

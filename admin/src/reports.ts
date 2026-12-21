@@ -93,6 +93,19 @@ function deviceRows(json: string | null): Safe {
   return entries.length ? html`<dl>${entries.map(([k, v]) => html`<dt>${k}</dt><dd>${String(v)}</dd>`)}</dl>` : html`<p class="caption">No device info.</p>`;
 }
 
+const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
+
+export async function screenshot(code: string, env: Env): Promise<Response> {
+  const r = await env.DB.prepare("SELECT screenshot_key FROM report WHERE code = ?").bind(code).first<{ screenshot_key: string | null }>();
+  const obj = r?.screenshot_key ? await env.SCREENSHOTS.get(r.screenshot_key) : null;
+  const type = obj?.httpMetadata?.contentType ?? "";
+  if (!obj || !IMAGE_TYPES.includes(type)) {
+    await obj?.body.cancel();
+    return notFound();
+  }
+  return new Response(obj.body, { headers: { "content-type": type, "X-Content-Type-Options": "nosniff", "Cache-Control": "private, no-store" } });
+}
+
 export async function reportPage(code: string, env: Env): Promise<Response> {
   const r = await env.DB.prepare("SELECT * FROM report WHERE code = ?").bind(code).first<Record<string, string | null>>();
   if (!r) return notFound();
@@ -113,7 +126,8 @@ export async function reportPage(code: string, env: Env): Promise<Response> {
 <p>${r.code} · ${r.kind} · ${chip(r.status!)}${original ? html` · Duplicate of <a href="/r/${original.code}">${original.code}</a>` : ""}</p>
 ${dups.length ? html`<p>${dups.length} duplicate${dups.length === 1 ? "" : "s"}: ${dups.map((d) => html`<a href="/r/${d.code}">${d.code}</a> `)}</p>` : ""}
 <div class="panel"><h2>Description</h2><pre class="text">${r.body}</pre>
-${r.steps ? html`<h2>Steps</h2><pre class="text">${r.steps}</pre>` : ""}</div>
+${r.steps ? html`<h2>Steps</h2><pre class="text">${r.steps}</pre>` : ""}
+${r.screenshot_key ? html`<h2>Screenshot</h2><a href="/r/${r.code}/screenshot" target="_blank" rel="noreferrer"><img class="shot" src="/r/${r.code}/screenshot" alt="Screenshot attached to the report" loading="lazy"></a>` : ""}</div>
 <div class="panel"><h2>Details</h2><dl><dt>App version</dt><dd>${r.app_version}</dd><dt>OS</dt><dd>${r.os}</dd><dt>Language</dt><dd>${r.lang}</dd><dt>Created</dt><dd>${formatDate(r.created_at!, tz)}</dd><dt>Updated</dt><dd>${formatDate(r.updated_at!, tz)}</dd></dl>
 <h2>Device</h2>${deviceRows(r.device_json)}
 ${r.email ? html`<h2>Email</h2><details><summary>${maskEmail(r.email)} (show)</summary><p>${r.email}</p></details>` : ""}</div>

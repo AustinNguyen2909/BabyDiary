@@ -307,3 +307,23 @@ describe("health and config pages", () => {
     expect((await post("/config/save", { data: "{" })).status).toBe(400);
   });
 });
+
+describe("screenshot", () => {
+  it("serves the image with nosniff and shows it on the report page", async () => {
+    const r = await seed();
+    expect(await (await get(`/r/${r.code}`)).text()).not.toContain("<img");
+    expect((await get(`/r/${r.code}/screenshot`)).status).toBe(404);
+    expect((await post(`/r/${r.code}/screenshot`, {})).status).toBe(404);
+    const k = `screenshots/id${n}/x.png`;
+    await env.SCREENSHOTS.put(k, new Uint8Array([1, 2, 3]), { httpMetadata: { contentType: "image/png" } });
+    await env.DB.prepare("UPDATE report SET screenshot_key = ? WHERE code = ?").bind(k, r.code).run();
+    const res = await get(`/r/${r.code}/screenshot`);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toBe("image/png");
+    expect(res.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(res.headers.get("cache-control")).toBe("private, no-store");
+    expect(await (await get(`/r/${r.code}`)).text()).toContain(`<img class="shot" src="/r/${r.code}/screenshot"`);
+    await env.SCREENSHOTS.put(k, "<html>", { httpMetadata: { contentType: "text/html" } });
+    expect((await get(`/r/${r.code}/screenshot`)).status).toBe(404);
+  });
+});

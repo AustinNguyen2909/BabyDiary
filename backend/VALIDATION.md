@@ -18,3 +18,4 @@ A task is done only when every applicable check passes and is logged below. Run 
 | Date | Task | Checks | Result |
 |---|---|---|---|
 | 2026-12-21 | R3.1 Worker + `POST /v1/reports` | 1 typecheck, 2 tests 28/28, 3 review approve (3 minor, all fixed), 4 migrations on an empty local DB, 5 `wrangler dev` + `curl` valid/invalid | Pass |
+| 2026-12-21 | R3.2 screenshot upload | 1 typecheck, 2 tests (admin 31/31), 3 review: round 1 changes_requested (3 majors: prototype-key content type, JPEG parse stopped at first scan so data after EOI kept its EXIF, admin POST 500), fixed by Planner; round 2 approve, fill-byte minor fixed; tests 43/43, 5 `wrangler dev` + `curl`: PUT 204, second PUT 409, wrong install id 404; stored JPEG has no EXIF, image data kept; admin serves it with `nosniff` | Pass |

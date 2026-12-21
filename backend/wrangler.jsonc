@@ -11,5 +11,12 @@
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "migrations"
     }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "SCREENSHOTS",
+      // Placeholder name: step R1 creates the bucket.
+      "bucket_name": "babydiary-screenshots"
+    }
   ]
 }

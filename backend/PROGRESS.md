@@ -6,7 +6,7 @@ Plan: `../docs/prerelease_plan.md` §3 and step R3. Checks: `VALIDATION.md`. Des
 |---|---|---|---|
 | R1 Cloudflare account owned by the project; email sending service chosen | ⏳ | | |
 | R3.1 Worker project, D1 migrations, `POST /v1/reports` with validation and tests | ✅ local | 688c90f | No rework. Planner fixed 3 review minors: device counts must be whole numbers (no text can ride in them), body limit 32 KB (a full emoji report is ~17 KB). Device strings capped at 100 chars. Not deployed (needs R1) |
-| R3.2 Screenshot upload to R2 | ⏳ | | |
+| R3.2 Screenshot upload to R2 | ✅ local | COMMIT | `PUT /v1/reports/:id/screenshot`, `X-Install-Id` header. Owner decision: server strips image metadata (EXIF/GPS, XMP, IPTC, text chunks) from JPEG, PNG and WebP. Admin portal shows the screenshot. R2 bucket created in R1 |
 | R3.3 Rate limits, Turnstile for the web form, CORS | ⏳ | | |
 | R3.4 `GET /v1/config` with edge cache | ⏳ | | |
 | ~~R3.5 `/admin/*` behind Access~~ | dropped | | 2026-12-21: admin portal runs locally against D1/R2 |
@@ -15,3 +15,4 @@ Plan: `../docs/prerelease_plan.md` §3 and step R3. Checks: `VALIDATION.md`. Des
 ## Log
 - 2026-12-19 — Draft created.
 - 2026-12-21 — R3.1 done locally: wrangler 4, Vitest with `@cloudflare/vitest-plugin` (the old `vitest-pool-workers` package is deprecated). `database_id` in `wrangler.jsonc` is a placeholder until R1.
+- 2026-12-21 — R3.2 done locally (worker stopped at its final live check on an expired login; Planner ran the checks and the live check).

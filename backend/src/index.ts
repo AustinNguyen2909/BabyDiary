@@ -1,5 +1,8 @@
+import { ImageError, stripMetadata, type ImageType } from "./strip";
+
 export interface Env {
   DB: D1Database;
+  SCREENSHOTS: R2Bucket;
 }
 
 // Max fields in 4-byte UTF-8 (emoji) are ~17 KB, so 32 KB leaves room for JSON escaping.
@@ -19,6 +22,7 @@ class HttpError extends Error {
     readonly status: number,
     readonly code: string,
     message: string,
+    readonly allow?: string,
   ) {
     super(message);
   }
@@ -123,17 +127,71 @@ async function createReport(request: Request, env: Env): Promise<Response> {
   throw new Error("code_collision");
 }
 
+const MAX_IMAGE_BYTES = 1024 * 1024;
+const IMAGE_EXT: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+const HOUR_MS = 60 * 60 * 1000;
+
+async function uploadScreenshot(request: Request, env: Env, reportId: string): Promise<Response> {
+  const type = (request.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
+  if (!UUID.test(reportId)) throw invalid("report id must be a UUID");
+  if (!Object.hasOwn(IMAGE_EXT, type)) throw invalid("content-type must be image/jpeg, image/png or image/webp");
+  const installId = request.headers.get("x-install-id") ?? "";
+  if (!UUID.test(installId)) throw invalid("X-Install-Id must be a UUID");
+  const tooLarge = () => new HttpError(413, "too_large", "image too large");
+  if (Number(request.headers.get("content-length") ?? 0) > MAX_IMAGE_BYTES) throw tooLarge();
+  // shortcut: the body is read fully before the byte check when content-length is absent; fine at 1 MB on Workers.
+  const bytes = new Uint8Array(await request.arrayBuffer());
+  if (bytes.length === 0) throw invalid("empty body");
+  if (bytes.length > MAX_IMAGE_BYTES) throw tooLarge();
+  let clean: Uint8Array;
+  try {
+    clean = stripMetadata(type as ImageType, bytes);
+  } catch (e) {
+    if (e instanceof ImageError) throw invalid("body is not a valid image of the declared type");
+    throw e;
+  }
+
+  const r = await env.DB.prepare("SELECT install_id, screenshot_key, created_at FROM report WHERE id = ?")
+    .bind(reportId)
+    .first<{ install_id: string; screenshot_key: string | null; created_at: string }>();
+  // Same answer for unknown id and wrong install id, so ids cannot be probed.
+  if (!r || r.install_id !== installId) throw new HttpError(404, "not_found", "not found");
+  if (Date.now() - Date.parse(r.created_at) > HOUR_MS) throw new HttpError(409, "conflict", "upload window closed");
+  if (r.screenshot_key) throw new HttpError(409, "conflict", "screenshot already uploaded");
+
+  // Unique key so two racing uploads cannot overwrite each other.
+  const key = `screenshots/${reportId}/${crypto.randomUUID()}.${IMAGE_EXT[type]}`;
+  await env.SCREENSHOTS.put(key, clean, { httpMetadata: { contentType: type } });
+  let changes = 0;
+  try {
+    const res = await env.DB.prepare("UPDATE report SET screenshot_key = ?, updated_at = ? WHERE id = ? AND screenshot_key IS NULL")
+      .bind(key, new Date().toISOString(), reportId)
+      .run();
+    changes = res.meta.changes;
+  } catch (e) {
+    await env.SCREENSHOTS.delete(key).catch(() => {}); // no orphaned image
+    throw e;
+  }
+  if (!changes) {
+    await env.SCREENSHOTS.delete(key);
+    throw new HttpError(409, "conflict", "screenshot already uploaded");
+  }
+  return new Response(null, { status: 204 });
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     try {
       const { pathname } = new URL(request.url);
-      if (pathname !== "/v1/reports") throw new HttpError(404, "not_found", "not found");
-      if (request.method !== "POST") throw new HttpError(405, "method_not_allowed", "method not allowed");
-      return await createReport(request, env);
+      const shot = pathname.match(/^\/v1\/reports\/([^/]+)\/screenshot$/);
+      if (pathname !== "/v1/reports" && !shot) throw new HttpError(404, "not_found", "not found");
+      const allowed = shot ? "PUT" : "POST";
+      if (request.method !== allowed) throw new HttpError(405, "method_not_allowed", "method not allowed", allowed);
+      return shot ? await uploadScreenshot(request, env, shot[1]) : await createReport(request, env);
     } catch (e) {
       if (e instanceof HttpError) {
         const res = json(e.status, { error: { code: e.code, message: e.message } });
-        if (e.status === 405) res.headers.set("Allow", "POST");
+        if (e.allow) res.headers.set("Allow", e.allow);
         return res;
       }
       // Never log request data: the error name only.

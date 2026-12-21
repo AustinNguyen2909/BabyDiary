@@ -19,5 +19,12 @@
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "../backend/migrations"
     }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "SCREENSHOTS",
+      // Dev shares the local R2 of ../backend (--persist-to). After R1 add "remote": true here too.
+      "bucket_name": "babydiary-screenshots"
+    }
   ]
 }

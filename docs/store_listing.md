@@ -86,7 +86,7 @@ Other store answers:
 
 ## Support and privacy policy
 
-TODO: support URL and privacy policy URL (both stores require one). The policy text is the Privacy paragraph above.
+TODO: support URL and privacy policy URL (both stores require one). Drafts: `docs/legal/privacy_policy.md`, `docs/legal/terms_of_use.md`, `docs/legal/support.md` (publish on the website, R2). Icon and splash brief: `docs/artwork_prompts.md`.
 
 ## Before submitting
 

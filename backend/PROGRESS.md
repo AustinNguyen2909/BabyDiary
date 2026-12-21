@@ -5,7 +5,7 @@ Plan: `../docs/prerelease_plan.md` §3 and step R3. Checks: `VALIDATION.md`. Des
 | Task | Status | Commit | Notes |
 |---|---|---|---|
 | R1 Cloudflare account owned by the project; email sending service chosen | ⏳ | | |
-| R3.1 Worker project, D1 migrations, `POST /v1/reports` with validation and tests | ⏳ | | |
+| R3.1 Worker project, D1 migrations, `POST /v1/reports` with validation and tests | ✅ local | 688c90f | No rework. Planner fixed 3 review minors: device counts must be whole numbers (no text can ride in them), body limit 32 KB (a full emoji report is ~17 KB). Device strings capped at 100 chars. Not deployed (needs R1) |
 | R3.2 Screenshot upload to R2 | ⏳ | | |
 | R3.3 Rate limits, Turnstile for the web form, CORS | ⏳ | | |
 | R3.4 `GET /v1/config` with edge cache | ⏳ | | |
@@ -14,3 +14,4 @@ Plan: `../docs/prerelease_plan.md` §3 and step R3. Checks: `VALIDATION.md`. Des
 
 ## Log
 - 2026-12-19 — Draft created.
+- 2026-12-21 — R3.1 done locally: wrangler 4, Vitest with `@cloudflare/vitest-plugin` (the old `vitest-pool-workers` package is deprecated). `database_id` in `wrangler.jsonc` is a placeholder until R1.

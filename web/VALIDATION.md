@@ -16,3 +16,4 @@ A task is done only when every applicable check passes and is logged below. Run 
 ## History
 | Date | Task | Checks | Result |
 |---|---|---|---|
+| 2026-12-21 | R2.1 Astro skeleton | 1 `astro check` 0 errors, 2 build 6 pages, 3 review approve (1 minor fixed: language menu anchored left on phones), 5 lang/canonical/hreflang/x-default on all 6 pages + sitemap, 7 Chrome at 375 px (en, ja, vi) and 1280 px: no overflow, 8 no scripts or cookies | Pass. Dawn not seen by eye (the Mac is in dark mode); CSS checked |

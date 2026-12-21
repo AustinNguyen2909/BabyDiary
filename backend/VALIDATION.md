@@ -5,7 +5,7 @@ A task is done only when every applicable check passes and is logged below. Run 
 | # | Check | Command | When |
 |---|---|---|---|
 | 1 | Typecheck | `npx tsc --noEmit` | every task |
-| 2 | Unit and Worker tests | `npm test` (Vitest with the Workers pool) | every task |
+| 2 | Unit and Worker tests | `npm test` (Vitest with `@cloudflare/vitest-plugin`) | every task |
 | 3 | Review | `../scripts/review.sh "<task>"` → `approve` or only minor findings | every task |
 | 4 | Migrations | `npx wrangler d1 migrations apply <db> --local` on an empty database and on a copy of the previous one | schema changes |
 | 5 | Contract | `npx wrangler dev`, then `curl` each endpoint: a valid report, every invalid field, too large, unknown field, missing Turnstile on web | endpoint changes |
@@ -17,3 +17,4 @@ A task is done only when every applicable check passes and is logged below. Run 
 ## History
 | Date | Task | Checks | Result |
 |---|---|---|---|
+| 2026-12-21 | R3.1 Worker + `POST /v1/reports` | 1 typecheck, 2 tests 28/28, 3 review approve (3 minor, all fixed), 4 migrations on an empty local DB, 5 `wrangler dev` + `curl` valid/invalid | Pass |

@@ -15,5 +15,5 @@ npm run typecheck
 npm run build      # bundle check only (wrangler deploy --dry-run); there is no deploy
 npm run types      # regenerate worker-configuration.d.ts after editing wrangler.jsonc
 ```
-Copy `.dev.vars.example` to `.dev.vars` for the email key (later task). After step R1, add `"remote": true` to the D1 binding in `wrangler.jsonc` to use production data.
-Built so far: Inbox and report screen with notes (R6.1, R6.2), bugs list, feature requests and duplicate merge (R6.3).
+Copy `.dev.vars.example` to `.dev.vars` for the email key. After step R1, add `"remote": true` to the D1 binding in `wrangler.jsonc` to use production data.
+Built so far: Inbox, report screen with notes, bugs, feature requests, duplicate merge, reply by email (Resend), health links and config editor (R6.1 to R6.5).

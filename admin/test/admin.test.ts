@@ -1,5 +1,6 @@
 import { env, exports } from "cloudflare:workers";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import worker from "../src/index";
 import { formatDate, relativeTime } from "../src/dates";
 import { html, raw } from "../src/html";
 
@@ -24,7 +25,7 @@ async function seed(o: Record<string, string | null> = {}) {
   return r;
 }
 beforeEach(async () => {
-  await env.DB.exec("DELETE FROM report_note; DELETE FROM report");
+  await env.DB.exec("DELETE FROM report_note; DELETE FROM report; DELETE FROM config");
 });
 
 describe("html", () => {
@@ -195,5 +196,114 @@ describe("bugs and features", () => {
     expect(text.indexOf("FeatB")).toBeLessThan(text.indexOf("FeatA"));
     expect(text).not.toContain("FeatC");
     expect(a.code).toBeTruthy();
+  });
+});
+
+const resend = (status: number) => vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response("{}", { status }));
+afterEach(() => vi.restoreAllMocks());
+const KEY = "2b1f6c0e-3c1a-4f5e-9a57-0a1b2c3d4e5f";
+const noteCount = async (dir: string) => (await env.DB.prepare("SELECT COUNT(*) AS c FROM report_note WHERE direction = ?").bind(dir).first<{ c: number }>())!.c;
+
+describe("reply by email", () => {
+  it("previews the exact email, escaped", async () => {
+    const r = await seed({ email: "u@example.com" });
+    const res = await post(`/r/${r.code}/reply/preview`, { text: "Hi <b>there</b>" });
+    const t = await res.text();
+    expect(t).toContain("u@example.com");
+    expect(t).toContain(`Re: your BabyDiary report ${r.code}`);
+    expect(t).toContain("support@example.test");
+    expect(t).toContain("Hi &#60;b&#62;there&#60;/b&#62;");
+    expect(await (await get(`/r/${r.code}`)).text()).toContain("Reply by email");
+  });
+  it("sends through Resend and adds an out note", async () => {
+    const r = await seed({ email: "u@example.com" });
+    const spy = resend(200);
+    const res = await post(`/r/${r.code}/reply/send`, { text: "Thanks", key: KEY, to: "evil@x.test" });
+    expect(res.status).toBe(303);
+    const [url, init] = spy.mock.calls[0] as [string, RequestInit];
+    expect(url).toBe("https://api.resend.com/emails");
+    expect(init.headers).toMatchObject({ Authorization: "Bearer re_test", "Idempotency-Key": KEY });
+    expect(JSON.parse(init.body as string)).toEqual({ from: "BabyDiary <support@example.test>", to: ["u@example.com"], subject: `Re: your BabyDiary report ${r.code}`, text: "Thanks" });
+    expect(await noteCount("out")).toBe(1);
+    // A resubmitted form (same key) adds no second note.
+    expect((await post(`/r/${r.code}/reply/send`, { text: "Thanks", key: KEY })).status).toBe(303);
+    expect(await noteCount("out")).toBe(1);
+  });
+  it("shows an error and adds no note when Resend fails", async () => {
+    const r = await seed({ email: "u@example.com" });
+    for (const s of [422, 500]) {
+      resend(s);
+      const res = await post(`/r/${r.code}/reply/send`, { text: "Keep me", key: KEY });
+      expect(res.status).toBe(502);
+      const t = await res.text();
+      expect(t).toContain(`Resend answered ${s}`);
+      expect(t).toContain("Keep me");
+    }
+    vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("net"));
+    expect((await post(`/r/${r.code}/reply/send`, { text: "x", key: KEY })).status).toBe(502);
+    expect(await noteCount("out")).toBe(0);
+  });
+  it("says the email was sent when only the note save fails", async () => {
+    const r = await seed({ email: "u@example.com" });
+    resend(200);
+    const failingDb = {
+      prepare: (sql: string) => {
+        if (sql.startsWith("INSERT INTO report_note")) return { bind: () => ({ run: () => Promise.reject(new Error("d1")) }) };
+        return env.DB.prepare(sql);
+      },
+    };
+    const req = new Request(BASE + `/r/${r.code}/reply/send`, {
+      method: "POST",
+      headers: { origin: BASE, "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ text: "Keep me", key: KEY }),
+    });
+    const res = await worker.fetch(req, { ...env, DB: failingDb } as unknown as Env);
+    expect(res.status).toBe(500);
+    const t = await res.text();
+    expect(t).toContain("Do not send it again");
+    expect(t).toContain("Keep me");
+  });
+  it("400 without an email, and when not configured", async () => {
+    const none = await seed();
+    expect((await post(`/r/${none.code}/reply/preview`, { text: "x" })).status).toBe(400);
+    const r = await seed({ email: "u@example.com" });
+    const req = (path: string) =>
+      new Request(BASE + path, { method: "POST", headers: { Origin: BASE }, body: new URLSearchParams({ text: "x", key: KEY }) });
+    const bare = { ...env, FROM_EMAIL: undefined } as unknown as Env;
+    const res = await worker.fetch(req(`/r/${r.code}/reply/send`), bare);
+    expect(res.status).toBe(400);
+    expect(await res.text()).toContain("Email not configured");
+    expect(await (await worker.fetch(new Request(BASE + `/r/${r.code}`), bare)).text()).toContain("Email not configured");
+  });
+});
+
+describe("health and config pages", () => {
+  it("health links use FIREBASE_PROJECT", async () => {
+    const withProject = await worker.fetch(new Request(BASE + "/health"), { ...env, FIREBASE_PROJECT: "bd-prod" } as unknown as Env);
+    const t = await withProject.text();
+    expect(t).toContain("https://console.firebase.google.com/project/bd-prod/crashlytics");
+    expect(t).toContain('rel="noreferrer"');
+    expect(await (await get("/health")).text()).toContain('href="https://console.firebase.google.com/"');
+  });
+  const form = { min_ios: "1.3.0", min_android: "1.0.0", update_en: "Please update", update_vi: "", ann_en: "", flags: "newHome=true" };
+  it("previews per platform and rejects bad input", async () => {
+    const t = await (await post("/config/preview", form)).text();
+    expect(t).toContain("&#34;minVersion&#34;: &#34;1.3.0&#34;");
+    expect(t).toContain("Please update");
+    expect((await post("/config/preview", { ...form, min_ios: "x" })).status).toBe(400);
+    expect((await post("/config/preview", { ...form, flags: "Bad=true" })).status).toBe(400);
+  });
+  it("saves and shows the new values", async () => {
+    const preview = await (await post("/config/preview", form)).text();
+    const data = preview.match(/name="data" value="([^"]*)"/)![1].replaceAll("&#34;", '"');
+    const res = await post("/config/save", { data });
+    expect(res.status).toBe(303);
+    expect(res.headers.get("location")).toBe("/config?saved=1");
+    const t = await (await get("/config?saved=1")).text();
+    expect(t).toContain('value="1.3.0"');
+    expect(t).toContain("Please update");
+    expect(t).toContain("newHome=true");
+    expect(t).toContain("Saved.");
+    expect((await post("/config/save", { data: "{" })).status).toBe(400);
   });
 });

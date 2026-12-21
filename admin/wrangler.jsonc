@@ -5,7 +5,11 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "dev": { "ip": "127.0.0.1", "port": 8788 },
-  "vars": { "TIME_ZONE": "Asia/Ho_Chi_Minh" },
+  "vars": {
+    "TIME_ZONE": "Asia/Ho_Chi_Minh",
+    // Firebase project id, set in R1; empty links to the console root.
+    "FIREBASE_PROJECT": ""
+  },
   "d1_databases": [
     {
       "binding": "DB",

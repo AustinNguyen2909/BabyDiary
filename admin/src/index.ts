@@ -1,3 +1,5 @@
+import { configPage, configPreview, configSave, healthPage } from "./config";
+import { previewReply, sendReply } from "./email";
 import { bugs, features } from "./lists";
 import { addNote, markDuplicate, BadRequest, badRequest, inbox, notFound, reportPage, updateStatus } from "./reports";
 
@@ -8,15 +10,21 @@ const forbidden = () => new Response("Forbidden", { status: 403 });
 
 async function route(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
-  const m = url.pathname.match(/^\/r\/([A-Za-z0-9-]+)(?:\/(status|notes|duplicate))?$/);
+  const m = url.pathname.match(/^\/r\/([A-Za-z0-9-]+)(?:\/(status|notes|duplicate|reply\/preview|reply\/send))?$/);
   if (request.method === "GET" || request.method === "HEAD") {
     if (url.pathname === "/") return inbox(url, env);
     if (url.pathname === "/bugs") return bugs(url, env);
+    if (url.pathname === "/health") return healthPage(env);
+    if (url.pathname === "/config") return configPage(url, env);
     if (url.pathname === "/features") return features(env);
     if (m && !m[2]) return reportPage(m[1], env);
+  } else if (request.method === "POST" && url.pathname === "/config/preview") {
+    return configPreview(request, env);
+  } else if (request.method === "POST" && url.pathname === "/config/save") {
+    return configSave(request, env);
   } else if (request.method === "POST" && m?.[2]) {
-    const act = { status: updateStatus, notes: addNote, duplicate: markDuplicate }[m[2]]!;
-    return act(m[1], request, env);
+    const act = { status: updateStatus, notes: addNote, duplicate: markDuplicate, "reply/preview": previewReply, "reply/send": sendReply }[m[2]]!;
+    return (await act(m[1], request, env)) ?? notFound();
   }
   return notFound();
 }

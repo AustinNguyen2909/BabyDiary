@@ -1,5 +1,6 @@
 import { formatDate, relativeTime } from "./dates";
 import { html, raw, type Safe } from "./html";
+import { replyForm } from "./email";
 import { layout } from "./layout";
 
 export const STATUSES = ["new", "triaged", "planned", "in_progress", "fixed", "wont_do", "duplicate"];
@@ -121,6 +122,7 @@ ${r.email ? html`<h2>Email</h2><details><summary>${maskEmail(r.email)} (show)</s
   <label>Fixed in version<input name="fixed_in" maxlength="40" value="${r.fixed_in}"></label>
   <button type="submit">Save</button>
 </form>
+${r.email ? replyForm(r.code!, env) : ""}
 <form class="row panel" method="post" action="/r/${r.code}/duplicate">
   <label>Mark duplicate of (code)<input name="of" required maxlength="20" placeholder="BD-XXXX"></label>
   <button type="submit">Mark duplicate</button>

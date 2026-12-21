@@ -13,7 +13,7 @@ One Cloudflare Worker (TypeScript), D1 for data, R2 for screenshots. Served on `
 |---|---|---|
 | `POST /v1/reports` | app, web | `{ kind: "problem" \| "feature", title ≤ 120, body ≤ 2000, steps? ≤ 2000, email?, device?: { app, build, os, osVersion, model, lang, theme, babies, entries }, installId }` → `201 { id, code }` |
 | `PUT /v1/reports/:id/screenshot` | app, web | JPEG/PNG/WebP ≤ 1 MB, once per report, within 1 h of creating it, same `installId` → `204` |
-| `GET /v1/config?platform=ios\|android&version=1.2.0` | app | `{ minVersion, updateMessage?: {lang: text}, announcement?, flags: {} }`, cached 5 min at the edge |
+| `GET /v1/config?platform=ios\|android&version=1.2.0` | app | `{ minVersion, updateMessage?: {lang: text}, announcement?: {lang: text}, flags: {} }` (`minVersion` for the asked platform), cached 5 min at the edge |
 
 - Unknown fields are rejected, not ignored. Lengths are counted in characters after trimming.
 - `device` holds counts and versions only; any other key is rejected.
@@ -30,6 +30,9 @@ report_note(id PK, report_id FK, direction  -- "internal" | "out" | "in", text, 
 config(key PK, value_json, updated_at)
 rate(key PK, window_start, count)          -- only if the Workers rate limit binding is not on the free plan
 ```
+`config` rows (written by the admin portal, R6.5; read by `GET /v1/config`, R3.4), each `value_json`:
+`minVersion` `{"ios":"1.0.0","android":"1.0.0"}` · `updateMessage` and `announcement` `{"en":"…","vi":"…","es":"…","ja":"…","ko":"…","zh-Hans":"…"}` (any language may be missing, ≤ 300 chars) · `flags` `{"name": true}`.
+
 Migrations in `migrations/`, applied with `wrangler d1 migrations apply`.
 
 ## 6. Security and privacy

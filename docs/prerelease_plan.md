@@ -1,6 +1,6 @@
 # BabyDiary: Pre-release Plan (feedback, monitoring, admin, website)
 
-Status: **agreed 2026-12-19** (decisions at the end; domain and accounts still open). Runs after Phase 2 testing (M6) and before Phase 3 (`docs/phase3_plan.md`). Nothing here is built yet.
+Status: **agreed 2026-12-19** (decisions at the end; domain and accounts still open). Updated 2026-12-21: admin portal runs locally (no domain), gaps and weekly schedule in §6. Runs after Phase 2 testing (M6) and before Phase 3 (`docs/phase3_plan.md`). Nothing here is built yet.
 
 Goal: before we charge anyone, we must (1) hear from users, (2) see crashes and slow screens before users do, (3) have one place to watch both, and (4) have a website that brings people in and gives the stores the support and privacy URLs they require.
 
@@ -72,14 +72,16 @@ Whatever we choose, these stay true and go in the privacy policy:
 ## 3. Admin portal and API (Cloudflare free tier)
 
 ```
-App ──HTTPS──▶ Worker API (api.babydiary.app) ──▶ D1 (reports, votes, config)
-                                         └──▶ R2 (screenshots)
-Admin (admin.babydiary.app, Pages) ──▶ same Worker, behind Cloudflare Access (email login)
-Website + blog (babydiary.app, Pages, static)
+App ──HTTPS──▶ Worker API (<name>.workers.dev, later api.<domain>) ──▶ D1 (reports, config)
+                                                              └──▶ R2 (screenshots)
+Admin portal (runs on the owner's computer only) ──▶ same D1 + R2 through Wrangler remote bindings
+Website + blog (<domain>, Pages, static)                  ← the only part that needs the domain
 Firebase console ◀── links from the admin portal (crashes, performance, analytics)
 ```
 
-**Free limits that matter (Dec 2026):** Workers 100k requests/day, 10 ms CPU each · D1 5 GB, 5M rows read and 100k written per day · R2 10 GB, 1M writes and 10M reads per month, free egress (price changes Jan 2027) · Pages 500 builds/month. Far more than a pre-launch app needs. Cloudflare Access free seat count: verify before relying on it (it was 50 users).
+**Domain (2026-12-21):** only the website and blog need the domain. The API can start on the free `*.workers.dev` address and move to `api.<domain>` later (the app reads the base URL from one constant, so a build made before the move must keep working: keep the `workers.dev` route alive). The admin portal is **not deployed**: the owner runs it locally (`npm run dev` in `admin/`), and it reads and writes the production D1 and R2 through Wrangler remote bindings with the owner's Cloudflare login. No public admin URL, no Cloudflare Access, no `/admin/*` routes on the public Worker. Replies by email are sent from the local portal with the email service key in `admin/.dev.vars` (never committed).
+
+**Free limits that matter (Dec 2026):** Workers 100k requests/day, 10 ms CPU each · D1 5 GB, 5M rows read and 100k written per day · R2 10 GB, 1M writes and 10M reads per month, free egress (price changes Jan 2027) · Pages 500 builds/month. Far more than a pre-launch app needs.
 
 **API (Worker, TypeScript, one file to start):**
 | Endpoint | Does |
@@ -87,13 +89,12 @@ Firebase console ◀── links from the admin portal (crashes, performance, an
 | `POST /v1/reports` | Create problem/feature report. Validates sizes and fields, returns reference code |
 | `POST /v1/reports/:id/screenshot` | Upload one image to R2 (≤ 1 MB, image types only) |
 | `GET /v1/config` | Remote config: minimum supported version, "update available" message, feature flags, announcement. Cached at the edge |
-| `/admin/*` | Admin only, behind Access: list/filter reports, change status, add note, reply by email |
 
 **Abuse protection:** per-install random ID (not tied to a person), per-IP and per-install rate limits (Workers rate limit binding if available on free, else a D1 counter), body size limits, strict JSON schema. App Attest / Play Integrity later if spam appears.
 
 **D1 tables:** `report (id, code, kind, title, body, steps, email, device_json, app_version, os, lang, status, priority, created_at, updated_at)`, `report_note (report_id, text, created_at)`, `config (key, value)`. Status: new → triaged → planned → in progress → fixed in <version> / won't do / duplicate.
 
-**Admin portal (one small static page + Worker JSON):**
+**Admin portal (local app on the owner's computer, talks to D1/R2 directly):**
 1. **Inbox:** new reports, filter by kind/status/version/language, search.
 2. **Bug list:** problems grouped by status and version, with priority.
 3. **Feature requests:** sorted by how many times asked (merge duplicates into one, count goes up).
@@ -155,12 +156,12 @@ Same workflow as Phase 2 (`docs/workflow.md`): one task at a time, worker → re
 |---|---|---|---|---|---|
 | **R0** | Finish Phase 2 M6: Android ↔ iPhone move, hand checks on the iPhone, new iOS bundle ID | mobile | M | – | All M6 items ✅ in `mobile/PROGRESS.md` |
 | **R0.1** | Workspace layout: app moved to `mobile/`, empty `web/`, `admin/`, `backend/` | all | S | – | ✅ 2026-12-19 |
-| **R1** | Confirm domain; create Firebase, Cloudflare and email-sending accounts owned by the project (not a client team) | – | S | – | Accounts exist, owner has the logins |
-| **R2** | Website v1 (Astro): home, features, privacy, support, press kit, 6 languages | web | M | R1 | Live; URLs added to `docs/store_listing.md` |
-| **R3** | Worker API + D1 + R2: reports, screenshot, config; rate limits; tests | backend | M | R1 | `curl` tests pass; limits enforced |
+| **R1** | Confirm domain (website only); create Firebase, Cloudflare, email-sending, Apple Developer and Play Console accounts owned by the project (not a client team); pick the new iOS bundle ID | – | S | – | Accounts exist, owner has the logins; bundle ID set in `mobile/app.json` |
+| **R2** | Website v1 (Astro): home, features, privacy, support, press kit, 6 languages | web | M | – (build now; publish needs the domain from R1) | Live; URLs added to `docs/store_listing.md` |
+| **R3** | Worker API + D1 + R2: reports, screenshot, config; rate limits; tests | backend | M | – (code and local tests now; deploy needs R1) | `curl` tests pass; limits enforced |
 | **R4** | Help & feedback screen, outbox, "tell us what happened" after a crash; 6 languages; Maestro flow | mobile | M | R3 | A report sent offline arrives after reconnect |
 | **R5** | Firebase Crashlytics + Perf + Analytics, consent screen + Settings switch, unsent-crash prompt, events incl. backup health (#5), dSYM/mapping upload | mobile | M | R1 | Test crash reaches the console only after consent or after "Send"; no event carries content (DebugView) |
-| **R6** | Admin portal behind Access: inbox, bug list, private feature requests, reply by email, health links, config editor | admin + backend | M | R3 | Owner triages a report and the user receives the reply email |
+| **R6** | Admin portal, run locally against production D1/R2: inbox, bug list, private feature requests, reply by email, health links, config editor | admin | M | R3 | Owner triages a report and the user receives the reply email |
 | **R7** | Remote config check + force update (#1), rating prompt (#3), What's new (#4) | mobile | S–M | R3 | Force update tested on an old build |
 | **R8** | Big-diary performance test and fixes (#6) | mobile | M | R5 | Start < 2 s, search < 300 ms on a 5-year diary on the iPhone 11 / older Android |
 | **R9** | Store update: new privacy labels, Data safety form, policy text, translated listing | docs, web | S | R4, R5 | Forms match what the build sends |
@@ -168,14 +169,40 @@ Same workflow as Phase 2 (`docs/workflow.md`): one task at a time, worker → re
 
 Then public release → Phase 3 go/no-go.
 
+### Gaps found in review (2026-12-21)
+
+1. **Google Play closed test.** New personal Play developer accounts (created after Nov 2023) must run a closed test with at least 12 testers for 14 days in a row before production. Check the account type; if it applies, the test starts in W4 at the latest, and it sets the release date.
+2. **New iOS bundle ID** (`com.babydiary.app` is taken on Apple) blocks the Firebase iOS app (R5), the Smart App Banner (R2) and the first TestFlight build. Moved into R1.
+3. **Force update must be in the first public build** (R7): builds released without the config check can never be forced to update.
+4. **R1 blocks deploys, not code.** Backend and website are written and tested locally now; deploy when the accounts and domain exist.
+5. **Translations take time**: store listing in 5 languages, screenshots in 6, native speakers for the privacy wording. Send them out in W1, not in R9.
+6. **Privacy policy changes twice**: publish the drafts in `docs/legal/` with R2, update after R4 and R5 add feedback and Firebase (R9).
+7. **Phase 2 leftovers** (part of R0): large export and restore (3,000 photos) on an older Android; Face ID permission prompt on a fresh iPhone install; iOS upgrade test; a photo picked on the iPhone moved to Android.
+8. **Notification icon** set to the monochrome mark (`mobile/app.json`, 2026-12-21): check it on a rebuilt Android app.
+
+### Weekly schedule (weeks start Monday)
+
+| Week | Focus | Steps | Done when |
+|---|---|---|---|
+| **W1** Dec 21–27 | Unblock + start code | R1 (owner): domain, accounts, iOS bundle ID; send store texts for translation. Code: R3.1 (API, reports) and R2.1 (website skeleton), locally | Logins exist; R3.1 and R2.1 committed |
+| **W2** Dec 28–Jan 3 | Backend + website | R3.2–R3.4 (screenshot, rate limits, config); R2.2–R2.3 (home, features, privacy, support) | All API `curl` checks pass locally |
+| **W3** Jan 4–10 | Deploy + monitoring | Deploy API (workers.dev) and website (domain); URLs into `docs/store_listing.md`. R5 Firebase with consent | Privacy and support URLs live; test crash only after consent |
+| **W4** Jan 11–17 | Release features | R4 feedback + outbox; R7 force update, rating, What's new. Release-candidate build → Play closed test (14 days) + TestFlight | Offline report arrives; force update tested; closed test running |
+| **W5** Jan 18–24 | Owner tools + speed | R6 local admin portal with email replies; R8 big-diary test incl. large export/restore | Reply reaches a user; start < 2 s, search < 300 ms |
+| **W6** Jan 25–31 | Store | R9 labels, Data safety, translated listings, screenshots; R0 leftovers; submit after the closed test ends (~Jan 31) | Both stores reviewing |
+| **W7** Feb 1–7 | Release | Answer review, release; R10 first posts, Search Console; weekly health check starts | Live in both stores |
+
+Little slack: a late R1 moves W3 and everything after it by the same number of days.
+
 ## 7. Decisions
 
 | # | Question | Decision (2026-12-19) |
 |---|---|---|
 | 1 | Privacy option for usage data | **B**: ask once, off by default, switch in Settings |
-| 2 | Domain and accounts | **Open**, to confirm later (R1) |
+| 2 | Domain and accounts | **Open**, to confirm later (R1). Only the website needs the domain (2026-12-21) |
 | 3 | Reply to users | **By email** from the admin portal |
 | 4 | Feature requests | **Private**, owner only |
 | 5 | Website stack | **Astro** |
 | 6 | Extra features | **In:** remote config + force update, rating prompt, What's new, backup health signal, big-diary performance test. **Later:** the rest, listed in `docs/phase3_plan.md` |
 | 7 | Repo layout | **Workspace**: `mobile/`, `backend/`, `admin/`, `web/`; docs and agents at the root |
+| 8 | Admin portal hosting (2026-12-21) | **Local only**: runs on the owner's computer against production D1/R2 via Wrangler remote bindings; not deployed, no Cloudflare Access |

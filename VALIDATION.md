@@ -6,7 +6,7 @@ A task is **done** only when every applicable check of the platform it touches p
 |---|---|---|
 | Mobile app | [`mobile/VALIDATION.md`](mobile/VALIDATION.md) | lint, typecheck, unit tests, review, Maestro, design + language on device, real device |
 | Backend API | [`backend/VALIDATION.md`](backend/VALIDATION.md) | typecheck, Worker tests, local D1 migrations, `curl` contract tests, limits, review (draft) |
-| Admin portal | [`admin/VALIDATION.md`](admin/VALIDATION.md) | typecheck, build, Access blocks strangers, triage and reply flow, review (draft) |
+| Admin portal | [`admin/VALIDATION.md`](admin/VALIDATION.md) | typecheck, build, runs locally only, triage and reply flow, review (draft) |
 | Website and blog | [`web/VALIDATION.md`](web/VALIDATION.md) | `astro check`, build, Lighthouse, links, sitemap and hreflang, six languages, review (draft) |
 
 ## Checks across platforms

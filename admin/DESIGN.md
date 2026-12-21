@@ -25,10 +25,10 @@ Triage problem reports and feature requests, reply to users by email, edit remot
 Data table (sticky header, keyboard row selection), filter bar, status chip (one token per status: new `--secondary-soft`, planned `--primary-soft`, fixed `--cat-milestone`, won't do `--surface-alt`), detail panel, email composer (plain text, preview before send), confirmation dialog, empty states with one plain line.
 
 ## 5. Rules
-- Behind Cloudflare Access; the page never stores a token itself.
+- Local only: bound to `localhost`, never deployed; access = the owner's Cloudflare login. Secrets (email service key) in `.dev.vars`, never committed.
 - A user's email address is shown only on the report screen and is never exported.
 - Replies always preview the exact email before sending; sending is logged as a note.
 - WCAG 2.2 AA, full keyboard use.
 
 ## 6. Open
-Plain HTML + small scripts, or the same Astro setup as `web/`. Decide in R6.
+Plain HTML + small scripts, or the same Astro setup as `web/`, served by a local `wrangler dev` with remote D1/R2 bindings. Decide in R6.

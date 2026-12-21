@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { locales, dictionaries, type LocalePath } from '../../i18n';
+
+export function getStaticPaths() {
+  // English has no prefix, so its rest param is undefined.
+  return locales.map((l) => ({ params: { lang: l.path === 'en' ? undefined : l.path }, props: { locale: l.path as LocalePath } }));
+}
+const { locale } = Astro.props;
+const t = dictionaries[locale];
+---
+<Base locale={locale} title={t.metaTitle} description={t.metaDescription}>
+  <section class="hero">
+    <h1 class="display">{t.heroTitle}</h1>
+    <p>{t.heroText}</p>
+    <a class="btn" href="#">{t.getApp}</a>
+  </section>
+</Base>

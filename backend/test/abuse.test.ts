@@ -5,6 +5,7 @@ import { countReport } from "../src/rate";
 
 const INSTALL = "2b1f6c0e-3c1a-4f5e-9a57-0a1b2c3d4e5f";
 const ORIGIN = "https://babydiary.test";
+const ctx = { waitUntil() {}, passThroughOnException() {} } as never;
 const base = { kind: "problem", title: "T", body: "B", installId: INSTALL };
 
 const post = (body: object = base, headers: Record<string, string> = {}) =>
@@ -45,7 +46,7 @@ describe("rate limits", () => {
     expect(keys).not.toContain("old");
   });
   it("fails loudly without RATE_SALT", async () => {
-    const res = await worker.fetch(new Request("https://api.test/v1/reports", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(base) }), { ...env, RATE_SALT: undefined } as never);
+    const res = await worker.fetch(new Request("https://api.test/v1/reports", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(base) }), { ...env, RATE_SALT: undefined } as never, ctx);
     expect(res.status).toBe(500);
   });
   it("does not count invalid bodies", async () => {
@@ -121,7 +122,7 @@ describe("CORS", () => {
   });
   it("treats an empty Origin as not allowed, and trims the list", async () => {
     const call = (allowed: string, origin: string) =>
-      worker.fetch(new Request("https://api.test/v1/reports", { method: "OPTIONS", headers: { origin } }), { ...env, ALLOWED_ORIGINS: allowed } as never);
+      worker.fetch(new Request("https://api.test/v1/reports", { method: "OPTIONS", headers: { origin } }), { ...env, ALLOWED_ORIGINS: allowed } as never, ctx);
     expect((await call("", "")).status).toBe(403);
     expect((await call("a, ,b", "")).status).toBe(403);
     expect((await call("https://a.test, ,https://b.test", "https://a.test")).status).toBe(204);
@@ -180,6 +181,7 @@ describe("Turnstile", () => {
     const res = await worker.fetch(
       new Request("https://api.test/v1/reports", { method: "POST", headers: { origin: ORIGIN, "content-type": "application/json", "x-turnstile-token": "t" }, body: JSON.stringify(base) }),
       { ...env, TURNSTILE_SECRET: undefined } as never,
+      ctx,
     );
     expect(res.status).toBe(500);
   });

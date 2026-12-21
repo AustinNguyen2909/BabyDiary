@@ -2,7 +2,7 @@
 
 Cloudflare Worker API: `POST /v1/reports`, screenshot upload to R2, `GET /v1/config`, Data in D1. No admin endpoints: the admin portal (`../admin`) runs locally and reads D1/R2 directly (decision 8 in `../docs/prerelease_plan.md`).
 
-Built so far (R3.1, R3.2): `POST /v1/reports`, `PUT /v1/reports/:id/screenshot`, rate limits, Turnstile, CORS (R3.3). Not yet: `/v1/config`, deploy. Design: `DESIGN.md`, `PROGRESS.md`, `VALIDATION.md`.
+Built so far (R3.1, R3.2): `POST /v1/reports`, `PUT /v1/reports/:id/screenshot`, rate limits, Turnstile, CORS (R3.3), `GET /v1/config` (R3.4). Not yet: deploy. Design: `DESIGN.md`, `PROGRESS.md`, `VALIDATION.md`.
 
 ## Commands (all local, no Cloudflare account needed)
 ```

@@ -13,7 +13,7 @@ One Cloudflare Worker (TypeScript), D1 for data, R2 for screenshots. Served on `
 |---|---|---|
 | `POST /v1/reports` | app, web | `{ kind: "problem" \| "feature", title ≤ 120, body ≤ 2000, steps? ≤ 2000, email?, device?: { app, build, os, osVersion, model, lang, theme, babies, entries }, installId }` → `201 { id, code }` |
 | `PUT /v1/reports/:id/screenshot` | app, web | raw image bytes, `Content-Type` image/jpeg, image/png or image/webp, header `X-Install-Id` = the report's `installId`; ≤ 1 MiB, once per report, within 1 h of creating it → `204`. Metadata (EXIF/GPS, XMP, IPTC, comments) is stripped before storing |
-| `GET /v1/config?platform=ios\|android&version=1.2.0` | app | `{ minVersion, updateMessage?: {lang: text}, announcement?: {lang: text}, flags: {} }` (`minVersion` for the asked platform), cached 5 min at the edge |
+| `GET /v1/config?platform=ios\|android&version=1.2.0` | app | `{ minVersion, updateMessage?: {lang: text}, announcement?: {lang: text}, flags: {} }` (`minVersion` for the asked platform; `updateMessage` and `announcement` left out when empty). `platform` is required; `version` is optional, checked as `x.y.z` and not used: the app compares versions itself. A missing or unreadable `config` row falls back to its default (`minVersion` `1.0.0`, no messages, no flags). `Cache-Control: public, max-age=300`, also cached with the Cache API keyed on the platform only (a no-op on `*.workers.dev`, works on the custom domain). `GET` only, not rate limited |
 
 - Unknown fields are rejected, not ignored. Lengths are counted in characters after trimming.
 - `device` holds counts and versions only; any other key is rejected.

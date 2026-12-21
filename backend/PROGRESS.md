@@ -8,7 +8,7 @@ Plan: `../docs/prerelease_plan.md` §3 and step R3. Checks: `VALIDATION.md`. Des
 | R3.1 Worker project, D1 migrations, `POST /v1/reports` with validation and tests | ✅ local | 688c90f | No rework. Planner fixed 3 review minors: device counts must be whole numbers (no text can ride in them), body limit 32 KB (a full emoji report is ~17 KB). Device strings capped at 100 chars. Not deployed (needs R1) |
 | R3.2 Screenshot upload to R2 | ✅ local | 273aa1f | `PUT /v1/reports/:id/screenshot`, `X-Install-Id` header. Owner decision: server strips image metadata (EXIF/GPS, XMP, IPTC, text chunks) from JPEG, PNG and WebP. Admin portal shows the screenshot. R2 bucket created in R1 |
 | R3.3 Rate limits, Turnstile for the web form, CORS | ✅ local | b2f73dd | Owner decisions: all of R3.3 now; install 5/h and 20/day, IP 30/h, D1 fixed windows (`rate` table, migration 0004), IP stored as salted hash. A request already over a limit writes nothing. CORS from `ALLOWED_ORIGINS` (empty until the domain exists, so browsers get 403). Turnstile when an `Origin` is present. Secrets `RATE_SALT`, `TURNSTILE_SECRET` set in R1. Rework round 1 (3 majors) |
-| R3.4 `GET /v1/config` with edge cache | ⏳ | | |
+| R3.4 `GET /v1/config` with edge cache | ✅ local | COMMIT | Reads the rows the admin portal writes; per-key defaults (`minVersion` 1.0.0) on a missing or broken row. `Cache-Control` 5 min; Cache API only works once on the custom domain. `version` is accepted but unused (the app compares). GET only. Review round 1: 1 major (HEAD body) + 2 minors fixed by Planner |
 | ~~R3.5 `/admin/*` behind Access~~ | dropped | | 2026-12-21: admin portal runs locally against D1/R2 |
 | R3.6 Owner alert email on a new report | ⏳ | | Replies to users are sent from the local admin portal (R6.4) |
 
@@ -17,3 +17,4 @@ Plan: `../docs/prerelease_plan.md` §3 and step R3. Checks: `VALIDATION.md`. Des
 - 2026-12-21 — R3.1 done locally: wrangler 4, Vitest with `@cloudflare/vitest-plugin` (the old `vitest-pool-workers` package is deprecated). `database_id` in `wrangler.jsonc` is a placeholder until R1.
 - 2026-12-21 — R3.2 done locally (worker stopped at its final live check on an expired login; Planner ran the checks and the live check).
 - 2026-12-21 — R3.3 done locally. Real Turnstile check needs the site key from R1 and the web form (R2).
+- 2026-12-21 — R3.4 done locally; R3 code complete except R3.6 (owner alert email). Admin → API config round trip checked.

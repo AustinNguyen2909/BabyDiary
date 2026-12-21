@@ -1,3 +1,4 @@
+import { buildConfig, type Platform } from "./config";
 import { countReport } from "./rate";
 import { ImageError, stripMetadata, type ImageType } from "./strip";
 
@@ -207,13 +208,36 @@ async function uploadScreenshot(request: Request, env: Env, reportId: string): P
 
 const CORS_HEADERS = "content-type, x-install-id, x-turnstile-token";
 
-async function handle(request: Request, env: Env, corsOrigin: string | null): Promise<Response> {
+async function getConfig(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  // GET only: the app never sends HEAD, and a HEAD answer must not carry the cached body.
+  if (request.method !== "GET") throw new HttpError(405, "method_not_allowed", "method not allowed", { Allow: "GET" });
+  const q = new URL(request.url).searchParams;
+  const platform = q.get("platform");
+  if (platform !== "ios" && platform !== "android") throw invalid("platform must be ios or android");
+  const version = q.get("version");
+  if (version !== null && !/^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(version)) throw invalid("version must look like 1.2.3");
+
+  // Key is only the platform, so `version` does not fragment the cache.
+  // The Cache API does nothing on *.workers.dev; it starts working on the custom domain.
+  const cache = (globalThis as unknown as { caches: { default: Cache } }).caches.default;
+  const key = new Request(new URL(`/v1/config?platform=${platform}`, request.url));
+  const hit = await cache.match(key);
+  if (hit) return new Response(hit.body, hit);
+  const rows = (await env.DB.prepare("SELECT key, value_json FROM config").all<{ key: string; value_json: string }>()).results;
+  const res = json(200, buildConfig(rows, platform as Platform));
+  res.headers.set("Cache-Control", "public, max-age=300");
+  ctx.waitUntil(cache.put(key, res.clone()));
+  return res;
+}
+
+async function handle(request: Request, env: Env, ctx: ExecutionContext, corsOrigin: string | null): Promise<Response> {
   try {
     const { pathname } = new URL(request.url);
     const shot = pathname.match(/^\/v1\/reports\/([^/]+)\/screenshot$/);
-    if (pathname !== "/v1/reports" && !shot) throw new HttpError(404, "not_found", "not found");
+    if (pathname !== "/v1/reports" && pathname !== "/v1/config" && !shot) throw new HttpError(404, "not_found", "not found");
     // Browsers from other origins are refused outright; no Origin (the app) is unchanged.
     if (request.headers.get("origin") !== null && corsOrigin === null) throw new HttpError(403, "forbidden", "origin not allowed");
+    if (pathname === "/v1/config") return await getConfig(request, env, ctx);
     if (request.method === "OPTIONS" && corsOrigin !== null) {
       return new Response(null, {
         status: 204,
@@ -236,11 +260,11 @@ async function handle(request: Request, env: Env, corsOrigin: string | null): Pr
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const origin = request.headers.get("origin");
     const allowedOrigins = env.ALLOWED_ORIGINS.split(",").map((o) => o.trim()).filter(Boolean);
     const corsOrigin = origin && allowedOrigins.includes(origin) ? origin : null;
-    const res = await handle(request, env, corsOrigin);
+    const res = await handle(request, env, ctx, corsOrigin);
     if (corsOrigin !== null) {
       res.headers.set("Access-Control-Allow-Origin", corsOrigin);
       res.headers.set("Vary", "Origin");

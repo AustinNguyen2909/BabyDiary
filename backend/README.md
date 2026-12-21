@@ -2,4 +2,15 @@
 
 Cloudflare Worker API: `POST /v1/reports`, screenshot upload to R2, `GET /v1/config`, Data in D1. No admin endpoints: the admin portal (`../admin`) runs locally and reads D1/R2 directly (decision 8 in `../docs/prerelease_plan.md`).
 
-Not built yet: step R3 in `../docs/prerelease_plan.md`. Drafts: `DESIGN.md`, `PROGRESS.md`, `VALIDATION.md`.
+Built so far (R3.1): `POST /v1/reports`. Not yet: screenshot, rate limits, Turnstile, CORS, `/v1/config`, deploy. Design: `DESIGN.md`, `PROGRESS.md`, `VALIDATION.md`.
+
+## Commands (all local, no Cloudflare account needed)
+```
+npm install
+npm run db:migrate:local   # apply migrations/ to the local D1
+npm run dev                # wrangler dev on http://localhost:8787
+npm test                   # Vitest in the Workers runtime, migrations applied to a test D1
+npm run typecheck
+npm run types              # regenerate worker-configuration.d.ts after editing wrangler.jsonc
+```
+`wrangler.jsonc` has a placeholder `database_id`; step R1 fills it in.

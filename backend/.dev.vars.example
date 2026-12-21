@@ -1,0 +1,5 @@
+# Copy to .dev.vars (git-ignored). Production values: wrangler secret put <NAME>.
+# Random string that salts the hashed IP used for rate limits.
+RATE_SALT=
+# Turnstile secret. For local dev use Cloudflare's always-pass test secret:
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA

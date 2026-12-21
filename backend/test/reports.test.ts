@@ -89,7 +89,7 @@ describe("POST /v1/reports", () => {
 
   it("returns unique codes across many reports", async () => {
     const codes = new Set<string>();
-    for (let i = 0; i < 20; i++) codes.add(((await (await post(valid)).json()) as any).code);
+    for (let i = 0; i < 20; i++) codes.add(((await (await post({ ...valid, installId: crypto.randomUUID() })).json()) as any).code);
     expect(codes.size).toBe(20);
   });
 });

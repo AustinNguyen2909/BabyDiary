@@ -5,7 +5,7 @@ Each platform keeps its own detailed progress log. This file is the overview; up
 | Platform | Progress file | Current status (2026-12-19) |
 |---|---|---|
 | Mobile app | [`mobile/PROGRESS.md`](mobile/PROGRESS.md) | MVP and Phase 2 built. Phase 2 release testing (M6): Android phone done, iPhone upgrade done; left: Android ↔ iPhone move, hand checks on the iPhone, new iOS bundle ID |
-| Backend API | [`backend/PROGRESS.md`](backend/PROGRESS.md) | R3.1–R3.2 done locally (reports, screenshot upload); next R3.3 limits, R3.4 config; deploy after R1 |
+| Backend API | [`backend/PROGRESS.md`](backend/PROGRESS.md) | R3.1–R3.3 done locally (reports, screenshot upload, limits, CORS, Turnstile); next R3.4 config; deploy after R1 |
 | Admin portal | [`admin/PROGRESS.md`](admin/PROGRESS.md) | R6 built locally (inbox, report, bugs, features, email reply, health, config). Waits for R1 to run against production and send real email |
 | Website and blog | [`web/PROGRESS.md`](web/PROGRESS.md) | Not started (R2, R10) |
 

@@ -7,7 +7,7 @@ export default defineConfig(async () => {
     plugins: [
       cloudflareTest({
         wrangler: { configPath: "./wrangler.jsonc" },
-        miniflare: { bindings: { TEST_MIGRATIONS: migrations } },
+        miniflare: { bindings: { TEST_MIGRATIONS: migrations, RATE_SALT: "test-salt", TURNSTILE_SECRET: "test-secret", ALLOWED_ORIGINS: "https://babydiary.test" } },
       }),
     ],
     test: { setupFiles: ["./test/setup.ts"] },

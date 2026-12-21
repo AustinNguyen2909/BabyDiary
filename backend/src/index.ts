@@ -1,8 +1,13 @@
+import { countReport } from "./rate";
 import { ImageError, stripMetadata, type ImageType } from "./strip";
 
 export interface Env {
   DB: D1Database;
   SCREENSHOTS: R2Bucket;
+  ALLOWED_ORIGINS: string;
+  // Secrets (.dev.vars locally); a missing one fails loudly when used.
+  RATE_SALT?: string;
+  TURNSTILE_SECRET?: string;
 }
 
 // Max fields in 4-byte UTF-8 (emoji) are ~17 KB, so 32 KB leaves room for JSON escaping.
@@ -22,7 +27,7 @@ class HttpError extends Error {
     readonly status: number,
     readonly code: string,
     message: string,
-    readonly allow?: string,
+    readonly headers: Record<string, string> = {},
   ) {
     super(message);
   }
@@ -86,6 +91,22 @@ function newCode(): string {
 
 const str = (v: unknown) => (typeof v === "string" ? v : null);
 
+async function verifyTurnstile(request: Request, env: Env): Promise<void> {
+  if (!env.TURNSTILE_SECRET) throw new Error("TURNSTILE_SECRET is not set");
+  const fail = () => new HttpError(403, "turnstile_failed", "bot check failed");
+  const token = request.headers.get("x-turnstile-token");
+  if (!token) throw fail();
+  const form = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token });
+  const ip = request.headers.get("cf-connecting-ip");
+  if (ip) form.set("remoteip", ip);
+  try {
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
+    if (((await res.json()) as { success?: unknown }).success !== true) throw fail();
+  } catch (e) {
+    throw e instanceof HttpError ? e : fail();
+  }
+}
+
 async function createReport(request: Request, env: Env): Promise<Response> {
   if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json"))
     throw invalid("content-type must be application/json");
@@ -102,6 +123,11 @@ async function createReport(request: Request, env: Env): Promise<Response> {
     throw invalid("body is not valid JSON");
   }
   const r = parseReport(raw);
+
+  // Browser requests (they carry an Origin) must pass Turnstile; the app sends no Origin and no token.
+  if (request.headers.get("origin") !== null) await verifyTurnstile(request, env);
+  const retry = await countReport(env.DB, env.RATE_SALT, r.installId, request.headers.get("cf-connecting-ip"));
+  if (retry !== null) throw new HttpError(429, "rate_limited", "too many reports, try again later", { "Retry-After": String(retry) });
 
   const id = crypto.randomUUID();
   const now = new Date().toISOString();
@@ -179,24 +205,47 @@ async function uploadScreenshot(request: Request, env: Env, reportId: string): P
   return new Response(null, { status: 204 });
 }
 
+const CORS_HEADERS = "content-type, x-install-id, x-turnstile-token";
+
+async function handle(request: Request, env: Env, corsOrigin: string | null): Promise<Response> {
+  try {
+    const { pathname } = new URL(request.url);
+    const shot = pathname.match(/^\/v1\/reports\/([^/]+)\/screenshot$/);
+    if (pathname !== "/v1/reports" && !shot) throw new HttpError(404, "not_found", "not found");
+    // Browsers from other origins are refused outright; no Origin (the app) is unchanged.
+    if (request.headers.get("origin") !== null && corsOrigin === null) throw new HttpError(403, "forbidden", "origin not allowed");
+    if (request.method === "OPTIONS" && corsOrigin !== null) {
+      return new Response(null, {
+        status: 204,
+        headers: { "Access-Control-Allow-Methods": "POST, PUT", "Access-Control-Allow-Headers": CORS_HEADERS, "Access-Control-Max-Age": "86400" },
+      });
+    }
+    const allowed = shot ? "PUT" : "POST";
+    if (request.method !== allowed) throw new HttpError(405, "method_not_allowed", "method not allowed", { Allow: allowed });
+    return shot ? await uploadScreenshot(request, env, shot[1]) : await createReport(request, env);
+  } catch (e) {
+    if (e instanceof HttpError) {
+      const res = json(e.status, { error: { code: e.code, message: e.message } });
+      for (const [k, v] of Object.entries(e.headers)) res.headers.set(k, v);
+      return res;
+    }
+    // Never log request data: the error name only.
+    console.error("internal error:", e instanceof Error ? e.name : "unknown");
+    return json(500, { error: { code: "internal", message: "internal error" } });
+  }
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    try {
-      const { pathname } = new URL(request.url);
-      const shot = pathname.match(/^\/v1\/reports\/([^/]+)\/screenshot$/);
-      if (pathname !== "/v1/reports" && !shot) throw new HttpError(404, "not_found", "not found");
-      const allowed = shot ? "PUT" : "POST";
-      if (request.method !== allowed) throw new HttpError(405, "method_not_allowed", "method not allowed", allowed);
-      return shot ? await uploadScreenshot(request, env, shot[1]) : await createReport(request, env);
-    } catch (e) {
-      if (e instanceof HttpError) {
-        const res = json(e.status, { error: { code: e.code, message: e.message } });
-        if (e.allow) res.headers.set("Allow", e.allow);
-        return res;
-      }
-      // Never log request data: the error name only.
-      console.error("internal error:", e instanceof Error ? e.name : "unknown");
-      return json(500, { error: { code: "internal", message: "internal error" } });
+    const origin = request.headers.get("origin");
+    const allowedOrigins = env.ALLOWED_ORIGINS.split(",").map((o) => o.trim()).filter(Boolean);
+    const corsOrigin = origin && allowedOrigins.includes(origin) ? origin : null;
+    const res = await handle(request, env, corsOrigin);
+    if (corsOrigin !== null) {
+      res.headers.set("Access-Control-Allow-Origin", corsOrigin);
+      res.headers.set("Vary", "Origin");
+      res.headers.set("Access-Control-Expose-Headers", "Retry-After");
     }
+    return res;
   },
 } satisfies ExportedHandler<Env>;

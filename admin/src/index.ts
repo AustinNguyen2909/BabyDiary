@@ -1,4 +1,5 @@
-import { addNote, BadRequest, badRequest, inbox, notFound, reportPage, updateStatus } from "./reports";
+import { bugs, features } from "./lists";
+import { addNote, markDuplicate, BadRequest, badRequest, inbox, notFound, reportPage, updateStatus } from "./reports";
 
 const HOSTS = ["127.0.0.1:8788", "localhost:8788"];
 const CSP = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'";
@@ -7,12 +8,15 @@ const forbidden = () => new Response("Forbidden", { status: 403 });
 
 async function route(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
-  const m = url.pathname.match(/^\/r\/([A-Za-z0-9-]+)(?:\/(status|notes))?$/);
+  const m = url.pathname.match(/^\/r\/([A-Za-z0-9-]+)(?:\/(status|notes|duplicate))?$/);
   if (request.method === "GET" || request.method === "HEAD") {
     if (url.pathname === "/") return inbox(url, env);
+    if (url.pathname === "/bugs") return bugs(url, env);
+    if (url.pathname === "/features") return features(env);
     if (m && !m[2]) return reportPage(m[1], env);
   } else if (request.method === "POST" && m?.[2]) {
-    return m[2] === "status" ? updateStatus(m[1], request, env) : addNote(m[1], request, env);
+    const act = { status: updateStatus, notes: addNote, duplicate: markDuplicate }[m[2]]!;
+    return act(m[1], request, env);
   }
   return notFound();
 }

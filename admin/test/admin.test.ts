@@ -122,6 +122,78 @@ describe("report page", () => {
   it("404 for unknown code", async () => {
     expect((await get("/r/BD-NOPE")).status).toBe(404);
     expect((await post("/r/BD-NOPE/status", { status: "new" })).status).toBe(404);
-    expect((await get("/bugs")).status).toBe(404);
+    expect((await get("/nope")).status).toBe(404);
+  });
+});
+
+const row = (code: string) => env.DB.prepare("SELECT status, duplicate_of FROM report WHERE code = ?").bind(code).first<{ status: string; duplicate_of: string | null }>();
+
+describe("duplicates", () => {
+  it("marks, follows to the root and re-points children", async () => {
+    const root = await seed();
+    const mid = await seed();
+    const child = await seed();
+    const me = await seed();
+    await post(`/r/${mid.code}/duplicate`, { of: root.code });
+    await post(`/r/${child.code}/duplicate`, { of: mid.code });
+    expect((await row(child.code))!.duplicate_of).toBe("id" + (n - 3 - 0)); // root id
+    // mid becomes a duplicate of me's original chain: mark `root` as duplicate of `me`; children follow.
+    expect((await post(`/r/${root.code}/duplicate`, { of: ` ${me.code.toLowerCase()} ` })).status).toBe(303);
+    expect((await row(root.code))!.status).toBe("duplicate");
+    expect((await row(mid.code))!.duplicate_of).toBe("id" + n);
+    expect((await row(child.code))!.duplicate_of).toBe("id" + n);
+    const page = await (await get(`/r/${me.code}`)).text();
+    expect(page).toContain("3 duplicates");
+    expect(await (await get(`/r/${root.code}`)).text()).toContain("Marked duplicate of " + me.code);
+  });
+  it("rejects self, unknown, other kind, and a loop", async () => {
+    const a = await seed();
+    const b = await seed({ kind: "feature" });
+    expect((await post(`/r/${a.code}/duplicate`, { of: a.code })).status).toBe(400);
+    expect((await post(`/r/${a.code}/duplicate`, { of: "BD-NOPE" })).status).toBe(400);
+    expect((await post(`/r/${a.code}/duplicate`, { of: b.code })).status).toBe(400);
+    const c = await seed();
+    await post(`/r/${c.code}/duplicate`, { of: a.code });
+    expect((await post(`/r/${a.code}/duplicate`, { of: c.code })).status).toBe(400);
+  });
+  it("status form: leaving duplicate clears it, entering it is a 400", async () => {
+    const a = await seed();
+    const b = await seed();
+    expect((await post(`/r/${b.code}/status`, { status: "duplicate", priority: "" })).status).toBe(400);
+    await post(`/r/${b.code}/duplicate`, { of: a.code });
+    expect((await post(`/r/${b.code}/status`, { status: "duplicate", priority: "low" })).status).toBe(303);
+    expect((await row(b.code))!.duplicate_of).not.toBeNull();
+    await post(`/r/${b.code}/status`, { status: "triaged", priority: "" });
+    expect(await row(b.code)).toEqual({ status: "triaged", duplicate_of: null });
+  });
+});
+
+describe("bugs and features", () => {
+  it("groups bugs by status and sorts by priority or count", async () => {
+    const low = await seed({ title: "LowBug", status: "triaged" });
+    const high = await seed({ title: "HighBug", status: "triaged" });
+    await env.DB.prepare("UPDATE report SET priority = 'high' WHERE code = ?").bind(high.code).run();
+    await env.DB.prepare("UPDATE report SET priority = 'low' WHERE code = ?").bind(low.code).run();
+    const dup = await seed({ title: "DupBug" });
+    await post(`/r/${dup.code}/duplicate`, { of: low.code });
+    await seed({ title: "FixedBug", status: "fixed" });
+    await seed({ title: "Feat", kind: "feature" });
+    const byPriority = await (await get("/bugs")).text();
+    expect(byPriority.indexOf("HighBug")).toBeLessThan(byPriority.indexOf("LowBug"));
+    expect(byPriority.indexOf("Triaged (")).toBeLessThan(byPriority.indexOf("Fixed ("));
+    expect(byPriority).not.toContain("DupBug");
+    expect(byPriority).not.toContain("Feat<");
+    const byCount = await (await get("/bugs?sort=count")).text();
+    expect(byCount.indexOf("LowBug")).toBeLessThan(byCount.indexOf("HighBug"));
+  });
+  it("lists features by asked count and hides duplicates", async () => {
+    const a = await seed({ title: "FeatA", kind: "feature" });
+    const b = await seed({ title: "FeatB", kind: "feature" });
+    const c = await seed({ title: "FeatC", kind: "feature" });
+    await post(`/r/${c.code}/duplicate`, { of: b.code });
+    const text = await (await get("/features")).text();
+    expect(text.indexOf("FeatB")).toBeLessThan(text.indexOf("FeatA"));
+    expect(text).not.toContain("FeatC");
+    expect(a.code).toBeTruthy();
   });
 });

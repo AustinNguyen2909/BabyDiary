@@ -16,4 +16,4 @@ npm run build      # bundle check only (wrangler deploy --dry-run); there is no 
 npm run types      # regenerate worker-configuration.d.ts after editing wrangler.jsonc
 ```
 Copy `.dev.vars.example` to `.dev.vars` for the email key (later task). After step R1, add `"remote": true` to the D1 binding in `wrangler.jsonc` to use production data.
-Built so far: Inbox and report screen (R6.1, R6.2).
+Built so far: Inbox and report screen with notes (R6.1, R6.2), bugs list, feature requests and duplicate merge (R6.3).

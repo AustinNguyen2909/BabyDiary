@@ -23,6 +23,7 @@ nav{display:flex;flex-wrap:wrap;gap:var(--space-lg);padding:0 var(--space-xl);al
 nav b{margin-right:var(--space-lg)}
 nav a{text-decoration:none;color:var(--text-muted);min-height:44px;display:inline-flex;align-items:center}
 nav a:hover,nav a[aria-current]{color:var(--text);text-decoration:underline}
+main a[aria-current]{color:var(--text);font-weight:700}
 main{max-width:1120px;margin:0 auto;padding:var(--space-xl)}
 h1{font:700 22px/30px var(--font);margin:0 0 var(--space-lg)}
 h2{font:700 16px/24px var(--font);margin:var(--space-2xl) 0 var(--space-sm)}

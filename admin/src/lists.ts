@@ -11,8 +11,11 @@ const SELECT = `SELECT r.code, r.title, r.priority, r.app_version, r.fixed_in, r
   FROM report r WHERE r.kind = ? AND r.duplicate_of IS NULL AND r.status != 'duplicate'`;
 const PRIORITY_ORDER = "CASE r.priority WHEN 'high' THEN 0 WHEN 'normal' THEN 1 WHEN 'low' THEN 2 ELSE 3 END";
 
+// Open statuses first, so closed bugs never push new ones past the row limit.
+const OPEN_FIRST = "CASE WHEN r.status IN ('fixed', 'wont_do') THEN 1 ELSE 0 END";
+
 const rows = async (env: Env, kind: string, order: string) =>
-  (await env.DB.prepare(`${SELECT} ORDER BY ${order}, r.created_at DESC LIMIT 500`).bind(kind).all<Row>()).results;
+  (await env.DB.prepare(`${SELECT} ORDER BY ${OPEN_FIRST}, ${order}, r.created_at DESC LIMIT 500`).bind(kind).all<Row>()).results;
 
 const codeCell = (r: Row) => html`<th scope="row"><a href="/r/${r.code}">${r.code}</a></th>`;
 

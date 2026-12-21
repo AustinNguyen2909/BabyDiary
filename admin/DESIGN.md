@@ -1,6 +1,6 @@
 # Design: BabyDiary admin portal (draft)
 
-> Draft, 2026-12-19. Not built yet (pre-release step R6 in `../docs/prerelease_plan.md`). Used by the owner only, on a computer. Brand tokens from `../mobile/DESIGN.md`; this file covers what an internal tool needs.
+> 2026-12-19, updated 2026-12-21. Pre-release step R6 in `../docs/prerelease_plan.md`. Used by the owner only, on a computer. Brand tokens from `../mobile/DESIGN.md`; this file covers what an internal tool needs.
 
 ## 1. Purpose
 Triage problem reports and feature requests, reply to users by email, edit remote config, and jump to Firebase and the store consoles. Fast and plain: tables and forms, no marketing.
@@ -30,5 +30,9 @@ Data table (sticky header, keyboard row selection), filter bar, status chip (one
 - Replies always preview the exact email before sending; sending is logged as a note.
 - WCAG 2.2 AA, full keyboard use.
 
-## 6. Open
-Plain HTML + small scripts, or the same Astro setup as `web/`, served by a local `wrangler dev` with remote D1/R2 bindings. Decide in R6.
+## 6. Stack (decided 2026-12-21)
+A small Cloudflare Worker in `admin/` that renders plain HTML pages and forms, run with `wrangler dev` on `127.0.0.1:8788`. Same tools as `backend/` (wrangler, Vitest). Binds the same D1 (`../backend/migrations`): the local one now, production with `"remote": true` after R1. `workers_dev: false` and no routes, so it cannot be deployed by accident. Requests with a foreign `Host` or a cross-site `Origin` are refused (403), so other web pages cannot drive it.
+
+Email replies go through Resend's HTTP API (`RESEND_API_KEY`, `FROM_EMAIL` in `.dev.vars`); without a key the portal says email is not configured.
+
+Status values stored in D1: `new`, `triaged`, `planned`, `in_progress`, `fixed` (+ `fixed_in` version), `wont_do`, `duplicate` (+ `duplicate_of`). Priority: `high`, `normal`, `low`.

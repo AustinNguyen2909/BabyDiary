@@ -25,7 +25,7 @@ JSON `{ error: { code, message } }` with `400 invalid`, `413 too_large`, `429 ra
 ## 5. Data (D1)
 ```
 report(id TEXT PK, code TEXT UNIQUE, kind, title, body, steps, email, device_json, install_id,
-       app_version, os, lang, status, priority, duplicate_of, screenshot_key, created_at, updated_at)
+       app_version, os, lang, status, priority, fixed_in, duplicate_of, screenshot_key, created_at, updated_at)
 report_note(id PK, report_id FK, direction  -- "internal" | "out" | "in", text, created_at)
 config(key PK, value_json, updated_at)
 rate(key PK, window_start, count)          -- only if the Workers rate limit binding is not on the free plan

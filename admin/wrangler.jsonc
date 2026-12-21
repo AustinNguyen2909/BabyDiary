@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "babydiary-admin",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "dev": { "ip": "127.0.0.1", "port": 8788 },
+  "vars": { "TIME_ZONE": "Asia/Ho_Chi_Minh" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "babydiary",
+      // Placeholder: step R1 creates the real database and fills in its id.
+      // After R1 add "remote": true here to use production data.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "../backend/migrations"
+    }
+  ]
+}

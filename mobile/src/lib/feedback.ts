@@ -1,7 +1,7 @@
 // Pure feedback logic (validation, payload, outbox send with back-off). No Expo imports: runs under node --test.
 
-// shortcut: placeholder host; set the real workers.dev URL (EXPO_PUBLIC_API_URL) after the R1 deploy.
-export const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? "https://colly-api.workers.dev").replace(/\/+$/, "");
+// Builds ship this URL forever: keep the workers.dev route alive even after moving to api.<domain>.
+export const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? "https://babydiary-api.locnguyen3039.workers.dev").replace(/\/+$/, "");
 
 export const LIMITS = { title: 120, body: 2000, steps: 2000, email: 254, deviceText: 100 } as const;
 export const MAX_IMAGE_BYTES = 1024 * 1024;

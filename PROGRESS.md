@@ -5,7 +5,7 @@ Each platform keeps its own detailed progress log. This file is the overview; up
 | Platform | Progress file | Current status (2026-12-19) |
 |---|---|---|
 | Mobile app | [`mobile/PROGRESS.md`](mobile/PROGRESS.md) | MVP and Phase 2 built. Phase 2 release testing (M6): Android phone done, iPhone upgrade done; left: Android ↔ iPhone move, hand checks on the iPhone, new iOS bundle ID |
-| Backend API | [`backend/PROGRESS.md`](backend/PROGRESS.md) | R3.1–R3.4 done locally (reports, screenshot, limits, CORS, Turnstile, config); R1 Cloudflare done (D1 migrated, R2, Turnstile). Left: first deploy, R3.6 owner alert email |
+| Backend API | [`backend/PROGRESS.md`](backend/PROGRESS.md) | R3.1–R3.4 done locally (reports, screenshot, limits, CORS, Turnstile, config); Deployed to `babydiary-api.locnguyen3039.workers.dev` (2026-12-24). Left: R3.6 owner alert email |
 | Admin portal | [`admin/PROGRESS.md`](admin/PROGRESS.md) | R6 built locally (inbox, report, bugs, features, email reply, health, config). Runs against production D1/R2 since R1 (2026-12-24); real reply email not tested yet |
 | Website and blog | [`web/PROGRESS.md`](web/PROGRESS.md) | First release: app page on `ttl-apps.com/apps/colly` (portfolio repo). R2.1 skeleton built; own site, domain and blog moved to Phase 3 (2026-12-24) |
 

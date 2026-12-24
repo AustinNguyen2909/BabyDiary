@@ -14,3 +14,4 @@ Plan: `../docs/prerelease_plan.md` §3 and step R6. Checks: `VALIDATION.md`. Des
 - 2026-12-19 — Draft created.
 - 2026-12-21 — Decided with the owner: local Worker + HTML (no framework), replies through Resend (built now, tested after R1). R6.1–R6.2 done locally.
 - 2026-12-21 — R6.3–R6.5 done locally. Left for after R1: `"remote": true` on the D1 binding, `FIREBASE_PROJECT`, `.dev.vars` with the Resend key, and checks 5 (real reply email) and 6 (`/v1/config` after R3.4). Screenshot display added with R3.2 (see `../backend/PROGRESS.md`).
+- 2026-12-24 — R1: `"remote": true` on D1 and R2 (the portal now reads and writes production), `FIREBASE_PROJECT=colly-baby-journal`, `FROM_EMAIL=support@ttl-apps.com` in `.dev.vars`. Check 5 (real reply email) still to run once a real report exists.

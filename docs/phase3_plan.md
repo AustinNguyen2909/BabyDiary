@@ -123,6 +123,10 @@ The first release uses an app page on the owner's portfolio site (`https://ttl-a
 - **Web report form** posting to `POST /v1/reports` with Turnstile (the API side is built: CORS from `ALLOWED_ORIGINS`, Turnstile when an `Origin` is sent).
 - **Blog** (pre-release R10): first 6 posts, EN then vi; health topics need clinical review first.
 
+## Phase 4 (after monetization)
+
+- **Move `backend/` and `admin/` from Wrangler to the `cf` CLI** (decided 2026-12-24). Cloudflare's `cf` 1.0 shipped 2026-12-08, and Wrangler gets 18 months of maintenance after its final major version, so there is no rush. Steps: `cf migrate --dry-run`, `cf migrate`, resolve the `TODO(@cloudflare)` items, update npm scripts and tests, `cf auth login`, `cf deploy --dry-run` before the first real deploy, then delete `wrangler.jsonc`.
+
 ## Privacy and store rules
 
 | Rule | What it means for us |

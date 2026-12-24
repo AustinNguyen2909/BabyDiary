@@ -12,7 +12,8 @@
       "bundleIdentifier": "com.app.colly.babyjournal",
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true
-      }
+      },
+      "googleServicesFile": "./GoogleService-Info.plist"
     },
     "android": {
       "adaptiveIcon": {
@@ -22,7 +23,8 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.app.colly.babyjournal"
+      "package": "com.app.colly.babyjournal",
+      "googleServicesFile": "./google-services.json"
     },
     "web": {
       "output": "server",
@@ -124,7 +126,8 @@
           "faceIDPermission": "Colly uses Face ID to unlock your diary when the app lock is on."
         }
       ],
-      "expo-sharing"
+      "expo-sharing",
+      "./plugins/withReleaseSigning"
     ],
     "experiments": {
       "typedRoutes": true,

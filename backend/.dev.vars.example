@@ -3,3 +3,5 @@
 RATE_SALT=
 # Turnstile secret. For local dev use Cloudflare's always-pass test secret:
 TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+# Turnstile site key
+TURNSTILE_SITE_KEY=0x0000000000000000000000

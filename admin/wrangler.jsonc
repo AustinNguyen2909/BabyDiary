@@ -7,24 +7,23 @@
   "dev": { "ip": "127.0.0.1", "port": 8788 },
   "vars": {
     "TIME_ZONE": "Asia/Ho_Chi_Minh",
-    // Firebase project id, set in R1; empty links to the console root.
-    "FIREBASE_PROJECT": ""
+    "FIREBASE_PROJECT": "colly-baby-journal"
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "babydiary",
-      // Placeholder: step R1 creates the real database and fills in its id.
-      // After R1 add "remote": true here to use production data.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // Production data: the owner runs the portal locally against the live D1.
+      "remote": true,
+      "database_id": "925cd24d-be3d-4deb-b519-f464a628b952",
       "migrations_dir": "../backend/migrations"
     }
   ],
   "r2_buckets": [
     {
       "binding": "SCREENSHOTS",
-      // Dev shares the local R2 of ../backend (--persist-to). After R1 add "remote": true here too.
-      "bucket_name": "babydiary-screenshots"
+      "remote": true,
+      "bucket_name": "baby-journal"
     }
   ]
 }

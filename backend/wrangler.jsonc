@@ -11,16 +11,14 @@
     {
       "binding": "DB",
       "database_name": "babydiary",
-      // Placeholder: step R1 creates the real database and fills in its id.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "925cd24d-be3d-4deb-b519-f464a628b952",
       "migrations_dir": "migrations"
     }
   ],
   "r2_buckets": [
     {
       "binding": "SCREENSHOTS",
-      // Placeholder name: step R1 creates the bucket.
-      "bucket_name": "babydiary-screenshots"
+      "bucket_name": "baby-journal"
     }
   ]
 }

@@ -283,7 +283,8 @@ describe("health and config pages", () => {
     const t = await withProject.text();
     expect(t).toContain("https://console.firebase.google.com/project/bd-prod/crashlytics");
     expect(t).toContain('rel="noreferrer"');
-    expect(await (await get("/health")).text()).toContain('href="https://console.firebase.google.com/"');
+    const noProject = await worker.fetch(new Request(BASE + "/health"), { ...env, FIREBASE_PROJECT: "" } as unknown as Env);
+    expect(await noProject.text()).toContain('href="https://console.firebase.google.com/"');
   });
   const form = { min_ios: "1.3.0", min_android: "1.0.0", update_en: "Please update", update_vi: "", ann_en: "", flags: "newHome=true" };
   it("previews per platform and rejects bad input", async () => {

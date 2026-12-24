@@ -138,6 +138,7 @@ Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ 
 ## Pre-release (`../docs/prerelease_plan.md`)
 | Task | Status | Commit | Notes |
 |---|---|---|---|
+| R1 Accounts (mobile side): Firebase project, Play Console, Android upload key | ✅ / ⏳ Apple Developer | this commit | Firebase project `colly-baby-journal`, iOS + Android apps; `GoogleService-Info.plist` and `google-services.json` in `mobile/` (git-ignored, wired via `googleServicesFile`). Upload key `credentials/release.keystore` (git-ignored, back it up) used by release builds through `plugins/withReleaseSigning.js`; upload + debug SHA-1 added to Firebase. Play Console done. Left: Apple Developer account; EAS builds need the keystore and Firebase files as EAS credentials/secrets |
 | R4.1 Help & feedback: form, offline outbox (schema v6), screenshot, "Your reports" codes | ✅ Android emulator / ⏳ iOS, real phones | this commit | Settings → Report a problem / Suggest a feature → `/feedback`. Outbox flushes on start, foreground and submit (serialized queue); back-off 1 m → 6 h; 4xx final, 429/5xx retried; screenshot PUT within 1 h. New native deps `expo-device` (model name only, never device name) and `expo-application` (build). API base URL `EXPO_PUBLIC_API_URL`, placeholder until the R1 deploy. 1 rework. Crash prompt ("tell us what happened") moved to R5 (needs Crashlytics). |
 
 ## Log

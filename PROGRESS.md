@@ -5,8 +5,8 @@ Each platform keeps its own detailed progress log. This file is the overview; up
 | Platform | Progress file | Current status (2026-12-19) |
 |---|---|---|
 | Mobile app | [`mobile/PROGRESS.md`](mobile/PROGRESS.md) | MVP and Phase 2 built. Phase 2 release testing (M6): Android phone done, iPhone upgrade done; left: Android ↔ iPhone move, hand checks on the iPhone, new iOS bundle ID |
-| Backend API | [`backend/PROGRESS.md`](backend/PROGRESS.md) | R3.1–R3.4 done locally (reports, screenshot, limits, CORS, Turnstile, config); left: R3.6 owner alert email (Cloudflare Email Sending to a verified address, free); deploy after R1 |
-| Admin portal | [`admin/PROGRESS.md`](admin/PROGRESS.md) | R6 built locally (inbox, report, bugs, features, email reply, health, config). Waits for R1 to run against production and send real email |
+| Backend API | [`backend/PROGRESS.md`](backend/PROGRESS.md) | R3.1–R3.4 done locally (reports, screenshot, limits, CORS, Turnstile, config); R1 Cloudflare done (D1 migrated, R2, Turnstile). Left: first deploy, R3.6 owner alert email |
+| Admin portal | [`admin/PROGRESS.md`](admin/PROGRESS.md) | R6 built locally (inbox, report, bugs, features, email reply, health, config). Runs against production D1/R2 since R1 (2026-12-24); real reply email not tested yet |
 | Website and blog | [`web/PROGRESS.md`](web/PROGRESS.md) | First release: app page on `ttl-apps.com/apps/colly` (portfolio repo). R2.1 skeleton built; own site, domain and blog moved to Phase 3 (2026-12-24) |
 
 ## Plans
@@ -14,3 +14,4 @@ Each platform keeps its own detailed progress log. This file is the overview; up
 
 ## Workspace log
 - 2026-12-19 — Repo became a workspace: app in `mobile/`; `backend/`, `admin/`, `web/` started as drafts. Design, progress and validation split per platform. Pre-release plan agreed (`docs/prerelease_plan.md`).
+- 2026-12-24 — R1 done except the Apple Developer account: Firebase, Cloudflare (D1, R2, Turnstile), Resend (`support@ttl-apps.com`), Play Console, Android upload key.

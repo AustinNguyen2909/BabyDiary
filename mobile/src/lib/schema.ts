@@ -110,6 +110,21 @@ CREATE TABLE growth (
 );
 CREATE INDEX growth_baby_date ON growth(baby_id, date);
 `,
+  // Feedback outbox: not diary data (never exported, never touched by restore or delete-baby).
+  `
+CREATE TABLE outbox (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  payload TEXT NOT NULL,
+  screenshot_path TEXT,
+  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'sent', 'failed')),
+  attempts INTEGER NOT NULL DEFAULT 0,
+  next_attempt_at INTEGER NOT NULL,
+  report_id TEXT,
+  code TEXT,
+  posted_at INTEGER,
+  created_at INTEGER NOT NULL
+);
+`,
 ];
 
 export async function migrateDb(db: MigrationDb): Promise<void> {

@@ -13,6 +13,7 @@ import { t as tr, useLang } from "@/i18n/device";
 import { applyThemeOverride, getThemeOverride } from "@/lib/theme-override";
 import { BabyContext } from "@/lib/baby-context";
 import { useTheme, FONT } from "@/theme";
+import { flush as flushFeedback } from "@/lib/feedback-device";
 import { syncVaccineReminders, tappedBabyId } from "@/lib/reminders";
 import { Baby, DB_NAME, getBabies, initDb } from "@/lib/db";
 import { ACTIVE_KEY, pickActive, upsertBaby } from "@/lib/babies";
@@ -109,6 +110,14 @@ function Gate() {
     return () => sub.remove();
   }, [db, hasBabies]);
 
+  // Feedback outbox: send what is waiting at start and whenever the app comes back (flush guards against overlap and never throws).
+  useEffect(() => {
+    if (!loaded) return;
+    flushFeedback(db);
+    const sub = AppState.addEventListener("change", (s) => s === "active" && flushFeedback(db));
+    return () => sub.remove();
+  }, [db, loaded]);
+
   useEffect(() => {
     if (loaded) SplashScreen.hideAsync();
   }, [loaded]);
@@ -145,6 +154,7 @@ function Gate() {
           <Stack.Screen name="growth-entry" options={{ presentation: "modal" }} />
           <Stack.Screen name="share-card" />
           <Stack.Screen name="settings" />
+          <Stack.Screen name="feedback" />
           <Stack.Screen name="book" />
           <Stack.Screen name="add-baby" />
           <Stack.Screen name="log-vaccine" options={{ presentation: "modal" }} />

@@ -31,7 +31,7 @@ test("fresh db migrates to latest with all tables", async () => {
       .prepare("SELECT name FROM sqlite_master WHERE type='table'")
       .all() as { name: string }[]
   ).map((r) => r.name);
-  for (const t of ["baby", "entry", "photo", "audio", "vaccine_record", "health_log", "food", "growth"])
+  for (const t of ["baby", "entry", "photo", "audio", "vaccine_record", "health_log", "food", "growth", "outbox"])
     assert.ok(names.includes(t), t);
 });
 
@@ -193,7 +193,7 @@ test("a filled v4 database keeps its data and gains an empty growth table", asyn
   const tables = [...TABLES, "health_log", "food"];
   const before = tables.map((t) => all(db, `SELECT * FROM ${t} ORDER BY 1, 2`));
   await migrateDb(db);
-  assert.equal(version(db), 5);
+  assert.equal(version(db), MIGRATIONS.length);
   assert.deepEqual(tables.map((t) => all(db, `SELECT * FROM ${t} ORDER BY 1, 2`)), before);
   assert.equal(count(db, "growth"), 0);
   assert.throws(() => db.raw.exec("INSERT INTO growth VALUES ('g0','b1','2026-02-01',NULL,NULL,NULL,NULL)")); // needs a value
@@ -201,4 +201,20 @@ test("a filled v4 database keeps its data and gains an empty growth table", asyn
   assert.ok(all(db, "SELECT name FROM sqlite_master WHERE type='index'").some((r) => r.name === "growth_baby_date"));
   db.raw.exec("DELETE FROM baby WHERE id='b1'");
   assert.equal(count(db, "growth"), 0);
+});
+
+// ---- v5 -> v6 ----
+test("a filled v5 database keeps its data and gains an outbox with a status check", async () => {
+  const db = open();
+  for (let i = 0; i < 5; i++) db.raw.exec(MIGRATIONS[i]);
+  db.raw.exec("PRAGMA user_version = 5");
+  db.raw.exec(`
+    INSERT INTO baby VALUES ('b1','Mia','2026-01-01',NULL,'US',1);
+    INSERT INTO growth VALUES ('g1','b1','2026-02-01',3500,NULL,NULL,NULL);`);
+  await migrateDb(db);
+  assert.equal(version(db), MIGRATIONS.length);
+  assert.equal(count(db, "growth"), 1);
+  assert.equal(count(db, "outbox"), 0);
+  db.raw.exec("INSERT INTO outbox (payload, next_attempt_at, created_at) VALUES ('{}', 0, 0)");
+  assert.throws(() => db.raw.exec("INSERT INTO outbox (payload, status, next_attempt_at, created_at) VALUES ('{}', 'bogus', 0, 0)"));
 });

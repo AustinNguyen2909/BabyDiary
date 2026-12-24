@@ -216,6 +216,13 @@ export default function Settings() {
       </View>
 
       <View style={styles.section}>
+        <Text style={styles.sectionTitle}>{tr("help.title")}</Text>
+        <Text style={styles.body}>{tr("help.helper")}</Text>
+        <Button testID="settings-report-problem" variant="soft" label={tr("help.problem")} accessibilityLabel={tr("help.problem")} onPress={() => router.push({ pathname: "/feedback", params: { kind: "problem" } })} />
+        <Button testID="settings-suggest-feature" variant="soft" label={tr("help.feature")} accessibilityLabel={tr("help.feature")} onPress={() => router.push({ pathname: "/feedback", params: { kind: "feature" } })} style={styles.exportBtn} />
+      </View>
+
+      <View style={styles.section}>
         <Text style={styles.sectionTitle}>{tr("settings.bookTitle")}</Text>
         <Text style={styles.body}>{tr("settings.bookHelper")}</Text>
         <Button testID="settings-book" variant="soft" label={tr("settings.bookButton")} accessibilityLabel={tr("settings.bookButton")} onPress={() => router.push("/book")} style={styles.exportBtn} />

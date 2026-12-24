@@ -3,6 +3,7 @@
 interface __BaseEnv_Env {
 	SCREENSHOTS: R2Bucket;
 	DB: D1Database;
+	EMAIL: SendEmail;
 	ALLOWED_ORIGINS: "";
 }
 declare namespace Cloudflare {

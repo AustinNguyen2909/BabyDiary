@@ -5,3 +5,5 @@ RATE_SALT=
 TURNSTILE_SECRET=1x0000000000000000000000000000000AA
 # Turnstile site key
 TURNSTILE_SITE_KEY=0x0000000000000000000000
+# Owner alert recipient; must be a verified Email Routing destination. Leave empty to skip alerts.
+OWNER_EMAIL=

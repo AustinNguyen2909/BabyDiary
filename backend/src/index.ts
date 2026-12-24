@@ -9,6 +9,9 @@ export interface Env {
   // Secrets (.dev.vars locally); a missing one fails loudly when used.
   RATE_SALT?: string;
   TURNSTILE_SECRET?: string;
+  OWNER_EMAIL?: string;
+  // Email Sending binding (wrangler.jsonc); optional so a deploy without it still works.
+  EMAIL?: SendEmail;
 }
 
 // Max fields in 4-byte UTF-8 (emoji) are ~17 KB, so 32 KB leaves room for JSON escaping.
@@ -108,7 +111,35 @@ async function verifyTurnstile(request: Request, env: Env): Promise<void> {
   }
 }
 
-async function createReport(request: Request, env: Env): Promise<Response> {
+const ALERT_FROM = "support@ttl-apps.com";
+
+/** Owner alert for a new report. No user text and no user email, by design. */
+async function alertOwner(env: Env, r: { id: string; code: string; kind: string; app: string | null; os: string | null; createdAt: string }) {
+  const to = env.OWNER_EMAIL?.trim();
+  if (!env.EMAIL || !to) return;
+  const what = r.kind === "problem" ? "bug report" : "feature request";
+  try {
+    await env.EMAIL.send({
+      from: ALERT_FROM,
+      to,
+      subject: `[Colly] New ${what}`,
+      text: [
+        `Code: ${r.code}`,
+        `Id: ${r.id}`,
+        `Kind: ${r.kind}`,
+        `Platform: ${r.os || "unknown"}`,
+        `App version: ${r.app || "unknown"}`,
+        `Created (UTC): ${r.createdAt}`,
+        "",
+        "Open the admin portal (npm run dev in admin/) to read it.",
+      ].join("\n"),
+    });
+  } catch (e) {
+    console.error("owner alert failed:", e instanceof Error ? e.name : "unknown");
+  }
+}
+
+async function createReport(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json"))
     throw invalid("content-type must be application/json");
   const declared = Number(request.headers.get("content-length") ?? 0);
@@ -146,6 +177,7 @@ async function createReport(request: Request, env: Env): Promise<Response> {
           str(r.device?.app), str(r.device?.os), str(r.device?.lang), now, now,
         )
         .run();
+      ctx.waitUntil(alertOwner(env, { id, code, kind: r.kind, app: str(r.device?.app), os: str(r.device?.os), createdAt: now }));
       return json(201, { id, code });
     } catch (e) {
       if (!(e instanceof Error && /UNIQUE.*report\.code/i.test(e.message))) throw e;
@@ -246,7 +278,7 @@ async function handle(request: Request, env: Env, ctx: ExecutionContext, corsOri
     }
     const allowed = shot ? "PUT" : "POST";
     if (request.method !== allowed) throw new HttpError(405, "method_not_allowed", "method not allowed", { Allow: allowed });
-    return shot ? await uploadScreenshot(request, env, shot[1]) : await createReport(request, env);
+    return shot ? await uploadScreenshot(request, env, shot[1]) : await createReport(request, env, ctx);
   } catch (e) {
     if (e instanceof HttpError) {
       const res = json(e.status, { error: { code: e.code, message: e.message } });

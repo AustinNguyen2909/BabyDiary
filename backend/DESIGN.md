@@ -45,7 +45,7 @@ Migrations in `migrations/`, applied with `wrangler d1 migrations apply`.
 - Secrets as Wrangler secrets (Worker) or `admin/.dev.vars` (local portal); never in the repo.
 
 ## 7. Email
-Owner alerts through the Worker `send_email` binding (verified address). Replies to users are sent from the local admin portal through the sending service chosen in R1; each reply stored as a `report_note` with direction `out`.
+Owner alerts through the Worker `send_email` binding (Email Sending, `EMAIL`; recipient is the `OWNER_EMAIL` secret, a verified destination; content has no user text or email). Replies to users are sent from the local admin portal through the sending service chosen in R1; each reply stored as a `report_note` with direction `out`.
 
 ## 8. Open
 Rate limit binding on the free plan; email service.

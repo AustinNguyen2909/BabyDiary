@@ -1,7 +1,7 @@
 import type { Dict } from './en';
 export const ja: Dict = {
-  metaTitle: 'BabyDiary: プライベートな赤ちゃん日記',
-  metaDescription: 'BabyDiaryは、写真、メモ、ボイスメモ、成長の記録、予防接種を残せる穏やかな育児日記です。データはすべてスマートフォンの中に保存されます。',
+  metaTitle: 'Colly: プライベートな赤ちゃん日記',
+  metaDescription: 'Collyは、写真、メモ、ボイスメモ、成長の記録、予防接種を残せる穏やかな育児日記です。データはすべてスマートフォンの中に保存されます。',
   navFeatures: '機能',
   navBlog: 'ブログ',
   navSupport: 'サポート',

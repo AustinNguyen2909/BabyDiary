@@ -1,4 +1,4 @@
-appId: com.babydiary.app
+appId: com.app.colly.babyjournal
 # Firsts timeline (P2.10): empty state, then a milestone shows and a plain diary entry does not.
 ---
 - launchApp:

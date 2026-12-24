@@ -1,4 +1,4 @@
-appId: com.babydiary.app
+appId: com.app.colly.babyjournal
 # Doctor summary (P2.16): sections, content from the health log and foods, and the 7/30/90 day chips.
 ---
 - launchApp:

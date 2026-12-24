@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { zipSync } from "fflate";
 import { remote } from "webdriverio";
 
-export const APP = "com.babydiary.app";
+export const APP = "com.app.colly.babyjournal";
 export const UDID =
   process.env.ANDROID_SERIAL ??
   execFileSync("adb", ["devices"], { encoding: "utf8" }).split("\n").slice(1).find((l) => /\tdevice$/.test(l))?.split("\t")[0];

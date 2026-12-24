@@ -136,11 +136,11 @@ async function runExport(db: Db, onProgress?: (done: number, total: number) => v
   try {
     for (const item of new Directory(Paths.cache).list()) {
       try {
-        if (item instanceof File && /^babydiary-export-.*\.zip$/.test(item.name)) item.delete();
+        if (item instanceof File && /^colly-export-.*\.zip$/.test(item.name)) item.delete();
       } catch {}
     }
   } catch {}
-  const out = new File(Paths.cache, `babydiary-export-${todayISO(now)}.zip`);
+  const out = new File(Paths.cache, `colly-export-${todayISO(now)}.zip`);
   // Only blocks when the media certainly cannot fit; the size check after writing covers the rest.
   const free = Paths.availableDiskSpace as number | null; // iOS can report null
   if (free !== null && need > free) return "noSpace";

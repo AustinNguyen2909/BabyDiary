@@ -8,13 +8,13 @@ Wording rules: the health features "record what you enter". No medical claims, n
 
 | Field | Text | Limit |
 |---|---|---|
-| App name | BabyDiary | 30 |
+| App name | Colly: Baby Journal | 30 |
 | iOS subtitle | A private baby diary (20) | 30 |
 | Play short description | A private baby diary for photos, milestones, vaccines and health notes. (71) | 80 |
 
 ## Full description (both stores)
 
-BabyDiary is a calm, private diary for your baby's first years. Write a note, add photos, record a voice note, and look back whenever you like. There is no account to create and no sign-in.
+Colly is a calm, private diary for your baby's first years. Write a note, add photos, record a voice note, and look back whenever you like. There is no account to create and no sign-in.
 
 **Keep the memories**
 - Diary entries with photos and voice notes
@@ -39,11 +39,11 @@ BabyDiary is a calm, private diary for your baby's first years. Write a note, ad
 - Light and dark looks, and six languages: English, Vietnamese, Spanish, Japanese, Korean and Simplified Chinese
 - Free, with no ads and no locked features
 
-**What BabyDiary does not do**
-BabyDiary stores and shows what you enter. It does not diagnose, rate, compare or advise, and it is not a medical device. For any health question, talk to your doctor or nurse.
+**What Colly does not do**
+Colly stores and shows what you enter. It does not diagnose, rate, compare or advise, and it is not a medical device. For any health question, talk to your doctor or nurse.
 
 **Privacy**
-Your diary is kept on your phone. BabyDiary has no account, no server, no ads and no analytics, and never sends your diary anywhere. Your phone's own backup (iCloud or Google) may include it, depending on your phone settings. The export file is yours to keep or share as you choose.
+Your diary is kept on your phone. Colly has no account, no server, no ads and no analytics, and never sends your diary anywhere. Your phone's own backup (iCloud or Google) may include it, depending on your phone settings. The export file is yours to keep or share as you choose.
 
 ## Keywords (iOS, 100 characters, comma separated, no spaces)
 
@@ -60,9 +60,9 @@ Your diary is kept on your phone. BabyDiary has no account, no server, no ads an
 
 | Permission | Why | Text shown |
 |---|---|---|
-| Photos | add photos to diary entries | "BabyDiary uses your photos so you can add them to diary entries. BabyDiary doesn't upload them." |
-| Microphone | record voice notes | "BabyDiary uses the microphone so you can record voice notes. BabyDiary doesn't upload them." |
-| Face ID (iOS) | app lock | "BabyDiary uses Face ID to unlock your diary when the app lock is on." |
+| Photos | add photos to diary entries | "Colly uses your photos so you can add them to diary entries. Colly doesn't upload them." |
+| Microphone | record voice notes | "Colly uses the microphone so you can record voice notes. Colly doesn't upload them." |
+| Face ID (iOS) | app lock | "Colly uses Face ID to unlock your diary when the app lock is on." |
 | Notifications | optional vaccine reminders | asked in the app, only if you say yes |
 
 ## App Privacy (Apple) and Data safety (Google Play)

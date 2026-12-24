@@ -1,15 +1,15 @@
 {
   "expo": {
-    "name": "BabyDiary",
-    "slug": "babydiary",
+    "name": "Colly: Baby Journal",
+    "slug": "colly",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "babydiary",
+    "scheme": "colly",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/images/icon.png",
-      "bundleIdentifier": "com.babydiary.app",
+      "bundleIdentifier": "com.app.colly.babyjournal",
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true
       }
@@ -22,7 +22,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.babydiary.app"
+      "package": "com.app.colly.babyjournal"
     },
     "web": {
       "output": "server",
@@ -67,14 +67,14 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "BabyDiary uses your photos so you can add them to diary entries. BabyDiary doesn't upload them.",
+          "photosPermission": "Colly uses your photos so you can add them to diary entries. Colly doesn't upload them.",
           "cameraPermission": false
         }
       ],
       [
         "expo-audio",
         {
-          "microphonePermission": "BabyDiary uses the microphone so you can record voice notes. BabyDiary doesn't upload them.",
+          "microphonePermission": "Colly uses the microphone so you can record voice notes. Colly doesn't upload them.",
           "enableBackgroundRecording": false,
           "enableBackgroundPlayback": false
         }
@@ -121,7 +121,7 @@
       [
         "expo-local-authentication",
         {
-          "faceIDPermission": "BabyDiary uses Face ID to unlock your diary when the app lock is on."
+          "faceIDPermission": "Colly uses Face ID to unlock your diary when the app lock is on."
         }
       ],
       "expo-sharing"

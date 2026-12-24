@@ -1,7 +1,7 @@
 import type { Dict } from './en';
 export const zhHans: Dict = {
-  metaTitle: 'BabyDiary：私密的宝宝日记',
-  metaDescription: 'BabyDiary 是一本安静的宝宝日记，可记录照片、笔记、语音备忘、成长里程碑和疫苗接种。所有内容都只保存在你的手机上。',
+  metaTitle: 'Colly：私密的宝宝日记',
+  metaDescription: 'Colly 是一本安静的宝宝日记，可记录照片、笔记、语音备忘、成长里程碑和疫苗接种。所有内容都只保存在你的手机上。',
   navFeatures: '功能',
   navBlog: '博客',
   navSupport: '支持',

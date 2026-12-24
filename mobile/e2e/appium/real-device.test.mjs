@@ -62,8 +62,8 @@ run("notification is delivered when the clock reaches the reminder", { timeout: 
   // Puts the 2-month doses' first reminder about a day out, so the clock jump stays short.
   await onboard(d, { name: "Nova", birth: addMonths(new Date(), -2), reminders: true });
   await sleep(3_000); // reminder sync is async after onboarding
-  // expo-notifications DATE triggers are inexact alarms: "origWhen <ms> … com.babydiary.app}" then "window=+1h0m0s0ms".
-  const alarms = [...adb("shell", "dumpsys", "alarm").matchAll(/origWhen (\d{13}) [^\n]*com\.babydiary\.app\}\n[^\n]*\n[^\n]*window=\+(\d+)h(\d+)m/g)]
+  // expo-notifications DATE triggers are inexact alarms: "origWhen <ms> … com.app.colly.babyjournal}" then "window=+1h0m0s0ms".
+  const alarms = [...adb("shell", "dumpsys", "alarm").matchAll(/origWhen (\d{13}) [^\n]*com\.app\.colly\.babyjournal\}\n[^\n]*\n[^\n]*window=\+(\d+)h(\d+)m/g)]
     .map(([, when, h, m]) => ({ when: Number(when), window: (h * 60 + Number(m)) * 60_000 }))
     .filter((a) => a.when > Date.now())
     .sort((a, b) => a.when - b.when);

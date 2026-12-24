@@ -1,7 +1,7 @@
 import type { Dict } from './en';
 export const es: Dict = {
-  metaTitle: 'BabyDiary: un diario privado del bebé',
-  metaDescription: 'BabyDiary es un diario tranquilo para fotos, notas, notas de voz, hitos y vacunas del bebé. Todo se queda en tu teléfono.',
+  metaTitle: 'Colly: un diario privado del bebé',
+  metaDescription: 'Colly es un diario tranquilo para fotos, notas, notas de voz, hitos y vacunas del bebé. Todo se queda en tu teléfono.',
   navFeatures: 'Funciones',
   navBlog: 'Blog',
   navSupport: 'Ayuda',

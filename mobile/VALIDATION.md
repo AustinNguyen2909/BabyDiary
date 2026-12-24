@@ -24,7 +24,7 @@ Notes:
 - Dev builds can take ~40 s to show the first screen on the emulator: start each flow with `extendedWaitUntil` (90 s) after `launchApp`. Stop idle Gradle daemons (`cd android && ./gradlew --stop`) before E2E to free memory. If flows start timing out after long sessions, restart the emulator (`adb emu kill`) — it degrades over time.
 - Expo Router typed routes: a new route needs `.expo/types/router.d.ts` regenerated (start Metro once) before `tsc` accepts `router.push` to it.
 - Run flows one at a time (`for f in e2e/*.yaml`) when the whole folder would exceed 10 min.
-- Check scheduled reminders: `adb shell dumpsys alarm | grep -A3 babydiary`.
+- Check scheduled reminders: `adb shell dumpsys alarm | grep -A3 colly`.
 - Tap tabs by `tabBarButtonTestID` (`tab-home`, `tab-calendar`) in Maestro; tapping the label text is flaky.
 - Metro started with `CI=1` does **not** watch files: restart it after code changes before re-running E2E.
 - If port 8081 is taken by another project's Metro: start Metro on 8082 and run `adb reverse tcp:8081 tcp:8082` (a `clearState` launch loads JS from the device's 8081). iOS sim: build with `RCT_METRO_PORT=8082 npx expo run:ios --no-bundler` (`--port` and `--no-bundler` can't be combined).

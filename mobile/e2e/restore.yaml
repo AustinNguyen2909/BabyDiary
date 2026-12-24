@@ -1,4 +1,4 @@
-appId: com.babydiary.app
+appId: com.app.colly.babyjournal
 ---
 # Restore and backup card (Android): replaces the diary with e2e/fixtures/babydiary-e2e.zip. First put it on the device:
 #   adb push e2e/fixtures/babydiary-e2e.zip /sdcard/Download/

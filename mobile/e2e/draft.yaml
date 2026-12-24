@@ -1,4 +1,4 @@
-appId: com.babydiary.app
+appId: com.app.colly.babyjournal
 ---
 # Draft auto-save: an unfinished entry survives the app being killed, for a new entry and for an edit.
 - launchApp:

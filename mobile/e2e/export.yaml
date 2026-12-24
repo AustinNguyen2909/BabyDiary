@@ -1,4 +1,4 @@
-appId: com.babydiary.app
+appId: com.app.colly.babyjournal
 ---
 # Export: Settings builds the ZIP and opens the OS share sheet (checked by the file name it shows).
 - launchApp:
@@ -24,5 +24,5 @@ appId: com.babydiary.app
 - tapOn:
     id: settings-export
 - extendedWaitUntil:
-    visible: ".*babydiary-export-.*"
+    visible: ".*colly-export-.*"
     timeout: 30000

@@ -1,7 +1,7 @@
 import type { Dict } from './en';
 export const ko: Dict = {
-  metaTitle: 'BabyDiary: 나만 보는 아기 일기',
-  metaDescription: 'BabyDiary는 사진, 메모, 음성 메모, 성장 기록, 예방접종을 담는 차분한 아기 일기장입니다. 모든 데이터는 휴대폰에만 저장됩니다.',
+  metaTitle: 'Colly: 나만 보는 아기 일기',
+  metaDescription: 'Colly는 사진, 메모, 음성 메모, 성장 기록, 예방접종을 담는 차분한 아기 일기장입니다. 모든 데이터는 휴대폰에만 저장됩니다.',
   navFeatures: '기능',
   navBlog: '블로그',
   navSupport: '지원',

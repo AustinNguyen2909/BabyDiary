@@ -1,4 +1,4 @@
-appId: com.babydiary.app
+appId: com.app.colly.babyjournal
 # Android only (skipped on iOS, whose DateField is an inline picker): drives the Material date-picker dialog to set a due date ~2 months after birth.
 ---
 - runFlow:

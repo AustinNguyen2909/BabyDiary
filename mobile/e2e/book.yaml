@@ -1,4 +1,4 @@
-appId: com.babydiary.app
+appId: com.app.colly.babyjournal
 ---
 # Memory book: one diary note, then Settings → Memory book → Create opens the share sheet with the PDF.
 - launchApp:

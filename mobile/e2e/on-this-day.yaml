@@ -1,4 +1,4 @@
-appId: com.babydiary.app
+appId: com.app.colly.babyjournal
 # On this day and month birthday (P2.8). Android only: the baby is born one month ago today (Material date dialog), so the 1-month birthday card shows, then an entry dated one month ago shows the memory card. Skipped on iOS (inline picker) and on the 29th-31st (the month before can be shorter).
 ---
 - runFlow:

@@ -1,4 +1,4 @@
-appId: com.babydiary.app
+appId: com.app.colly.babyjournal
 ---
 # Two babies: add one, switch on Home, entries stay apart, and a draft goes back to the baby it was written for.
 - launchApp:

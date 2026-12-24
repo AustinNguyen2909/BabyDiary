@@ -1,4 +1,4 @@
-appId: com.babydiary.app
+appId: com.app.colly.babyjournal
 # First foods (P2.14): two foods, one with a reaction, the filter, delete.
 ---
 - launchApp:

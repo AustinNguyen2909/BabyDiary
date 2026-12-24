@@ -1,4 +1,4 @@
-# BabyDiary Privacy Policy
+# Colly Privacy Policy
 
 > **Draft for review, 2026-12-20. Not legal advice.** Have it checked by a lawyer before publishing, especially for the EU/UK (GDPR), California (CCPA/CPRA), and Vietnam (the Personal Data Protection Law, in force from 1 January 2026, and its decrees).
 >
@@ -8,17 +8,17 @@
 
 **Last updated:** [TODO date]
 
-BabyDiary is a baby journal app made by [TODO: developer or company name] ("we", "us"). This policy explains what happens to your information when you use BabyDiary on iPhone or Android.
+Colly is a baby journal app made by [TODO: developer or company name] ("we", "us"). This policy explains what happens to your information when you use Colly on iPhone or Android.
 
 ## The short version
 
 - **Your diary stays on your phone.** Entries, photos, voice notes, your baby's name and birth date, health notes, foods, growth and vaccines are stored only on your device. We never receive them.
 - **No account, no ads, no tracking.** You don't sign up. We don't use an advertising ID, we don't track you across apps or websites, and we don't sell or share your information.
-- **Anything you send us is your choice.** We only receive information when you send a feedback report, or if you turn on "Help improve BabyDiary". Both are optional, and neither ever includes your diary.
+- **Anything you send us is your choice.** We only receive information when you send a feedback report, or if you turn on "Help improve Colly". Both are optional, and neither ever includes your diary.
 
 ## 1. What stays on your phone
 
-Everything you put into BabyDiary is saved in the app's own storage on your device:
+Everything you put into Colly is saved in the app's own storage on your device:
 
 - diary entries, photos and voice notes
 - your baby's name, birth date and country
@@ -29,7 +29,7 @@ We have no copy and no way to see, recover or delete it. If you delete the app, 
 
 **Phone backups.** Your phone's own backup (iCloud Backup on iPhone, Google backup on Android) may include the app's data, depending on your phone settings. That backup is handled by Apple or Google under your account with them, not by us.
 
-**Export files.** When you tap Export, BabyDiary creates a backup file on your phone and opens your phone's share sheet. Where that file goes (Files, Google Drive, email, another phone) is up to you. The same applies to PDF memory books, share images and the doctor summary.
+**Export files.** When you tap Export, Colly creates a backup file on your phone and opens your phone's share sheet. Where that file goes (Files, Google Drive, email, another phone) is up to you. The same applies to PDF memory books, share images and the doctor summary.
 
 ## 2. Permissions the app asks for
 
@@ -59,9 +59,9 @@ Please don't type your baby's details or health information into the form. We do
 **Why:** to understand and fix problems, consider your suggestions, and reply if you asked us to.
 **Legal basis (GDPR):** our legitimate interest in supporting and improving the app, and your request when you ask for a reply.
 
-### 3.2 "Help improve BabyDiary" diagnostics (pre-release features, off unless you turn them on)
+### 3.2 "Help improve Colly" diagnostics (pre-release features, off unless you turn them on)
 
-BabyDiary asks once whether you want to share crash reports and anonymous usage. The answer starts as **no**. You can change it any time in **Settings**.
+Colly asks once whether you want to share crash reports and anonymous usage. The answer starts as **no**. You can change it any time in **Settings**.
 
 If you turn it on, the app sends to Google Firebase (Crashlytics, Performance Monitoring and Analytics):
 
@@ -104,19 +104,19 @@ We don't sell your personal information and we don't share it for advertising.
 
 ## 6. Children
 
-BabyDiary is made for parents and caregivers, not for children to use, and it isn't directed at children. Information about your baby stays on your phone and is never sent to us. If you think a child has sent us a feedback report, contact us and we'll delete it.
+Colly is made for parents and caregivers, not for children to use, and it isn't directed at children. Information about your baby stays on your phone and is never sent to us. If you think a child has sent us a feedback report, contact us and we'll delete it.
 
 ## 7. Your choices and rights
 
 - **Diary data:** you're in full control on your phone. Delete an entry, delete a baby's diary in Settings (Delete [name]'s diary), or delete the app.
-- **Diagnostics:** turn "Help improve BabyDiary" off in Settings at any time.
+- **Diagnostics:** turn "Help improve Colly" off in Settings at any time.
 - **Feedback:** you can ask us to see, correct or delete a report you sent. Give us the reference code shown after sending (for example BD-7K2Q), or the email address you used.
 
 Depending on where you live (for example the EU, UK, California or Vietnam), you may have the right to access, correct, delete or move your personal data, to object to or restrict its use, to withdraw consent, and to complain to your data protection authority. Write to [TODO: privacy email] and we'll reply within 30 days. Because we don't have accounts, we can only find data you sent us if you tell us the reference code or email address.
 
 ## 8. Security
 
-Your diary is protected by your phone's own security (device encryption and your screen lock), and optionally by BabyDiary's app lock. Feedback and diagnostics are sent over encrypted connections (HTTPS). Only the developer can open the feedback admin portal, and it's protected by sign-in.
+Your diary is protected by your phone's own security (device encryption and your screen lock), and optionally by Colly's app lock. Feedback and diagnostics are sent over encrypted connections (HTTPS). Only the developer can open the feedback admin portal, and it's protected by sign-in.
 
 ## 9. Changes to this policy
 

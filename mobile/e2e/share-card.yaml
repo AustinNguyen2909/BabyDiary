@@ -1,4 +1,4 @@
-appId: com.babydiary.app
+appId: com.app.colly.babyjournal
 # Share one memory as an image card (P2.12): open from the day detail, toggle name and age. The OS share sheet itself is not asserted.
 ---
 - launchApp:

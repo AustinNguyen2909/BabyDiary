@@ -35,7 +35,7 @@ const abs = (l: LocalePath, p = path) => new URL(href(l, p), Astro.site).href;
     <a class="skip" href="#main">{t.skip}</a>
     <header class="site-header">
       <div class="wrap">
-        <a class="logo" href={href(locale, '')}><img src="/icon.png" alt="" width="32" height="32" />BabyDiary</a>
+        <a class="logo" href={href(locale, '')}><img src="/icon.png" alt="" width="32" height="32" />Colly</a>
         <nav class="site-nav">
           {nav.map((n) => <a href={href(locale, n.slug)}>{t[n.key]}</a>)}
         </nav>

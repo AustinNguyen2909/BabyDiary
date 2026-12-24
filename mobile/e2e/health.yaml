@@ -1,4 +1,4 @@
-appId: com.babydiary.app
+appId: com.app.colly.babyjournal
 # Health log (P2.13): empty state, a typo is blocked, four kinds, edit/delete, and the day detail line.
 ---
 - launchApp:

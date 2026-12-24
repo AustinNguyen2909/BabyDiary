@@ -15,7 +15,7 @@ Covers the Week 8 checks that need real hardware: notification delivery with the
 
 ## What it changes on the phone
 
-- `pm clear com.babydiary.app` before each test: **wipes the app's data**.
+- `pm clear com.app.colly.babyjournal` before each test: **wipes the app's data**.
 - Pushes one test photo to `Pictures/BabyDiaryE2E` and deletes it afterwards.
 - Turns airplane mode on, then off again.
 - The notification test turns off automatic time and moves the clock up to ~1 day forward, then sets it back from the computer's clock and turns automatic time back on. Alarms from other apps in that window may fire.

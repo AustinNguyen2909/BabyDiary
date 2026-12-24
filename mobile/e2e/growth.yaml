@@ -1,4 +1,4 @@
-appId: com.babydiary.app
+appId: com.app.colly.babyjournal
 # Growth log (P2.15). Emulators report region US, so units start as lb/in: switch to kg/cm first.
 ---
 - launchApp:

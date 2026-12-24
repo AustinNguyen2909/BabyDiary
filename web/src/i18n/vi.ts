@@ -1,7 +1,7 @@
 import type { Dict } from './en';
 export const vi: Dict = {
-  metaTitle: 'BabyDiary: nhật ký em bé riêng tư',
-  metaDescription: 'BabyDiary là cuốn nhật ký em bé nhẹ nhàng cho ảnh, ghi chú, ghi âm, cột mốc và lịch tiêm. Mọi thứ nằm trên điện thoại của bạn.',
+  metaTitle: 'Colly: nhật ký em bé riêng tư',
+  metaDescription: 'Colly là cuốn nhật ký em bé nhẹ nhàng cho ảnh, ghi chú, ghi âm, cột mốc và lịch tiêm. Mọi thứ nằm trên điện thoại của bạn.',
   navFeatures: 'Tính năng',
   navBlog: 'Blog',
   navSupport: 'Hỗ trợ',

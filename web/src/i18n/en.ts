@@ -1,6 +1,6 @@
 export const en = {
-  metaTitle: 'BabyDiary: a private baby journal',
-  metaDescription: 'BabyDiary is a calm baby journal for photos, notes, voice notes, milestones and vaccines. Everything stays on your phone.',
+  metaTitle: 'Colly: a private baby journal',
+  metaDescription: 'Colly is a calm baby journal for photos, notes, voice notes, milestones and vaccines. Everything stays on your phone.',
   navFeatures: 'Features',
   navBlog: 'Blog',
   navSupport: 'Support',

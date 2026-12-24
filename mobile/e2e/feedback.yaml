@@ -1,6 +1,7 @@
 appId: com.app.colly.babyjournal
 ---
-# Needs a build with no reachable backend (the default placeholder API URL is unreachable offline / unresolved).
+# Sends offline so nothing reaches the production API: airplane mode before Send, app data cleared before going back online.
+# Android only (setAirplaneMode). Toggling airplane mode can break the emulator's DNS until it is relaunched with -dns-server.
 - launchApp:
     clearState: true
 - extendedWaitUntil:
@@ -43,6 +44,7 @@ appId: com.app.colly.babyjournal
     element:
       id: feedback-send
     direction: DOWN
+- setAirplaneMode: enabled
 - tapOn:
     id: feedback-send
 - extendedWaitUntil:
@@ -55,3 +57,6 @@ appId: com.app.colly.babyjournal
       id: feedback-reports
     direction: DOWN
 - assertVisible: "Waiting to send"
+- stopApp
+- clearState
+- setAirplaneMode: disabled

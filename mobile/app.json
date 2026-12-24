@@ -24,7 +24,13 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.app.colly.babyjournal",
-      "googleServicesFile": "./google-services.json"
+      "googleServicesFile": "./google-services.json",
+      "blockedPermissions": [
+        "com.google.android.gms.permission.AD_ID",
+        "android.permission.ACCESS_ADSERVICES_AD_ID",
+        "android.permission.ACCESS_ADSERVICES_ATTRIBUTION",
+        "android.permission.ACCESS_ADSERVICES_TOPICS"
+      ]
     },
     "web": {
       "output": "server",
@@ -127,7 +133,27 @@
         }
       ],
       "expo-sharing",
-      "./plugins/withReleaseSigning"
+      "@react-native-firebase/app",
+      "@react-native-firebase/crashlytics",
+      [
+        "@react-native-firebase/analytics",
+        {
+          "ios": {
+            "withoutAdIdSupport": true
+          }
+        }
+      ],
+      "@react-native-firebase/perf",
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "useFrameworks": "dynamic"
+          }
+        }
+      ],
+      "./plugins/withReleaseSigning",
+      "./plugins/withGradleMemory"
     ],
     "experiments": {
       "typedRoutes": true,

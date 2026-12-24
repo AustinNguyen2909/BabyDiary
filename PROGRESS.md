@@ -5,9 +5,9 @@ Each platform keeps its own detailed progress log. This file is the overview; up
 | Platform | Progress file | Current status (2026-12-19) |
 |---|---|---|
 | Mobile app | [`mobile/PROGRESS.md`](mobile/PROGRESS.md) | MVP and Phase 2 built. Phase 2 release testing (M6): Android phone done, iPhone upgrade done; left: Android ↔ iPhone move, hand checks on the iPhone, new iOS bundle ID |
-| Backend API | [`backend/PROGRESS.md`](backend/PROGRESS.md) | R3.1–R3.4 done locally (reports, screenshot, limits, CORS, Turnstile, config); left: R3.6 owner alert email; deploy after R1; deploy after R1 |
+| Backend API | [`backend/PROGRESS.md`](backend/PROGRESS.md) | R3.1–R3.4 done locally (reports, screenshot, limits, CORS, Turnstile, config); left: R3.6 owner alert email (Cloudflare Email Sending to a verified address, free); deploy after R1 |
 | Admin portal | [`admin/PROGRESS.md`](admin/PROGRESS.md) | R6 built locally (inbox, report, bugs, features, email reply, health, config). Waits for R1 to run against production and send real email |
-| Website and blog | [`web/PROGRESS.md`](web/PROGRESS.md) | Not started (R2, R10) |
+| Website and blog | [`web/PROGRESS.md`](web/PROGRESS.md) | First release: app page on `ttl-apps.com/apps/colly` (portfolio repo). R2.1 skeleton built; own site, domain and blog moved to Phase 3 (2026-12-24) |
 
 ## Plans
 `docs/mvp_plan.md` → `docs/phase2_plan.md` → `docs/prerelease_plan.md` (next) → `docs/phase3_plan.md`. Workflow: `docs/workflow.md`.

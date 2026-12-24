@@ -104,7 +104,7 @@ Firebase console ◀── links from the admin portal (crashes, performance, an
 Alerts: Crashlytics email alerts for new and regressed issues (free). New report → email to the owner.
 
 **Email (replies to users, decided):**
-- Sending: the Worker's `send_email` binding can only send to verified addresses (good for alerts to the owner). Replies to users need a sending service: Resend free tier (about 3,000 emails/month) or Cloudflare's own email sending if it is on the free plan by then; verify both at build time. Sender `support@<domain>` with SPF, DKIM and DMARC set in Cloudflare DNS.
+- Sending: the Worker's `send_email` binding can only send to verified addresses (good for alerts to the owner). Replies to users need a sending service: Resend free tier (about 3,000 emails/month) or Cloudflare Email Sending. Checked 2026-12-24: since 2026-11-24 Cloudflare Email Sending is on the Workers Free plan **only to verified destination addresses** (enough for R3.6 owner alerts, owner already has a Cloudflare account and a domain); sending to any address (replies to users, R6.4) needs Workers Paid ($5/month, 3,000 emails included), so Resend stays the free choice for replies. Confirm on developers.cloudflare.com when R3.6 is built. Sender `support@<domain>` with SPF, DKIM and DMARC set in Cloudflare DNS.
 - Receiving: Cloudflare Email Routing (free) forwards `support@<domain>` to the owner's inbox, so a user's answer arrives there.
 - Every reply is stored as a `report_note` with direction "out". A user's email address is used only to answer that report and is deleted with the report.
 
@@ -124,7 +124,9 @@ Alerts: Crashlytics email alerts for new and regressed issues (free). New report
 
 ## 5. Website, blog and SEO (and store search, ASO)
 
-**Site:** in `web/`, domain to be confirmed, on Cloudflare Pages, built with **Astro** (decided), six languages with `/vi/`, `/es/`, `/ja/`, `/ko/`, `/zh-hans/` and `hreflang` tags. Cloudflare Web Analytics (no cookies) for visits.
+**Changed 2026-12-24 (owner):** for the first release the app page lives on the owner's portfolio site at `https://ttl-apps.com/apps/colly` (built in the portfolio site's own repo, not in `web/`): what the app is, store badges, privacy policy, terms and support (with the support email). The app's own domain, the Astro site in `web/` (R2.2–R2.5), the web report form, the press kit, SEO and the blog (R10) moved to `docs/phase3_plan.md` → "Moved from the pre-release plan". The text below is kept as the plan for that later site.
+
+**Site (Phase 3):** in `web/`, domain to be confirmed, on Cloudflare Pages, built with **Astro** (decided), six languages with `/vi/`, `/es/`, `/ja/`, `/ko/`, `/zh-hans/` and `hreflang` tags. Cloudflare Web Analytics (no cookies) for visits.
 
 **Pages for launch:**
 - Home: what it is, screenshots, store badges, "private: stays on your phone" message.
@@ -156,8 +158,8 @@ Same workflow as Phase 2 (`docs/workflow.md`): one task at a time, worker → re
 |---|---|---|---|---|---|
 | **R0** | Finish Phase 2 M6: Android ↔ iPhone move, hand checks on the iPhone, new iOS bundle ID | mobile | M | – | All M6 items ✅ in `mobile/PROGRESS.md` |
 | **R0.1** | Workspace layout: app moved to `mobile/`, empty `web/`, `admin/`, `backend/` | all | S | – | ✅ 2026-12-19 |
-| **R1** | Confirm domain (website only); create Firebase, Cloudflare, email-sending, Apple Developer and Play Console accounts owned by the project (not a client team); pick the new iOS bundle ID | – | S | – | Accounts exist, owner has the logins; bundle ID set in `mobile/app.json` |
-| **R2** | Website v1 (Astro): home, features, privacy, support, press kit, 6 languages | web | M | – (build now; publish needs the domain from R1) | Live; URLs added to `docs/store_listing.md` |
+| **R1** | Create Firebase, Cloudflare, email-sending, Apple Developer and Play Console accounts owned by the project (not a client team); pick the new iOS bundle ID | – | S | – | Accounts exist, owner has the logins; bundle ID set in `mobile/app.json` |
+| **R2** | App page on the portfolio site `ttl-apps.com/apps/colly`: short intro, store badges, privacy policy, terms, support (from `docs/legal/`). The own website moved to Phase 3 | portfolio repo | S | – | Live; URLs added to `docs/store_listing.md` |
 | **R3** | Worker API + D1 + R2: reports, screenshot, config; rate limits; tests | backend | M | – (code and local tests now; deploy needs R1) | `curl` tests pass; limits enforced |
 | **R4** | Help & feedback screen, outbox, "tell us what happened" after a crash; 6 languages; Maestro flow | mobile | M | R3 | A report sent offline arrives after reconnect |
 | **R5** | Firebase Crashlytics + Perf + Analytics, consent screen + Settings switch, unsent-crash prompt, events incl. backup health (#5), dSYM/mapping upload | mobile | M | R1 | Test crash reaches the console only after consent or after "Send"; no event carries content (DebugView) |
@@ -165,7 +167,7 @@ Same workflow as Phase 2 (`docs/workflow.md`): one task at a time, worker → re
 | **R7** | Remote config check + force update (#1), rating prompt (#3), What's new (#4) | mobile | S–M | R3 | Force update tested on an old build |
 | **R8** | Big-diary performance test and fixes (#6) | mobile | M | R5 | Start < 2 s, search < 300 ms on a 5-year diary on the iPhone 11 / older Android |
 | **R9** | Store update: new privacy labels, Data safety form, policy text, translated listing | docs, web | S | R4, R5 | Forms match what the build sends |
-| **R10** | Blog: first 6 posts (EN, then vi), Search Console | web | ongoing | R2 | Indexed |
+| ~~R10~~ | Blog: moved to Phase 3 with the own website (2026-12-24) | | | | |
 
 Then public release → Phase 3 go/no-go.
 
@@ -174,9 +176,9 @@ Then public release → Phase 3 go/no-go.
 1. **Google Play closed test.** New personal Play developer accounts (created after Nov 2023) must run a closed test with at least 12 testers for 14 days in a row before production. Check the account type; if it applies, the test starts in W4 at the latest, and it sets the release date.
 2. **New iOS bundle ID** (`com.babydiary.app` is taken on Apple) blocks the Firebase iOS app (R5), the Smart App Banner (R2) and the first TestFlight build. Moved into R1.
 3. **Force update must be in the first public build** (R7): builds released without the config check can never be forced to update.
-4. **R1 blocks deploys, not code.** Backend and website are written and tested locally now; deploy when the accounts and domain exist.
+4. **R1 blocks deploys, not code.** Backend and website are written and tested locally now; deploy when the accounts exist.
 5. **Translations take time**: store listing in 5 languages, screenshots in 6, native speakers for the privacy wording. Send them out in W1, not in R9.
-6. **Privacy policy changes twice**: publish the drafts in `docs/legal/` with R2, update after R4 and R5 add feedback and Firebase (R9).
+6. **Privacy policy changes twice**: publish the drafts in `docs/legal/` on the portfolio page with R2, update after R4 and R5 add feedback and Firebase (R9).
 7. **Phase 2 leftovers** (part of R0): large export and restore (3,000 photos) on an older Android; Face ID permission prompt on a fresh iPhone install; iOS upgrade test; a photo picked on the iPhone moved to Android.
 8. **Notification icon** set to the monochrome mark (`mobile/app.json`, 2026-12-21): check it on a rebuilt Android app.
 
@@ -185,12 +187,12 @@ Then public release → Phase 3 go/no-go.
 | Week | Focus | Steps | Done when |
 |---|---|---|---|
 | **W1** Dec 21–27 | Unblock + start code | R1 (owner): domain, accounts, iOS bundle ID; send store texts for translation. Code: R3.1 (API, reports) and R2.1 (website skeleton), locally | Logins exist; R3.1 and R2.1 committed |
-| **W2** Dec 28–Jan 3 | Backend + website | R3.2–R3.4 (screenshot, rate limits, config); R2.2–R2.3 (home, features, privacy, support) | All API `curl` checks pass locally |
-| **W3** Jan 4–10 | Deploy + monitoring | Deploy API (workers.dev) and website (domain); URLs into `docs/store_listing.md`. R5 Firebase with consent | Privacy and support URLs live; test crash only after consent |
+| **W2** Dec 28–Jan 3 | Backend + website | R3.2–R3.4 (screenshot, rate limits, config); R2 app page on ttl-apps.com (privacy, terms, support) | All API `curl` checks pass locally |
+| **W3** Jan 4–10 | Deploy + monitoring | Deploy API (workers.dev); privacy and support URLs into `docs/store_listing.md`. R5 Firebase with consent | Privacy and support URLs live; test crash only after consent |
 | **W4** Jan 11–17 | Release features | R4 feedback + outbox; R7 force update, rating, What's new. Release-candidate build → Play closed test (14 days) + TestFlight | Offline report arrives; force update tested; closed test running |
 | **W5** Jan 18–24 | Owner tools + speed | R6 local admin portal with email replies; R8 big-diary test incl. large export/restore | Reply reaches a user; start < 2 s, search < 300 ms |
 | **W6** Jan 25–31 | Store | R9 labels, Data safety, translated listings, screenshots; R0 leftovers; submit after the closed test ends (~Jan 31) | Both stores reviewing |
-| **W7** Feb 1–7 | Release | Answer review, release; R10 first posts, Search Console; weekly health check starts | Live in both stores |
+| **W7** Feb 1–7 | Release | Answer review, release; weekly health check starts | Live in both stores |
 
 Little slack: a late R1 moves W3 and everything after it by the same number of days.
 

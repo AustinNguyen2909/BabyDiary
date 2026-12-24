@@ -115,6 +115,14 @@ Proposed in `docs/prerelease_plan.md` section 4 on 2026-12-19 and held back for 
 | 9 | **One-time in-app survey** (NPS + "would you pay for backup or sharing?") | Feeds the go / no-go above | S | Needs the feedback API (R3); 2 to 4 weeks after launch |
 | 10 | **Home-screen widget** (today's memory, quick add) | Brings users back daily | L | Native code (iOS WidgetKit, Android Glance) through a config plugin |
 
+## Moved from the pre-release plan (2026-12-24)
+
+The first release uses an app page on the owner's portfolio site (`https://ttl-apps.com/apps/colly`). Moved here, to build with or after 3A:
+
+- **Own domain and website** (pre-release R2.2–R2.5): the Astro site in `web/` (R2.1 skeleton built 2026-12-21: tokens, layout, six-language routing with `hreflang`), home, features, press kit, Smart App Banner, Cloudflare Pages, Web Analytics, Search Console and Bing. Plan and SEO notes: `docs/prerelease_plan.md` §5. When it goes live, redirect the portfolio page's privacy and support URLs so store listings keep working.
+- **Web report form** posting to `POST /v1/reports` with Turnstile (the API side is built: CORS from `ALLOWED_ORIGINS`, Turnstile when an `Origin` is sent).
+- **Blog** (pre-release R10): first 6 posts, EN then vi; health topics need clinical review first.
+
 ## Privacy and store rules
 
 | Rule | What it means for us |

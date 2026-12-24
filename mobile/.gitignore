@@ -1,0 +1,21 @@
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# generated native folders (Continuous Native Generation)
+/ios
+/android
+.kotlin/
+*.orig.*
+
+# Metro
+.metro-health-check*
+
+# Firebase config (keep out of git; EAS builds get them as file env vars)
+/GoogleService-Info.plist
+/google-services.json
+
+# Android upload key: back it up outside the repo; losing it means asking Play to reset the upload key
+/credentials/

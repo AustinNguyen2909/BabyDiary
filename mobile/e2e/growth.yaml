@@ -1,0 +1,76 @@
+appId: com.app.colly.babyjournal
+# Growth log (P2.15). Emulators report region US, so units start as lb/in: switch to kg/cm first.
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil: { visible: { id: name-input }, timeout: 90000 } # dev build: first JS load from Metro can take ~40s on the emulator
+- tapOn: { id: name-input }
+- inputText: Kai
+- hideKeyboard
+- tapOn: { id: country-select }
+- tapOn: { id: country-select-US }
+- tapOn: { id: continue-button }
+- tapOn: { id: reminders-skip, optional: true }
+- extendedWaitUntil: { visible: { id: open-settings }, timeout: 10000 }
+- tapOn: { id: open-health }
+- extendedWaitUntil: { visible: { id: health-tab-growth }, timeout: 10000 }
+- tapOn: { id: health-tab-growth }
+- extendedWaitUntil: { visible: { id: growth-empty }, timeout: 10000 }
+- tapOn: { id: growth-units-metric }
+- tapOn: { id: growth-add }
+- extendedWaitUntil: { visible: { id: growth-weight }, timeout: 10000 }
+- tapOn: { id: growth-weight }
+- inputText: "6,2"
+- runFlow: # dismiss the keyboard: hideKeyboard fails on iOS number pads; tapping the label opens the date picker on Android
+    when: { platform: iOS }
+    commands: [ { tapOn: "Date measured" } ]
+- runFlow:
+    when: { platform: Android }
+    commands: [ hideKeyboard ]
+- scrollUntilVisible: { element: { id: growth-save } }
+- swipe: { start: "50%,60%", end: "50%,20%" } # iOS: with the keyboard open the button can sit under it
+- waitForAnimationToEnd
+- tapOn: { id: growth-save }
+- extendedWaitUntil: { visible: ".*6\\.2 kg.*", timeout: 10000 }
+- assertVisible: { id: growth-chart }
+- assertNotVisible: { id: growth-empty }
+# 65 kg is likely a typo: ask, and Change goes back to the form
+- tapOn: { id: growth-add }
+- extendedWaitUntil: { visible: { id: growth-weight }, timeout: 10000 }
+- tapOn: { id: growth-weight }
+- inputText: "65"
+- runFlow: # dismiss the keyboard: hideKeyboard fails on iOS number pads; tapping the label opens the date picker on Android
+    when: { platform: iOS }
+    commands: [ { tapOn: "Date measured" } ]
+- runFlow:
+    when: { platform: Android }
+    commands: [ hideKeyboard ]
+- scrollUntilVisible: { element: { id: growth-save } }
+- swipe: { start: "50%,60%", end: "50%,20%" } # iOS: with the keyboard open the button can sit under it
+- waitForAnimationToEnd
+- tapOn: { id: growth-save }
+- extendedWaitUntil: { visible: "Is this right?", timeout: 10000 }
+- tapOn: Change
+- assertVisible: { id: growth-weight }
+# a value that rounds to 0 is blocked, with no question asked
+- tapOn: { id: growth-weight }
+- eraseText: 10
+- tapOn: { id: growth-length }
+- inputText: "0.01"
+- runFlow: # dismiss the keyboard: hideKeyboard fails on iOS number pads; tapping the label opens the date picker on Android
+    when: { platform: iOS }
+    commands: [ { tapOn: "Date measured" } ]
+- runFlow:
+    when: { platform: Android }
+    commands: [ hideKeyboard ]
+- tapOn: { id: growth-save }
+- assertNotVisible: "Is this right?"
+- assertVisible: { id: growth-length }
+- tapOn: { id: growth-cancel }
+- extendedWaitUntil: { visible: { id: growth-add }, timeout: 10000 }
+# the 65 kg row was never saved; switch units
+- assertNotVisible: ".*65.*kg.*"
+- tapOn: { id: growth-units-imperial }
+- assertVisible: ".*13\\.67 lb.*"
+- tapOn: { id: growth-units-metric }
+- assertVisible: ".*6\\.2 kg.*"

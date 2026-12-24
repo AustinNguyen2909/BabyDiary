@@ -1,0 +1,74 @@
+appId: com.app.colly.babyjournal
+---
+# Draft auto-save: an unfinished entry survives the app being killed, for a new entry and for an edit.
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: name-input
+    timeout: 90000 # dev build: first JS load from Metro can take ~40s on the emulator
+- tapOn: { id: name-input }
+- inputText: Kai
+- hideKeyboard
+- tapOn: { id: country-select }
+- tapOn: { id: country-select-US }
+- tapOn: { id: continue-button }
+- tapOn: { id: reminders-skip, optional: true }
+
+# New entry: killed, then restored and saved
+- tapOn: { id: tab-add }
+- extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
+- assertNotVisible: { id: draft-restored }
+- tapOn: { id: compose-note }
+- inputText: First bath
+- tapOn: ".*(New|Edit) entry" # dismiss the keyboard: hideKeyboard cannot close a multiline input on iOS
+- tapOn: { id: category-milestone }
+- pressKey: Home # leaving the app writes the draft at once (a fixed wait would be flaky)
+- stopApp
+- launchApp
+- extendedWaitUntil: { visible: { id: tab-add }, timeout: 90000 }
+- tapOn: { id: tab-add }
+- extendedWaitUntil: { visible: { id: draft-restored }, timeout: 10000 }
+- assertVisible: { id: compose-note, text: "First bath" }
+- assertVisible: { id: milestone-first-smile }
+- scrollUntilVisible: { element: { id: compose-save } }
+- tapOn: { id: compose-save }
+- scrollUntilVisible: { element: { id: recent-memory } }
+- assertVisible: ".*First bath.*"
+
+# Saving cleared the draft
+- tapOn: { id: tab-add }
+- extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
+- assertNotVisible: { id: draft-restored }
+- scrollUntilVisible: { element: { id: compose-cancel } }
+- tapOn: { id: compose-cancel }
+
+# Edit: killed; a new entry asks first, and Discard brings back the saved text
+- scrollUntilVisible: { element: { id: recent-memory } }
+- tapOn: { id: recent-memory }
+- extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
+- tapOn: { id: compose-note }
+- inputText: " at home"
+- tapOn: ".*(New|Edit) entry"
+- pressKey: Home
+- stopApp
+- launchApp
+- extendedWaitUntil: { visible: { id: tab-add }, timeout: 90000 }
+- tapOn: { id: tab-add }
+- extendedWaitUntil: { visible: { id: draft-later }, timeout: 10000 }
+- tapOn: { id: draft-later }
+- extendedWaitUntil: { visible: { id: tab-add }, timeout: 10000 }
+- tapOn: { id: tab-add }
+- extendedWaitUntil: { visible: { id: draft-continue }, timeout: 10000 }
+- tapOn: { id: draft-continue }
+- extendedWaitUntil: { visible: { id: draft-restored }, timeout: 10000 }
+- assertVisible: "Edit entry"
+- assertVisible: { id: compose-note, text: ".*at home.*" }
+- tapOn: { id: draft-discard }
+- extendedWaitUntil: { notVisible: { id: draft-restored }, timeout: 10000 }
+- assertVisible: { id: compose-note, text: "First bath" }
+- scrollUntilVisible: { element: { id: compose-cancel } }
+- tapOn: { id: compose-cancel }
+- scrollUntilVisible: { element: { id: recent-memory } }
+- assertVisible: ".*First bath.*"
+- assertNotVisible: ".*at home.*"

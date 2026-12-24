@@ -1,0 +1,55 @@
+appId: com.app.colly.babyjournal
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: name-input
+    timeout: 90000 # dev build: first JS load from Metro can take ~40s on the emulator
+- tapOn:
+    id: name-input
+- inputText: Kai
+- hideKeyboard
+- tapOn: { id: country-select }
+- tapOn: { id: country-select-US }
+- tapOn:
+    id: continue-button
+- tapOn: { id: reminders-skip, optional: true }
+- extendedWaitUntil:
+    visible:
+      id: open-settings
+    timeout: 10000
+- tapOn:
+    id: open-settings
+- extendedWaitUntil:
+    visible:
+      id: settings-name
+    timeout: 10000
+- tapOn:
+    id: settings-name
+- eraseText: 10
+- inputText: Kaia
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: settings-leaps
+    direction: DOWN
+- tapOn:
+    id: settings-leaps
+- scrollUntilVisible:
+    element:
+      id: settings-save
+    direction: DOWN
+- tapOn:
+    id: settings-save
+- extendedWaitUntil:
+    visible: Kaia
+    timeout: 10000
+- assertNotVisible:
+    id: phase-card
+- scrollUntilVisible:
+    element:
+      id: "focus-card-.*"
+    direction: DOWN
+- assertVisible:
+    id: "focus-card-.*"

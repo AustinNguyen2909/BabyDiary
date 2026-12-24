@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "babydiary-admin",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "dev": { "ip": "127.0.0.1", "port": 8788 },
+  "vars": {
+    "TIME_ZONE": "Asia/Ho_Chi_Minh",
+    "FIREBASE_PROJECT": "colly-baby-journal"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "babydiary",
+      // Production data: the owner runs the portal locally against the live D1.
+      "remote": true,
+      "database_id": "925cd24d-be3d-4deb-b519-f464a628b952",
+      "migrations_dir": "../backend/migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "SCREENSHOTS",
+      "remote": true,
+      "bucket_name": "baby-journal"
+    }
+  ]
+}

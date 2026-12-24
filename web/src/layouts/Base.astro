@@ -1,0 +1,66 @@
+---
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
+import '../styles/global.css';
+import { locales, dictionaries, localePrefix, nav, type LocalePath } from '../i18n';
+
+interface Props {
+  locale: LocalePath;
+  /** Path under the locale, e.g. '' for home or 'features/'. */
+  path?: string;
+  title: string;
+  description: string;
+}
+const { locale, path = '', title, description } = Astro.props;
+const t = dictionaries[locale];
+const current = locales.find((l) => l.path === locale)!;
+const href = (l: LocalePath, p = path) => localePrefix(l) + p;
+const abs = (l: LocalePath, p = path) => new URL(href(l, p), Astro.site).href;
+---
+<!doctype html>
+<html lang={current.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={abs(locale)} />
+    {locales.map((l) => <link rel="alternate" hreflang={l.lang} href={abs(l.path)} />)}
+    <link rel="alternate" hreflang="x-default" href={abs('en')} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href={href(locale, '')}><img src="/icon.png" alt="" width="32" height="32" />Colly</a>
+        <nav class="site-nav">
+          {nav.map((n) => <a href={href(locale, n.slug)}>{t[n.key]}</a>)}
+        </nav>
+        <details class="lang">
+          <summary>{t.language}: {current.name}</summary>
+          <ul>
+            {locales.map((l) => (
+              <li><a href={href(l.path)} hreflang={l.lang} lang={l.lang} aria-current={l.path === locale ? 'true' : undefined}>{l.name}</a></li>
+            ))}
+          </ul>
+        </details>
+        <!-- R2.4: link to the stores. -->
+        <a class="btn" href="#">{t.getApp}</a>
+      </div>
+    </header>
+    <main id="main" class="wrap"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <a href={href(locale, 'privacy/')}>{t.footerPrivacy}</a>
+        <a href={href(locale, 'support/')}>{t.footerSupport}</a>
+        <a href={href(locale, 'press/')}>{t.footerPress}</a>
+        <nav class="langs" aria-label={t.footerLanguages}>
+          {locales.map((l) => <a href={href(l.path)} hreflang={l.lang} lang={l.lang}>{l.name}</a>)}
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

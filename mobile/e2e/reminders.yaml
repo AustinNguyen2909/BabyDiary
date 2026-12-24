@@ -1,0 +1,26 @@
+appId: com.app.colly.babyjournal
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: name-input
+    timeout: 90000 # dev build: first JS load from Metro can take ~40s on the emulator
+- tapOn:
+    id: name-input
+- inputText: Rio
+- hideKeyboard
+- tapOn: { id: country-select }
+- tapOn: { id: country-select-US }
+- tapOn:
+    id: continue-button
+- tapOn:
+    id: reminders-yes
+- tapOn:
+    text: Allow
+    optional: true
+- assertVisible: Rio
+# The permission answer must really be saved as "on" (iOS once failed here silently).
+- tapOn: { id: open-settings }
+- scrollUntilVisible: { element: { id: settings-reminders }, centerElement: true }
+- assertVisible: { id: settings-reminders, checked: true }

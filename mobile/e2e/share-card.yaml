@@ -1,0 +1,48 @@
+appId: com.app.colly.babyjournal
+# Share one memory as an image card (P2.12): open from the day detail, toggle name and age. The OS share sheet itself is not asserted.
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil: { visible: { id: name-input }, timeout: 90000 } # dev build: first JS load from Metro can take ~40s on the emulator
+- tapOn: { id: name-input }
+- inputText: Kai
+- hideKeyboard
+- tapOn: { id: country-select }
+- tapOn: { id: country-select-US }
+- tapOn: { id: continue-button }
+- tapOn: { id: reminders-skip, optional: true }
+- extendedWaitUntil: { visible: { id: open-settings }, timeout: 10000 }
+- tapOn: { id: tab-add }
+- extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
+- tapOn: { id: compose-note }
+- inputText: Sharing test
+- tapOn: ".*New entry" # dismiss the keyboard: hideKeyboard cannot close a multiline input on iOS
+- scrollUntilVisible: { element: { id: compose-save } }
+- tapOn: { id: compose-save }
+# local date from the host JS engine; can differ from the device date only around midnight
+- evalScript: ${output.today = (function () { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); })()}
+- tapOn: { id: tab-calendar }
+- tapOn:
+    id: cal-day-${output.today}
+- extendedWaitUntil: { visible: { id: day-title }, timeout: 10000 }
+- tapOn: { id: share-.* }
+- extendedWaitUntil: { visible: { id: share-card }, timeout: 10000 }
+- assertVisible: { id: share-card, text: ".*Sharing test.*" }
+- assertVisible: { id: share-card, text: ".*Kai.*" }
+- tapOn: { id: share-name }
+- assertNotVisible: { id: share-card, text: ".*Kai.*" }
+- tapOn: { id: share-age }
+- tapOn: { id: share-go }
+- waitForAnimationToEnd
+- runFlow:
+    when: { platform: Android }
+    commands:
+      - back # closes the chooser
+- runFlow:
+    when: { platform: iOS }
+    commands:
+      - extendedWaitUntil: { visible: Copy, timeout: 15000 } # the share sheet
+      - swipe: { start: "50%,62%", end: "50%,98%" } # no Close button; swipe the sheet down
+- extendedWaitUntil: { visible: { id: share-back }, timeout: 15000 }
+- tapOn: { id: share-back }
+- assertVisible: { id: day-title }

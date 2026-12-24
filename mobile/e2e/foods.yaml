@@ -1,0 +1,73 @@
+appId: com.app.colly.babyjournal
+# First foods (P2.14): two foods, one with a reaction, the filter, delete.
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil: { visible: { id: name-input }, timeout: 90000 } # dev build: first JS load from Metro can take ~40s on the emulator
+- tapOn: { id: name-input }
+- inputText: Kai
+- hideKeyboard
+- tapOn: { id: country-select }
+- tapOn: { id: country-select-US }
+- tapOn: { id: continue-button }
+- tapOn: { id: reminders-skip, optional: true }
+- extendedWaitUntil: { visible: { id: open-settings }, timeout: 10000 }
+- tapOn: { id: open-health }
+- extendedWaitUntil: { visible: { id: health-tab-foods }, timeout: 10000 }
+- tapOn: { id: health-tab-foods }
+- extendedWaitUntil: { visible: { id: food-empty }, timeout: 10000 }
+- tapOn: { id: food-add }
+- extendedWaitUntil: { visible: { id: food-name }, timeout: 10000 }
+- tapOn: { id: food-name }
+- inputText: Pear
+- runFlow: # dismiss the keyboard: hideKeyboard fails on iOS number pads; tapping the label opens the date picker on Android
+    when: { platform: iOS }
+    commands: [ { tapOn: "Date first tried" } ]
+- runFlow:
+    when: { platform: Android }
+    commands: [ hideKeyboard ]
+- scrollUntilVisible: { element: { id: food-save } }
+- swipe: { start: "50%,60%", end: "50%,20%" } # iOS: with the keyboard open the button can sit under it
+- waitForAnimationToEnd
+- tapOn: { id: food-save }
+- extendedWaitUntil: { visible: ".*Pear.*", timeout: 10000 }
+- assertNotVisible: { id: food-empty }
+- tapOn: { id: food-add }
+- extendedWaitUntil: { visible: { id: food-name }, timeout: 10000 }
+- tapOn: { id: food-name }
+- inputText: Egg
+- tapOn: { id: food-reaction }
+- tapOn: { id: food-note }
+- inputText: Rash
+- runFlow: # dismiss the keyboard: hideKeyboard fails on iOS number pads; tapping the label opens the date picker on Android
+    when: { platform: iOS }
+    commands: [ { tapOn: "Date first tried" } ]
+- runFlow:
+    when: { platform: Android }
+    commands: [ hideKeyboard ]
+- scrollUntilVisible: { element: { id: food-save } }
+- swipe: { start: "50%,60%", end: "50%,20%" } # iOS: with the keyboard open the button can sit under it
+- waitForAnimationToEnd
+- tapOn: { id: food-save }
+- extendedWaitUntil: { visible: ".*Egg.*", timeout: 10000 }
+- assertVisible: ".*Pear.*"
+- tapOn: { id: food-filter-reaction }
+- assertVisible: ".*Egg.*"
+- assertNotVisible: ".*Pear.*"
+- tapOn: { id: food-filter-reaction }
+- assertVisible: ".*Pear.*"
+# delete Egg
+- tapOn: ".*Egg.*"
+- extendedWaitUntil: { visible: { id: food-delete }, timeout: 10000 }
+- tapOn: { id: food-delete }
+- runFlow:
+    when: { platform: iOS }
+    commands:
+      - tapOn: { text: Delete, above: { id: food-delete } } # the alert button; the screen's own Delete sits below it
+- runFlow:
+    when: { platform: Android }
+    commands:
+      - tapOn: Delete
+- extendedWaitUntil: { visible: { id: food-add }, timeout: 10000 }
+- assertNotVisible: ".*Egg.*"
+- assertVisible: ".*Pear.*"

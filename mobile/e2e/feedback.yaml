@@ -1,0 +1,57 @@
+appId: com.app.colly.babyjournal
+---
+# Needs a build with no reachable backend (the default placeholder API URL is unreachable offline / unresolved).
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: name-input
+    timeout: 90000 # dev build: first JS load from Metro can take ~40s on the emulator
+- tapOn:
+    id: name-input
+- inputText: Kai
+- hideKeyboard
+- tapOn: { id: country-select }
+- tapOn: { id: country-select-US }
+- tapOn:
+    id: continue-button
+- tapOn: { id: reminders-skip, optional: true }
+- extendedWaitUntil:
+    visible:
+      id: open-settings
+    timeout: 10000
+- tapOn:
+    id: open-settings
+- scrollUntilVisible:
+    element:
+      id: settings-report-problem
+    direction: DOWN
+- tapOn:
+    id: settings-report-problem
+- extendedWaitUntil:
+    visible:
+      id: feedback-title
+    timeout: 10000
+- tapOn:
+    id: feedback-title
+- inputText: Test report
+- tapOn:
+    id: feedback-body
+- inputText: Something went wrong
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: feedback-send
+    direction: DOWN
+- tapOn:
+    id: feedback-send
+- extendedWaitUntil:
+    visible:
+      id: feedback-result
+    timeout: 20000
+- assertVisible: "Saved. It will send when you're online."
+- scrollUntilVisible:
+    element:
+      id: feedback-reports
+    direction: DOWN
+- assertVisible: "Waiting to send"

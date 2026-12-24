@@ -1,113 +1,17 @@
-# Progress
+# Progress: BabyDiary workspace
 
-Plan: `docs/mvp_plan.md` (MVP) → `docs/phase2_plan.md` (next, local + free) → `docs/phase3_plan.md` (online + premium) · Workflow: `docs/workflow.md` · Checks: `VALIDATION.md`
+Each platform keeps its own detailed progress log. This file is the overview; update the row when a platform's status changes.
 
-Status: ⬜ todo · 🔄 in progress · ✅ done (all validation passed) · ⛔ blocked
+| Platform | Progress file | Current status (2026-12-19) |
+|---|---|---|
+| Mobile app | [`mobile/PROGRESS.md`](mobile/PROGRESS.md) | MVP and Phase 2 built. Phase 2 release testing (M6): Android phone done, iPhone upgrade done; left: Android ↔ iPhone move, hand checks on the iPhone, new iOS bundle ID |
+| Backend API | [`backend/PROGRESS.md`](backend/PROGRESS.md) | R3.1–R3.4 done locally (reports, screenshot, limits, CORS, Turnstile, config); R1 Cloudflare done (D1 migrated, R2, Turnstile). Left: first deploy, R3.6 owner alert email |
+| Admin portal | [`admin/PROGRESS.md`](admin/PROGRESS.md) | R6 built locally (inbox, report, bugs, features, email reply, health, config). Runs against production D1/R2 since R1 (2026-12-24); real reply email not tested yet |
+| Website and blog | [`web/PROGRESS.md`](web/PROGRESS.md) | First release: app page on `ttl-apps.com/apps/colly` (portfolio repo). R2.1 skeleton built; own site, domain and blog moved to Phase 3 (2026-12-24) |
 
-## Week 1 — Foundation
-| Task | Status | Commit | Notes |
-|---|---|---|---|
-| W1.1 Test runner + age engine (`src/lib/age.ts`) | ✅ | cd399e6 | 1 round; `node --test`, no Jest |
-| W1.2 SQLite DB + migrations (`src/lib/db.ts`) | ✅ | c39b1c3 | runtime verified by W1.3 E2E |
-| W1.3 Onboarding + tab shell + redirect | ✅ | b2ea0d1 | 1 rework round; E2E green on Android |
+## Plans
+`docs/mvp_plan.md` → `docs/phase2_plan.md` → `docs/prerelease_plan.md` (next) → `docs/phase3_plan.md`. Workflow: `docs/workflow.md`.
 
-## ▶ Resume here (next session)
-0. **Design + i18n leftovers (POL1 committed 2026-12-15):**
-   - App icon, adaptive icon and splash image are still the Expo template: replace in Week 8 (needs artwork).
-   - Not yet checked: iOS in vi/ja (simulator language + translated permission prompts), iOS 500/600 font weights side by side, Dusk on every screen (only Home + Settings seen), es/ko/zh-Hans on device.
-   - **Before release:** native-speaker review of all translations, and clinical review of the translated health content in `src/content/i18n/`.
-1. Weeks 1–7 done. Next: Week 8 polish + real-device tests (`docs/mvp_plan.md` build order): app icon/splash artwork, book cover/month-title polish, photo picking + photos in export/PDF on a real device, airplane mode, notification delivery (clock forward), long recordings, 12-month PDF on an older phone.
-   Emulator note: this AVD's system photo picker is disabled (`PhotoPickerActivity` in disabledComponents; shell can't enable it), so "Add photos" shows "Couldn't open your photos" there. Test picking on a real device or another AVD image.
-2. Real-device E2E (Android): see `e2e/appium/README.md` — release build on the phone, `npm run e2e:appium`, `npm run e2e:device`. Wipes the app's data; moves the clock ≤ ~1 day and restores it.
-3. E2E: boot emulator, `CI=1 npx expo run:android` (then restart Metro as `EXPO_PUBLIC_E2E=1 npx expo start --clear` so LogBox toasts don't cover taps; **never `CI=1` on Metro: it turns off file watching, so the app keeps running the JS from Metro's start and E2E tests stale code**), then run `maestro test e2e/<flow>.yaml` one at a time. A cold-booted emulator may show a "System UI isn't responding" dialog — tap Wait before running Maestro. If typed text goes missing, Gboard's "Try out your stylus" popup is eating it: `adb shell settings put secure stylus_handwriting_enabled 0`.
-
-**iOS works (since 2026-12-14, Xcode 26.6 / Swift 6.3.3):** `npx expo run:ios --device <sim>` builds and runs on iPhone 17 (iOS 26.5); all 9 `e2e/` flows pass (`age-pill` is Android-only and skips on iOS). Needs ~20 GB free disk: the first iOS build failed with ENOSPC. Not yet on a physical iPhone.
-
-## Week 2 — Home
-| Task | Status | Commit | Notes |
-|---|---|---|---|
-| W2.1 Age pill chronological/adjusted toggle | ✅ | 0f6896b | approve 1st round; 3 minor fixed by Planner |
-| W2.2 Week content + phase/leap card + focus cards | ✅ | 332b2e9 | 2 rework rounds: safety copy too soft (incl. "loosen swaddle"), React Compiler kept dismissed card. **Content needs pediatric review before release.** |
-
-## Week 3 — Vaccines
-| Task | Status | Commit | Notes |
-|---|---|---|---|
-| W3.1 Schedules (US/VN/UK/AU) + due/banner/reminder logic | ✅ | e2cb40c | US from CDC notes page; VN/UK/AU from WHO Immunization Data Portal export (country-reported, 2025). "Other" → no schedule (WHO Table 1 blocked to automated fetch). **UK file lacks the new 18-month dose (Jan 2026 change) — add when the source updates. Needs clinical review.** |
-| W3.2 Home banner + Log Done | ✅ | ec1e890 | 1 rework round (loading state, modal safe area). Found: after onboarding's Stack.Protected flip the tabs get no focus event — Home loads on mount + focus change via useIsFocused. |
-| W3.3 Reminder sync + permission screen | ✅ | 22cef1a | Permission asked as onboarding step 2 (not a route: Stack.Protected focus issue). Settings toggle deferred to Week 6. |
-
-## Week 4 — Composer
-| Task | Status | Commit | Notes |
-|---|---|---|---|
-| W4.1 Photo pipeline + entry DB | ✅ | 8e416ea | 1 rework: unawaited `File.move` (data loss), full-res decode. photos.ts runtime-checked in W4.2. |
-| W4.2 Composer + recent memory + edit/delete | ✅ | 84beb58 | 3 review rounds (races, orphan files, retry). Planner dropped picker-dims resize after device check: decode cap alone gives 2000 px. Picker itself untested (emulator picker disabled). |
-
-## Week 5 — Voice notes + calendar
-| Task | Status | Commit | Notes |
-|---|---|---|---|
-| W5.1 Voice notes | ✅ | 15ec0a4 | 2 rework rounds: recorder start/stop now one busy hold. Emulator mic records silence; iOS audio untested (Xcode). |
-| W5.2 Calendar grid | ✅ | 7d4dd02 | Month navigation not E2E-tested (test baby born this month; date picker too fragile to drive). |
-
-## Week 6 — Day detail, filters, settings
-| Task | Status | Commit | Notes |
-|---|---|---|---|
-| W6.1 Day detail + calendar filters | ✅ | 17d2b1d | 1 rework round. Day-screen audio playback not E2E-tested. |
-| W6.2 Settings + profile edit + reminders toggle | ✅ | 67a1ba1 | Permission-denied note not seen on device (emulator already granted). Settings duplicates onboarding's form markup (no shared component yet). |
-
-## Design system + localization (2026-12-14)
-| Task | Status | Commit | Notes |
-|---|---|---|---|
-| DS1 Dusk & Lullaby dual-mode design (theme tokens, `ui.tsx`, all screens, floating tab bar) | ✅ code / ⏳ device | 913c112 | Review approve, 2 minor fixed in CAL1/POL1. Not yet seen on device. |
-| Docs: UI definition of done (design + i18n) | ✅ | 2c8f347 | `docs/workflow.md`, AGENTS.md, worker.md, review.sh, VALIDATION.md check 7 |
-| I18N1 UI in en/vi/es/ja/ko/zh-Hans, device language, English fallback | ✅ code / ⏳ device | ac24edb | 1 rework (ja vaccine "catch up" mistranslated as "retake"). iOS permission strings via `locales/`. |
-| I18N2 Localized weeks content + vaccine names | ✅ code / ⏳ device | 745e958 | 1 rework: safe-sleep "loose blankets" narrowed in vi/zh, ja feeding terms. Machine translation: **needs native and clinical review**. |
-| CAL1 Category-colored calendar dots + legend | ✅ code / ⏳ device | 5d18ef5 | Review approve; calendar now scrolls. |
-| AUD1 Pre-Week-7 audit fixes | ✅ | 1c1735a | 1 rework round. Deleting a vaccine entry now undoes its Log Done. |
-| POL1 Font, theme override, motion, haptics, splash | ✅ | 799de2a | 1 rework round. E2E 9/9 both platforms; DS1/I18N/CAL1 seen on Android device. |
-
-## Week 7 — Export + memory book
-| Task | Status | Commit | Notes |
-|---|---|---|---|
-| W7.1 Export ZIP (data.json + photos + audio) | ✅ | 4ca6959 | 1 rework (unawaited write shared an empty zip). Zip built in memory (`shortcut:` comment): fine for hundreds of photos. |
-| W7.2 PDF memory book | ✅ | da1b704 | 1 rework. One book per year of life. **Polish in Week 8:** month 0 title reads "0 months"; cover text small; photos in the PDF only checked by unit tests. |
-
-## Week 8
-| Task | Status | Commit | Notes |
-|---|---|---|---|
-| W8.1 PDF book polish (month 0 "First month", larger cover text) | ✅ code / ⏳ device | 2dcb65a | Review approve, 0 rounds. Non-English "First month" translations need native review. |
-| W8.2 App icon + splash artwork | ✅ code / ⏳ device | 3f41816 | Rendered from SVG via headless Chrome. 1 review finding rejected (monochrome alpha verified). Needs native rebuild to show. |
-| W8.3 Real-device tests + E2E | ✅ Android device / ⏳ iPhone + older phone | | Appium suite `e2e/appium/` 4/4 on Galaxy S22 (Android 15, release build): reminder delivered after a clock jump, airplane-mode photo entry + export + book, voice note to the 2-min cap, 12-month book with 12 photos (PDF 4.3 s). Found + fixed: release export crashed on `Appearance.setColorScheme` (web server render). Reminders are inexact alarms (fire up to 1 h after 09:00). Still open: physical iPhone, an older/low-RAM Android for the PDF. |
-| LANG1 Country dropdown drives language (VN → Vietnamese, else phone language), live switch | ✅ Android device / ⏳ Maestro + iOS | | Worker + 1 review round: reviewer's major (stuck on Settings after Save: `Stack key` remount keeps the route) was also caught on device and fixed by Planner; 4 minor fixed by Planner (Select overflow, server snapshot, lazy init, Appium tap). Selected option text uses `text`, not `primary` (too faint in Dawn). |
-| LANG2 Separate Language picker (device default, English fallback), live switch; country no longer sets language | ✅ Android device / ⏳ iOS | | Planner-implemented + 1 review round (2 major, 1 minor fixed). Supersedes LANG1's country → language rule. |
-| LANG3 Country kept (vaccine schedule) with a "why" note; defaults from language (vi→VN, en→phone region US/GB/AU else WHO, others→WHO) until picked | ✅ Android device / ⏳ iOS | | Planner-implemented. A saved country never changes on a language switch. |
-
-## Phase 2 — M1 Protect memories
-| Task | Status | Commit | Notes |
-|---|---|---|---|
-| P2.1 Streaming export | 🔄 | | |
-| P2.2 Restore from export | ⬜ | | |
-| P2.3 Backup reminder | ⬜ | | |
-| P2.4 Draft auto-save | ⬜ | | |
-
-## Log
-- 2026-12-12 — Workflow set up (Planner Opus / Worker Sonnet / Reviewer agy Neon).
-- 2026-12-12 — W1.1 done. Fixed pre-existing Expo patch mismatches (6476c61).
-- 2026-12-12 — W1.2 committed (runtime check pending). W1.3 approved by Reviewer after 1 rework; E2E blocked on iOS toolchain, switched to Android; paused mid-build.
-- 2026-12-13 — W1.3 E2E green on Android (also verifies W1.2 at runtime). W1.2 + W1.3 done.
-- 2026-12-13 — Week 1 workflow lessons applied to `docs/workflow.md` and `worker.md`.
-- 2026-12-13 — W2.1 done. iOS root cause found: SDK 58 needs Xcode 26.4+, machine has 26.3.
-- 2026-12-13 — W2.2 done; Week 2 complete. Lesson: React Compiler is on — UI that depends on kv-store reads must also hold the value in React state.
-- 2026-12-13 — W3.1 + W3.2 done. expo-crypto and expo-notifications added (native rebuild done).
-- 2026-12-13 — W3.3 done; Week 3 complete.
-- 2026-12-14 — Design system + i18n track: DS1, I18N1, I18N2, CAL1 committed (unit/lint/types green, 70 tests); POL1 in rework; device validation paused for next session.
-- 2026-12-15 — POL1 done after 1 rework; native projects regenerated; full E2E green on Android + iOS. Calendar E2E fixed for iOS a11y tree.
-- 2026-12-15 — Audit before Week 7; AUD1 fixed 6 findings. Lesson: `CI=1` on Metro disables watching, so E2E silently ran stale JS.
-- 2026-12-15 — W7.1 export ZIP done (1 rework).
-- 2026-12-15 — W7.2 PDF memory book done (1 rework); Week 7 complete.
-- 2026-12-15 — W8.1 + W8.2 done. Device/E2E testing (W8.3) held by user.
-- 2026-12-15 — E2E 11/11 on Android after W8.1/W8.2 (book.yaml flaky on a fresh emulator).
-- 2026-12-15 — E2E 11/11 on iOS simulator too.
-- 2026-12-16 — Real-device Appium suite added (`npm run e2e:appium` + `npm run e2e:device`), 4/4 on Galaxy S22. Release Android build fixed (theme override crashed the web server render during export). Lesson: Appium `terminateApp` force-stops, which cancels all the app's alarms: background with Home instead.
-- 2026-12-16 — LANG1: country is a dropdown and picks the language, switched live by remounting the root Stack (`key={lang}`; React Compiler caches `tr()` text). Lesson: that remount keeps the navigation stack, it does not reset to Home.
-- 2026-12-16 — LANG2: language is its own picker (onboarding + Settings), separate from country. Default: saved pick, else phone languages, else English. Live switch, saved in kv-store `app:lang`. `npm run e2e:language` 1/1 on device.
-- 2026-12-16 — LANG3: Country stays (it picks the vaccine schedule), now defaults from the language and explains why under its label. Note: es/ja/ko/zh-Hans default to "Other", which has no schedule yet (WHO default still unsourced).
+## Workspace log
+- 2026-12-19 — Repo became a workspace: app in `mobile/`; `backend/`, `admin/`, `web/` started as drafts. Design, progress and validation split per platform. Pre-release plan agreed (`docs/prerelease_plan.md`).
+- 2026-12-24 — R1 done except the Apple Developer account: Firebase, Cloudflare (D1, R2, Turnstile), Resend (`support@ttl-apps.com`), Play Console, Android upload key.

@@ -1,0 +1,41 @@
+appId: com.app.colly.babyjournal
+# Android only (skipped on iOS, whose DateField is an inline picker): drives the Material date-picker dialog to set a due date ~2 months after birth.
+---
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - launchApp:
+          clearState: true
+      - extendedWaitUntil:
+          visible: 
+            id: name-input
+          timeout: 90000 # dev build: first JS load from Metro can take ~40s on the emulator
+      - tapOn:
+          id: name-input
+      - inputText: Leo
+      - hideKeyboard
+      - tapOn: Add due date
+      - tapOn:
+          id: due-date-button
+      - tapOn: Next month
+      - tapOn: Next month
+      - tapOn: "15"
+      - tapOn: OK
+      - tapOn:
+          id: continue-button
+      - tapOn: { id: reminders-skip, optional: true }
+      - assertVisible: 0 days
+      - tapOn:
+          id: age-pill
+      - assertVisible: "Adjusted: 0 days"
+      - stopApp
+      - launchApp
+      - extendedWaitUntil:
+          visible: "Adjusted: 0 days"
+          timeout: 90000 # dev build: first JS load from Metro can take ~40s on the emulator
+      - assertVisible: "Adjusted: 0 days"
+      - tapOn:
+          id: age-pill
+      - assertVisible: 0 days
+      - assertNotVisible: "Adjusted: 0 days"

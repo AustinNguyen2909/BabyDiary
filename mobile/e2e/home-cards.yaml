@@ -1,0 +1,44 @@
+appId: com.app.colly.babyjournal
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: name-input
+    timeout: 90000 # dev build: first JS load from Metro can take ~40s on the emulator
+- tapOn:
+    id: name-input
+- inputText: Maya
+- hideKeyboard
+- tapOn: { id: country-select }
+- tapOn: { id: country-select-US }
+- tapOn:
+    id: continue-button
+- tapOn: { id: reminders-skip, optional: true }
+- assertVisible: Adjusting to the Outside World
+- tapOn:
+    id: phase-toggle
+- assertVisible: ".*Short sleepy stretches.*"
+- scrollUntilVisible:
+    element:
+      id: focus-card-w0-3-safety
+    direction: DOWN
+- tapOn:
+    id: focus-card-w0-3-safety
+- scrollUntilVisible:
+    element:
+      id: dismiss-w0-3-safety
+    direction: DOWN
+- tapOn:
+    id: dismiss-w0-3-safety
+- assertNotVisible:
+    id: focus-card-w0-3-safety
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: Maya
+    timeout: 90000 # dev build: first JS load from Metro can take ~40s on the emulator
+- assertNotVisible:
+    id: focus-card-w0-3-safety
+- assertVisible:
+    id: focus-card-w0-3-play

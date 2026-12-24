@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "NSPhotoLibraryUsageDescription": "日記に写真を追加するために、写真へのアクセスを使用します。Collyがアップロードすることはありません。",
+    "NSMicrophoneUsageDescription": "ボイスメモを録音するために、マイクを使用します。Collyがアップロードすることはありません。",
+    "NSFaceIDUsageDescription": "アプリのロックがオンのとき、CollyはFace IDで日記のロックを解除します。"
+  }
+}

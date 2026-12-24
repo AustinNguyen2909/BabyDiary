@@ -103,6 +103,30 @@ These come from store listings and help pages found on 2026-12-16 and vary by co
 - **When Plus ends:** syncing stops and the cloud copy is kept for 90 days with reminders by email, then deleted. Downloading it stays possible throughout.
 - **Local-only users** see no account prompts beyond one Settings row and the existing backup card.
 
+## Deferred from the pre-release plan (decide later)
+
+Proposed in `docs/prerelease_plan.md` section 4 on 2026-12-19 and held back for a decision here.
+
+| # | Idea | Why it helps | Cost | Notes |
+|---|---|---|---|---|
+| 2 | **EAS Update** for JavaScript fixes, with a rollback channel | Fix a crash in hours instead of waiting for store review | S | Native changes still need a store build; decide before the first paid release |
+| 7 | **Public roadmap / feature voting** on the website | Users see they were heard; shows what Plus should include | M | Feature requests are private by decision (2026-12-19); only if that changes |
+| 8 | **Beta group** (TestFlight + Play closed testing), "Join beta" link in the app | Catches problems on more phones before a public release | S | Useful before 3A and 3B |
+| 9 | **One-time in-app survey** (NPS + "would you pay for backup or sharing?") | Feeds the go / no-go above | S | Needs the feedback API (R3); 2 to 4 weeks after launch |
+| 10 | **Home-screen widget** (today's memory, quick add) | Brings users back daily | L | Native code (iOS WidgetKit, Android Glance) through a config plugin |
+
+## Moved from the pre-release plan (2026-12-24)
+
+The first release uses an app page on the owner's portfolio site (`https://ttl-apps.com/apps/colly`). Moved here, to build with or after 3A:
+
+- **Own domain and website** (pre-release R2.2–R2.5): the Astro site in `web/` (R2.1 skeleton built 2026-12-21: tokens, layout, six-language routing with `hreflang`), home, features, press kit, Smart App Banner, Cloudflare Pages, Web Analytics, Search Console and Bing. Plan and SEO notes: `docs/prerelease_plan.md` §5. When it goes live, redirect the portfolio page's privacy and support URLs so store listings keep working.
+- **Web report form** posting to `POST /v1/reports` with Turnstile (the API side is built: CORS from `ALLOWED_ORIGINS`, Turnstile when an `Origin` is sent).
+- **Blog** (pre-release R10): first 6 posts, EN then vi; health topics need clinical review first.
+
+## Phase 4 (after monetization)
+
+- **Move `backend/` and `admin/` from Wrangler to the `cf` CLI** (decided 2026-12-24). Cloudflare's `cf` 1.0 shipped 2026-12-08, and Wrangler gets 18 months of maintenance after its final major version, so there is no rush. Steps: `cf migrate --dry-run`, `cf migrate`, resolve the `TODO(@cloudflare)` items, update npm scripts and tests, `cf auth login`, `cf deploy --dry-run` before the first real deploy, then delete `wrangler.jsonc`.
+
 ## Privacy and store rules
 
 | Rule | What it means for us |
@@ -130,7 +154,7 @@ These come from store listings and help pages found on 2026-12-16 and vary by co
 | 5 | Who answers support and handles a data incident? | Needs a named person before 3A leaves beta |
 
 ## What to measure
-Use server and store data only; add no tracking to the app.
+Use server and store data, plus the opt-in analytics from `docs/prerelease_plan.md` (option B: off until the user agrees, never diary content, no advertising ID).
 - Share of backups that restore fully in weekly automated tests. Anything under 100% stops new work.
 - Families with a second person active after 30 days.
 - Trial to paid, and yearly renewal.

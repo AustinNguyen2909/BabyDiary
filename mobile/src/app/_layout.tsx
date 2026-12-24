@@ -1,0 +1,176 @@
+import * as Notifications from "expo-notifications";
+import { router, Stack, useRootNavigationState } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import * as SystemUI from "expo-system-ui";
+import * as SplashScreen from "expo-splash-screen";
+import { SQLiteProvider, useSQLiteContext } from "expo-sqlite";
+import Storage from "expo-sqlite/kv-store";
+import { useEffect, useRef, useState } from "react";
+import { AppState, LogBox, Text, View } from "react-native";
+
+import { AppLock } from "@/components/AppLock";
+import { t as tr, useLang } from "@/i18n/device";
+import { applyThemeOverride, getThemeOverride } from "@/lib/theme-override";
+import { BabyContext } from "@/lib/baby-context";
+import { useTheme, FONT } from "@/theme";
+import { flush as flushFeedback } from "@/lib/feedback-device";
+import { syncVaccineReminders, tappedBabyId } from "@/lib/reminders";
+import { Baby, DB_NAME, getBabies, initDb } from "@/lib/db";
+import { ACTIVE_KEY, pickActive, upsertBaby } from "@/lib/babies";
+
+SplashScreen.preventAutoHideAsync();
+applyThemeOverride(getThemeOverride()); // before the first render, so Dusk/Dawn is right from frame one
+
+// Maestro runs (Metro started with EXPO_PUBLIC_E2E=1): dev-only LogBox toasts cover the bottom of the screen and swallow taps.
+if (process.env.EXPO_PUBLIC_E2E) LogBox.ignoreAllLogs();
+
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false }),
+});
+
+/**
+ * A tapped vaccine reminder opens that baby's Home. The hook covers a warm tap and a cold start (the response is kept until cleared).
+ * Mounted only once the babies are loaded and the navigator exists; every decision clears the response, so it is handled once.
+ */
+function ReminderTapOpensBaby({ babies, onOpen }: { babies: Baby[]; onOpen: (id: string) => void }) {
+  const r = Notifications.useLastNotificationResponse();
+  const navReady = !!useRootNavigationState()?.key;
+  const handled = useRef<unknown>(null); // guards a re-run before the cleared value reaches the hook
+  useEffect(() => {
+    if (!navReady || !r || r.actionIdentifier !== Notifications.DEFAULT_ACTION_IDENTIFIER || handled.current === r) return;
+    handled.current = r;
+    const id = tappedBabyId(r.notification.request.content.data, babies);
+    try {
+      Notifications.clearLastNotificationResponse(); // also resets the hook value, so nothing replays on re-render or next start
+    } catch {}
+    if (!id) return;
+    onOpen(id);
+    router.dismissTo("/"); // pops pushed screens/modals back to the existing tabs; navigate would stack a second (tabs)
+  }, [r, navReady, babies, onOpen]);
+  return null;
+}
+
+// DB open/migration failed before Gate mounted: drop the splash, then rethrow to the router error screen.
+function onDbError(e: Error): never {
+  SplashScreen.hideAsync();
+  throw e;
+}
+
+function Gate() {
+  const db = useSQLiteContext();
+  const [babies, setBabyList] = useState<Baby[]>([]);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const baby = pickActive(babies, activeId);
+  const hasBabies = babies.length > 0;
+  const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const { tokens: t, isDark } = useTheme();
+  const lang = useLang();
+
+  // Root view behind screens/modals: avoids a white flash during transitions in Dusk.
+  useEffect(() => {
+    SystemUI.setBackgroundColorAsync(t.bg).catch(() => {});
+  }, [t.bg]);
+
+  const activate = (id: string) => {
+    setActiveId(id);
+    try {
+      Storage.setItemSync(ACTIVE_KEY, id); // best effort: a kv failure never breaks the UI
+    } catch {}
+  };
+  const setBaby = (b: Baby) => {
+    setBabyList((l) => upsertBaby(l, b));
+    activate(b.id);
+  };
+  const setBabies = (list: Baby[]) => {
+    setBabyList(list);
+    if (list[0]) activate(list[0].id);
+  };
+
+  useEffect(() => {
+    getBabies(db)
+      .then((list) => {
+        let stored: string | null = null;
+        try {
+          stored = Storage.getItemSync(ACTIVE_KEY);
+        } catch {}
+        const b = pickActive(list, stored);
+        setBabyList(list);
+        setActiveId(b?.id ?? null);
+        if (b) syncVaccineReminders(db); // not awaited: keeps the splash fast
+      })
+      .catch(() => setFailed(true))
+      .finally(() => setLoaded(true));
+  }, [db]);
+
+  // Reminders are a rolling window (next 10 due dates): refresh it whenever the app comes back.
+  useEffect(() => {
+    if (!hasBabies) return; // not during onboarding
+    const sub = AppState.addEventListener("change", (s) => s === "active" && syncVaccineReminders(db));
+    return () => sub.remove();
+  }, [db, hasBabies]);
+
+  // Feedback outbox: send what is waiting at start and whenever the app comes back (flush guards against overlap and never throws).
+  useEffect(() => {
+    if (!loaded) return;
+    flushFeedback(db);
+    const sub = AppState.addEventListener("change", (s) => s === "active" && flushFeedback(db));
+    return () => sub.remove();
+  }, [db, loaded]);
+
+  useEffect(() => {
+    if (loaded) SplashScreen.hideAsync();
+  }, [loaded]);
+
+  if (!loaded) return null;
+  const statusBar = <StatusBar style={isDark ? "light" : "dark"} />;
+  // Never fall through to onboarding on a read error: saving there would overwrite the existing row.
+  if (failed)
+    return (
+      <View style={{ flex: 1, alignItems: "center", justifyContent: "center", padding: 24, backgroundColor: t.bg }}>
+        {statusBar}
+        <Text style={{ fontFamily: FONT, fontSize: 16, color: t.text, textAlign: "center" }}>
+          {tr("root.openError")}
+        </Text>
+      </View>
+    );
+  return (
+    <BabyContext.Provider value={{ baby, babies, setBaby, setBabies }}>
+      {statusBar}
+      {/* key: remount on language change, since React Compiler caches translated text */}
+      <Stack key={lang} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg } }}>
+        <Stack.Protected guard={!baby}>
+          <Stack.Screen name="onboarding" />
+        </Stack.Protected>
+        <Stack.Protected guard={!!baby}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="day/[date]" />
+          <Stack.Screen name="search" />
+          <Stack.Screen name="firsts" />
+          <Stack.Screen name="health" />
+          <Stack.Screen name="doctor-summary" />
+          <Stack.Screen name="health-entry" options={{ presentation: "modal" }} />
+          <Stack.Screen name="food-entry" options={{ presentation: "modal" }} />
+          <Stack.Screen name="growth-entry" options={{ presentation: "modal" }} />
+          <Stack.Screen name="share-card" />
+          <Stack.Screen name="settings" />
+          <Stack.Screen name="feedback" />
+          <Stack.Screen name="book" />
+          <Stack.Screen name="add-baby" />
+          <Stack.Screen name="log-vaccine" options={{ presentation: "modal" }} />
+          <Stack.Screen name="compose" options={{ presentation: "modal" }} />
+        </Stack.Protected>
+      </Stack>
+      {baby && <ReminderTapOpensBaby babies={babies} onOpen={activate} />}
+    </BabyContext.Provider>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <SQLiteProvider databaseName={DB_NAME} onInit={initDb} onError={onDbError}>
+      <Gate />
+      <AppLock />
+    </SQLiteProvider>
+  );
+}

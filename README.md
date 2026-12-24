@@ -1,56 +1,68 @@
-# Welcome to your Expo app 👋
+# BabyDiary
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A calm, private diary for your baby's first years. It works offline, needs no account, and keeps photos and voice notes on the phone.
 
-## Get started
+<!-- Add 3 screenshots, e.g. Home, Calendar, Memory book:
+<p>
+  <img src="docs/screenshots/home.png" width="240" alt="Home screen">
+  <img src="docs/screenshots/calendar.png" width="240" alt="Calendar">
+  <img src="docs/screenshots/book.png" width="240" alt="PDF memory book">
+</p>
+-->
 
-1. Install dependencies
+> **Status:** MVP built and in pre-release testing. Not in the stores yet.
 
-   ```bash
-   npm install
-   ```
+## Features
+- **Today:** your baby's exact age (chronological or adjusted) and gentle notes for the current week
+- **Memories:** photos, short notes, milestones and voice notes
+- **Calendar:** a month view with filters, and the baby's age on each day
+- **Vaccines:** schedules for the US, UK, Australia and Vietnam, with local reminders
+- **Keepsakes:** a PDF memory book, and a ZIP export of all your data
+- **Six languages:** English, Vietnamese, Spanish, Japanese, Korean and Simplified Chinese
+- **Light and dark themes**
 
-2. Start the app
+## Tech stack
+| Area | Used |
+|------|------|
+| App | React Native, Expo SDK 58, Expo Router, TypeScript |
+| Storage | SQLite (`expo-sqlite`) and local files |
+| Motion | Reanimated |
+| Tests | Node's built-in test runner, Maestro and Appium |
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run it
+You need Node.js 22.18 or newer, plus Xcode 26.4+ for iOS or Android Studio for Android.
 
 ```bash
-npm run reset-project
+cd mobile
+npm install
+npm run ios       # or: npm run android
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Check it
+From `mobile/`:
+```bash
+npm run typecheck
+npm run lint
+npm test
+maestro test e2e/onboarding.yaml   # one UI flow, on a running emulator or simulator
+```
+Real-device tests are described in [`mobile/e2e/appium/README.md`](mobile/e2e/appium/README.md).
 
-### Other setup steps
+## Project layout
+```
+mobile/src/app/         Screens (Expo Router)
+mobile/src/components/  Shared UI
+mobile/src/lib/         Age, vaccine, reminder, export and database logic, with unit tests
+mobile/src/content/     Weekly content and vaccine schedules, with translations
+mobile/src/i18n/        UI translations
+mobile/e2e/             Maestro and Appium flows
+backend/                API (in development)
+admin/                  Admin app (in development)
+docs/                   Product spec, design system and plans
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Health content
+The weekly notes and vaccine schedules are general information, not medical advice, and have not yet had a clinical review. Always follow your own doctor's guidance.
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Author
+Built by [Loc Nguyen](https://github.com/AustinNguyen2909) at TTL Apps.

@@ -29,27 +29,27 @@
    - **REWORK**: valid `blocker`/`major` → send those findings back to the **same** Worker (SendMessage), then re-review.
    - **REJECT finding**: Planner disagrees with a finding → note why in the commit body, accept.
    - **ESCALATE**: still failing after **2 rework rounds**, or a product decision is needed → ask the user.
-6. **Validate** — before commit, Planner runs every applicable check in `VALIDATION.md` itself (the Planner alone does native builds + E2E) and appends a row to its history table. A failing check = not done (back to step 5 REWORK).
-7. **Record** — Planner updates `PROGRESS.md` (status, commit, notes) and gives the user a one-line status: task · verdict · rounds · commit.
+6. **Validate** — before commit, Planner runs every applicable check in the touched folder's `VALIDATION.md` (e.g. `mobile/VALIDATION.md`), plus the cross-platform checks in `VALIDATION.md`, itself (the Planner alone does native builds + E2E) and appends a row to its history table. A failing check = not done (back to step 5 REWORK).
+7. **Record** — Planner updates the folder's `PROGRESS.md` (status, commit, notes), and the row in the root `PROGRESS.md` when a platform's status changes, and gives the user a one-line status: task · verdict · rounds · commit.
 
 ## Definition of done for UI work (every feature task)
 
 Put these in every Worker brief that touches UI, and check them yourself before ACCEPT. The Reviewer prompt checks them too.
 
-**Design system** (`DESIGN.md`, visual reference `docs/babydiary_dusk_lullaby_design_system_ui_component_kit.html`)
-- Colors only from theme tokens: `makeStyles((t) => …)` / `useTheme()` from `src/theme.ts`. No hex/rgba in `src/app/**` or `src/components/**`.
-- Reuse `src/components/ui.tsx` (`Button`, `Chip`, `Input`, `Label`, `Hint`, `Row`, `Switch`, `Icon`) before writing a new control. Icons come from `Icon` (SF Symbols on iOS, Material Symbols on Android); no emoji or text glyphs as icons.
+**Design system** (`mobile/DESIGN.md`, visual reference `docs/babydiary_dusk_lullaby_design_system_ui_component_kit.html`)
+- Colors only from theme tokens: `makeStyles((t) => …)` / `useTheme()` from `mobile/src/theme.ts`. No hex/rgba in `mobile/src/app/**` or `mobile/src/components/**`.
+- Reuse `mobile/src/components/ui.tsx` (`Button`, `Chip`, `Input`, `Label`, `Hint`, `Row`, `Switch`, `Icon`) before writing a new control. Icons come from `Icon` (SF Symbols on iOS, Material Symbols on Android); no emoji or text glyphs as icons.
 - Works in **Dusk (dark) and Dawn (light)**: check both on a device. Use `type.*` text styles, `radius.*`, and 48 px tap targets.
 - Motion uses the shared press spring and respects Reduce Motion.
 - Keep every existing `testID` and accessibility prop.
 
-**Localization** (`src/i18n/`)
-- No user-visible string in code: text, `accessibilityLabel`/`Hint`, placeholders, `Alert`, notifications and permission prompts all go through `t("key")` (`src/i18n/device.ts`).
-- Add each new key to `src/i18n/locales/en.ts` **and** to `vi`, `es`, `ja`, `ko`, `zh-Hans` in the same task. `tsc` and `src/i18n/i18n.test.ts` fail on a missing key or placeholder. Plurals use `key_one` / `key_other` with a `count` param.
+**Localization** (`mobile/src/i18n/`)
+- No user-visible string in code: text, `accessibilityLabel`/`Hint`, placeholders, `Alert`, notifications and permission prompts all go through `t("key")` (`mobile/src/i18n/device.ts`).
+- Add each new key to `mobile/src/i18n/locales/en.ts` **and** to `vi`, `es`, `ja`, `ko`, `zh-Hans` in the same task. `tsc` and `mobile/src/i18n/i18n.test.ts` fail on a missing key or placeholder. Plurals use `key_one` / `key_other` with a `count` param.
 - Dates and months use `fmtDate` (`Intl.DateTimeFormat`). Never show a raw ISO date or English month name.
-- Content in `src/content/` has a translation in `src/content/i18n/<lang>/`; new or changed content updates every language, and its parity test must pass.
-- iOS permission strings live in `locales/<lang>.json` (referenced from `app.json` `locales`).
-- English copy that Maestro matches on (`e2e/*.yaml`) stays the same. E2E runs with the device in English.
+- Content in `mobile/src/content/` has a translation in `mobile/src/content/i18n/<lang>/`; new or changed content updates every language, and its parity test must pass.
+- iOS permission strings live in `mobile/locales/<lang>.json` (referenced from `mobile/app.json` `locales`).
+- English copy that Maestro matches on (`mobile/e2e/*.yaml`) stays the same. E2E runs with the device in English.
 - Check at least one non-Latin language (ja/ko/zh-Hans) and Vietnamese on a device for overflow and truncation.
 
 ## Setup notes

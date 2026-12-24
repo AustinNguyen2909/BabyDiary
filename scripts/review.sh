@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Reviewer: runs agy (Gemini 4 Neon) read-only on the uncommitted changes and prints a JSON verdict.
-# Usage: scripts/review.sh "<task description from docs/phase2_plan.md>"
+# Usage: scripts/review.sh "<task description from a plan in docs/>"
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
@@ -20,15 +20,15 @@ SCHEMA='{"type":"object","required":["verdict","summary","findings"],"properties
   "severity":{"enum":["blocker","major","minor"]},"file":{"type":"string"},"line":{"type":"integer"},
   "issue":{"type":"string"},"fix":{"type":"string"}}}}}}'
 
-PROMPT="You are the Reviewer for BabyDiary (Expo SDK 58, React Native, Expo Router, offline-first, expo-sqlite).
-Read AGENTS.md and docs/phase2_plan.md for project rules. Review ONLY the diff below against this task:
+PROMPT="You are the Reviewer for BabyDiary, a workspace: mobile/ (Expo SDK 58, React Native, Expo Router, offline-first, expo-sqlite), backend/ (Cloudflare Worker), admin/, web/ (Astro).
+Read AGENTS.md, the AGENTS.md or README.md of the folder the diff touches, and the plan in docs/ that the task names, for project rules. Review ONLY the diff below against this task:
 
 TASK: $TASK
 
-Check: does it fully do the task; correctness bugs and edge cases; data loss (DB rows/photo/audio files); Expo SDK 58 API misuse;
+Check: does it fully do the task; correctness bugs and edge cases; data loss (DB rows/photo/audio files); Expo SDK 58 / Cloudflare API misuse; privacy (no diary content, photos, baby details or health data sent off the phone);
 offline (no network in core flows); scope creep (code the task did not ask for); missing test for non-trivial logic.
-UI rules (docs/workflow.md \"Definition of done for UI work\"): colors only from src/theme.ts tokens (no hex in src/app or src/components), shared controls from src/components/ui.tsx,
-every user-visible string (text, accessibility labels, alerts, notifications) through t() with the key present in all six src/i18n/locales files, dates via fmtDate, testIDs preserved.
+Mobile UI rules (docs/workflow.md \"Definition of done for UI work\"): colors only from mobile/src/theme.ts tokens (no hex in mobile/src/app or mobile/src/components), shared controls from mobile/src/components/ui.tsx,
+every user-visible string (text, accessibility labels, alerts, notifications) through t() with the key present in all six mobile/src/i18n/locales files, dates via fmtDate, testIDs preserved.
 Do not edit files and do not run shell commands (they are denied); read files with your file tools if you need more context. Only 'blocker'/'major' findings justify verdict changes_requested.
 
 DIFF:

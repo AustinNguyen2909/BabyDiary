@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "NSPhotoLibraryUsageDescription": "Colly usa tus fotos para que las añadas a las entradas del diario. Colly no las sube.",
+    "NSMicrophoneUsageDescription": "Colly usa el micrófono para que grabes notas de voz. Colly no las sube.",
+    "NSFaceIDUsageDescription": "Colly usa Face ID para desbloquear tu diario cuando el bloqueo de la app está activado."
+  }
+}

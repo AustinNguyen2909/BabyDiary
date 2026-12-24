@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "NSPhotoLibraryUsageDescription": "Colly uses your photos so you can add them to diary entries. Colly doesn't upload them.",
+    "NSMicrophoneUsageDescription": "Colly uses the microphone so you can record voice notes. Colly doesn't upload them.",
+    "NSFaceIDUsageDescription": "Colly uses Face ID to unlock your diary when the app lock is on."
+  }
+}

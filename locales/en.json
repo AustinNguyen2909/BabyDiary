@@ -1,6 +1,0 @@
-{
-  "ios": {
-    "NSPhotoLibraryUsageDescription": "BabyDiary uses your photos so you can add them to diary entries. They stay on this phone.",
-    "NSMicrophoneUsageDescription": "BabyDiary uses the microphone so you can record voice notes. They stay on this phone."
-  }
-}

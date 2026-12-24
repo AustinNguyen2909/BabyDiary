@@ -1,0 +1,43 @@
+appId: com.app.colly.babyjournal
+# On this day and month birthday (P2.8). Android only: the baby is born one month ago today (Material date dialog), so the 1-month birthday card shows, then an entry dated one month ago shows the memory card. Skipped on iOS (inline picker) and on the 29th-31st (the month before can be shorter).
+---
+- runFlow:
+    when:
+      platform: Android
+      true: ${new Date().getDate() <= 28}
+    commands:
+      - evalScript: ${output.day = String(new Date().getDate())}
+      - launchApp:
+          clearState: true
+      - extendedWaitUntil: { visible: { id: name-input }, timeout: 90000 } # dev build: first JS load from Metro can take ~40s on the emulator
+      - tapOn: { id: name-input }
+      - inputText: Kai
+      - hideKeyboard
+      - tapOn: { id: birth-date-button }
+      - tapOn: Previous month
+      - tapOn: ${output.day}
+      - tapOn: OK
+      - tapOn: { id: country-select }
+      - tapOn: { id: country-select-US }
+      - tapOn: { id: continue-button }
+      - tapOn: { id: reminders-skip, optional: true }
+      - extendedWaitUntil: { visible: { id: month-birthday }, timeout: 10000 }
+      - assertVisible: "Kai is 1 month today"
+      - assertNotVisible: { id: memory-card }
+      - tapOn: { id: tab-add }
+      - extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
+      - tapOn: { id: compose-note }
+      - inputText: A month ago
+      - tapOn: ".*New entry" # dismiss the keyboard
+      - scrollUntilVisible: { element: { id: compose-date } }
+      - tapOn: { id: compose-date }
+      - tapOn: Previous month
+      - tapOn: ${output.day}
+      - tapOn: OK
+      - scrollUntilVisible: { element: { id: compose-save } }
+      - tapOn: { id: compose-save }
+      - tapOn: { id: tab-home }
+      - extendedWaitUntil: { visible: { id: memory-card }, timeout: 10000 }
+      - assertVisible: ".*On this day.*"
+      - assertVisible: ".*A month ago.*"
+      - assertVisible: ".*1 month ago.*"

@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "NSPhotoLibraryUsageDescription": "Colly 会访问你的照片，方便你把照片添加到日记中。Colly 不会上传。",
+    "NSMicrophoneUsageDescription": "Colly 会使用麦克风，方便你录制语音备忘。Colly 不会上传。",
+    "NSFaceIDUsageDescription": "开启应用锁后，Colly 会使用面容 ID 解锁你的日记。"
+  }
+}

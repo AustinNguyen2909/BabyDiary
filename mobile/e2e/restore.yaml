@@ -19,6 +19,7 @@ appId: com.app.colly.babyjournal
       - tapOn: { id: country-select-US }
       - tapOn: { id: continue-button }
       - tapOn: { id: reminders-skip }
+      - tapOn: { id: consent-no, optional: true }
       # Android Back keeps the composer's draft; the restore below must clear it
       - tapOn: { id: tab-add }
       - tapOn: { id: compose-note }

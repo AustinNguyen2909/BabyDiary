@@ -21,6 +21,7 @@ appId: com.app.colly.babyjournal
       - tapOn: { id: country-select-US }
       - tapOn: { id: continue-button }
       - tapOn: { id: reminders-skip, optional: true }
+      - tapOn: { id: consent-no, optional: true }
       - extendedWaitUntil: { visible: { id: month-birthday }, timeout: 10000 }
       - assertVisible: "Kai is 1 month today"
       - assertNotVisible: { id: memory-card }

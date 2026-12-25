@@ -121,6 +121,7 @@ export async function onboard(d, { name, birth, reminders = false }) {
   await tapId(d, "continue-button");
   await tapId(d, reminders ? "reminders-yes" : "reminders-skip", 10_000);
   if (reminders) await tapIfShown(d, "Allow", 15_000); // the system dialog can take several seconds on a real phone
+  await tapId(d, "consent-no", 10_000); // the diagnostics question follows onboarding
   await waitId(d, "home-header");
 }
 

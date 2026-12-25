@@ -1,0 +1,19 @@
+export const CONSENT_KEY = "monitoring.consent";
+export type Consent = "undecided" | "on" | "off";
+
+type Store = { getItemSync(key: string): string | null; setItemSync(key: string, value: string): void };
+
+/** Anything but a stored "on"/"off" (missing, damaged) is undecided: nothing is collected until the user chooses. */
+export function readConsent(store: Store): Consent {
+  const v = store.getItemSync(CONSENT_KEY);
+  return v === "on" || v === "off" ? v : "undecided";
+}
+
+export function writeConsent(store: Store, on: boolean): Consent {
+  const c: Consent = on ? "on" : "off";
+  store.setItemSync(CONSENT_KEY, c);
+  return c;
+}
+
+/** Collection runs only on an explicit yes. */
+export const collectionOn = (c: Consent) => c === "on";

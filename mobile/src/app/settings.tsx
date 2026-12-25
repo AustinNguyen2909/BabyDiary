@@ -13,6 +13,7 @@ import { Button, Chip, Hint, Icon, Input, Label, Row, Select, Switch } from "@/c
 import { LANG_NAMES, type Lang, type TKey } from "@/i18n";
 import { lang, setLang, t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
+import { getConsent, setConsent } from "@/lib/monitoring";
 import { authenticate, isLockEnabled, setLockEnabled } from "@/lib/app-lock-auth";
 import { useBaby } from "@/lib/baby-context";
 import { saveBaby } from "@/lib/db";
@@ -48,6 +49,7 @@ export default function Settings() {
   const [remind, setRemind] = useState(() => Storage.getItemSync("reminders:enabled") === "1");
   const [denied, setDenied] = useState(false);
   const [lock, setLock] = useState(isLockEnabled);
+  const [diagnostics, setDiagnostics] = useState(() => getConsent() === "on");
   const [noPasscode, setNoPasscode] = useState(false);
   const [restoring, setRestoring] = useState(false);
   const [deleting, setDeleting] = useState(false); // the delete dialog is open
@@ -213,6 +215,12 @@ export default function Settings() {
           <Switch testID="lock-switch" accessibilityLabel={tr("lock.setting")} value={lock} onValueChange={toggleLock} />
         </Row>
         {noPasscode && <Hint>{tr("lock.noPasscode")}</Hint>}
+      </View>
+
+      <View style={styles.section}>
+        <Row label={tr("settings.diagnostics")} helper={tr("settings.diagnosticsHelper")}>
+          <Switch testID="settings-share-diagnostics" accessibilityLabel={tr("settings.diagnostics")} value={diagnostics} onValueChange={(on) => setDiagnostics(setConsent(on) === "on")} />
+        </Row>
       </View>
 
       <View style={styles.section}>

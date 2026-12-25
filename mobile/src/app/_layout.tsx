@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { AppState, LogBox, Text, View } from "react-native";
 
 import { AppLock } from "@/components/AppLock";
+import { ConsentPrompt } from "@/components/ConsentPrompt";
 import { t as tr, useLang } from "@/i18n/device";
 import { applyThemeOverride, getThemeOverride } from "@/lib/theme-override";
 import { BabyContext } from "@/lib/baby-context";
@@ -16,6 +17,7 @@ import { useTheme, FONT } from "@/theme";
 import { flush as flushFeedback } from "@/lib/feedback-device";
 import { syncVaccineReminders, tappedBabyId } from "@/lib/reminders";
 import { Baby, DB_NAME, getBabies, initDb } from "@/lib/db";
+import { applyStoredConsent, getConsent, setConsent } from "@/lib/monitoring";
 import { ACTIVE_KEY, pickActive, upsertBaby } from "@/lib/babies";
 
 SplashScreen.preventAutoHideAsync();
@@ -64,6 +66,7 @@ function Gate() {
   const hasBabies = babies.length > 0;
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [consent, setConsentState] = useState(getConsent);
   const { tokens: t, isDark } = useTheme();
   const lang = useLang();
 
@@ -103,6 +106,11 @@ function Gate() {
       .finally(() => setLoaded(true));
   }, [db]);
 
+  // Stored choice applied at start; undecided and off collect nothing.
+  useEffect(() => {
+    if (loaded) applyStoredConsent();
+  }, [loaded]);
+
   // Reminders are a rolling window (next 10 due dates): refresh it whenever the app comes back.
   useEffect(() => {
     if (!hasBabies) return; // not during onboarding
@@ -138,6 +146,8 @@ function Gate() {
     <BabyContext.Provider value={{ baby, babies, setBaby, setBabies }}>
       {statusBar}
       {/* key: remount on language change, since React Compiler caches translated text */}
+      {/* TalkBack must not reach the screen behind the consent prompt (accessibilityViewIsModal is iOS-only). */}
+      <View style={{ flex: 1 }} importantForAccessibility={baby && consent === "undecided" ? "no-hide-descendants" : "auto"}>
       <Stack key={lang} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg } }}>
         <Stack.Protected guard={!baby}>
           <Stack.Screen name="onboarding" />
@@ -161,6 +171,11 @@ function Gate() {
           <Stack.Screen name="compose" options={{ presentation: "modal" }} />
         </Stack.Protected>
       </Stack>
+      </View>
+      {/* After onboarding (baby exists), so new and updating users alike; AppLock mounts later and covers it. */}
+      {baby && consent === "undecided" && (
+        <ConsentPrompt onAnswer={(share) => setConsentState(setConsent(share))} />
+      )}
       {baby && <ReminderTapOpensBaby babies={babies} onOpen={activate} />}
     </BabyContext.Provider>
   );

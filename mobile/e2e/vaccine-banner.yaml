@@ -15,6 +15,7 @@ appId: com.app.colly.babyjournal
 - tapOn:
     id: continue-button
 - tapOn: { id: reminders-skip, optional: true }
+- tapOn: { id: consent-no, optional: true }
 # Birth date is today: only US HepB dose 1 (week 0) is due; dose 2 is at week 4.
 - assertVisible:
     id: vaccine-banner

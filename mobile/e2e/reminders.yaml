@@ -19,6 +19,7 @@ appId: com.app.colly.babyjournal
 - tapOn:
     text: Allow
     optional: true
+- tapOn: { id: consent-no, optional: true }
 - assertVisible: Rio
 # The permission answer must really be saved as "on" (iOS once failed here silently).
 - tapOn: { id: open-settings }

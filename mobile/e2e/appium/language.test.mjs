@@ -47,6 +47,7 @@ test("language picker: device default, live switch, country follows it until pic
 
   await tapId(d, "continue-button");
   await tapId(d, "reminders-skip", 10_000);
+  await tapId(d, "consent-no", 10_000); // the diagnostics question follows onboarding
   await waitId(d, "home-header");
 
   // Settings: switch live to Vietnamese; unsaved edits survive, the saved country does not change, Save returns Home.

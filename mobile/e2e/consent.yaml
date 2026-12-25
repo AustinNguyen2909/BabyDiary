@@ -1,0 +1,46 @@
+appId: com.app.colly.babyjournal
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: name-input
+    timeout: 90000 # dev build: first JS load from Metro can take ~40s on the emulator
+- tapOn:
+    id: name-input
+- inputText: Maya
+- hideKeyboard
+- tapOn:
+    id: continue-button
+- tapOn: { id: reminders-skip, optional: true }
+- extendedWaitUntil:
+    visible:
+      id: consent-yes
+    timeout: 10000
+- assertVisible:
+    id: consent-no
+- tapOn:
+    id: consent-yes
+- assertNotVisible:
+    id: consent-yes
+- tapOn:
+    id: open-settings
+- scrollUntilVisible:
+    element:
+      id: settings-share-diagnostics
+- assertVisible:
+    id: settings-share-diagnostics
+    checked: true
+- tapOn:
+    id: settings-share-diagnostics
+- assertVisible:
+    id: settings-share-diagnostics
+    checked: false
+# asked once: a restart does not ask again
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: Maya
+    timeout: 90000
+- assertNotVisible:
+    id: consent-yes

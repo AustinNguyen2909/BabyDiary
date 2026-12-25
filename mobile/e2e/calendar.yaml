@@ -15,6 +15,7 @@ appId: com.app.colly.babyjournal
 - tapOn:
     id: continue-button
 - tapOn: { id: reminders-skip, optional: true }
+- tapOn: { id: consent-no, optional: true }
 - scrollUntilVisible:
     element:
       id: add-entry

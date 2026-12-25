@@ -17,3 +17,10 @@ export function writeConsent(store: Store, on: boolean): Consent {
 
 /** Collection runs only on an explicit yes. */
 export const collectionOn = (c: Consent) => c === "on";
+
+/** After a crash: ask to send the unsent report (consent not on), or offer feedback when it was already sent (consent on). Nothing before the user has answered the consent prompt. */
+export function crashPrompt(c: Consent, unsent: boolean, crashed: boolean): "ask-send" | "tell-us" | null {
+  if (c === "undecided") return null;
+  if (c === "on") return crashed ? "tell-us" : null;
+  return unsent ? "ask-send" : null;
+}

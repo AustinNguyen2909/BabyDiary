@@ -6,7 +6,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { SQLiteProvider, useSQLiteContext } from "expo-sqlite";
 import Storage from "expo-sqlite/kv-store";
 import { useEffect, useRef, useState } from "react";
-import { AppState, LogBox, Text, View } from "react-native";
+import { Alert, AppState, LogBox, Text, View } from "react-native";
 
 import { AppLock } from "@/components/AppLock";
 import { ConsentPrompt } from "@/components/ConsentPrompt";
@@ -17,7 +17,7 @@ import { useTheme, FONT } from "@/theme";
 import { flush as flushFeedback } from "@/lib/feedback-device";
 import { syncVaccineReminders, tappedBabyId } from "@/lib/reminders";
 import { Baby, DB_NAME, getBabies, initDb } from "@/lib/db";
-import { applyStoredConsent, getConsent, setConsent } from "@/lib/monitoring";
+import { answerUnsentReports, applyStoredConsent, crashPromptNow, getConsent, setConsent } from "@/lib/monitoring";
 import { ACTIVE_KEY, pickActive, upsertBaby } from "@/lib/babies";
 
 SplashScreen.preventAutoHideAsync();
@@ -110,6 +110,32 @@ function Gate() {
   useEffect(() => {
     if (loaded) applyStoredConsent();
   }, [loaded]);
+
+  // After a crash: ask once per start, once the consent prompt is answered. Nothing is sent without a yes.
+  const crashAsked = useRef(false);
+  useEffect(() => {
+    if (!loaded || !hasBabies || consent === "undecided" || crashAsked.current) return;
+    crashAsked.current = true;
+    const tell = () => router.push({ pathname: "/feedback", params: { kind: "problem" } });
+    crashPromptNow().then((p) => {
+      if (p === "ask-send")
+        Alert.alert(
+          tr("crash.title"),
+          tr("crash.sendBody"),
+          [
+            { text: tr("crash.send"), onPress: () => answerUnsentReports(true) },
+            { text: tr("crash.dontSend"), style: "cancel", onPress: () => answerUnsentReports(false) },
+            { text: tr("crash.tell"), onPress: () => { answerUnsentReports(false); tell(); } },
+          ],
+          { cancelable: true, onDismiss: () => answerUnsentReports(false) },
+        );
+      else if (p === "tell-us")
+        Alert.alert(tr("crash.title"), tr("crash.sentBody"), [
+          { text: tr("crash.notNow"), style: "cancel" },
+          { text: tr("crash.tell"), onPress: tell },
+        ]);
+    });
+  }, [loaded, hasBabies, consent]);
 
   // Reminders are a rolling window (next 10 due dates): refresh it whenever the app comes back.
   useEffect(() => {

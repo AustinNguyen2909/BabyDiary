@@ -44,3 +44,22 @@ appId: com.app.colly.babyjournal
     timeout: 90000
 - assertNotVisible:
     id: consent-yes
+# tapping outside the card answers "Not now", and it does not ask again
+- launchApp:
+    clearState: true
+- extendedWaitUntil: { visible: { id: name-input }, timeout: 90000 }
+- tapOn: { id: name-input }
+- inputText: Maya
+- hideKeyboard
+- tapOn: { id: continue-button }
+- tapOn: { id: reminders-skip, optional: true }
+- extendedWaitUntil: { visible: { id: consent-yes }, timeout: 10000 }
+- tapOn: { point: "2%,50%" } # the scrim beside the card, on any phone size
+- assertNotVisible: { id: consent-yes }
+- tapOn: { id: open-settings }
+- scrollUntilVisible: { element: { id: settings-share-diagnostics } }
+- assertVisible: { id: settings-share-diagnostics, checked: false }
+- stopApp
+- launchApp
+- extendedWaitUntil: { visible: Maya, timeout: 90000 }
+- assertNotVisible: { id: consent-yes }

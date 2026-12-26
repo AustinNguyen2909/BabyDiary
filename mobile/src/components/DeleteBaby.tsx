@@ -2,8 +2,9 @@ import { router } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import kv from "expo-sqlite/kv-store";
 import { useEffect, useRef, useState } from "react";
-import { KeyboardAvoidingView, Modal, Platform, ScrollView, Text, View } from "react-native";
+import { Modal, Text, View } from "react-native";
 
+import { PopupCard } from "@/components/PopupCard";
 import { Button, Hint, Icon, Input, Label, Progress } from "@/components/ui";
 import { t as tr } from "@/i18n/device";
 import { useBaby } from "@/lib/baby-context";
@@ -108,39 +109,29 @@ export function DeleteBaby({ disabled, onBusyChange }: { disabled?: boolean; onB
     <>
       <Button testID="settings-delete-baby" variant="danger" label={label} accessibilityLabel={label} accessibilityState={{ disabled: !!disabled }} disabled={!!disabled} onPress={show} />
       <Modal transparent animationType="fade" visible={open} onRequestClose={cancel}>
-        <KeyboardAvoidingView style={styles.fill} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-          <View style={styles.backdrop}>
-            <View style={styles.card}>
-              <ScrollView contentContainerStyle={styles.body} bounces={false} keyboardShouldPersistTaps="handled">
-                <View style={styles.tile}><Icon name="alertCircle" size={22} color={t.onSecondarySoft} /></View>
-                <Text accessibilityRole="header" style={styles.title}>{tr("deleteBaby.title", { name: baby.name })}</Text>
-                <Text style={styles.text}>{tr("deleteBaby.body", { count })}</Text>
-                {!!exportError && <Hint>{tr(exportError === "noSpace" ? "settings.exportNoSpace" : "settings.exportError")}</Hint>}
-                {count > 0 && (
-                  <>
-                    <Progress>{exporting && exportStatus(exportProgress)}</Progress>
-                    <Button testID="delete-baby-export-first" variant="soft" label={tr("restore.exportFirst")} loading={exporting} accessibilityState={{ disabled: busy }} disabled={busy} onPress={exportFirst} />
-                  </>
-                )}
-                <Label>{tr("deleteBaby.typeLabel", { name: baby.name })}</Label>
-                <Input testID="delete-baby-name" accessibilityLabel={tr("deleteBaby.typeLabel", { name: baby.name })} value={typed} onChangeText={setTyped} placeholder={tr("deleteBaby.namePlaceholder")} autoCorrect={false} editable={!busy} />
-                {failed && <Hint testID="delete-baby-error">{tr("deleteBaby.error")}</Hint>}
-                <Button testID="delete-baby-confirm" variant="danger" label={tr("common.delete")} accessibilityLabel={tr("common.delete")} loading={deleting} accessibilityState={{ disabled: !matches || busy }} disabled={!matches || busy} onPress={confirm} />
-                <Button testID="delete-baby-cancel" variant="quiet" label={tr("common.cancel")} accessibilityLabel={tr("common.cancel")} accessibilityState={{ disabled: busy }} disabled={busy} onPress={cancel} />
-              </ScrollView>
-            </View>
-          </View>
-        </KeyboardAvoidingView>
+        <PopupCard onClose={cancel} canClose={!busy}>
+          <View style={styles.tile}><Icon name="alertCircle" size={22} color={t.onSecondarySoft} /></View>
+          <Text accessibilityRole="header" style={styles.title}>{tr("deleteBaby.title", { name: baby.name })}</Text>
+          <Text style={styles.text}>{tr("deleteBaby.body", { count })}</Text>
+          {!!exportError && <Hint>{tr(exportError === "noSpace" ? "settings.exportNoSpace" : "settings.exportError")}</Hint>}
+          {count > 0 && (
+            <>
+              <Progress>{exporting && exportStatus(exportProgress)}</Progress>
+              <Button testID="delete-baby-export-first" variant="soft" label={tr("restore.exportFirst")} loading={exporting} accessibilityState={{ disabled: busy }} disabled={busy} onPress={exportFirst} />
+            </>
+          )}
+          <Label>{tr("deleteBaby.typeLabel", { name: baby.name })}</Label>
+          <Input testID="delete-baby-name" accessibilityLabel={tr("deleteBaby.typeLabel", { name: baby.name })} value={typed} onChangeText={setTyped} placeholder={tr("deleteBaby.namePlaceholder")} autoCorrect={false} editable={!busy} />
+          {failed && <Hint testID="delete-baby-error">{tr("deleteBaby.error")}</Hint>}
+          <Button testID="delete-baby-confirm" variant="danger" label={tr("common.delete")} accessibilityLabel={tr("common.delete")} loading={deleting} accessibilityState={{ disabled: !matches || busy }} disabled={!matches || busy} onPress={confirm} />
+          <Button testID="delete-baby-cancel" variant="quiet" label={tr("common.cancel")} accessibilityLabel={tr("common.cancel")} accessibilityState={{ disabled: busy }} disabled={busy} onPress={cancel} />
+        </PopupCard>
       </Modal>
     </>
   );
 }
 
 const useStyles = makeStyles((t) => ({
-  fill: { flex: 1 },
-  backdrop: { flex: 1, backgroundColor: t.scrim, justifyContent: "center", paddingHorizontal: 20 },
-  card: { maxHeight: "90%", backgroundColor: t.surfaceHigh, borderRadius: radius.xl, borderWidth: 1, borderColor: t.border },
-  body: { padding: 20, gap: 10 },
   tile: { width: 44, height: 44, borderRadius: radius.md, backgroundColor: t.secondarySoft, alignItems: "center", justifyContent: "center", marginBottom: 4 },
   title: { ...type.title, color: t.text },
   text: { ...type.body, color: t.textMuted },

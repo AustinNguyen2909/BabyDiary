@@ -229,7 +229,12 @@ All components below exist in BabyDiary today and must conform to these exact st
 - **Footer Bar** (`FooterBar` in `ui.tsx`: Send, add-baby Save, Create book, Share)
   - The screen's main action, fixed under the scroll view: solid `bg`, `1px` top `border`, `paddingHorizontal: 20`, `12px` padding plus the bottom inset (no inset while the keyboard is open). Stays above the keyboard: a screen with inputs wraps it and its scroll view in `KeyboardAvoidingView behavior="padding"`.
   - General errors and progress text go in the bar above the button; field errors stay next to their field. Not used on Settings, the composer or the entry forms.
-- **Elevated Modal & Onboarding Cards (`log-vaccine.tsx`, `onboarding.tsx` step 2):**
+- **Pop-ups** (`PopupCard`: health, food, growth and vaccine forms, crash report question, delete baby, restore)
+  - Centred card over `scrim`, `paddingHorizontal: 20`, max 90% height with inner scroll, stays above the keyboard on both platforms. The composer is not a pop-up: it stays a full-screen modal.
+  - Tapping outside (accessible label `common.close`) and Android Back close it and save nothing, except while saving, deleting, exporting, replacing or restoring. On the crash report question they mean "Not now".
+  - Forms are `transparentModal` routes with a fade. The crash report question is an in-tree overlay (not a `Modal`) so the app lock covers it. Delete and restore use a RN `Modal`.
+  - The screen behind is hidden from screen readers.
+- **Elevated Modal & Onboarding Cards (pop-ups, `onboarding.tsx` step 2):**
   - Container: `surfaceHigh`, `borderRadius: 28`, `1px` `border`, `padding: 20`.
   - `Log Vaccine`: Eyebrow `LOG IMMUNIZATION` (`alert`), title, vaccine names, `surfaceAlt` date row, side-by-side `Cancel` (outlined ghost) and `Save record` (`primary`) pills.
   - `Reminders Permission`: `44×44` `secondarySoft` bell icon tile, title (`"Remind me before vaccines?"`), calm body copy, full-width `primary` `"Yes, remind me"` + quiet `"Not now"` below.

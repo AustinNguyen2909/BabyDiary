@@ -1,11 +1,11 @@
 import * as Notifications from "expo-notifications";
-import { router, Stack, useRootNavigationState, useSegments } from "expo-router";
+import { router, Stack, useIsFocused, useRootNavigationState, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import * as SystemUI from "expo-system-ui";
 import * as SplashScreen from "expo-splash-screen";
 import { SQLiteProvider, useSQLiteContext, type SQLiteDatabase } from "expo-sqlite";
 import Storage from "expo-sqlite/kv-store";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Alert, AppState, LogBox, Text, View } from "react-native";
 
 import { AppLock } from "@/components/AppLock";
@@ -56,6 +56,16 @@ function ReminderTapOpensBaby({ babies, onOpen }: { babies: Baby[]; onOpen: (id:
   return null;
 }
 
+// TalkBack must not reach a screen that stays visible behind a pop-up route (iOS modals already isolate theirs).
+function HideWhenCovered({ children }: { children: ReactNode }) {
+  const focused = useIsFocused();
+  return (
+    <View collapsable={false} style={{ flex: 1 }} importantForAccessibility={focused ? "auto" : "no-hide-descendants"}>
+      {children}
+    </View>
+  );
+}
+
 // DB open/migration failed before Gate mounted: drop the splash, then rethrow to the router error screen.
 function onDbError(e: Error): never {
   reportError("db_open", e);
@@ -80,6 +90,7 @@ function Gate() {
   const blocked = isBlocked(config);
   const { tokens: t, isDark } = useTheme();
   const lang = useLang();
+  const popup = { presentation: "transparentModal", animation: "fade", contentStyle: { backgroundColor: "transparent" } } as const;
   // The route pattern only ("day/[date]"): a pathname or params would carry dates and ids.
   const route = useSegments().join("/");
   useEffect(() => {
@@ -205,8 +216,8 @@ function Gate() {
       {statusBar}
       {/* key: remount on language change, since React Compiler caches translated text */}
       {/* TalkBack must not reach the screen behind the consent prompt or update screen (accessibilityViewIsModal is iOS-only). */}
-      <View style={{ flex: 1 }} importantForAccessibility={blocked || (baby && consent === "undecided") ?"no-hide-descendants" : "auto"}>
-      <Stack key={lang} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg } }}>
+      <View style={{ flex: 1 }} importantForAccessibility={blocked || (baby && consent === "undecided") ? "no-hide-descendants" : "auto"}>
+      <Stack key={lang} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg } }} screenLayout={({ children }) => <HideWhenCovered>{children}</HideWhenCovered>}>
         <Stack.Protected guard={!baby}>
           <Stack.Screen name="onboarding" />
         </Stack.Protected>
@@ -217,15 +228,15 @@ function Gate() {
           <Stack.Screen name="firsts" />
           <Stack.Screen name="health" />
           <Stack.Screen name="doctor-summary" />
-          <Stack.Screen name="health-entry" options={{ presentation: "modal" }} />
-          <Stack.Screen name="food-entry" options={{ presentation: "modal" }} />
-          <Stack.Screen name="growth-entry" options={{ presentation: "modal" }} />
+          <Stack.Screen name="health-entry" options={popup} />
+          <Stack.Screen name="food-entry" options={popup} />
+          <Stack.Screen name="growth-entry" options={popup} />
           <Stack.Screen name="share-card" />
           <Stack.Screen name="settings" />
           <Stack.Screen name="feedback" />
           <Stack.Screen name="book" />
           <Stack.Screen name="add-baby" />
-          <Stack.Screen name="log-vaccine" options={{ presentation: "modal" }} />
+          <Stack.Screen name="log-vaccine" options={popup} />
           <Stack.Screen name="compose" options={{ presentation: "modal" }} />
         </Stack.Protected>
       </Stack>

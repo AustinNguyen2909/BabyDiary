@@ -3,10 +3,10 @@ import * as Haptics from "expo-haptics";
 import { router, useLocalSearchParams } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import { Fragment, useEffect, useRef, useState } from "react";
-import { Alert, ScrollView, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Alert, Text, View } from "react-native";
 
 import { DateField } from "@/components/DateField";
+import { PopupCard } from "@/components/PopupCard";
 import { Button, Hint, Input, Label } from "@/components/ui";
 import { fmtDate, lang, t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
@@ -14,7 +14,7 @@ import { useBaby } from "@/lib/baby-context";
 import { addGrowth, deleteGrowth, fromMetric, getGrowth, likelyTypo, MEASURES, metricOf, unitKey, updateGrowth, valueOf, type Growth, type Measure } from "@/lib/growth";
 import { getUnits } from "@/lib/growth-units";
 import { track } from "@/lib/monitoring";
-import { makeStyles, radius, type } from "@/theme";
+import { makeStyles, type } from "@/theme";
 
 const dateOf = (iso: string) => {
   const [y, m, d] = iso.split("-").map(Number);
@@ -27,7 +27,6 @@ const EMPTY: Texts = { weight: "", length: "", head: "" };
 
 export default function GrowthEntry() {
   const db = useSQLiteContext();
-  const { top, bottom } = useSafeAreaInsets();
   const { baby } = useBaby();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const units = getUnits();
@@ -117,55 +116,56 @@ export default function GrowthEntry() {
       {
         text: tr("common.delete"),
         style: "destructive",
-        onPress: () => deleteGrowth(db, id!).then(() => router.back(), () => setError(true)),
+        onPress: () => {
+          setSaving(true); // the card must not close while deleting
+          deleteGrowth(db, id!).then(() => router.back(), () => {
+            setSaving(false);
+            setError(true);
+          });
+        },
       },
     ]);
   }
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: top + 20, paddingBottom: bottom + 20 }]} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
-      <View style={styles.modal}>
-        <Text style={styles.eyebrow}>{tr("growth.title")}</Text>
-        <Text accessibilityRole="header" style={styles.title}>{tr(id ? "growth.edit" : "growth.add")}</Text>
-        <Label>{tr("growth.date")}</Label>
-        <DateField label={tr("growth.date")} testID="growth-date" value={date} maximumDate={new Date()} onChange={setDate} />
-        {!inRange && <Hint>{tr("common.dateRange", { from: fmtDate(baby.birth_date, { year: "numeric", month: "long", day: "numeric" }) })}</Hint>}
-        {MEASURES.map((m, i) => {
-          const name = `${tr(`growth.${m}`)} (${tr(`growth.unit.${unitKey(m, units)}`)})`;
-          const unit = unitKey(m, units);
-          const example = m === "head" ? HEAD_EXAMPLES[unit as "cm" | "in"] : EXAMPLES[unit];
-          return (
-            <Fragment key={m}>
-              <Label>{name}</Label>
-              <Input
-                testID={`growth-${m}`}
-                accessibilityLabel={name}
-                value={texts[m]}
-                onChangeText={(v) => setTexts((s) => ({ ...s, [m]: v }))}
-                placeholder={tr("common.example", { value: new Intl.NumberFormat(lang).format(example) })}
-                keyboardType="decimal-pad"
-                error={texts[m].trim() !== "" && parsed[i] === null}
-              />
-            </Fragment>
-          );
-        })}
-        <Label>{tr("growth.note")}</Label>
-        <Input testID="growth-note" accessibilityLabel={tr("growth.note")} value={note} onChangeText={setNote} placeholder={tr("common.notePlaceholder")} multiline style={styles.note} />
-        {error && <Hint>{tr("common.saveFailed")}</Hint>}
-        <View style={styles.actions}>
-          <Button testID="growth-cancel" variant="ghost" label={tr("common.cancel")} accessibilityLabel={tr("common.cancel")} onPress={() => router.back()} style={styles.flex} />
-          <Button testID="growth-save" label={tr("common.save")} accessibilityLabel={tr("common.save")} accessibilityState={{ disabled: !valid }} disabled={!valid} onPress={onSave} style={styles.flex} />
-        </View>
-        {id && <Button testID="growth-delete" variant="danger" icon="trash" label={tr("common.delete")} accessibilityLabel={tr("common.delete")} onPress={onDelete} />}
+    <PopupCard canClose={!saving}>
+      <Text style={styles.eyebrow}>{tr("growth.title")}</Text>
+      <Text accessibilityRole="header" style={styles.title}>{tr(id ? "growth.edit" : "growth.add")}</Text>
+      <Label>{tr("growth.date")}</Label>
+      <DateField label={tr("growth.date")} testID="growth-date" value={date} maximumDate={new Date()} onChange={setDate} />
+      {!inRange && <Hint>{tr("common.dateRange", { from: fmtDate(baby.birth_date, { year: "numeric", month: "long", day: "numeric" }) })}</Hint>}
+      {MEASURES.map((m, i) => {
+        const name = `${tr(`growth.${m}`)} (${tr(`growth.unit.${unitKey(m, units)}`)})`;
+        const unit = unitKey(m, units);
+        const example = m === "head" ? HEAD_EXAMPLES[unit as "cm" | "in"] : EXAMPLES[unit];
+        return (
+          <Fragment key={m}>
+            <Label>{name}</Label>
+            <Input
+              testID={`growth-${m}`}
+              accessibilityLabel={name}
+              value={texts[m]}
+              onChangeText={(v) => setTexts((s) => ({ ...s, [m]: v }))}
+              placeholder={tr("common.example", { value: new Intl.NumberFormat(lang).format(example) })}
+              keyboardType="decimal-pad"
+              error={texts[m].trim() !== "" && parsed[i] === null}
+            />
+          </Fragment>
+        );
+      })}
+      <Label>{tr("growth.note")}</Label>
+      <Input testID="growth-note" accessibilityLabel={tr("growth.note")} value={note} onChangeText={setNote} placeholder={tr("common.notePlaceholder")} multiline style={styles.note} />
+      {error && <Hint>{tr("common.saveFailed")}</Hint>}
+      <View style={styles.actions}>
+        <Button testID="growth-cancel" variant="ghost" label={tr("common.cancel")} accessibilityLabel={tr("common.cancel")} accessibilityState={{ disabled: saving }} disabled={saving} onPress={() => router.back()} style={styles.flex} />
+        <Button testID="growth-save" label={tr("common.save")} accessibilityLabel={tr("common.save")} accessibilityState={{ disabled: !valid }} disabled={!valid} onPress={onSave} style={styles.flex} />
       </View>
-    </ScrollView>
+      {id && <Button testID="growth-delete" variant="danger" icon="trash" label={tr("common.delete")} accessibilityLabel={tr("common.delete")} accessibilityState={{ disabled: saving }} disabled={saving} onPress={onDelete} />}
+    </PopupCard>
   );
 }
 
 const useStyles = makeStyles((t) => ({
-  screen: { backgroundColor: t.bg },
-  content: { paddingHorizontal: 20 },
-  modal: { backgroundColor: t.surfaceHigh, borderRadius: radius.xl, borderWidth: 1, borderColor: t.border, padding: 20, gap: 12 },
   eyebrow: { ...type.eyebrow, color: t.textMuted },
   title: { ...type.title, color: t.text },
   note: { minHeight: 88 },

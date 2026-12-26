@@ -1,7 +1,8 @@
 import { useSQLiteContext } from "expo-sqlite";
 import { useEffect, useRef, useState } from "react";
-import { Modal, ScrollView, Text, View, type StyleProp, type ViewStyle } from "react-native";
+import { Modal, Text, View, type StyleProp, type ViewStyle } from "react-native";
 
+import { PopupCard } from "@/components/PopupCard";
 import { Button, Hint, Icon, Progress } from "@/components/ui";
 import { fmtDate, t as tr } from "@/i18n/device";
 import { useBaby } from "@/lib/baby-context";
@@ -168,6 +169,9 @@ export function RestoreBackup({ onRestored, disabled, onBusyChange, testID, quie
     }
   }
 
+  // Outside tap and Android Back: confirm cancels, done finishes, nothing while restoring.
+  const close = () => (step === "confirm" ? cancel() : step === "done" ? finish() : undefined);
+
   const day = summary ? exportDay(summary.exportedAt) : null;
   const miss = result ? missingDays(result.missing) : null;
 
@@ -185,75 +189,63 @@ export function RestoreBackup({ onRestored, disabled, onBusyChange, testID, quie
         onPress={start}
         style={style}
       />
-      <Modal
-        transparent
-        animationType="fade"
-        visible={step !== "idle"}
-        onRequestClose={() => (step === "confirm" ? cancel() : step === "done" ? finish() : undefined)}
-      >
-        <View style={styles.backdrop}>
-          <View style={styles.card} testID={step === "confirm" ? "restore-confirm" : undefined}>
-            <ScrollView contentContainerStyle={styles.body} bounces={false}>
-              {step === "confirm" && summary && (
+      <Modal transparent animationType="fade" visible={step !== "idle"} onRequestClose={close}>
+        <PopupCard onClose={close} canClose={step !== "restoring" && !exporting} testID={step === "confirm" ? "restore-confirm" : undefined}>
+          {step === "confirm" && summary && (
+            <>
+              <View style={styles.tile}><Icon name="alertCircle" size={22} color={t.onSecondarySoft} /></View>
+              <Text accessibilityRole="header" style={styles.title}>{tr("restore.confirmTitle")}</Text>
+              <Text style={styles.strong}>{tr("restore.inBackup")}</Text>
+              <Text style={styles.text}>{tr("restore.baby", { name: summary.babyNames.join(", ") })}</Text>
+              {day && <Text style={styles.text}>{tr("restore.exported", { date: longDate(day) })}</Text>}
+              <Text style={styles.text}>{tr("restore.entries", { n: summary.entries })}</Text>
+              <Text style={styles.text}>{tr("restore.photos", { n: summary.photos })}</Text>
+              <Text style={styles.text}>{tr("restore.voice", { n: summary.audio })}</Text>
+              <Text style={styles.strong}>{tr("restore.onPhone")}</Text>
+              <Text style={styles.text}>{tr("restore.entries", { n: phoneEntries })}</Text>
+              <Text style={styles.text}>{tr("restore.warning")}</Text>
+              {!!exportError && <Hint>{tr(exportError === "noSpace" ? "settings.exportNoSpace" : "settings.exportError")}</Hint>}
+              {phoneEntries > 0 && (
                 <>
-                  <View style={styles.tile}><Icon name="alertCircle" size={22} color={t.onSecondarySoft} /></View>
-                  <Text accessibilityRole="header" style={styles.title}>{tr("restore.confirmTitle")}</Text>
-                  <Text style={styles.strong}>{tr("restore.inBackup")}</Text>
-                  <Text style={styles.text}>{tr("restore.baby", { name: summary.babyNames.join(", ") })}</Text>
-                  {day && <Text style={styles.text}>{tr("restore.exported", { date: longDate(day) })}</Text>}
-                  <Text style={styles.text}>{tr("restore.entries", { n: summary.entries })}</Text>
-                  <Text style={styles.text}>{tr("restore.photos", { n: summary.photos })}</Text>
-                  <Text style={styles.text}>{tr("restore.voice", { n: summary.audio })}</Text>
-                  <Text style={styles.strong}>{tr("restore.onPhone")}</Text>
-                  <Text style={styles.text}>{tr("restore.entries", { n: phoneEntries })}</Text>
-                  <Text style={styles.text}>{tr("restore.warning")}</Text>
-                  {!!exportError && <Hint>{tr(exportError === "noSpace" ? "settings.exportNoSpace" : "settings.exportError")}</Hint>}
-                  {phoneEntries > 0 && (
-                    <>
-                      <Progress>{exporting && exportStatus(exportProgress)}</Progress>
-                      <Button testID="restore-export-first" variant="soft" label={tr("restore.exportFirst")} loading={exporting} onPress={exportFirst} />
-                    </>
-                  )}
-                  <Button testID="restore-replace" variant="danger" label={tr("restore.replace")} accessibilityLabel={tr("restore.replace")} accessibilityState={{ disabled: exporting }} disabled={exporting} onPress={replace} />
-                  <Button testID="restore-cancel" variant="quiet" label={tr("common.cancel")} accessibilityLabel={tr("common.cancel")} accessibilityState={{ disabled: exporting }} disabled={exporting} onPress={cancel} />
+                  <Progress>{exporting && exportStatus(exportProgress)}</Progress>
+                  <Button testID="restore-export-first" variant="soft" label={tr("restore.exportFirst")} loading={exporting} onPress={exportFirst} />
                 </>
               )}
-              {step === "restoring" && (
+              <Button testID="restore-replace" variant="danger" label={tr("restore.replace")} accessibilityLabel={tr("restore.replace")} accessibilityState={{ disabled: exporting }} disabled={exporting} onPress={replace} />
+              <Button testID="restore-cancel" variant="quiet" label={tr("common.cancel")} accessibilityLabel={tr("common.cancel")} accessibilityState={{ disabled: exporting }} disabled={exporting} onPress={cancel} />
+            </>
+          )}
+          {step === "restoring" && (
+            <>
+              <Text accessibilityRole="header" style={styles.title}>{tr("restore.restoringTitle")}</Text>
+              <Text testID="restore-progress" accessibilityLiveRegion="polite" style={styles.text}>
+                {progress && progress[1] > 0 ? tr("restore.progress", { n: Math.min(progress[0] + 1, progress[1]), total: progress[1] }) : tr("restore.restoring")}
+              </Text>
+              <Text style={styles.text}>{tr("restore.keepOpen")}</Text>
+            </>
+          )}
+          {step === "done" && result && miss && (
+            <>
+              <Text accessibilityRole="header" style={styles.title}>{tr("restore.doneTitle")}</Text>
+              <Text style={styles.text}>{tr("restore.entries", { n: result.entries })}</Text>
+              <Text style={styles.text}>{tr("restore.photos", { n: result.photos })}</Text>
+              <Text style={styles.text}>{tr("restore.voice", { n: result.audio })}</Text>
+              {result.missing.length > 0 && (
                 <>
-                  <Text accessibilityRole="header" style={styles.title}>{tr("restore.restoringTitle")}</Text>
-                  <Text testID="restore-progress" accessibilityLiveRegion="polite" style={styles.text}>
-                    {progress && progress[1] > 0 ? tr("restore.progress", { n: Math.min(progress[0] + 1, progress[1]), total: progress[1] }) : tr("restore.restoring")}
-                  </Text>
-                  <Text style={styles.text}>{tr("restore.keepOpen")}</Text>
+                  <Text style={styles.text}>{tr("restore.missingCount", { n: result.missing.length })}</Text>
+                  <Text style={styles.text}>{tr(miss.more ? "restore.missingDaysMore" : "restore.missingDays", { days: miss.days.map(longDate).join(", ") })}</Text>
                 </>
               )}
-              {step === "done" && result && miss && (
-                <>
-                  <Text accessibilityRole="header" style={styles.title}>{tr("restore.doneTitle")}</Text>
-                  <Text style={styles.text}>{tr("restore.entries", { n: result.entries })}</Text>
-                  <Text style={styles.text}>{tr("restore.photos", { n: result.photos })}</Text>
-                  <Text style={styles.text}>{tr("restore.voice", { n: result.audio })}</Text>
-                  {result.missing.length > 0 && (
-                    <>
-                      <Text style={styles.text}>{tr("restore.missingCount", { n: result.missing.length })}</Text>
-                      <Text style={styles.text}>{tr(miss.more ? "restore.missingDaysMore" : "restore.missingDays", { days: miss.days.map(longDate).join(", ") })}</Text>
-                    </>
-                  )}
-                  <Button testID="restore-done" label={tr("restore.done")} accessibilityLabel={tr("restore.done")} onPress={finish} style={styles.cta} />
-                </>
-              )}
-            </ScrollView>
-          </View>
-        </View>
+              <Button testID="restore-done" label={tr("restore.done")} accessibilityLabel={tr("restore.done")} onPress={finish} style={styles.cta} />
+            </>
+          )}
+        </PopupCard>
       </Modal>
     </>
   );
 }
 
 const useStyles = makeStyles((t) => ({
-  backdrop: { flex: 1, backgroundColor: t.scrim, justifyContent: "center", paddingHorizontal: 20 },
-  card: { maxHeight: "90%", backgroundColor: t.surfaceHigh, borderRadius: radius.xl, borderWidth: 1, borderColor: t.border },
-  body: { padding: 20, gap: 10 },
   tile: { width: 44, height: 44, borderRadius: radius.md, backgroundColor: t.secondarySoft, alignItems: "center", justifyContent: "center", marginBottom: 4 },
   title: { ...type.title, color: t.text },
   strong: { ...type.bodyMedium, color: t.text, marginTop: 6 },

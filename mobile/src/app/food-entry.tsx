@@ -3,16 +3,16 @@ import * as Haptics from "expo-haptics";
 import { router, useLocalSearchParams } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import { useEffect, useRef, useState } from "react";
-import { Alert, ScrollView, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Alert, Text, View } from "react-native";
 
 import { DateField } from "@/components/DateField";
+import { PopupCard } from "@/components/PopupCard";
 import { Button, Hint, Input, Label, Row, Switch } from "@/components/ui";
 import { fmtDate, t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { addFood, deleteFood, getFood, updateFood } from "@/lib/food";
-import { makeStyles, radius, type } from "@/theme";
+import { makeStyles, type } from "@/theme";
 
 const dateOf = (iso: string) => {
   const [y, m, d] = iso.split("-").map(Number);
@@ -21,7 +21,6 @@ const dateOf = (iso: string) => {
 
 export default function FoodEntry() {
   const db = useSQLiteContext();
-  const { top, bottom } = useSafeAreaInsets();
   const { baby } = useBaby();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const [ready, setReady] = useState(!id);
@@ -82,41 +81,42 @@ export default function FoodEntry() {
       {
         text: tr("common.delete"),
         style: "destructive",
-        onPress: () => deleteFood(db, id!).then(() => router.back(), () => setError(true)),
+        onPress: () => {
+          setSaving(true); // the card must not close while deleting
+          deleteFood(db, id!).then(() => router.back(), () => {
+            setSaving(false);
+            setError(true);
+          });
+        },
       },
     ]);
   }
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: top + 20, paddingBottom: bottom + 20 }]} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
-      <View style={styles.modal}>
-        <Text style={styles.eyebrow}>{tr("food.title")}</Text>
-        <Text accessibilityRole="header" style={styles.title}>{tr(id ? "food.edit" : "food.add")}</Text>
-        <Label>{tr("food.name")}</Label>
-        <Input testID="food-name" accessibilityLabel={tr("food.name")} value={name} onChangeText={setName} placeholder={tr("food.namePlaceholder")} />
-        <Label>{tr("food.date")}</Label>
-        <DateField label={tr("food.date")} testID="food-date" value={date} maximumDate={new Date()} onChange={setDate} />
-        {!inRange && <Hint>{tr("common.dateRange", { from: fmtDate(baby.birth_date, { year: "numeric", month: "long", day: "numeric" }) })}</Hint>}
-        <Row label={tr("food.reaction")}>
-          <Switch testID="food-reaction" accessibilityLabel={tr("food.reaction")} value={reaction} onValueChange={setReaction} />
-        </Row>
-        <Label>{tr("food.note")}</Label>
-        <Input testID="food-note" accessibilityLabel={tr("food.note")} value={note} onChangeText={setNote} placeholder={tr("common.notePlaceholder")} multiline style={styles.note} />
-        {error && <Hint>{tr("common.saveFailed")}</Hint>}
-        <View style={styles.actions}>
-          <Button testID="food-cancel" variant="ghost" label={tr("common.cancel")} accessibilityLabel={tr("common.cancel")} onPress={() => router.back()} style={styles.flex} />
-          <Button testID="food-save" label={tr("common.save")} accessibilityLabel={tr("common.save")} accessibilityState={{ disabled: !valid }} disabled={!valid} onPress={onSave} style={styles.flex} />
-        </View>
-        {id && <Button testID="food-delete" variant="danger" icon="trash" label={tr("common.delete")} accessibilityLabel={tr("common.delete")} onPress={onDelete} />}
+    <PopupCard canClose={!saving}>
+      <Text style={styles.eyebrow}>{tr("food.title")}</Text>
+      <Text accessibilityRole="header" style={styles.title}>{tr(id ? "food.edit" : "food.add")}</Text>
+      <Label>{tr("food.name")}</Label>
+      <Input testID="food-name" accessibilityLabel={tr("food.name")} value={name} onChangeText={setName} placeholder={tr("food.namePlaceholder")} />
+      <Label>{tr("food.date")}</Label>
+      <DateField label={tr("food.date")} testID="food-date" value={date} maximumDate={new Date()} onChange={setDate} />
+      {!inRange && <Hint>{tr("common.dateRange", { from: fmtDate(baby.birth_date, { year: "numeric", month: "long", day: "numeric" }) })}</Hint>}
+      <Row label={tr("food.reaction")}>
+        <Switch testID="food-reaction" accessibilityLabel={tr("food.reaction")} value={reaction} onValueChange={setReaction} />
+      </Row>
+      <Label>{tr("food.note")}</Label>
+      <Input testID="food-note" accessibilityLabel={tr("food.note")} value={note} onChangeText={setNote} placeholder={tr("common.notePlaceholder")} multiline style={styles.note} />
+      {error && <Hint>{tr("common.saveFailed")}</Hint>}
+      <View style={styles.actions}>
+        <Button testID="food-cancel" variant="ghost" label={tr("common.cancel")} accessibilityLabel={tr("common.cancel")} accessibilityState={{ disabled: saving }} disabled={saving} onPress={() => router.back()} style={styles.flex} />
+        <Button testID="food-save" label={tr("common.save")} accessibilityLabel={tr("common.save")} accessibilityState={{ disabled: !valid }} disabled={!valid} onPress={onSave} style={styles.flex} />
       </View>
-    </ScrollView>
+      {id && <Button testID="food-delete" variant="danger" icon="trash" label={tr("common.delete")} accessibilityLabel={tr("common.delete")} accessibilityState={{ disabled: saving }} disabled={saving} onPress={onDelete} />}
+    </PopupCard>
   );
 }
 
 const useStyles = makeStyles((t) => ({
-  screen: { backgroundColor: t.bg },
-  content: { paddingHorizontal: 20 },
-  modal: { backgroundColor: t.surfaceHigh, borderRadius: radius.xl, borderWidth: 1, borderColor: t.border, padding: 20, gap: 12 },
   eyebrow: { ...type.eyebrow, color: t.textMuted },
   title: { ...type.title, color: t.text },
   note: { minHeight: 88 },

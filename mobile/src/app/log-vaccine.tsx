@@ -12,6 +12,7 @@ import { fmtDate, lang, t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { logVaccinesDone } from "@/lib/db";
+import { track } from "@/lib/monitoring";
 import { syncVaccineReminders } from "@/lib/reminders";
 import { scheduleFor } from "@/lib/vaccines";
 import { makeStyles, radius, type } from "@/theme";
@@ -40,6 +41,7 @@ export default function LogVaccine() {
     setError(false);
     try {
       await logVaccinesDone(db, baby!.id, items, iso, note.trim() || null, Crypto.randomUUID());
+      track("entry_saved", { type: "vaccine", has_photo: false, has_voice: false });
       await syncVaccineReminders(db); // swallows its own errors
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
       router.back();

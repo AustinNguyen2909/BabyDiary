@@ -15,7 +15,7 @@ function parse(iso: string): [number, number, number] {
     const t = new Date(Date.UTC(y, mo - 1, d));
     if (t.getUTCFullYear() === y && t.getUTCMonth() === mo - 1 && t.getUTCDate() === d) return [y, mo, d];
   }
-  throw new Error(`Invalid date "${iso}": expected a real YYYY-MM-DD`);
+  throw new Error("Invalid date: expected a real YYYY-MM-DD"); // no values in messages: a crash report would carry them
 }
 
 const utc = (y: number, mo: number, d: number) => Date.UTC(y, mo - 1, d);
@@ -32,7 +32,7 @@ export function daysBetween(from: string, to: string): number {
 
 export function ageOn(birth: string, on: string): Age {
   const totalDays = daysBetween(birth, on);
-  if (totalDays < 0) throw new Error(`Date ${on} is before birth date ${birth}`);
+  if (totalDays < 0) throw new Error("Date is before birth");
   const [by, bm, bd] = parse(birth);
   const [oy, om, od] = parse(on);
 

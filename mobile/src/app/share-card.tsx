@@ -14,6 +14,7 @@ import { ageOn, daysBetween, formatAge } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { MILESTONES } from "@/lib/compose";
 import { CATEGORY_LABELS, getEntry, type OwnedEntry } from "@/lib/db";
+import { reportError, track } from "@/lib/monitoring";
 import { photoUri } from "@/lib/photos";
 import { cardText, isShareable } from "@/lib/share-card";
 import { FONT, makeStyles, radius, type, useTheme } from "@/theme";
@@ -59,7 +60,9 @@ export default function ShareCard() {
     try {
       uri = await captureRef(cardRef, { format: "png", quality: 1, result: "tmpfile", width: px(OUT_W), height: px(OUT_H) });
       await Sharing.shareAsync(uri, { mimeType: "image/png", dialogTitle: tr("share.title") });
-    } catch {
+      track("share_card");
+    } catch (e) {
+      reportError("share_card", e);
       setError(tr("share.error"));
     } finally {
       if (uri) try { new File(uri.startsWith("file://") ? uri : `file://${uri}`).delete(); } catch {} // temp file, best effort

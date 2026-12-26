@@ -1,4 +1,5 @@
 import { todayISO } from "./age.ts";
+import { monitoring } from "./events.ts";
 import type { Lang, Params, TKey } from "../i18n/index.ts";
 import { upcomingReminderDates, scheduleFor, type VaccineItem } from "./vaccines.ts";
 
@@ -91,5 +92,6 @@ async function runSync(db: SyncDb) {
     }
   } catch (e) {
     console.warn("syncVaccineReminders failed", e);
+    (await monitoring()).reportError("reminders", e);
   }
 }

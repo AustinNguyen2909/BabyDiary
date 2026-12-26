@@ -2,6 +2,7 @@ import { LAST_EXPORT_KEY, SNOOZED_KEY } from "./backup-reminder.ts";
 import { daysBetween } from "./age.ts";
 import { DRAFT_KEY } from "./draft.ts";
 import { exportSettled } from "./export.ts";
+import { monitoring } from "./events.ts";
 import { CATEGORY_LABELS, type Baby } from "./db.ts";
 import { HEALTH_KINDS, type HealthKind } from "./health.ts";
 import { crc32, readEntry, readIndex, ZipError, type Reader, type ZipEntry } from "./zip-read.ts";
@@ -414,7 +415,17 @@ export async function pickAndOpenBackup(): Promise<OpenedBackup | null> {
         // Keep-awake is best effort and never fails the restore.
         const awake = await KeepAwake.activateKeepAwakeAsync(KEEP_AWAKE_TAG).then(() => true, () => false);
         try {
-          const result = await restoreBackup(db, store, backup, onProgress, (await import("expo-crypto")).randomUUID);
+          const { randomUUID } = await import("expo-crypto");
+          const m = await monitoring();
+          let result: RestoreResult;
+          try {
+            result = await m.traced("restore_zip", () => restoreBackup(db, store, backup, onProgress, randomUUID));
+          } catch (e) {
+            m.track("restore_done", { ok: false });
+            m.reportError("restore", e);
+            throw e;
+          }
+          m.track("restore_done", { ok: true });
           // Best effort, each on its own: one failing must not skip the others, and nothing fails a committed restore.
           const kv = await import("expo-sqlite/kv-store").then((m) => m.default, () => null);
           const attempt = (f: () => void) => {
@@ -438,6 +449,7 @@ export async function pickAndOpenBackup(): Promise<OpenedBackup | null> {
       close,
     };
   } catch (e) {
+    (await monitoring()).reportError("restore_open", e);
     await close();
     throw e;
   }

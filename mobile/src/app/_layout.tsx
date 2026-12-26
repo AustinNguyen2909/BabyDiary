@@ -1,9 +1,9 @@
 import * as Notifications from "expo-notifications";
-import { router, Stack, useRootNavigationState } from "expo-router";
+import { router, Stack, useRootNavigationState, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import * as SystemUI from "expo-system-ui";
 import * as SplashScreen from "expo-splash-screen";
-import { SQLiteProvider, useSQLiteContext } from "expo-sqlite";
+import { SQLiteProvider, useSQLiteContext, type SQLiteDatabase } from "expo-sqlite";
 import Storage from "expo-sqlite/kv-store";
 import { useEffect, useRef, useState } from "react";
 import { Alert, AppState, LogBox, Text, View } from "react-native";
@@ -17,7 +17,7 @@ import { useTheme, FONT } from "@/theme";
 import { flush as flushFeedback } from "@/lib/feedback-device";
 import { syncVaccineReminders, tappedBabyId } from "@/lib/reminders";
 import { Baby, DB_NAME, getBabies, initDb } from "@/lib/db";
-import { answerUnsentReports, applyStoredConsent, crashPromptNow, getConsent, setConsent } from "@/lib/monitoring";
+import { answerUnsentReports, applyStoredConsent, breadcrumb, crashPromptNow, getConsent, reportError, setConsent, traced, track } from "@/lib/monitoring";
 import { ACTIVE_KEY, pickActive, upsertBaby } from "@/lib/babies";
 
 SplashScreen.preventAutoHideAsync();
@@ -47,6 +47,7 @@ function ReminderTapOpensBaby({ babies, onOpen }: { babies: Baby[]; onOpen: (id:
     } catch {}
     if (!id) return;
     onOpen(id);
+    track("reminder_opened");
     router.dismissTo("/"); // pops pushed screens/modals back to the existing tabs; navigate would stack a second (tabs)
   }, [r, navReady, babies, onOpen]);
   return null;
@@ -54,9 +55,13 @@ function ReminderTapOpensBaby({ babies, onOpen }: { babies: Baby[]; onOpen: (id:
 
 // DB open/migration failed before Gate mounted: drop the splash, then rethrow to the router error screen.
 function onDbError(e: Error): never {
+  reportError("db_open", e);
   SplashScreen.hideAsync();
   throw e;
 }
+
+// Module level: SQLiteProvider reopens the database when onInit changes identity.
+const openDb = (db: SQLiteDatabase) => traced("db_open_migrate", () => initDb(db));
 
 function Gate() {
   const db = useSQLiteContext();
@@ -69,6 +74,11 @@ function Gate() {
   const [consent, setConsentState] = useState(getConsent);
   const { tokens: t, isDark } = useTheme();
   const lang = useLang();
+  // The route pattern only ("day/[date]"): a pathname or params would carry dates and ids.
+  const route = useSegments().join("/");
+  useEffect(() => {
+    breadcrumb(route || "index");
+  }, [route]);
 
   // Root view behind screens/modals: avoids a white flash during transitions in Dusk.
   useEffect(() => {
@@ -102,7 +112,10 @@ function Gate() {
         setActiveId(b?.id ?? null);
         if (b) syncVaccineReminders(db); // not awaited: keeps the splash fast
       })
-      .catch(() => setFailed(true))
+      .catch((e) => {
+        reportError("db_read", e);
+        setFailed(true);
+      })
       .finally(() => setLoaded(true));
   }, [db]);
 
@@ -200,7 +213,12 @@ function Gate() {
       </View>
       {/* After onboarding (baby exists), so new and updating users alike; AppLock mounts later and covers it. */}
       {baby && consent === "undecided" && (
-        <ConsentPrompt onAnswer={(share) => setConsentState(setConsent(share))} />
+        <ConsentPrompt
+          onAnswer={(share) => {
+            setConsentState(setConsent(share));
+            if (share) track("onboarding_done"); // sent here: onboarding finishes before consent exists
+          }}
+        />
       )}
       {baby && <ReminderTapOpensBaby babies={babies} onOpen={activate} />}
     </BabyContext.Provider>
@@ -209,7 +227,7 @@ function Gate() {
 
 export default function RootLayout() {
   return (
-    <SQLiteProvider databaseName={DB_NAME} onInit={initDb} onError={onDbError}>
+    <SQLiteProvider databaseName={DB_NAME} onInit={openDb} onError={onDbError}>
       <Gate />
       <AppLock />
     </SQLiteProvider>

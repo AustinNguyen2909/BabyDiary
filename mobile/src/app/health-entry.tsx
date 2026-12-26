@@ -11,6 +11,7 @@ import { Button, Hint, Input, Label } from "@/components/ui";
 import { t as tr } from "@/i18n/device";
 import { useBaby } from "@/lib/baby-context";
 import { addHealth, atOf, dateOfAt, deleteHealth, getHealth, HEALTH_KINDS, parseTemp, plausibleTemp, updateHealth, type HealthKind } from "@/lib/health";
+import { track } from "@/lib/monitoring";
 import { makeStyles, radius, type } from "@/theme";
 
 export default function HealthEntry() {
@@ -72,6 +73,7 @@ export default function HealthEntry() {
     };
     try {
       await (id ? updateHealth(db, item) : addHealth(db, item));
+      if (!id) track("health_log_saved");
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
       router.back();
     } catch {

@@ -13,7 +13,7 @@ import { Button, Chip, Hint, Icon, Input, Label, Row, Select, Switch } from "@/c
 import { LANG_NAMES, type Lang, type TKey } from "@/i18n";
 import { lang, setLang, t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
-import { getConsent, setConsent } from "@/lib/monitoring";
+import { getConsent, setConsent, track } from "@/lib/monitoring";
 import { authenticate, isLockEnabled, setLockEnabled } from "@/lib/app-lock-auth";
 import { useBaby } from "@/lib/baby-context";
 import { saveBaby } from "@/lib/db";
@@ -118,6 +118,7 @@ export default function Settings() {
       if (r === "ok") {
         setLockEnabled(on);
         setLock(on);
+        if (on) track("app_lock_on");
       } else if (r === "unavailable") setNoPasscode(true);
     } finally {
       busyRef.current = false;
@@ -166,6 +167,7 @@ export default function Settings() {
           if (l === lang) return; // no remount would consume the draft
           draft = { name, birth, hasDue, due, country, leaps };
           setLang(l); // remounts the screen; the draft restores the form
+          track("settings_language", { lang: l });
           syncVaccineReminders(db); // reschedule with copy in the new language; swallows its own errors
         }}
       />

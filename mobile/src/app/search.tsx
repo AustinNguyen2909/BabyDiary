@@ -1,7 +1,7 @@
 import { Image } from "expo-image";
 import { router, useIsFocused } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { FlatList, Keyboard, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -11,6 +11,7 @@ import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { MILESTONES } from "@/lib/compose";
 import { CATEGORY_LABELS, searchEntries, type Category, type SearchEntry } from "@/lib/db";
+import { traced, track } from "@/lib/monitoring";
 import { photoUri } from "@/lib/photos";
 import { filterEntries, monthsOfLife } from "@/lib/search";
 import { cardShadow, catColor, makeStyles, radius, tint, type, useTheme, FONT } from "@/theme";
@@ -36,10 +37,17 @@ function Search({ birth, babyId }: { birth: string; babyId: string }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<Category | "all">("all");
   const [age, setAge] = useState("any");
+  const searched = useRef(false);
+  const onQuery = (q: string) => {
+    setQuery(q);
+    if (searched.current || !q.trim()) return;
+    searched.current = true;
+    track("search_used");
+  };
   useEffect(() => {
     if (!focused) return;
     let cancelled = false;
-    searchEntries(db, babyId)
+    traced("search_query", () => searchEntries(db, babyId))
       .then((r) => !cancelled && setRows(r))
       .catch(() => {}); // an empty list beats an error prompt
     return () => {
@@ -80,7 +88,7 @@ function Search({ birth, babyId }: { birth: string; babyId: string }) {
             <Icon name="chevronLeft" size={20} color={t.text} />
           </Pressable>
           <Text accessibilityRole="header" style={styles.title}>{tr("search.title")}</Text>
-          <Input testID="search-input" value={query} onChangeText={setQuery} placeholder={tr("search.placeholder")} accessibilityLabel={tr("search.placeholder")} returnKeyType="search" autoCorrect={false} />
+          <Input testID="search-input" value={query} onChangeText={onQuery} placeholder={tr("search.placeholder")} accessibilityLabel={tr("search.placeholder")} returnKeyType="search" autoCorrect={false} />
           <View style={styles.chips}>
             {(["all", ...CATS] as const).map((c) => (
               <Chip key={c} testID={`search-cat-${c}`} label={tr(c === "all" ? "cal.filterAll" : CATEGORY_LABELS[c])} selected={category === c} onPress={() => setCategory(c)} dot={c === "all" ? undefined : catColor(t, c)} />

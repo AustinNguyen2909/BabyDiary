@@ -1,6 +1,7 @@
 import { Zip, ZipDeflate } from "fflate";
 import { todayISO } from "./age.ts";
 import { LAST_EXPORT_KEY } from "./backup-reminder.ts";
+import { monitoring, sizeBucket } from "./events.ts";
 
 type Db = { getAllAsync<T>(sql: string, ...params: string[]): Promise<T[]> };
 type Row = Record<string, unknown>;
@@ -106,17 +107,46 @@ export function exportAndShare(db: Db, onProgress?: (done: number, total: number
 /** Resolves when no export is running (restore must not delete files under one). */
 export const exportSettled = (): Promise<void> => (running ?? Promise.resolve()).then(() => {}, () => {});
 
-/** Streams the zip into the cache folder, checks it is really on disk, then opens the share sheet. */
+/** Builds the zip, then opens the share sheet. The trace and export_done are about the zip only. */
 async function runExport(db: Db, onProgress?: (done: number, total: number) => void): Promise<ExportResult> {
-  const { Directory, File, FileMode, Paths } = await import("expo-file-system");
   const Sharing = await import("expo-sharing");
-  const KeepAwake = await import("expo-keep-awake");
   const { t } = await import("../i18n/device.ts");
+  if (!(await Sharing.isAvailableAsync())) return "unavailable";
+  const m = await monitoring();
+  const now = new Date();
+  let zip: Awaited<ReturnType<typeof buildZip>>;
+  try {
+    zip = await m.traced("export_zip", () => buildZip(db, now, onProgress));
+  } catch (e) {
+    m.track("export_done", { ok: false });
+    m.reportError("export", e);
+    throw e;
+  }
+  if (zip === "noSpace") {
+    m.track("export_done", { ok: false });
+    return "noSpace";
+  }
+  m.track("export_done", { ok: true, size_bucket: sizeBucket(zip.size) });
+  try {
+    await Sharing.shareAsync(zip.uri, { mimeType: "application/zip", UTI: "public.zip-archive", dialogTitle: t("settings.exportDialog") });
+  } catch (e) {
+    m.reportError("export", e);
+    throw e;
+  }
+  try {
+    // `now` was taken before the data was read, so an entry written during the export still counts as new.
+    (await import("expo-sqlite/kv-store")).default.setItemSync(LAST_EXPORT_KEY, now.toISOString());
+  } catch {} // a kv-store failure must not turn a finished export into an error
+  return "ok";
+}
+
+/** Streams the zip into the cache folder and checks it is really on disk. */
+async function buildZip(db: Db, now: Date, onProgress?: (done: number, total: number) => void): Promise<{ uri: string; size: number } | "noSpace"> {
+  const { Directory, File, FileMode, Paths } = await import("expo-file-system");
+  const KeepAwake = await import("expo-keep-awake");
   const { photosDir } = await import("./photos.ts");
   const { audioDir } = await import("./audio.ts");
-  if (!(await Sharing.isAvailableAsync())) return "unavailable";
 
-  const now = new Date();
   const data = await exportData(db, now);
   let need = 0; // bytes of media to pack
   const toFiles = (folder: "photos" | "audio", dir: InstanceType<typeof Directory>, rows: Row[]): ZipFile[] =>
@@ -146,12 +176,12 @@ async function runExport(db: Db, onProgress?: (done: number, total: number) => v
   if (free !== null && need > free) return "noSpace";
 
   let awake = false;
+  let written = 0;
   try {
     // Keep-awake is best effort and never fails the export.
     awake = await KeepAwake.activateKeepAwakeAsync(KEEP_AWAKE_TAG).then(() => true, () => false);
     out.create({ overwrite: true });
     const handle = out.open(FileMode.WriteOnly);
-    let written = 0;
     try {
       await writeZip(data, files, async (chunk) => {
         await handle.writeBytes(chunk);
@@ -172,10 +202,5 @@ async function runExport(db: Db, onProgress?: (done: number, total: number) => v
   } finally {
     if (awake) KeepAwake.deactivateKeepAwake(KEEP_AWAKE_TAG).catch(() => {});
   }
-  await Sharing.shareAsync(out.uri, { mimeType: "application/zip", UTI: "public.zip-archive", dialogTitle: t("settings.exportDialog") });
-  try {
-    // `now` was taken before the data was read, so an entry written during the export still counts as new.
-    (await import("expo-sqlite/kv-store")).default.setItemSync(LAST_EXPORT_KEY, now.toISOString());
-  } catch {} // a kv-store failure must not turn a finished export into an error
-  return "ok";
+  return { uri: out.uri, size: written };
 }

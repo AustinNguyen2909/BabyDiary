@@ -59,7 +59,7 @@ Whatever we choose, these stay true and go in the privacy policy:
 - Crashlytics is not a general log stream: it keeps the last ~64 kB of `log()` lines per session and sends them only with a crash or recorded error. Feedback reports go to our own API, not to Crashlytics.
 
 **Events (no content, no free text, no names):**
-`onboarding_done`, `entry_saved {type, has_photo, has_voice}`, `baby_added {count}`, `export_done {size_bucket}`, `restore_done {ok}`, `book_opened`, `share_card`, `search_used`, `health_log_saved {kind}`, `growth_saved`, `doctor_summary_opened`, `reminder_opened`, `app_lock_on`, `feedback_sent {kind}`, `settings_language {lang}`. Later for Phase 3: `paywall_shown`, `trial_started`.
+`onboarding_done`, `entry_saved {type, has_photo, has_voice}`, `baby_added {count}`, `export_done {ok, size_bucket}`, `restore_done {ok}`, `book_opened`, `share_card`, `search_used`, `health_log_saved` (no kind: it is health data), `growth_saved`, `doctor_summary_opened`, `reminder_opened`, `app_lock_on`, `feedback_sent {kind}`, `settings_language {lang}`. Later for Phase 3: `paywall_shown`, `trial_started`.
 
 **Technical notes (checked 2026-12-19 against the Expo and React Native Firebase docs; recheck at build time):**
 - Packages: `@react-native-firebase/app`, `/crashlytics`, `/analytics`, `/perf` via `npx expo install`; plugins in `app.json`; `googleServicesFile` for both platforms. Does not run in Expo Go (we already use dev builds).

@@ -13,6 +13,7 @@ import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { addGrowth, deleteGrowth, fromMetric, getGrowth, likelyTypo, MEASURES, metricOf, unitKey, updateGrowth, valueOf, type Growth, type Measure } from "@/lib/growth";
 import { getUnits } from "@/lib/growth-units";
+import { track } from "@/lib/monitoring";
 import { makeStyles, radius, type } from "@/theme";
 
 const dateOf = (iso: string) => {
@@ -81,6 +82,7 @@ export default function GrowthEntry() {
     setError(false);
     try {
       await (id ? updateGrowth(db, item) : addGrowth(db, item));
+      if (!id) track("growth_saved");
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
       router.back();
     } catch {

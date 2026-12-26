@@ -18,3 +18,4 @@ Each platform keeps its own detailed progress log. This file is the overview; up
 - 2026-12-24 — R4 done (offline report arrived on the live API). R5.1 Firebase setup done. R5.2 consent prompt paused mid-validation (code in a wip commit, not reviewed); resume notes in `mobile/PROGRESS.md`. Backend R3.6 owner alert email deployed.
 - 2026-12-25 — R5.2 consent prompt reviewed, fixed and checked on the Android release build (Firebase collection really toggles). Left for R5.2: iOS sim, ja/vi look. Next: R5.3.
 - 2026-12-25 — R5.3 crash prompt done on Android release (Send really uploads; RNFB 27.2 workarounds in `monitoring.ts`). iOS checks for R5.2 + R5.3 blocked: Maestro iOS driver times out with the Android emulator also running (memory). Next: iOS checks, then R5.4.
+- 2026-12-26 — R5 done: R5.4 events, traces and error reports checked on Android and iOS, incl. the opt-out crash fix. Next: R7.

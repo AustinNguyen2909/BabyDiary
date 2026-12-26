@@ -9,6 +9,7 @@ import { t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { createBook, yearCount, yearHasEntries } from "@/lib/book";
+import { reportError, track } from "@/lib/monitoring";
 import { makeStyles, radius, type, useTheme } from "@/theme";
 
 export default function Book() {
@@ -21,6 +22,7 @@ export default function Book() {
   const [error, setError] = useState(false);
   const [has, setHas] = useState<boolean | null>(null); // null while checking
   const busyRef = useRef(false);
+  useEffect(() => track("book_opened"), []);
   useEffect(() => {
     if (!baby || years === 0) return;
     let live = true;
@@ -38,7 +40,8 @@ export default function Book() {
     setProgress([0, 1]);
     try {
       if ((await createBook(db, baby, year, (done, total) => setProgress([done, total]))) !== "ok") setError(true);
-    } catch {
+    } catch (e) {
+      reportError("book", e);
       setError(true);
     } finally {
       busyRef.current = false;

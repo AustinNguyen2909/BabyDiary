@@ -11,12 +11,13 @@ import { t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { saveBaby } from "@/lib/db";
+import { track } from "@/lib/monitoring";
 import { syncVaccineReminders } from "@/lib/reminders";
 import { makeStyles, radius, type, useTheme } from "@/theme";
 
 export default function AddBaby() {
   const db = useSQLiteContext();
-  const { baby: active, setBaby } = useBaby();
+  const { baby: active, babies, setBaby } = useBaby();
   const { top, bottom } = useSafeAreaInsets();
   const [name, setName] = useState("");
   const [touched, setTouched] = useState(false);
@@ -49,6 +50,7 @@ export default function AddBaby() {
     try {
       await saveBaby(db, next);
       setBaby(next);
+      track("baby_added", { count: babies.length + 1 });
       syncVaccineReminders(db); // not awaited; swallows its own errors
       router.dismissTo("/"); // Settings underneath still holds the old baby's form: saving it would overwrite the wrong baby
     } catch {

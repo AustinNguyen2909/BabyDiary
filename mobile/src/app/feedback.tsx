@@ -9,6 +9,7 @@ import { Button, Hint, Icon, Input, Label, Row, Switch } from "@/components/ui";
 import { t as tr } from "@/i18n/device";
 import { buildReport, cp, enqueue, LIMITS, recentReports, validate, type DeviceInfo, type FormError, type Kind, type OutboxRow } from "@/lib/feedback";
 import { deviceInfo, flush, installId, keepScreenshot, pickScreenshot } from "@/lib/feedback-device";
+import { track } from "@/lib/monitoring";
 import { makeStyles, radius, type, useTheme, FONT, cardShadow } from "@/theme";
 
 const count = (s: string, max: number) => tr("feedback.count", { n: cp(s), max });
@@ -65,6 +66,7 @@ export default function Feedback() {
     try {
       const report = buildReport(form, installId(), attach && device ? device : undefined);
       const id = await enqueue(db, report, shot ? await keepScreenshot(shot) : null);
+      track("feedback_sent", { kind });
       await flush(db);
       const row = await db.getFirstAsync<OutboxRow>("SELECT * FROM outbox WHERE id = ?", id);
       setResult(row);

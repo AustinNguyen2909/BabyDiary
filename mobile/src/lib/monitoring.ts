@@ -1,10 +1,21 @@
 // Device glue: switches Firebase collection (all off by default in firebase.json). Never throws: a Firebase failure must not break the app.
-import { getAnalytics, setAnalyticsCollectionEnabled } from "@react-native-firebase/analytics";
-import { checkForUnsentReports, deleteUnsentReports, didCrashOnPreviousExecution, getCrashlytics, setCrashlyticsCollectionEnabled } from "@react-native-firebase/crashlytics";
-import { getPerformance } from "@react-native-firebase/perf";
+import { getAnalytics, logEvent, setAnalyticsCollectionEnabled } from "@react-native-firebase/analytics";
+import { checkForUnsentReports, deleteUnsentReports, didCrashOnPreviousExecution, getCrashlytics, log, recordError, setCrashlyticsCollectionEnabled } from "@react-native-firebase/crashlytics";
+import { getPerformance, trace } from "@react-native-firebase/perf";
 import Storage from "expo-sqlite/kv-store";
 
 import { collectionOn, crashPrompt, readConsent, writeConsent, type Consent } from "./consent";
+import { safeError, type Events } from "./events";
+
+// Uncaught JS errors: Crashlytics and React Native's own crash both record error.message, so hand them a copy without it.
+// getCrashlytics() first: it installs its handler on first use, and ours must run before it. Dev keeps the real message for the red box.
+if (!__DEV__) {
+  try {
+    getCrashlytics();
+  } catch {}
+  const next = ErrorUtils.getGlobalHandler();
+  ErrorUtils.setGlobalHandler((e, fatal) => next(safeError("uncaught", e), fatal));
+}
 
 export function applyConsent(on: boolean) {
   const run = (f: () => Promise<unknown>) => {
@@ -59,4 +70,47 @@ export function answerUnsentReports(send: boolean) {
     if (send) (c as unknown as { native: { sendUnsentReports(): void } }).native.sendUnsentReports();
     else deleteUnsentReports(c).catch(() => {});
   } catch {}
+}
+
+const sharing = () => collectionOn(getConsent());
+
+export function track<K extends keyof Events>(name: K, ...[params]: Events[K] extends undefined ? [] : [params: Events[K]]) {
+  try {
+    if (!sharing()) return;
+    const sent = params && Object.fromEntries(Object.entries(params).map(([k, v]) => [k, typeof v === "boolean" ? Number(v) : v]));
+    logEvent(getAnalytics(), name as string, sent);
+  } catch {}
+}
+
+/** A caught error worth knowing about; safeError keeps its message out. */
+export function reportError(step: string, e: unknown) {
+  try {
+    if (sharing()) recordError(getCrashlytics(), safeError(step, e));
+  } catch {}
+}
+
+export function breadcrumb(screen: string) {
+  try {
+    if (sharing()) log(getCrashlytics(), screen);
+  } catch {}
+}
+
+/** Runs fn once, inside a Perf trace when collection is on. */
+export async function traced<T>(name: string, fn: () => Promise<T>): Promise<T> {
+  let running: ReturnType<typeof trace> | undefined;
+  try {
+    if (sharing()) {
+      running = trace(getPerformance(), name);
+      running.start();
+    }
+  } catch {
+    running = undefined;
+  }
+  try {
+    return await fn();
+  } finally {
+    try {
+      running?.stop();
+    } catch {}
+  }
 }

@@ -1,5 +1,6 @@
 import { formatAge } from "./age.ts";
 import { MILESTONES } from "./compose.ts";
+import { monitoring } from "./events.ts";
 import type { Entry } from "./db.ts";
 import type { Lang } from "../i18n/index.ts";
 import type { Translate } from "./reminders.ts";
@@ -208,18 +209,21 @@ export async function createBook(db: Db, baby: { id: string; name: string; birth
   const months = bookMonths(baby.birth_date, year, today, await bookEntries(db, baby.id, first, last < today ? last : today));
   if (!months.length) return "empty";
 
-  onProgress(0, months.length);
-  for (let i = 0; i < months.length; i++) {
-    const uris: string[] = [];
-    for (const name of months[i].photos) {
-      const u = await embedPhoto(name); // sequential on purpose: one decoded image at a time
-      if (u) uris.push(u);
+  const m = await monitoring();
+  const { uri } = await m.traced("book_render", async () => {
+    onProgress(0, months.length);
+    for (let i = 0; i < months.length; i++) {
+      const uris: string[] = [];
+      for (const name of months[i].photos) {
+        const u = await embedPhoto(name); // sequential on purpose: one decoded image at a time
+        if (u) uris.push(u);
+      }
+      months[i] = { ...months[i], photos: uris };
+      onProgress(i + 1, months.length);
     }
-    months[i] = { ...months[i], photos: uris };
-    onProgress(i + 1, months.length);
-  }
-  const html = bookHtml({ name: baby.name, birth: baby.birth_date, year, months }, t, lang, (d) => fmtDate(d, { day: "numeric", month: "short", year: "numeric" }));
-  const { uri } = await Print.printToFileAsync({ html });
+    const html = bookHtml({ name: baby.name, birth: baby.birth_date, year, months }, t, lang, (d) => fmtDate(d, { day: "numeric", month: "short", year: "numeric" }));
+    return Print.printToFileAsync({ html });
+  });
   try {
     await Sharing.shareAsync(uri, { mimeType: "application/pdf", UTI: "com.adobe.pdf", dialogTitle: t("book.dialog") });
   } catch {

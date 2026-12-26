@@ -27,6 +27,7 @@ import { canSave, formatDuration, MILESTONES, parseISO, twinsFor, unsavedFiles }
 import { CATEGORY_LABELS, deleteEntry, getEntry, saveEntries, type Baby, type Category, type EntryItem, type OwnedEntry, type RemovedFiles } from "@/lib/db";
 import { clearDraft, decideDraft, draftOwner, DRAFT_KEY, entryContent, parseDraft, writeDraft, type Content, type Draft, type Files } from "@/lib/draft";
 import { dropFiles } from "@/lib/drop-files";
+import { reportError, track as trackEvent } from "@/lib/monitoring";
 import { audioExists, audioUri, copyRecording, deleteUri, storeRecording } from "@/lib/audio";
 import { copyPhoto, pickPhotos, photoExists, photoUri, storePhoto } from "@/lib/photos";
 import { catColor, makeStyles, radius, type, useTheme, FONT } from "@/theme";
@@ -383,7 +384,10 @@ function Composer({ baby, babies, seq, saved, draft, dateParam, onDiscarded }: {
       if (unmountedRef.current) return; // left while the picker was open: store nothing
       const added = picked.map((p): Photo => {
         const key = Crypto.randomUUID();
-        const pending = storePhoto(p).catch(() => null);
+        const pending = storePhoto(p).catch((e) => {
+          reportError("photo_save", e);
+          return null;
+        });
         ctx.current.jobs.photos.push(pending);
         pending.then((name) => {
           if (!name) return;
@@ -539,7 +543,8 @@ function Composer({ baby, babies, seq, saved, draft, dateParam, onDiscarded }: {
       committedRef.current = true; // set before the write so an unmount mid-save can't delete referenced files
       try {
         removed = await saveEntries(db, items);
-      } catch {
+      } catch (e) {
+        reportError("entry_save", e);
         committedRef.current = false; // keep the photos so Save can be retried
         // left mid-save: the unmount path was skipped, so keep the content as a draft now
         if (unmountedRef.current) await leave(db, c).catch(() => {}); // awaited: a new composer waits for this
@@ -547,6 +552,7 @@ function Composer({ baby, babies, seq, saved, draft, dateParam, onDiscarded }: {
         end();
         return;
       }
+      if (!saved) trackEvent("entry_saved", { type: category, has_photo: names.length > 0, has_voice: !!audioName });
       c.closed = true; // committed: the draft is done. Order: commit, clear the slot, delete files.
       clearSlot(c);
       await dropFiles(db, {

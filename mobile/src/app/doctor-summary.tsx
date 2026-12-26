@@ -12,6 +12,7 @@ import { loadSummary, PERIODS, periodOf, type Period, type Summary } from "@/lib
 import { fromMetric, MEASURES, unitKey, valueOf } from "@/lib/growth";
 import { getUnits } from "@/lib/growth-units";
 import { dateOfAt } from "@/lib/health";
+import { track } from "@/lib/monitoring";
 import { scheduleFor } from "@/lib/vaccines";
 import { FONT, makeStyles, radius, useTheme } from "@/theme";
 
@@ -29,6 +30,7 @@ export default function DoctorSummary() {
   const [failed, setFailed] = useState(false);
   const babyId = baby?.id;
   const today = todayISO();
+  useEffect(() => track("doctor_summary_opened"), []);
   const { from, to } = periodOf(today, days);
   useEffect(() => {
     if (!babyId) return;

@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { FlatList, Keyboard, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { Header } from "@/components/Header";
 import { Chip, Icon, Input, Select } from "@/components/ui";
 import { fmtDate, t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
@@ -29,7 +30,7 @@ export default function SearchRoute() {
 
 function Search({ birth, babyId }: { birth: string; babyId: string }) {
   const db = useSQLiteContext();
-  const { top, bottom } = useSafeAreaInsets();
+  const { bottom } = useSafeAreaInsets();
   const styles = useStyles();
   const { tokens: t } = useTheme();
   const focused = useIsFocused();
@@ -74,70 +75,71 @@ function Search({ birth, babyId }: { birth: string; babyId: string }) {
     [rows, query, category, age, birth],
   );
   return (
-    <FlatList
-      style={styles.screen}
-      contentContainerStyle={[styles.content, { paddingTop: top + 16, paddingBottom: bottom + 20 + keyboard }]}
-      data={shown}
-      keyExtractor={(e) => e.id}
-      keyboardShouldPersistTaps="handled"
-      keyboardDismissMode="on-drag"
-      automaticallyAdjustKeyboardInsets
-      ListHeaderComponent={
-        <View style={styles.header}>
-          <Pressable testID="search-back" accessibilityRole="button" accessibilityLabel={tr("common.back")} onPress={() => router.back()} hitSlop={8} style={styles.back}>
-            <Icon name="chevronLeft" size={20} color={t.text} />
-          </Pressable>
-          <Text accessibilityRole="header" style={styles.title}>{tr("search.title")}</Text>
-          <Input testID="search-input" value={query} onChangeText={onQuery} placeholder={tr("search.placeholder")} accessibilityLabel={tr("search.placeholder")} returnKeyType="search" autoCorrect={false} />
-          <View style={styles.chips}>
-            {(["all", ...CATS] as const).map((c) => (
-              <Chip key={c} testID={`search-cat-${c}`} label={tr(c === "all" ? "cal.filterAll" : CATEGORY_LABELS[c])} selected={category === c} onPress={() => setCategory(c)} dot={c === "all" ? undefined : catColor(t, c)} />
-            ))}
-          </View>
-          <Select testID="search-age" label={tr("search.age")} value={age} options={ageOptions} onChange={setAge} />
-        </View>
-      }
-      ListEmptyComponent={<Text testID="search-empty" style={styles.empty}>{tr("search.empty")}</Text>}
-      renderItem={({ item: e }) => {
-        const color = catColor(t, e.category);
-        const category = tr(CATEGORY_LABELS[e.category]);
-        const tag = e.milestone_tag ? milestoneLabel(e.milestone_tag) : null;
-        return (
-          <Pressable
-            testID={`search-result-${e.id}`}
-            accessibilityRole="button"
-            accessibilityLabel={`${fmtDate(e.date, { year: "numeric", month: "long", day: "numeric" })}, ${category}${tag ? `, ${tag}` : ""}${e.note ? `, ${e.note}` : ""}`}
-            onPress={() => router.push({ pathname: "/compose", params: { id: e.id } })}
-            style={styles.card}
-          >
-            <View style={styles.main}>
-              <Text style={styles.date}>{fmtDate(e.date, { year: "numeric", month: "short", day: "numeric" })}</Text>
-              <View style={[styles.badge, { backgroundColor: tint(color) }]}>
-                <View style={[styles.dot, { backgroundColor: color }]} />
-                <Text style={styles.badgeText}>{category}{tag ? ` · ${tag}` : ""}</Text>
-                {!!e.has_audio && <Icon name="mic" size={14} color={t.textMuted} />}
-              </View>
-              {!!e.note && <Text numberOfLines={2} style={styles.body}>{e.note}</Text>}
+    <View style={styles.screen}>
+      <Header backTestID="search-back" title={tr("search.title")} />
+      <View style={styles.searchBar}>
+        <Input testID="search-input" value={query} onChangeText={onQuery} placeholder={tr("search.placeholder")} accessibilityLabel={tr("search.placeholder")} returnKeyType="search" autoCorrect={false} />
+      </View>
+      <FlatList
+        style={styles.list}
+        contentContainerStyle={[styles.content, { paddingBottom: bottom + 20 + keyboard }]}
+        data={shown}
+        keyExtractor={(e) => e.id}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        automaticallyAdjustKeyboardInsets
+        ListHeaderComponent={
+          <View style={styles.header}>
+            <View style={styles.chips}>
+              {(["all", ...CATS] as const).map((c) => (
+                <Chip key={c} testID={`search-cat-${c}`} label={tr(c === "all" ? "cal.filterAll" : CATEGORY_LABELS[c])} selected={category === c} onPress={() => setCategory(c)} dot={c === "all" ? undefined : catColor(t, c)} />
+              ))}
             </View>
-            {e.photo && (
-              <View style={styles.thumbWrap}>
-                <Image source={{ uri: photoUri(e.photo) }} style={styles.thumb} />
-                <View style={[StyleSheet.absoluteFill, styles.dim]} />
+            <Select testID="search-age" label={tr("search.age")} value={age} options={ageOptions} onChange={setAge} />
+          </View>
+        }
+        ListEmptyComponent={<Text testID="search-empty" style={styles.empty}>{tr("search.empty")}</Text>}
+        renderItem={({ item: e }) => {
+          const color = catColor(t, e.category);
+          const category = tr(CATEGORY_LABELS[e.category]);
+          const tag = e.milestone_tag ? milestoneLabel(e.milestone_tag) : null;
+          return (
+            <Pressable
+              testID={`search-result-${e.id}`}
+              accessibilityRole="button"
+              accessibilityLabel={`${fmtDate(e.date, { year: "numeric", month: "long", day: "numeric" })}, ${category}${tag ? `, ${tag}` : ""}${e.note ? `, ${e.note}` : ""}`}
+              onPress={() => router.push({ pathname: "/compose", params: { id: e.id } })}
+              style={styles.card}
+            >
+              <View style={styles.main}>
+                <Text style={styles.date}>{fmtDate(e.date, { year: "numeric", month: "short", day: "numeric" })}</Text>
+                <View style={[styles.badge, { backgroundColor: tint(color) }]}>
+                  <View style={[styles.dot, { backgroundColor: color }]} />
+                  <Text style={styles.badgeText}>{category}{tag ? ` · ${tag}` : ""}</Text>
+                  {!!e.has_audio && <Icon name="mic" size={14} color={t.textMuted} />}
+                </View>
+                {!!e.note && <Text numberOfLines={2} style={styles.body}>{e.note}</Text>}
               </View>
-            )}
-          </Pressable>
-        );
-      }}
-    />
+              {e.photo && (
+                <View style={styles.thumbWrap}>
+                  <Image source={{ uri: photoUri(e.photo) }} style={styles.thumb} />
+                  <View style={[StyleSheet.absoluteFill, styles.dim]} />
+                </View>
+              )}
+            </Pressable>
+          );
+        }}
+      />
+    </View>
   );
 }
 
 const useStyles = makeStyles((t) => ({
   screen: { flex: 1, backgroundColor: t.bg },
-  content: { paddingHorizontal: 20, gap: 12 },
-  back: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: t.surface, borderWidth: 1, borderColor: t.border, alignItems: "center", justifyContent: "center" },
+  list: { flex: 1 },
+  content: { paddingHorizontal: 20, gap: 12, paddingTop: 8 },
+  searchBar: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 4 },
   header: { gap: 12, marginBottom: 4 },
-  title: { ...type.title, color: t.text },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   card: { flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: t.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: t.border, padding: 14, ...cardShadow(t) },
   main: { flex: 1, gap: 8 },

@@ -159,10 +159,10 @@ Test notes: an iOS simulator app is a Mac process: `kill -SEGV <pid>` from the M
 ## UI improvements (`../docs/ui_improve_plan.md`)
 | Task | Status | Commit | Notes |
 |---|---|---|---|
-| U1 Placeholders, block padding, Health label | ✅ Android emulator / ⏳ iOS, other languages | this commit | `Section` in `ui.tsx`; new strings need native-speaker review |
-| U2 Loading state on buttons | ✅ Android emulator / ⏳ iOS | this commit | `Button.loading`, `Progress`, `exportStatus()`; composer: only Save spins |
-| U3 Fixed header + bottom action on pushed screens | 🔄 | | |
-| U4 Pop-up forms, consent pop-up, tap outside to close | ⬜ | | |
+| U1 Placeholders, block padding, Health label | ✅ Android emulator / ⏳ iOS, other languages | `f56e43a` | `Section` in `ui.tsx`; new strings need native-speaker review |
+| U2 Loading state on buttons | ✅ Android emulator / ⏳ iOS | `f56e43a` | `Button.loading`, `Progress`, `exportStatus()`; composer: only Save spins |
+| U3 Fixed header + bottom action on pushed screens | ✅ Android emulator / ⏳ iOS, long titles, large fonts | this commit | `Header`, `HeaderBar`, `FooterBar`; Settings and Health move to tabs in U6 |
+| U4 Pop-up forms, consent pop-up, tap outside to close | 🔄 | | |
 | U5 Baby menu, Edit baby screen | ⬜ | | |
 | U6 Four tabs, floating bar, new Settings | ⬜ | | |
 | U7 Pink theme + appearance previews | ⬜ | | |

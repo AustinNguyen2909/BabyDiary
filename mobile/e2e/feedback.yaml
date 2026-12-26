@@ -34,6 +34,7 @@ appId: com.app.colly.babyjournal
     visible:
       id: feedback-title
     timeout: 10000
+- assertVisible: { id: feedback-send } # fixed footer: no scrolling needed
 - tapOn:
     id: feedback-title
 - inputText: Test report
@@ -41,10 +42,6 @@ appId: com.app.colly.babyjournal
     id: feedback-body
 - inputText: Something went wrong
 - hideKeyboard
-- scrollUntilVisible:
-    element:
-      id: feedback-send
-    direction: DOWN
 - setAirplaneMode: enabled
 - tapOn:
     id: feedback-send

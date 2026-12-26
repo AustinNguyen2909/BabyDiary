@@ -157,6 +157,9 @@ All components below exist in BabyDiary today and must conform to these exact st
   - Active tab: `primary` icon + `12px` SemiBold label; Inactive tab: `textMuted`.
   - *Note:* Always render proper vector/SF Symbol icons on both iOS and Android (no empty box fallbacks).
 
+- **Screen Header** (`src/components/Header.tsx`, every pushed screen)
+  - Fixed above the scroll view, solid `bg`, covers the top inset. `48×48` circular Back button (`surface`, `1px` `border`) on the left, centred one-line title (`18px` Bold, header role), optional right slot as wide as Back so the title stays centred. Tapping the bar closes the keyboard.
+
 ### 5.3 Home Screen Components (`src/app/(tabs)/index.tsx`)
 - **Home Header:**
   - Left: Baby's name (`display` `28px` Bold) + inline **Age Pill** (`secondarySoft` fill, `onSecondarySoft` `13px` SemiBold tabular-nums, `minHeight: 40`, `borderRadius: 9999`). Include swap arrows icon (`⇄`, `1.75px` stroke) when adjusted age is eligible.
@@ -223,6 +226,9 @@ All components below exist in BabyDiary today and must conform to these exact st
   2. *Recording:* `primarySoft` container (`borderRadius: 16`, `1px` `primary` border, `minHeight: 52`), gently pulsing `10px` `danger` dot + `"Recording"` + live tabular timer (`0:14`), and compact `primary` `"Stop"` pill button (`minHeight: 40`).
   3. *Recorded:* `surfaceAlt` bar (`borderRadius: 16`, `minHeight: 52`), `secondarySoft` `Play`/`Pause` pill left, minimal 7-bar sage waveform center, tabular duration (`0:18`), and `danger` `"Delete"` action right.
   - *Permission denied:* `dangerSoft` rounded (`16px`) inline banner with mic-off icon (`danger`) + calm `13px` `text` message.
+- **Footer Bar** (`FooterBar` in `ui.tsx`: Send, add-baby Save, Create book, Share)
+  - The screen's main action, fixed under the scroll view: solid `bg`, `1px` top `border`, `paddingHorizontal: 20`, `12px` padding plus the bottom inset (no inset while the keyboard is open). Stays above the keyboard: a screen with inputs wraps it and its scroll view in `KeyboardAvoidingView behavior="padding"`.
+  - General errors and progress text go in the bar above the button; field errors stay next to their field. Not used on Settings, the composer or the entry forms.
 - **Elevated Modal & Onboarding Cards (`log-vaccine.tsx`, `onboarding.tsx` step 2):**
   - Container: `surfaceHigh`, `borderRadius: 28`, `1px` `border`, `padding: 20`.
   - `Log Vaccine`: Eyebrow `LOG IMMUNIZATION` (`alert`), title, vaccine names, `surfaceAlt` date row, side-by-side `Cancel` (outlined ghost) and `Save record` (`primary`) pills.

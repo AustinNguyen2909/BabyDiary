@@ -5,6 +5,7 @@ import { Pressable, SectionList, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { GrowthTab } from "@/components/GrowthTab";
+import { Header } from "@/components/Header";
 import { Button, Chip, Icon, type IconName } from "@/components/ui";
 import { fmtDate, fmtTime, lang, t as tr } from "@/i18n/device";
 import { listFood, type Food } from "@/lib/food";
@@ -25,7 +26,7 @@ export default function HealthRoute() {
 
 function Health({ babyId }: { babyId: string }) {
   const db = useSQLiteContext();
-  const { top, bottom } = useSafeAreaInsets();
+  const { bottom } = useSafeAreaInsets();
   const styles = useStyles();
   const { tokens: t } = useTheme();
   const focused = useIsFocused();
@@ -58,125 +59,123 @@ function Health({ babyId }: { babyId: string }) {
   const sections = groupByDay(items).map((g) => ({ date: g.date, data: g.items }));
   const num = new Intl.NumberFormat(lang);
   return (
-    <SectionList
-      style={styles.screen}
-      contentContainerStyle={[styles.content, { paddingTop: top + 16, paddingBottom: bottom + 20 }]}
-      sections={active === "log" ? sections : []}
-      keyExtractor={(h) => h.id}
-      stickySectionHeadersEnabled={false}
-      ListHeaderComponent={
-        <View style={styles.header}>
-          <Pressable testID="health-back" accessibilityRole="button" accessibilityLabel={tr("common.back")} onPress={() => router.back()} hitSlop={8} style={styles.back}>
-            <Icon name="chevronLeft" size={20} color={t.text} />
-          </Pressable>
-          <Text accessibilityRole="header" style={styles.title}>{tr("health.title")}</Text>
-          <Button testID="health-doctor-summary" variant="secondary" icon="health" label={tr("summary.open")} accessibilityLabel={tr("summary.open")} onPress={() => router.push("/doctor-summary")} style={styles.add} />
-          <View style={styles.adds}>
-            {TABS.map((k) => (
-              <Chip
-                key={k}
-                testID={`health-tab-${k}`}
-                label={tr(`health.tab.${k}`)}
-                selected={active === k}
-                onPress={() => {
-                  setTab(k);
-                  if (date) router.setParams({ date: "" });
-                }}
-              />
-            ))}
-          </View>
-          {active === "log" && (
-          <View style={styles.adds}>
-            {HEALTH_KINDS.map((k) => (
-              <Button
-                key={k}
-                testID={`health-add-${k}`}
-                variant="soft"
-                icon={KIND_ICON[k]}
-                label={tr(`health.${k}`)}
-                accessibilityLabel={`${tr("health.add")}: ${tr(`health.${k}`)}`}
-                onPress={() => router.push({ pathname: "/health-entry", params: { kind: k } })}
-                style={styles.add}
-              />
-            ))}
-          </View>
-          )}
-          {date && (
+    <View style={styles.screen}>
+      <Header backTestID="health-back" title={tr("health.title")} />
+      <SectionList
+        style={styles.list}
+        contentContainerStyle={[styles.content, { paddingBottom: bottom + 20 }]}
+        sections={active === "log" ? sections : []}
+        keyExtractor={(h) => h.id}
+        stickySectionHeadersEnabled={false}
+        ListHeaderComponent={
+          <View style={styles.header}>
+            <Button testID="health-doctor-summary" variant="secondary" icon="health" label={tr("summary.open")} accessibilityLabel={tr("summary.open")} onPress={() => router.push("/doctor-summary")} style={styles.add} />
             <View style={styles.adds}>
-              <Text style={styles.day}>{fmtDate(date, { year: "numeric", month: "long", day: "numeric" })}</Text>
-              <Chip testID="health-all-days" label={tr("health.allDays")} selected={false} onPress={() => router.setParams({ date: "" })} />
+              {TABS.map((k) => (
+                <Chip
+                  key={k}
+                  testID={`health-tab-${k}`}
+                  label={tr(`health.tab.${k}`)}
+                  selected={active === k}
+                  onPress={() => {
+                    setTab(k);
+                    if (date) router.setParams({ date: "" });
+                  }}
+                />
+              ))}
             </View>
-          )}
-        </View>
-      }
-      ListFooterComponent={
-        active === "growth" ? <GrowthTab babyId={babyId} /> : active === "log" ? undefined : (
-          <View style={styles.foods}>
-            <Text accessibilityRole="header" style={styles.day}>{tr("food.title")}</Text>
+            {active === "log" && (
             <View style={styles.adds}>
-              <Button testID="food-add" variant="soft" icon="plus" label={tr("food.add")} accessibilityLabel={tr("food.add")} onPress={() => router.push("/food-entry")} style={styles.add} />
-              <Chip testID="food-filter-reaction" label={tr("food.reaction")} selected={onlyReaction} onPress={() => setOnlyReaction((v) => !v)} />
+              {HEALTH_KINDS.map((k) => (
+                <Button
+                  key={k}
+                  testID={`health-add-${k}`}
+                  variant="soft"
+                  icon={KIND_ICON[k]}
+                  label={tr(`health.${k}`)}
+                  accessibilityLabel={`${tr("health.add")}: ${tr(`health.${k}`)}`}
+                  onPress={() => router.push({ pathname: "/health-entry", params: { kind: k } })}
+                  style={styles.add}
+                />
+              ))}
             </View>
-            {foods.length === 0 && <Text testID="food-empty" style={styles.empty}>{tr(onlyReaction ? "food.emptyReaction" : "food.empty")}</Text>}
-            {foods.map((f) => {
-              const when = fmtDate(f.first_date, { year: "numeric", month: "long", day: "numeric" });
-              return (
-                <Pressable
-                  key={f.id}
-                  testID={`food-row-${f.id}`}
-                  accessibilityRole="button"
-                  accessibilityLabel={`${f.name}, ${when}${f.reaction ? `, ${tr("food.reaction")}` : ""}${f.note ? `, ${f.note}` : ""}`}
-                  onPress={() => router.push({ pathname: "/food-entry", params: { id: f.id } })}
-                  style={styles.card}
-                >
-                  <View style={styles.body}>
-                    <Text style={styles.value}>{f.name}</Text>
-                    <Text style={styles.meta}>{f.reaction ? `${when} · ${tr("food.reaction")}` : when}</Text>
-                    {!!f.note && <Text style={styles.noteText}>{f.note}</Text>}
-                  </View>
-                </Pressable>
-              );
-            })}
+            )}
+            {date && (
+              <View style={styles.adds}>
+                <Text style={styles.day}>{fmtDate(date, { year: "numeric", month: "long", day: "numeric" })}</Text>
+                <Chip testID="health-all-days" label={tr("health.allDays")} selected={false} onPress={() => router.setParams({ date: "" })} />
+              </View>
+            )}
           </View>
-        )
-      }
-      ListEmptyComponent={active === "log" ? <Text testID="health-empty" style={styles.empty}>{tr("health.empty")}</Text> : undefined}
-      renderSectionHeader={({ section }) => (
-        <Text style={styles.day}>{fmtDate(section.date, { weekday: "short", year: "numeric", month: "long", day: "numeric" })}</Text>
-      )}
-      renderItem={({ item: h }) => {
-        const label = tr(`health.${h.kind}`);
-        const value = h.kind === "temperature" && h.temp_c !== null ? tr("health.tempValue", { value: num.format(h.temp_c) }) : h.text;
-        const time = fmtTime(dateOfAt(h.at));
-        return (
-          <Pressable
-            testID={`health-row-${h.id}`}
-            accessibilityRole="button"
-            accessibilityLabel={`${label}, ${time}${value ? `, ${value}` : ""}${h.note ? `, ${h.note}` : ""}`}
-            onPress={() => router.push({ pathname: "/health-entry", params: { id: h.id } })}
-            style={styles.card}
-          >
-            <View style={styles.icon}>
-              <Icon name={KIND_ICON[h.kind]} size={20} color={t.textMuted} />
+        }
+        ListFooterComponent={
+          active === "growth" ? <GrowthTab babyId={babyId} /> : active === "log" ? undefined : (
+            <View style={styles.foods}>
+              <Text accessibilityRole="header" style={styles.day}>{tr("food.title")}</Text>
+              <View style={styles.adds}>
+                <Button testID="food-add" variant="soft" icon="plus" label={tr("food.add")} accessibilityLabel={tr("food.add")} onPress={() => router.push("/food-entry")} style={styles.add} />
+                <Chip testID="food-filter-reaction" label={tr("food.reaction")} selected={onlyReaction} onPress={() => setOnlyReaction((v) => !v)} />
+              </View>
+              {foods.length === 0 && <Text testID="food-empty" style={styles.empty}>{tr(onlyReaction ? "food.emptyReaction" : "food.empty")}</Text>}
+              {foods.map((f) => {
+                const when = fmtDate(f.first_date, { year: "numeric", month: "long", day: "numeric" });
+                return (
+                  <Pressable
+                    key={f.id}
+                    testID={`food-row-${f.id}`}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${f.name}, ${when}${f.reaction ? `, ${tr("food.reaction")}` : ""}${f.note ? `, ${f.note}` : ""}`}
+                    onPress={() => router.push({ pathname: "/food-entry", params: { id: f.id } })}
+                    style={styles.card}
+                  >
+                    <View style={styles.body}>
+                      <Text style={styles.value}>{f.name}</Text>
+                      <Text style={styles.meta}>{f.reaction ? `${when} · ${tr("food.reaction")}` : when}</Text>
+                      {!!f.note && <Text style={styles.noteText}>{f.note}</Text>}
+                    </View>
+                  </Pressable>
+                );
+              })}
             </View>
-            <View style={styles.body}>
-              <Text style={styles.meta}>{label} · {time}</Text>
-              {!!value && <Text style={styles.value}>{value}</Text>}
-              {!!h.note && <Text style={styles.noteText}>{h.note}</Text>}
-            </View>
-          </Pressable>
-        );
-      }}
-    />
+          )
+        }
+        ListEmptyComponent={active === "log" ? <Text testID="health-empty" style={styles.empty}>{tr("health.empty")}</Text> : undefined}
+        renderSectionHeader={({ section }) => (
+          <Text style={styles.day}>{fmtDate(section.date, { weekday: "short", year: "numeric", month: "long", day: "numeric" })}</Text>
+        )}
+        renderItem={({ item: h }) => {
+          const label = tr(`health.${h.kind}`);
+          const value = h.kind === "temperature" && h.temp_c !== null ? tr("health.tempValue", { value: num.format(h.temp_c) }) : h.text;
+          const time = fmtTime(dateOfAt(h.at));
+          return (
+            <Pressable
+              testID={`health-row-${h.id}`}
+              accessibilityRole="button"
+              accessibilityLabel={`${label}, ${time}${value ? `, ${value}` : ""}${h.note ? `, ${h.note}` : ""}`}
+              onPress={() => router.push({ pathname: "/health-entry", params: { id: h.id } })}
+              style={styles.card}
+            >
+              <View style={styles.icon}>
+                <Icon name={KIND_ICON[h.kind]} size={20} color={t.textMuted} />
+              </View>
+              <View style={styles.body}>
+                <Text style={styles.meta}>{label} · {time}</Text>
+                {!!value && <Text style={styles.value}>{value}</Text>}
+                {!!h.note && <Text style={styles.noteText}>{h.note}</Text>}
+              </View>
+            </Pressable>
+          );
+        }}
+      />
+    </View>
   );
 }
 
 const useStyles = makeStyles((t) => ({
   screen: { flex: 1, backgroundColor: t.bg },
-  content: { paddingHorizontal: 20 },
-  back: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: t.surface, borderWidth: 1, borderColor: t.border, alignItems: "center", justifyContent: "center" },
+  list: { flex: 1 },
+  content: { paddingHorizontal: 20, paddingTop: 8 },
   header: { gap: 12, marginBottom: 8 },
-  title: { ...type.title, color: t.text },
   adds: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   add: { minHeight: 48, paddingHorizontal: 14 },
   day: { ...type.section, color: t.text, marginTop: 16, marginBottom: 8 },

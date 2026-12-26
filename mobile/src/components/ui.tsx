@@ -1,7 +1,7 @@
 import { SymbolView } from "expo-symbols";
 import { useEffect, useState, type ReactNode } from "react";
 import {
-  ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Switch as RNSwitch, Text, TextInput, View,
+  ActivityIndicator, Keyboard, Modal, Platform, Pressable, ScrollView, StyleSheet, Switch as RNSwitch, Text, TextInput, View,
   type ColorValue, type PressableProps, type StyleProp, type SwitchProps, type TextInputProps, type ViewProps, type ViewStyle,
 } from "react-native";
 
@@ -126,6 +126,24 @@ export function Progress({ children }: { children: ReactNode }) {
   const s = useStyles();
   if (!children) return null;
   return <Text accessibilityLiveRegion="polite" style={s.progress}>{children}</Text>;
+}
+
+/** Fixed under a screen's scroll view, for its main action. A screen with inputs wraps both in KeyboardAvoidingView. */
+export function FooterBar({ children }: { children: ReactNode }) {
+  const s = useStyles();
+  const { bottom } = useSafeAreaInsets();
+  const [keyboard, setKeyboard] = useState(() => Keyboard.isVisible());
+  useEffect(() => {
+    const ios = Platform.OS === "ios";
+    const show = Keyboard.addListener(ios ? "keyboardWillShow" : "keyboardDidShow", () => setKeyboard(true));
+    const hide = Keyboard.addListener(ios ? "keyboardWillHide" : "keyboardDidHide", () => setKeyboard(false));
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
+  // the keyboard covers the home indicator / navigation bar, so no inset while it is open
+  return <View style={[s.footer, { paddingBottom: (keyboard ? 0 : bottom) + 12 }]}>{children}</View>;
 }
 
 /** Card block with even padding (Settings, Feedback). */
@@ -293,6 +311,7 @@ const useStyles = makeStyles((t) => ({
   hidden: { opacity: 0 },
   spinner: { position: "absolute" },
   progress: { ...type.caption, color: t.textMuted, textAlign: "center" },
+  footer: { paddingHorizontal: 20, paddingTop: 12, gap: 8, backgroundColor: t.bg, borderTopWidth: 1, borderTopColor: t.border },
   section: { marginTop: 12, padding: 16, gap: 8, backgroundColor: t.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: t.border, ...cardShadow(t) },
   select: { minHeight: 48, alignSelf: "flex-start", maxWidth: "100%", flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 16, borderRadius: radius.pill, backgroundColor: t.surfaceAlt, borderWidth: 1, borderColor: t.border },
   selectText: { ...type.body, color: t.text, flexShrink: 1 },

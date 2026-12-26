@@ -3,13 +3,14 @@ import { router } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import Storage from "expo-sqlite/kv-store";
 import { useRef, useState } from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DeleteBaby } from "@/components/DeleteBaby";
 import { DateField } from "@/components/DateField";
+import { Header } from "@/components/Header";
 import { RestoreBackup } from "@/components/RestoreBackup";
-import { Button, Chip, Hint, Icon, Input, Label, Progress, Row, Section, Select, Switch } from "@/components/ui";
+import { Button, Chip, Hint, Input, Label, Progress, Row, Section, Select, Switch } from "@/components/ui";
 import { LANG_NAMES, type Lang, type TKey } from "@/i18n";
 import { lang, setLang, t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
@@ -22,7 +23,7 @@ import { applyThemeOverride, getThemeOverride, type ThemeOverride } from "@/lib/
 import { ensureChannel, syncVaccineReminders } from "@/lib/reminders";
 import { COUNTRIES, scheduleFor } from "@/lib/vaccines";
 import { parseISO } from "@/lib/compose";
-import { makeStyles, radius, type, useTheme, FONT } from "@/theme";
+import { makeStyles, type, FONT } from "@/theme";
 
 const LANGS = Object.keys(LANG_NAMES) as Lang[];
 // Picking a language remounts the screen: this carries unsaved edits across it.
@@ -31,7 +32,7 @@ let draft: { name: string; birth: Date; hasDue: boolean; due: Date; country: str
 export default function Settings() {
   const db = useSQLiteContext();
   const { baby, babies, setBaby, setBabies } = useBaby();
-  const { top, bottom } = useSafeAreaInsets();
+  const { bottom } = useSafeAreaInsets();
   const [initial] = useState(() => {
     const d = draft; // consumed once, so a later visit starts from the saved baby
     draft = null;
@@ -56,7 +57,6 @@ export default function Settings() {
   const { exporting, exportError, exportStatus, doExport } = useExport();
   const [mode, setMode] = useState<ThemeOverride>(getThemeOverride);
   const styles = useStyles();
-  const { tokens: t } = useTheme();
   if (!baby) return null;
 
   const trimmed = name.trim();
@@ -126,161 +126,158 @@ export default function Settings() {
   }
 
   return (
-    <ScrollView
-      style={styles.screen}
-      contentContainerStyle={[styles.content, { paddingTop: top + 16, paddingBottom: bottom + 40 }]}
-      keyboardShouldPersistTaps="handled"
-    >
-      <Pressable testID="settings-back" accessibilityRole="button" accessibilityLabel={tr("common.back")} onPress={() => router.back()} hitSlop={8} style={styles.back}>
-        <Icon name="chevronLeft" size={20} color={t.text} />
-      </Pressable>
-      <Text accessibilityRole="header" style={styles.title}>{tr("settings.title")}</Text>
+    <View style={styles.screen}>
+      <Header backTestID="settings-back" title={tr("settings.title")} />
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={[styles.content, { paddingBottom: bottom + 40 }]}
+        keyboardShouldPersistTaps="handled"
+      >
+        <Label>{tr("common.babyName")}</Label>
+        <Input testID="settings-name" accessibilityLabel={tr("common.babyName")} value={name} onChangeText={setName} placeholder={tr("common.namePlaceholder")} error={!trimmed} />
+        {!trimmed && <Hint>{tr("common.nameRequired")}</Hint>}
 
-      <Label>{tr("common.babyName")}</Label>
-      <Input testID="settings-name" accessibilityLabel={tr("common.babyName")} value={name} onChangeText={setName} placeholder={tr("common.namePlaceholder")} error={!trimmed} />
-      {!trimmed && <Hint>{tr("common.nameRequired")}</Hint>}
+        <Label>{tr("common.birthDate")}</Label>
+        <DateField label={tr("common.birthDate")} testID="settings-birth-date" value={birth} maximumDate={new Date()} onChange={setBirth} />
 
-      <Label>{tr("common.birthDate")}</Label>
-      <DateField label={tr("common.birthDate")} testID="settings-birth-date" value={birth} maximumDate={new Date()} onChange={setBirth} />
-
-      <Row label={tr("common.addDueDate")}>
-        <Switch testID="settings-due-toggle" accessibilityLabel={tr("common.addDueDate")} value={hasDue} onValueChange={setHasDue} />
-      </Row>
-      {hasDue && <DateField label={tr("common.dueDate")} testID="settings-due-date" value={due} onChange={setDue} />}
-
-      <Label note={tr("common.countryWhy")}>{tr("common.country")}</Label>
-      <Select
-        testID="settings-country"
-        label={tr("common.country")}
-        value={country}
-        options={COUNTRIES.map((c) => ({ value: c, label: c === "WHO" ? tr("common.other") : tr(`country.${c}` as TKey) }))}
-        onChange={setCountry}
-      />
-
-      <Label>{tr("common.language")}</Label>
-      <Select
-        testID="settings-language"
-        label={tr("common.language")}
-        value={lang}
-        options={LANGS.map((l) => ({ value: l, label: LANG_NAMES[l] }))}
-        onChange={(l) => {
-          if (l === lang) return; // no remount would consume the draft
-          draft = { name, birth, hasDue, due, country, leaps };
-          setLang(l); // remounts the screen; the draft restores the form
-          track("settings_language", { lang: l });
-          syncVaccineReminders(db); // reschedule with copy in the new language; swallows its own errors
-        }}
-      />
-
-      <Label>{tr("settings.appearance")}</Label>
-      <View style={styles.chips}>
-        {(["system", "dark", "light"] as const).map((m) => (
-          <Chip
-            key={m}
-            testID={`settings-theme-${m}`}
-            accessibilityLabel={tr(`settings.theme.${m}`)}
-            label={tr(`settings.theme.${m}`)}
-            selected={mode === m}
-            onPress={() => (setMode(m), applyThemeOverride(m, true))}
-          />
-        ))}
-      </View>
-
-      <Row label={tr("common.leaps")}>
-        <Switch testID="settings-leaps" accessibilityLabel={tr("common.leaps")} value={leaps} onValueChange={setLeaps} />
-      </Row>
-
-      {error && <Hint>{tr("common.saveFailed")}</Hint>}
-      <Button
-        testID="settings-save"
-        label={tr("common.save")}
-        accessibilityLabel={tr("common.save")}
-        accessibilityState={{ disabled: !valid }}
-        disabled={!valid}
-        onPress={save}
-        style={styles.cta}
-      />
-
-      <Button testID="settings-add-baby" variant="soft" label={tr("settings.addBaby")} accessibilityLabel={tr("settings.addBaby")} onPress={() => router.push("/add-baby")} />
-
-      {(scheduleFor(country) || babies.some((b) => b.id !== baby.id && scheduleFor(b.country))) && (
-        <Section>
-          <Row label={tr("settings.reminders")} helper={tr("settings.remindersHelper")}>
-            <Switch testID="settings-reminders" accessibilityLabel={tr("settings.reminders")} value={remind} disabled={saving} onValueChange={toggleReminders} />
-          </Row>
-          {denied && <Text style={styles.body}>{tr("settings.notifOff")}</Text>}
-        </Section>
-      )}
-
-      <Section>
-        <Row label={tr("lock.setting")} helper={tr("lock.limit")}>
-          <Switch testID="lock-switch" accessibilityLabel={tr("lock.setting")} value={lock} onValueChange={toggleLock} />
+        <Row label={tr("common.addDueDate")}>
+          <Switch testID="settings-due-toggle" accessibilityLabel={tr("common.addDueDate")} value={hasDue} onValueChange={setHasDue} />
         </Row>
-        {noPasscode && <Hint>{tr("lock.noPasscode")}</Hint>}
-      </Section>
+        {hasDue && <DateField label={tr("common.dueDate")} testID="settings-due-date" value={due} onChange={setDue} />}
 
-      <Section>
-        <Row label={tr("settings.diagnostics")} helper={tr("settings.diagnosticsHelper")}>
-          <Switch testID="settings-share-diagnostics" accessibilityLabel={tr("settings.diagnostics")} value={diagnostics} onValueChange={(on) => setDiagnostics(setConsent(on) === "on")} />
-        </Row>
-      </Section>
-
-      <Section>
-        <Text style={styles.sectionTitle}>{tr("help.title")}</Text>
-        <Text style={styles.body}>{tr("help.helper")}</Text>
-        <Button testID="settings-report-problem" variant="soft" label={tr("help.problem")} accessibilityLabel={tr("help.problem")} onPress={() => router.push({ pathname: "/feedback", params: { kind: "problem" } })} />
-        <Button testID="settings-suggest-feature" variant="soft" label={tr("help.feature")} accessibilityLabel={tr("help.feature")} onPress={() => router.push({ pathname: "/feedback", params: { kind: "feature" } })} />
-      </Section>
-
-      <Section>
-        <Text style={styles.sectionTitle}>{tr("settings.bookTitle")}</Text>
-        <Text style={styles.body}>{tr("settings.bookHelper")}</Text>
-        <Button testID="settings-book" variant="soft" label={tr("settings.bookButton")} accessibilityLabel={tr("settings.bookButton")} onPress={() => router.push("/book")} />
-      </Section>
-
-      <Section>
-        <Text style={styles.sectionTitle}>{tr("settings.exportTitle")}</Text>
-        <Text style={styles.body}>{tr("settings.exportHelper")}</Text>
-        {!!exportError && <Hint>{tr(exportError === "noSpace" ? "settings.exportNoSpace" : "settings.exportError")}</Hint>}
-        <Progress>{exportStatus}</Progress>
-        <Button
-          testID="settings-export"
-          variant="soft"
-          label={tr("settings.exportButton")}
-          loading={exporting}
-          accessibilityState={{ disabled: exporting || restoring }}
-          disabled={exporting || restoring}
-          onPress={doExport}
+        <Label note={tr("common.countryWhy")}>{tr("common.country")}</Label>
+        <Select
+          testID="settings-country"
+          label={tr("common.country")}
+          value={country}
+          options={COUNTRIES.map((c) => ({ value: c, label: c === "WHO" ? tr("common.other") : tr(`country.${c}` as TKey) }))}
+          onChange={setCountry}
         />
-      </Section>
 
-      <Section>
-        <Text style={styles.sectionTitle}>{tr("settings.restoreTitle")}</Text>
-        <Text style={styles.body}>{tr("settings.restoreHelper")}</Text>
-        <RestoreBackup
-          testID="settings-restore"
-          disabled={exporting}
-          onBusyChange={setRestoring}
-          onRestored={(restored) => {
-            setBabies(restored); // a restore replaces every baby
-            router.dismissTo("/"); // at once: the form above still holds the old baby; saving it would overwrite the restored one
-            syncVaccineReminders(db); // not awaited; swallows its own errors
+        <Label>{tr("common.language")}</Label>
+        <Select
+          testID="settings-language"
+          label={tr("common.language")}
+          value={lang}
+          options={LANGS.map((l) => ({ value: l, label: LANG_NAMES[l] }))}
+          onChange={(l) => {
+            if (l === lang) return; // no remount would consume the draft
+            draft = { name, birth, hasDue, due, country, leaps };
+            setLang(l); // remounts the screen; the draft restores the form
+            track("settings_language", { lang: l });
+            syncVaccineReminders(db); // reschedule with copy in the new language; swallows its own errors
           }}
         />
-      </Section>
 
-      <DeleteBaby disabled={exporting || restoring} onBusyChange={setDeleting} />
+        <Label>{tr("settings.appearance")}</Label>
+        <View style={styles.chips}>
+          {(["system", "dark", "light"] as const).map((m) => (
+            <Chip
+              key={m}
+              testID={`settings-theme-${m}`}
+              accessibilityLabel={tr(`settings.theme.${m}`)}
+              label={tr(`settings.theme.${m}`)}
+              selected={mode === m}
+              onPress={() => (setMode(m), applyThemeOverride(m, true))}
+            />
+          ))}
+        </View>
 
-      <Text style={styles.muted}>{tr("settings.stays")}</Text>
-    </ScrollView>
+        <Row label={tr("common.leaps")}>
+          <Switch testID="settings-leaps" accessibilityLabel={tr("common.leaps")} value={leaps} onValueChange={setLeaps} />
+        </Row>
+
+        {error && <Hint>{tr("common.saveFailed")}</Hint>}
+        <Button
+          testID="settings-save"
+          label={tr("common.save")}
+          accessibilityLabel={tr("common.save")}
+          accessibilityState={{ disabled: !valid }}
+          disabled={!valid}
+          onPress={save}
+          style={styles.cta}
+        />
+
+        <Button testID="settings-add-baby" variant="soft" label={tr("settings.addBaby")} accessibilityLabel={tr("settings.addBaby")} onPress={() => router.push("/add-baby")} />
+
+        {(scheduleFor(country) || babies.some((b) => b.id !== baby.id && scheduleFor(b.country))) && (
+          <Section>
+            <Row label={tr("settings.reminders")} helper={tr("settings.remindersHelper")}>
+              <Switch testID="settings-reminders" accessibilityLabel={tr("settings.reminders")} value={remind} disabled={saving} onValueChange={toggleReminders} />
+            </Row>
+            {denied && <Text style={styles.body}>{tr("settings.notifOff")}</Text>}
+          </Section>
+        )}
+
+        <Section>
+          <Row label={tr("lock.setting")} helper={tr("lock.limit")}>
+            <Switch testID="lock-switch" accessibilityLabel={tr("lock.setting")} value={lock} onValueChange={toggleLock} />
+          </Row>
+          {noPasscode && <Hint>{tr("lock.noPasscode")}</Hint>}
+        </Section>
+
+        <Section>
+          <Row label={tr("settings.diagnostics")} helper={tr("settings.diagnosticsHelper")}>
+            <Switch testID="settings-share-diagnostics" accessibilityLabel={tr("settings.diagnostics")} value={diagnostics} onValueChange={(on) => setDiagnostics(setConsent(on) === "on")} />
+          </Row>
+        </Section>
+
+        <Section>
+          <Text style={styles.sectionTitle}>{tr("help.title")}</Text>
+          <Text style={styles.body}>{tr("help.helper")}</Text>
+          <Button testID="settings-report-problem" variant="soft" label={tr("help.problem")} accessibilityLabel={tr("help.problem")} onPress={() => router.push({ pathname: "/feedback", params: { kind: "problem" } })} />
+          <Button testID="settings-suggest-feature" variant="soft" label={tr("help.feature")} accessibilityLabel={tr("help.feature")} onPress={() => router.push({ pathname: "/feedback", params: { kind: "feature" } })} />
+        </Section>
+
+        <Section>
+          <Text style={styles.sectionTitle}>{tr("settings.bookTitle")}</Text>
+          <Text style={styles.body}>{tr("settings.bookHelper")}</Text>
+          <Button testID="settings-book" variant="soft" label={tr("settings.bookButton")} accessibilityLabel={tr("settings.bookButton")} onPress={() => router.push("/book")} />
+        </Section>
+
+        <Section>
+          <Text style={styles.sectionTitle}>{tr("settings.exportTitle")}</Text>
+          <Text style={styles.body}>{tr("settings.exportHelper")}</Text>
+          {!!exportError && <Hint>{tr(exportError === "noSpace" ? "settings.exportNoSpace" : "settings.exportError")}</Hint>}
+          <Progress>{exportStatus}</Progress>
+          <Button
+            testID="settings-export"
+            variant="soft"
+            label={tr("settings.exportButton")}
+            loading={exporting}
+            accessibilityState={{ disabled: exporting || restoring }}
+            disabled={exporting || restoring}
+            onPress={doExport}
+          />
+        </Section>
+
+        <Section>
+          <Text style={styles.sectionTitle}>{tr("settings.restoreTitle")}</Text>
+          <Text style={styles.body}>{tr("settings.restoreHelper")}</Text>
+          <RestoreBackup
+            testID="settings-restore"
+            disabled={exporting}
+            onBusyChange={setRestoring}
+            onRestored={(restored) => {
+              setBabies(restored); // a restore replaces every baby
+              router.dismissTo("/"); // at once: the form above still holds the old baby; saving it would overwrite the restored one
+              syncVaccineReminders(db); // not awaited; swallows its own errors
+            }}
+          />
+        </Section>
+
+        <DeleteBaby disabled={exporting || restoring} onBusyChange={setDeleting} />
+
+        <Text style={styles.muted}>{tr("settings.stays")}</Text>
+      </ScrollView>
+    </View>
   );
 }
 
 const useStyles = makeStyles((t) => ({
-  screen: { backgroundColor: t.bg },
-  content: { paddingHorizontal: 20, gap: 12 },
-  back: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: t.surface, borderWidth: 1, borderColor: t.border, alignItems: "center", justifyContent: "center" },
-  title: { ...type.display, color: t.text, marginBottom: 8 },
+  screen: { flex: 1, backgroundColor: t.bg },
+  scroll: { flex: 1 },
+  content: { paddingHorizontal: 20, gap: 12, paddingTop: 8 },
   body: { fontFamily: FONT, fontSize: 13, lineHeight: 18, color: t.textMuted },
   muted: { ...type.caption, color: t.textMuted, marginTop: 12, textAlign: "center" },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },

@@ -5,14 +5,14 @@ import { useEffect, useState } from "react";
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { Icon } from "@/components/ui";
+import { Header } from "@/components/Header";
 import { fmtDate, lang, t as tr } from "@/i18n/device";
 import { ageOn, daysBetween, formatAge } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { MILESTONES } from "@/lib/compose";
 import { CATEGORY_LABELS, searchEntries, type SearchEntry } from "@/lib/db";
 import { photoUri } from "@/lib/photos";
-import { cardShadow, makeStyles, radius, type, useTheme } from "@/theme";
+import { cardShadow, makeStyles, radius, type } from "@/theme";
 
 export default function FirstsRoute() {
   const { baby } = useBaby();
@@ -21,9 +21,8 @@ export default function FirstsRoute() {
 
 function Firsts({ birth, babyId }: { birth: string; babyId: string }) {
   const db = useSQLiteContext();
-  const { top, bottom } = useSafeAreaInsets();
+  const { bottom } = useSafeAreaInsets();
   const styles = useStyles();
-  const { tokens: t } = useTheme();
   const focused = useIsFocused();
   const [rows, setRows] = useState<SearchEntry[]>([]);
   useEffect(() => {
@@ -37,61 +36,54 @@ function Firsts({ birth, babyId }: { birth: string; babyId: string }) {
     };
   }, [db, babyId, focused]);
   return (
-    <FlatList
-      style={styles.screen}
-      contentContainerStyle={[styles.content, { paddingTop: top + 16, paddingBottom: bottom + 20 }]}
-      data={rows}
-      keyExtractor={(e) => e.id}
-      ListHeaderComponent={
-        <View style={styles.header}>
-          <Pressable testID="firsts-back" accessibilityRole="button" accessibilityLabel={tr("common.back")} onPress={() => router.back()} hitSlop={8} style={styles.back}>
-            <Icon name="chevronLeft" size={20} color={t.text} />
-          </Pressable>
-          <Text accessibilityRole="header" style={styles.title}>{tr("firsts.title")}</Text>
-        </View>
-      }
-      ListEmptyComponent={<Text testID="firsts-empty" style={styles.empty}>{tr("firsts.empty")}</Text>}
-      renderItem={({ item: e, index }) => {
-        const ms = e.milestone_tag ? MILESTONES.find((x) => x.tag === e.milestone_tag) : undefined;
-        const label = e.milestone_tag ? (ms ? tr(ms.key) : e.milestone_tag) : tr(CATEGORY_LABELS.milestone);
-        const date = fmtDate(e.date, { year: "numeric", month: "long", day: "numeric" });
-        const age = daysBetween(birth, e.date) >= 0 ? formatAge(ageOn(birth, e.date), lang) : null;
-        return (
-          <View style={styles.row}>
-            <View style={styles.rail}>
-              {rows.length > 1 && <View style={[styles.line, index === 0 && styles.lineFirst, index === rows.length - 1 && styles.lineLast]} />}
-              <View style={styles.dot} />
+    <View style={styles.screen}>
+      <Header backTestID="firsts-back" title={tr("firsts.title")} />
+      <FlatList
+        style={styles.list}
+        contentContainerStyle={[styles.content, { paddingBottom: bottom + 20 }]}
+        data={rows}
+        keyExtractor={(e) => e.id}
+        ListEmptyComponent={<Text testID="firsts-empty" style={styles.empty}>{tr("firsts.empty")}</Text>}
+        renderItem={({ item: e, index }) => {
+          const ms = e.milestone_tag ? MILESTONES.find((x) => x.tag === e.milestone_tag) : undefined;
+          const label = e.milestone_tag ? (ms ? tr(ms.key) : e.milestone_tag) : tr(CATEGORY_LABELS.milestone);
+          const date = fmtDate(e.date, { year: "numeric", month: "long", day: "numeric" });
+          const age = daysBetween(birth, e.date) >= 0 ? formatAge(ageOn(birth, e.date), lang) : null;
+          return (
+            <View style={styles.row}>
+              <View style={styles.rail}>
+                {rows.length > 1 && <View style={[styles.line, index === 0 && styles.lineFirst, index === rows.length - 1 && styles.lineLast]} />}
+                <View style={styles.dot} />
+              </View>
+              <Pressable
+                testID={`first-${e.id}`}
+                accessibilityRole="button"
+                accessibilityLabel={`${label}, ${date}${age ? `, ${age}` : ""}${e.note ? `, ${e.note}` : ""}`}
+                onPress={() => router.push({ pathname: "/compose", params: { id: e.id } })}
+                style={styles.card}
+              >
+                <Text style={styles.label}>{label}</Text>
+                <Text style={styles.meta}>{age ? `${date} · ${age}` : date}</Text>
+                {e.photo && (
+                  <View style={styles.photoWrap}>
+                    <Image source={{ uri: photoUri(e.photo) }} style={styles.photo} />
+                    <View style={[StyleSheet.absoluteFill, styles.veil]} />
+                  </View>
+                )}
+                {!!e.note && <Text numberOfLines={2} style={styles.body}>{e.note}</Text>}
+              </Pressable>
             </View>
-            <Pressable
-              testID={`first-${e.id}`}
-              accessibilityRole="button"
-              accessibilityLabel={`${label}, ${date}${age ? `, ${age}` : ""}${e.note ? `, ${e.note}` : ""}`}
-              onPress={() => router.push({ pathname: "/compose", params: { id: e.id } })}
-              style={styles.card}
-            >
-              <Text style={styles.label}>{label}</Text>
-              <Text style={styles.meta}>{age ? `${date} · ${age}` : date}</Text>
-              {e.photo && (
-                <View style={styles.photoWrap}>
-                  <Image source={{ uri: photoUri(e.photo) }} style={styles.photo} />
-                  <View style={[StyleSheet.absoluteFill, styles.veil]} />
-                </View>
-              )}
-              {!!e.note && <Text numberOfLines={2} style={styles.body}>{e.note}</Text>}
-            </Pressable>
-          </View>
-        );
-      }}
-    />
+          );
+        }}
+      />
+    </View>
   );
 }
 
 const useStyles = makeStyles((t) => ({
   screen: { flex: 1, backgroundColor: t.bg },
-  content: { paddingHorizontal: 20 },
-  back: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: t.surface, borderWidth: 1, borderColor: t.border, alignItems: "center", justifyContent: "center" },
-  header: { gap: 12, marginBottom: 16 },
-  title: { ...type.title, color: t.text },
+  list: { flex: 1 },
+  content: { paddingHorizontal: 20, paddingTop: 8 },
   row: { flexDirection: "row", gap: 12 },
   rail: { width: 12, alignItems: "center" },
   line: { position: "absolute", top: 0, bottom: 0, width: 2, backgroundColor: t.border },

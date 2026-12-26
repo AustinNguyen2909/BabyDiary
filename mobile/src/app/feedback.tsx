@@ -1,11 +1,11 @@
-import { router, useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import { Image } from "expo-image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Pressable, ScrollView, Text, View, type ScrollViewInstance } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, View, type LayoutChangeEvent, type ScrollViewInstance } from "react-native";
 
-import { Button, Hint, Icon, Input, Label, Row, Section, Switch } from "@/components/ui";
+import { Header } from "@/components/Header";
+import { Button, FooterBar, Hint, Input, Label, Row, Section, Switch } from "@/components/ui";
 import { t as tr } from "@/i18n/device";
 import { buildReport, cp, enqueue, LIMITS, recentReports, validate, type DeviceInfo, type FormError, type Kind, type OutboxRow } from "@/lib/feedback";
 import { deviceInfo, flush, installId, keepScreenshot, pickScreenshot } from "@/lib/feedback-device";
@@ -18,9 +18,8 @@ export default function Feedback() {
   const db = useSQLiteContext();
   const { kind: k } = useLocalSearchParams<{ kind?: string }>();
   const kind: Kind = k === "feature" ? "feature" : "problem";
-  const { top, bottom } = useSafeAreaInsets();
   const styles = useStyles();
-  const { tokens: t, isDark } = useTheme();
+  const { isDark } = useTheme();
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [steps, setSteps] = useState("");
@@ -36,6 +35,23 @@ export default function Feedback() {
   const [error, setError] = useState(false);
   const [result, setResult] = useState<OutboxRow | null>(null);
   const [rows, setRows] = useState<OutboxRow[]>([]);
+
+  const fieldY = useRef<Partial<Record<FormError, number>>>({});
+  const offset = useRef(0);
+  const place = (name: FormError, e: LayoutChangeEvent) => { fieldY.current[name] = e.nativeEvent.layout.y; };
+  // The keyboard shrinks the scroll view; iOS does not bring the focused input back by itself.
+  function keepInputVisible() {
+    // Android keeps the focus after the keyboard is closed; iOS reports the keyboard only after this layout
+    if (Platform.OS === "android" && !Keyboard.isVisible()) return;
+    const input = TextInput.State.currentlyFocusedInput();
+    const view = scroll.current?.getNativeScrollRef();
+    input?.measureInWindow((_x, y, _w, h) =>
+      view?.measureInWindow((_sx, top, _sw, height) => {
+        const hidden = Math.min(y + h + 12 - (top + height), y - top);
+        if (hidden > 0) scroll.current?.scrollTo({ y: offset.current + hidden, animated: true });
+      }),
+    );
+  }
 
   const refresh = useCallback(() => recentReports(db).then(setRows, () => {}), [db]);
   useEffect(() => {
@@ -59,6 +75,9 @@ export default function Feedback() {
 
   async function send() {
     setTouched(true);
+    Keyboard.dismiss(); // or keepInputVisible would scroll back to the focused input
+    // validate() lists the fields top to bottom
+    if (bad.length) scroll.current?.scrollTo({ y: fieldY.current[bad[0]] ?? 0, animated: true });
     if (bad.length || busyRef.current) return;
     busyRef.current = true;
     setBusy(true);
@@ -85,86 +104,90 @@ export default function Feedback() {
   const bodyLabel = tr(kind === "problem" ? "feedback.whatHappened" : "feedback.whatWanted");
 
   return (
-    <ScrollView ref={scroll} automaticallyAdjustKeyboardInsets style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: top + 16, paddingBottom: bottom + 40 }]} keyboardShouldPersistTaps="handled">
-      <Pressable testID="feedback-back" accessibilityRole="button" accessibilityLabel={tr("common.back")} onPress={() => router.back()} hitSlop={8} style={styles.back}>
-        <Icon name="chevronLeft" size={20} color={t.text} />
-      </Pressable>
-      <Text accessibilityRole="header" style={styles.title}>{tr(kind === "problem" ? "feedback.problemTitle" : "feedback.featureTitle")}</Text>
-
-      {result && (
-        <Section testID="feedback-result">
-          <Text style={styles.resultText}>{result.code ? tr("feedback.sent", { code: result.code }) : result.status === "failed" ? tr("feedback.failed") : tr("feedback.saved")}</Text>
-        </Section>
-      )}
-
-      <Label>{tr("feedback.titleLabel")}</Label>
-      <Input testID="feedback-title" accessibilityLabel={tr("feedback.titleLabel")} value={title} onChangeText={setTitle} placeholder={tr(kind === "problem" ? "feedback.titlePlaceholderProblem" : "feedback.titlePlaceholderFeature")} maxLength={LIMITS.title * 2} error={show("title")} />
-      {show("title") ? <Hint>{tr("feedback.titleError", { max: LIMITS.title })}</Hint> : <Text style={styles.count}>{count(title, LIMITS.title)}</Text>}
-
-      <Label>{bodyLabel}</Label>
-      <Input testID="feedback-body" accessibilityLabel={bodyLabel} value={body} onChangeText={setBody} placeholder={tr(kind === "problem" ? "feedback.bodyPlaceholderProblem" : "feedback.bodyPlaceholderFeature")} multiline error={show("body")} />
-      {show("body") ? <Hint>{tr("feedback.bodyError", { max: LIMITS.body })}</Hint> : <Text style={styles.count}>{count(body, LIMITS.body)}</Text>}
-
-      {kind === "problem" && (
-        <>
-          <Label>{tr("feedback.steps")}</Label>
-          <Input testID="feedback-steps" accessibilityLabel={tr("feedback.steps")} value={steps} onChangeText={setSteps} placeholder={tr("feedback.stepsPlaceholder")} multiline error={show("steps")} />
-          {show("steps") ? <Hint>{tr("feedback.stepsError", { max: LIMITS.steps })}</Hint> : <Text style={styles.count}>{count(steps, LIMITS.steps)}</Text>}
-        </>
-      )}
-
-      <Label>{tr("feedback.screenshot")}</Label>
-      {shot ? (
-        <View style={styles.shotRow}>
-          <Image source={{ uri: shot }} style={styles.thumb} accessibilityLabel={tr("feedback.screenshot")} />
-          <Button testID="feedback-shot-remove" variant="soft" label={tr("feedback.removeScreenshot")} accessibilityLabel={tr("feedback.removeScreenshot")} onPress={() => setShot(null)} />
-        </View>
-      ) : (
-        <Button testID="feedback-shot-add" variant="soft" label={tr("feedback.addScreenshot")} accessibilityLabel={tr("feedback.addScreenshot")} onPress={pick} />
-      )}
-      {shotFailed && <Hint>{tr("feedback.screenshotError")}</Hint>}
-
-      <Label note={tr("feedback.emailHint")}>{tr("feedback.email")}</Label>
-      <Input testID="feedback-email" accessibilityLabel={tr("feedback.email")} value={email} onChangeText={setEmail} placeholder={tr("feedback.emailPlaceholder")} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} error={show("email")} />
-      {show("email") && <Hint>{tr("feedback.emailError")}</Hint>}
-
-      <Section>
-        <Row label={tr("feedback.device")} helper={tr("feedback.deviceHelper")}>
-          <Switch testID="feedback-device" accessibilityLabel={tr("feedback.device")} value={attach} onValueChange={setAttach} />
-        </Row>
-        {attach && device && (
-          <Text testID="feedback-device-preview" style={styles.preview}>
-            {Object.entries(device).map(([key, v]) => `${key}: ${v}`).join("\n")}
-          </Text>
+    <KeyboardAvoidingView behavior="padding" style={styles.screen}>
+      <Header backTestID="feedback-back" title={tr(kind === "problem" ? "feedback.problemTitle" : "feedback.featureTitle")} />
+      <ScrollView ref={scroll} onLayout={keepInputVisible} onContentSizeChange={keepInputVisible} onScroll={(e) => { offset.current = e.nativeEvent.contentOffset.y; }} scrollEventThrottle={16} style={styles.scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        {result && (
+          <Section testID="feedback-result">
+            <Text style={styles.resultText}>{result.code ? tr("feedback.sent", { code: result.code }) : result.status === "failed" ? tr("feedback.failed") : tr("feedback.saved")}</Text>
+          </Section>
         )}
-      </Section>
 
-      {error && <Hint>{tr("common.saveFailed")}</Hint>}
-      <Button testID="feedback-send" label={tr("feedback.send")} accessibilityLabel={tr("feedback.send")} loading={busy} onPress={send} style={styles.cta} />
+        <View style={styles.field} onLayout={(e) => place("title", e)}>
+          <Label>{tr("feedback.titleLabel")}</Label>
+          <Input testID="feedback-title" accessibilityLabel={tr("feedback.titleLabel")} value={title} onChangeText={setTitle} placeholder={tr(kind === "problem" ? "feedback.titlePlaceholderProblem" : "feedback.titlePlaceholderFeature")} maxLength={LIMITS.title * 2} error={show("title")} />
+          {show("title") ? <Hint>{tr("feedback.titleError", { max: LIMITS.title })}</Hint> : <Text style={styles.count}>{count(title, LIMITS.title)}</Text>}
+        </View>
 
-      {rows.length > 0 && (
-        <Section testID="feedback-reports">
-          <Text style={styles.sectionTitle}>{tr("feedback.reports")}</Text>
-          {rows.map((r) => (
-            <View key={r.id} style={styles.report} testID={`feedback-report-${r.id}`}>
-              <Text style={styles.reportTitle} numberOfLines={1}>{(JSON.parse(r.payload) as { title: string }).title}</Text>
-              <Text style={styles.body}>{label(r)}</Text>
-            </View>
-          ))}
+        <View style={styles.field} onLayout={(e) => place("body", e)}>
+          <Label>{bodyLabel}</Label>
+          <Input testID="feedback-body" accessibilityLabel={bodyLabel} value={body} onChangeText={setBody} placeholder={tr(kind === "problem" ? "feedback.bodyPlaceholderProblem" : "feedback.bodyPlaceholderFeature")} multiline error={show("body")} />
+          {show("body") ? <Hint>{tr("feedback.bodyError", { max: LIMITS.body })}</Hint> : <Text style={styles.count}>{count(body, LIMITS.body)}</Text>}
+        </View>
+
+        {kind === "problem" && (
+          <View style={styles.field} onLayout={(e) => place("steps", e)}>
+            <Label>{tr("feedback.steps")}</Label>
+            <Input testID="feedback-steps" accessibilityLabel={tr("feedback.steps")} value={steps} onChangeText={setSteps} placeholder={tr("feedback.stepsPlaceholder")} multiline error={show("steps")} />
+            {show("steps") ? <Hint>{tr("feedback.stepsError", { max: LIMITS.steps })}</Hint> : <Text style={styles.count}>{count(steps, LIMITS.steps)}</Text>}
+          </View>
+        )}
+
+        <Label>{tr("feedback.screenshot")}</Label>
+        {shot ? (
+          <View style={styles.shotRow}>
+            <Image source={{ uri: shot }} style={styles.thumb} accessibilityLabel={tr("feedback.screenshot")} />
+            <Button testID="feedback-shot-remove" variant="soft" label={tr("feedback.removeScreenshot")} accessibilityLabel={tr("feedback.removeScreenshot")} onPress={() => setShot(null)} />
+          </View>
+        ) : (
+          <Button testID="feedback-shot-add" variant="soft" label={tr("feedback.addScreenshot")} accessibilityLabel={tr("feedback.addScreenshot")} onPress={pick} />
+        )}
+        {shotFailed && <Hint>{tr("feedback.screenshotError")}</Hint>}
+
+        <View style={styles.field} onLayout={(e) => place("email", e)}>
+          <Label note={tr("feedback.emailHint")}>{tr("feedback.email")}</Label>
+          <Input testID="feedback-email" accessibilityLabel={tr("feedback.email")} value={email} onChangeText={setEmail} placeholder={tr("feedback.emailPlaceholder")} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} error={show("email")} />
+          {show("email") && <Hint>{tr("feedback.emailError")}</Hint>}
+        </View>
+
+        <Section>
+          <Row label={tr("feedback.device")} helper={tr("feedback.deviceHelper")}>
+            <Switch testID="feedback-device" accessibilityLabel={tr("feedback.device")} value={attach} onValueChange={setAttach} />
+          </Row>
+          {attach && device && (
+            <Text testID="feedback-device-preview" style={styles.preview}>
+              {Object.entries(device).map(([key, v]) => `${key}: ${v}`).join("\n")}
+            </Text>
+          )}
         </Section>
-      )}
-    </ScrollView>
+
+        {rows.length > 0 && (
+          <Section testID="feedback-reports">
+            <Text style={styles.sectionTitle}>{tr("feedback.reports")}</Text>
+            {rows.map((r) => (
+              <View key={r.id} style={styles.report} testID={`feedback-report-${r.id}`}>
+                <Text style={styles.reportTitle} numberOfLines={1}>{(JSON.parse(r.payload) as { title: string }).title}</Text>
+                <Text style={styles.body}>{label(r)}</Text>
+              </View>
+            ))}
+          </Section>
+        )}
+      </ScrollView>
+      <FooterBar>
+        {error && <Hint>{tr("common.saveFailed")}</Hint>}
+        <Button testID="feedback-send" label={tr("feedback.send")} accessibilityLabel={tr("feedback.send")} loading={busy} onPress={send} />
+      </FooterBar>
+    </KeyboardAvoidingView>
   );
 }
 
 const useStyles = makeStyles((t) => ({
-  screen: { backgroundColor: t.bg },
-  content: { paddingHorizontal: 20, gap: 12 },
-  back: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: t.surface, borderWidth: 1, borderColor: t.border, alignItems: "center", justifyContent: "center" },
-  title: { ...type.display, color: t.text, marginBottom: 8 },
+  screen: { flex: 1, backgroundColor: t.bg },
+  scroll: { flex: 1 },
+  content: { paddingHorizontal: 20, gap: 12, paddingTop: 8, paddingBottom: 16 },
   body: { fontFamily: FONT, fontSize: 13, lineHeight: 18, color: t.textMuted },
+  field: { gap: 12 },
   count: { ...type.caption, color: t.textMuted, textAlign: "right" },
-  cta: { marginTop: 12 },
   shotRow: { flexDirection: "row", alignItems: "center", gap: 12 },
   thumb: { width: 64, height: 64, borderRadius: radius.md },
   preview: { fontFamily: FONT, fontSize: 13, lineHeight: 18, color: t.textMuted },

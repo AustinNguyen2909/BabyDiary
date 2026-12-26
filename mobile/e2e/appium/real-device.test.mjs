@@ -97,8 +97,7 @@ run("airplane mode: photo entry, export and memory book work offline", { timeout
     await tapId(d, "settings-export");
     await expectShareSheet(60_000);
     await tapId(d, "settings-book");
-    await waitId(d, "book-create");
-    await tapId(d, "book-create");
+    await (await waitId(d, "book-create")).click(); // fixed footer: below scrollToId's safe height
     await expectShareSheet(120_000);
   } finally {
     adb("shell", "cmd", "connectivity", "airplane-mode", "disable");
@@ -129,7 +128,7 @@ run("12-month memory book with a photo every month", { timeout: 1_800_000 }, asy
   await tapId(d, "settings-book");
   await tapId(d, "book-year-1");
   const t0 = Date.now();
-  await tapId(d, "book-create");
+  await (await waitId(d, "book-create")).click();
   await expectShareSheet(600_000);
   console.log(`12-month PDF ready in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   assert.equal(await (await byId(d, "book-error")).isExisting(), false);

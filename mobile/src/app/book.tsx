@@ -1,22 +1,20 @@
-import { router } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import { useEffect, useRef, useState } from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { ScrollView, View } from "react-native";
 
-import { Button, Chip, Hint, Icon, Progress } from "@/components/ui";
+import { Header } from "@/components/Header";
+import { Button, Chip, FooterBar, Hint, Progress } from "@/components/ui";
 import { t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { createBook, yearCount, yearHasEntries } from "@/lib/book";
 import { reportError, track } from "@/lib/monitoring";
 import { rateAfter } from "@/lib/rating-device";
-import { makeStyles, radius, type, useTheme } from "@/theme";
+import { makeStyles } from "@/theme";
 
 export default function Book() {
   const db = useSQLiteContext();
   const { baby } = useBaby();
-  const { top, bottom } = useSafeAreaInsets();
   const years = baby ? yearCount(baby.birth_date, todayISO()) : 0;
   const [year, setYear] = useState(Math.max(years, 1));
   const [progress, setProgress] = useState<[number, number] | null>(null);
@@ -31,7 +29,6 @@ export default function Book() {
     return () => { live = false; };
   }, [db, baby, years, year]);
   const styles = useStyles();
-  const { tokens: t } = useTheme();
   if (!baby) return null;
 
   async function create() {
@@ -55,29 +52,28 @@ export default function Book() {
   const none = years === 0 || has === false;
   const off = busy || none || has === null;
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: top + 16, paddingBottom: bottom + 40 }]}>
-      <Pressable testID="book-back" accessibilityRole="button" accessibilityLabel={tr("common.back")} onPress={() => router.back()} hitSlop={8} style={styles.back}>
-        <Icon name="chevronLeft" size={20} color={t.text} />
-      </Pressable>
-      <Text accessibilityRole="header" style={styles.title}>{tr("book.title")}</Text>
-      <View style={styles.chips}>
-        {Array.from({ length: years }, (_, i) => i + 1).map((n) => (
-          <Chip key={n} testID={`book-year-${n}`} accessibilityLabel={tr("book.year", { n })} label={tr("book.year", { n })} selected={year === n} onPress={() => !busy && n !== year && (setYear(n), setHas(null), setError(false))} />
-        ))}
-      </View>
-      {none && <Hint testID="book-empty">{tr("book.empty")}</Hint>}
-      {error && <Hint testID="book-error">{tr("book.error")}</Hint>}
-      <Progress>{progress && tr("book.busy", { n: Math.min(progress[0] + 1, progress[1]), total: progress[1] })}</Progress>
-      <Button testID="book-create" label={tr("book.create")} loading={busy} accessibilityState={{ disabled: off }} disabled={off} onPress={create} style={styles.cta} />
-    </ScrollView>
+    <View style={styles.screen}>
+      <Header backTestID="book-back" title={tr("book.title")} />
+      <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
+        <View style={styles.chips}>
+          {Array.from({ length: years }, (_, i) => i + 1).map((n) => (
+            <Chip key={n} testID={`book-year-${n}`} accessibilityLabel={tr("book.year", { n })} label={tr("book.year", { n })} selected={year === n} onPress={() => !busy && n !== year && (setYear(n), setHas(null), setError(false))} />
+          ))}
+        </View>
+        {none && <Hint testID="book-empty">{tr("book.empty")}</Hint>}
+      </ScrollView>
+      <FooterBar>
+        {error && <Hint testID="book-error">{tr("book.error")}</Hint>}
+        <Progress>{progress && tr("book.busy", { n: Math.min(progress[0] + 1, progress[1]), total: progress[1] })}</Progress>
+        <Button testID="book-create" label={tr("book.create")} loading={busy} accessibilityState={{ disabled: off }} disabled={off} onPress={create} />
+      </FooterBar>
+    </View>
   );
 }
 
 const useStyles = makeStyles((t) => ({
-  screen: { backgroundColor: t.bg },
-  content: { paddingHorizontal: 20, gap: 12 },
-  back: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: t.surface, borderWidth: 1, borderColor: t.border, alignItems: "center", justifyContent: "center" },
-  title: { ...type.display, color: t.text, marginBottom: 8 },
+  screen: { flex: 1, backgroundColor: t.bg },
+  scroll: { flex: 1 },
+  content: { paddingHorizontal: 20, gap: 12, paddingTop: 8, paddingBottom: 16 },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  cta: { marginTop: 12 },
 }));

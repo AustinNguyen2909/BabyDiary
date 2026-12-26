@@ -378,4 +378,9 @@ export const es: Record<keyof typeof en, string> = {
   "feedback.waiting": "Pendiente de envío",
   "feedback.failed": "No se pudo enviar",
   "feedback.stepsError": "Los pasos son demasiado largos (hasta {max} caracteres).",
+  "update.title": "Hay que actualizar",
+  "update.body": "Esta versión de Colly ya no funciona. Actualízala para continuar.",
+  "update.safe": "Tu diario está a salvo en este teléfono.",
+  "update.button": "Actualizar",
+  "update.storeError": "No se pudo abrir la tienda. Busca Colly en ella.",
 };

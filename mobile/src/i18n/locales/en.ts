@@ -377,4 +377,9 @@ export const en = {
   "feedback.waiting": "Waiting to send",
   "feedback.failed": "Couldn't send",
   "feedback.stepsError": "Steps are too long (up to {max} characters).",
+  "update.title": "Update needed",
+  "update.body": "This version of Colly no longer works. Please update to keep going.",
+  "update.safe": "Your diary is safe on this phone.",
+  "update.button": "Update",
+  "update.storeError": "Couldn't open the store. Search for Colly there.",
 } as const;

@@ -10,6 +10,7 @@ import { Alert, AppState, LogBox, Text, View } from "react-native";
 
 import { AppLock } from "@/components/AppLock";
 import { ConsentPrompt } from "@/components/ConsentPrompt";
+import { UpdateRequired } from "@/components/UpdateRequired";
 import { t as tr, useLang } from "@/i18n/device";
 import { applyThemeOverride, getThemeOverride } from "@/lib/theme-override";
 import { BabyContext } from "@/lib/baby-context";
@@ -19,6 +20,8 @@ import { syncVaccineReminders, tappedBabyId } from "@/lib/reminders";
 import { Baby, DB_NAME, getBabies, initDb } from "@/lib/db";
 import { answerUnsentReports, applyStoredConsent, breadcrumb, crashPromptNow, getConsent, reportError, setConsent, traced, track } from "@/lib/monitoring";
 import { ACTIVE_KEY, pickActive, upsertBaby } from "@/lib/babies";
+import { updateMessage } from "@/lib/remote-config";
+import { fetchConfig, isBlocked, storedConfig } from "@/lib/remote-config-device";
 
 SplashScreen.preventAutoHideAsync();
 applyThemeOverride(getThemeOverride()); // before the first render, so Dusk/Dawn is right from frame one
@@ -72,6 +75,9 @@ function Gate() {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const [consent, setConsentState] = useState(getConsent);
+  const [config, setConfig] = useState(storedConfig); // stored, so a known block also holds offline
+  const [configChecked, setConfigChecked] = useState(false);
+  const blocked = isBlocked(config);
   const { tokens: t, isDark } = useTheme();
   const lang = useLang();
   // The route pattern only ("day/[date]"): a pathname or params would carry dates and ids.
@@ -124,10 +130,23 @@ function Gate() {
     if (loaded) applyStoredConsent();
   }, [loaded]);
 
+  // Minimum version: checked at start and whenever the app comes back. A failure keeps the last answer.
+  useEffect(() => {
+    const check = () =>
+      fetchConfig().then((c) => {
+        if (c) setConfig(c);
+        setConfigChecked(true);
+      });
+    check();
+    const sub = AppState.addEventListener("change", (s) => s === "active" && check());
+    return () => sub.remove();
+  }, []);
+
   // After a crash: ask once per start, once the consent prompt is answered. Nothing is sent without a yes.
+  // Waits for the version check: an alert would sit above the update screen. The report stays unsent until answered.
   const crashAsked = useRef(false);
   useEffect(() => {
-    if (!loaded || !hasBabies || consent === "undecided" || crashAsked.current) return;
+    if (!loaded || !hasBabies || consent === "undecided" || !configChecked || blocked || crashAsked.current) return;
     crashAsked.current = true;
     const tell = () => router.push({ pathname: "/feedback", params: { kind: "problem" } });
     crashPromptNow().then((p) => {
@@ -148,7 +167,7 @@ function Gate() {
           { text: tr("crash.tell"), onPress: tell },
         ]);
     });
-  }, [loaded, hasBabies, consent]);
+  }, [loaded, hasBabies, consent, configChecked, blocked]);
 
   // Reminders are a rolling window (next 10 due dates): refresh it whenever the app comes back.
   useEffect(() => {
@@ -185,8 +204,8 @@ function Gate() {
     <BabyContext.Provider value={{ baby, babies, setBaby, setBabies }}>
       {statusBar}
       {/* key: remount on language change, since React Compiler caches translated text */}
-      {/* TalkBack must not reach the screen behind the consent prompt (accessibilityViewIsModal is iOS-only). */}
-      <View style={{ flex: 1 }} importantForAccessibility={baby && consent === "undecided" ? "no-hide-descendants" : "auto"}>
+      {/* TalkBack must not reach the screen behind the consent prompt or update screen (accessibilityViewIsModal is iOS-only). */}
+      <View style={{ flex: 1 }} importantForAccessibility={blocked || (baby && consent === "undecided") ?"no-hide-descendants" : "auto"}>
       <Stack key={lang} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg } }}>
         <Stack.Protected guard={!baby}>
           <Stack.Screen name="onboarding" />
@@ -212,7 +231,7 @@ function Gate() {
       </Stack>
       </View>
       {/* After onboarding (baby exists), so new and updating users alike; AppLock mounts later and covers it. */}
-      {baby && consent === "undecided" && (
+      {baby && consent === "undecided" && !blocked && (
         <ConsentPrompt
           onAnswer={(share) => {
             setConsentState(setConsent(share));
@@ -220,6 +239,8 @@ function Gate() {
           }}
         />
       )}
+      {/* Over the Stack, not instead of it: an open entry keeps its draft (a native modal covers this until it is closed). */}
+      {blocked && config && <UpdateRequired message={updateMessage(config, lang)} canExport={hasBabies} />}
       {baby && <ReminderTapOpensBaby babies={babies} onOpen={activate} />}
     </BabyContext.Provider>
   );

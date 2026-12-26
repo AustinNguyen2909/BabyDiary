@@ -378,4 +378,9 @@ export const ko: Record<keyof typeof en, string> = {
   "feedback.waiting": "전송 대기 중",
   "feedback.failed": "전송하지 못했어요",
   "feedback.stepsError": "단계 설명이 너무 길어요 (최대 {max}자).",
+  "update.title": "업데이트가 필요해요",
+  "update.body": "이 버전의 Colly는 더 이상 사용할 수 없어요. 계속하려면 업데이트해 주세요.",
+  "update.safe": "일기는 이 휴대폰에 안전하게 저장되어 있어요.",
+  "update.button": "업데이트",
+  "update.storeError": "스토어를 열 수 없어요. 스토어에서 Colly를 검색해 주세요.",
 };

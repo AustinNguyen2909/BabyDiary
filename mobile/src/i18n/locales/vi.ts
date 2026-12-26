@@ -378,4 +378,9 @@ export const vi: Record<keyof typeof en, string> = {
   "feedback.waiting": "Đang chờ gửi",
   "feedback.failed": "Không gửi được",
   "feedback.stepsError": "Phần các bước quá dài (tối đa {max} ký tự).",
+  "update.title": "Cần cập nhật",
+  "update.body": "Phiên bản Colly này không còn dùng được. Hãy cập nhật để tiếp tục.",
+  "update.safe": "Nhật ký của bạn vẫn an toàn trên điện thoại này.",
+  "update.button": "Cập nhật",
+  "update.storeError": "Không mở được cửa hàng. Hãy tìm Colly trong đó.",
 };

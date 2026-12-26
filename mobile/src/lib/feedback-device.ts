@@ -72,9 +72,9 @@ export async function keepScreenshot(uri: string): Promise<string> {
   return name;
 }
 
-function fetchTimeout(url: string, init: { method: string; headers: Record<string, string>; body: any }) {
+export function fetchTimeout(url: string, init: { method: string; headers?: Record<string, string>; body?: any }, ms = 20_000) {
   const c = new AbortController();
-  const timer = setTimeout(() => c.abort(), 20_000);
+  const timer = setTimeout(() => c.abort(), ms);
   return fetch(url, { ...init, signal: c.signal }).finally(() => clearTimeout(timer));
 }
 

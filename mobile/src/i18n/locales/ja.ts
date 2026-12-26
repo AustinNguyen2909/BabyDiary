@@ -378,4 +378,9 @@ export const ja: Record<keyof typeof en, string> = {
   "feedback.waiting": "送信待ち",
   "feedback.failed": "送信できませんでした",
   "feedback.stepsError": "手順が長すぎます（{max}文字まで）。",
+  "update.title": "アップデートが必要です",
+  "update.body": "このバージョンのCollyは使えなくなりました。続けるにはアップデートしてください。",
+  "update.safe": "日記はこのスマートフォンに安全に保存されています。",
+  "update.button": "アップデート",
+  "update.storeError": "ストアを開けませんでした。ストアでCollyを検索してください。",
 };

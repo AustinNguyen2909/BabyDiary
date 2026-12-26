@@ -378,4 +378,9 @@ export const zhHans: Record<keyof typeof en, string> = {
   "feedback.waiting": "等待发送",
   "feedback.failed": "发送失败",
   "feedback.stepsError": "步骤过长（最多 {max} 个字符）。",
+  "update.title": "需要更新",
+  "update.body": "此版本的 Colly 已无法使用。请更新后继续。",
+  "update.safe": "你的日记安全地保存在这部手机上。",
+  "update.button": "更新",
+  "update.storeError": "无法打开应用商店。请在商店中搜索 Colly。",
 };

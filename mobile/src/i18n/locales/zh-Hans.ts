@@ -383,4 +383,6 @@ export const zhHans: Record<keyof typeof en, string> = {
   "update.safe": "你的日记安全地保存在这部手机上。",
   "update.button": "更新",
   "update.storeError": "无法打开应用商店。请在商店中搜索 Colly。",
+  "announcement.title": "Colly 的消息",
+  "announcement.dismiss": "知道了",
 };

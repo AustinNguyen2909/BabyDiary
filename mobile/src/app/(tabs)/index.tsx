@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import Animated, { FadeIn, useReducedMotion } from "react-native-reanimated";
 
+import { AnnouncementCard } from "@/components/AnnouncementCard";
 import { BackupCard } from "@/components/BackupCard";
 import { MemoryCards } from "@/components/MemoryCards";
 import { Button, Chevron, Chip, Icon } from "@/components/ui";
@@ -19,6 +20,8 @@ import { useBaby } from "@/lib/baby-context";
 import { formatDuration } from "@/lib/compose";
 import { CATEGORY_LABELS, getDoneVaccineIds, latestEntry, type Entry } from "@/lib/db";
 import { photoUri } from "@/lib/photos";
+import { announcement, dismissAnnouncement } from "@/lib/remote-config";
+import { storedConfig } from "@/lib/remote-config-device";
 import { bannerGroup, scheduleFor } from "@/lib/vaccines";
 import { weekContent, type FocusCard } from "@/lib/weeks";
 import { cardShadow, catColor, makeStyles, radius, tint, type, useTheme, FONT } from "@/theme";
@@ -45,6 +48,7 @@ function Home() {
   const [showAdjusted, setShowAdjusted] = useState(() => !!baby && readBabyKey(Storage, KEY, baby.id) === "1");
   const [recent, setRecent] = useState<Entry | null>(null);
   const [backup, setBackup] = useState<BackupDue | null>(null);
+  const [news, setNews] = useState<ReturnType<typeof announcement>>(null);
   const focused = useIsFocused();
   const [resumed, setResumed] = useState(0); // bumps when the app returns to the foreground, so "today" isn't yesterday's
   useEffect(() => {
@@ -65,6 +69,8 @@ function Home() {
     backupDue(db, Storage)
       .then((b) => !cancelled && setBackup(b))
       .catch(() => !cancelled && setBackup(null)); // a failed read = no card
+    // shortcut: reads the stored config only, so a new announcement shows one Home refresh after its fetch; subscribe to the fetch if that's too late.
+    Promise.resolve().then(() => !cancelled && setNews(announcement(storedConfig(), Storage, lang))); // async: the lint rule bans setState in the effect body
     return () => {
       cancelled = true;
     };
@@ -193,6 +199,15 @@ function Home() {
             onPress={() => router.push({ pathname: "/log-vaccine", params: { ids: vaccine.items.map((i) => i.id).join(",") } })}
           />
         </View>
+      )}
+      {news && (
+        <AnnouncementCard
+          text={news.text}
+          onDismiss={() => {
+            dismissAnnouncement(Storage, news.id);
+            setNews(null);
+          }}
+        />
       )}
       <MemoryCards key={baby.id} babyId={baby.id} name={baby.name} birth={baby.birth_date} today={today} refresh={`${focused}:${resumed}`} />
       {baby.show_leaps && content && (

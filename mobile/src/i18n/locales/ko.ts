@@ -383,4 +383,6 @@ export const ko: Record<keyof typeof en, string> = {
   "update.safe": "일기는 이 휴대폰에 안전하게 저장되어 있어요.",
   "update.button": "업데이트",
   "update.storeError": "스토어를 열 수 없어요. 스토어에서 Colly를 검색해 주세요.",
+  "announcement.title": "Colly 소식",
+  "announcement.dismiss": "확인",
 };

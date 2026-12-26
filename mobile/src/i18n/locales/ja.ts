@@ -383,4 +383,6 @@ export const ja: Record<keyof typeof en, string> = {
   "update.safe": "日記はこのスマートフォンに安全に保存されています。",
   "update.button": "アップデート",
   "update.storeError": "ストアを開けませんでした。ストアでCollyを検索してください。",
+  "announcement.title": "Collyからのお知らせ",
+  "announcement.dismiss": "OK",
 };

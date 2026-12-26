@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { CONFIG_KEY, loadConfig, needsUpdate, parseConfig, refreshConfig, updateMessage } from "./remote-config.ts";
+import { announcement, CONFIG_KEY, dismissAnnouncement, loadConfig, needsUpdate, parseConfig, refreshConfig, updateMessage } from "./remote-config.ts";
 
 const mem = (init: Record<string, string> = {}) => {
   const m = new Map(Object.entries(init));
@@ -30,13 +30,37 @@ test("parseConfig keeps only what is valid", () => {
   for (const bad of [null, undefined, 3, "x", [], {}, { minVersion: 2 }, { minVersion: "2.0" }]) assert.equal(parseConfig(bad), null);
   assert.deepEqual(
     parseConfig({ minVersion: "2.0.0", updateMessage: { en: " Hi ", vi: 4, ja: " ", fr: "Salut" }, flags: { a: true } }),
-    { minVersion: "2.0.0", updateMessage: { en: "Hi" } },
+    { minVersion: "2.0.0", updateMessage: { en: "Hi" }, announcement: {} },
   );
-  assert.deepEqual(parseConfig({ minVersion: "2.0.0", updateMessage: "no" }), { minVersion: "2.0.0", updateMessage: {} });
+  assert.deepEqual(parseConfig({ minVersion: "2.0.0", updateMessage: "no", announcement: { en: " News ", ko: 1 } }), {
+    minVersion: "2.0.0",
+    updateMessage: {},
+    announcement: { en: "News" },
+  });
+});
+
+test("announcement: language fallback, dismissal by content, withdrawal", () => {
+  const store = mem();
+  const config = (texts?: object) => parseConfig({ minVersion: "1.0.0", announcement: texts });
+  const first = config({ en: "News", vi: "Tin" });
+  assert.equal(announcement(first, store, "vi")?.text, "Tin");
+  assert.equal(announcement(first, store, "ja")?.text, "News");
+  assert.equal(announcement(config({ vi: "Tin" }), store, "ja"), null);
+  dismissAnnouncement(store, announcement(first, store, "en")!.id);
+  assert.equal(announcement(first, store, "en"), null);
+  assert.equal(announcement(first, store, "vi"), null);
+  assert.equal(announcement(config({ en: "More news", vi: "Tin" }), store, "en")?.text, "More news");
+  assert.equal(announcement(config(), store, "en"), null);
+  assert.equal(announcement(null, store, "en"), null);
+});
+
+test("a config stored before announcements still loads", () => {
+  const old = JSON.stringify({ minVersion: "2.0.0", updateMessage: { en: "Hi" } });
+  assert.deepEqual(loadConfig(mem({ [CONFIG_KEY]: old })), { minVersion: "2.0.0", updateMessage: { en: "Hi" }, announcement: {} });
 });
 
 test("updateMessage: own language, then English, then none", () => {
-  const c = { minVersion: "2.0.0", updateMessage: { en: "Hi", vi: "Chào" } };
+  const c = { minVersion: "2.0.0", updateMessage: { en: "Hi", vi: "Chào" }, announcement: {} };
   assert.equal(updateMessage(c, "vi"), "Chào");
   assert.equal(updateMessage(c, "ja"), "Hi");
   assert.equal(updateMessage({ ...c, updateMessage: {} }, "ja"), null);
@@ -73,5 +97,7 @@ test("a damaged or failing store never throws", async () => {
   assert.equal(loadConfig(mem({ [CONFIG_KEY]: "{oops" })), null);
   const broken = { getItemSync: () => { throw new Error("no"); }, setItemSync: () => { throw new Error("no"); } };
   assert.equal(loadConfig(broken), null);
+  assert.equal(announcement(parseConfig({ minVersion: "1.0.0", announcement: { en: "News" } }), broken, "en"), null);
+  dismissAnnouncement(broken, "x");
   assert.equal((await refreshConfig({ store: broken, fetch: reply(200, { minVersion: "2.0.0" }), platform: "ios" }))?.minVersion, "2.0.0");
 });

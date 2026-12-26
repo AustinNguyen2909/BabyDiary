@@ -383,4 +383,6 @@ export const es: Record<keyof typeof en, string> = {
   "update.safe": "Tu diario está a salvo en este teléfono.",
   "update.button": "Actualizar",
   "update.storeError": "No se pudo abrir la tienda. Busca Colly en ella.",
+  "announcement.title": "Novedades de Colly",
+  "announcement.dismiss": "Entendido",
 };

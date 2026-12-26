@@ -382,4 +382,6 @@ export const en = {
   "update.safe": "Your diary is safe on this phone.",
   "update.button": "Update",
   "update.storeError": "Couldn't open the store. Search for Colly there.",
+  "announcement.title": "News from Colly",
+  "announcement.dismiss": "Got it",
 } as const;

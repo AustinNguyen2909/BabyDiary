@@ -383,4 +383,6 @@ export const vi: Record<keyof typeof en, string> = {
   "update.safe": "Nhật ký của bạn vẫn an toàn trên điện thoại này.",
   "update.button": "Cập nhật",
   "update.storeError": "Không mở được cửa hàng. Hãy tìm Colly trong đó.",
+  "announcement.title": "Tin từ Colly",
+  "announcement.dismiss": "Đã hiểu",
 };

@@ -6,6 +6,7 @@ import Storage from "expo-sqlite/kv-store";
 
 import { collectionOn, crashPrompt, readConsent, writeConsent, type Consent } from "./consent";
 import { safeError, type Events } from "./events";
+import { appRun } from "./rating";
 
 // Uncaught JS errors: Crashlytics and React Native's own crash both record error.message, so hand them a copy without it.
 // getCrashlytics() first: it installs its handler on first use, and ours must run before it. Dev keeps the real message for the red box.
@@ -84,6 +85,7 @@ export function track<K extends keyof Events>(name: K, ...[params]: Events[K] ex
 
 /** A caught error worth knowing about; safeError keeps its message out. */
 export function reportError(step: string, e: unknown) {
+  appRun.errored = true; // before the consent check: no rating prompt after an error, whatever the consent
   try {
     if (sharing()) recordError(getCrashlytics(), safeError(step, e));
   } catch {}

@@ -24,12 +24,13 @@ import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { syncVaccineReminders } from "@/lib/reminders";
 import { canSave, formatDuration, MILESTONES, parseISO, twinsFor, unsavedFiles } from "@/lib/compose";
-import { CATEGORY_LABELS, deleteEntry, getEntry, saveEntries, type Baby, type Category, type EntryItem, type OwnedEntry, type RemovedFiles } from "@/lib/db";
+import { CATEGORY_LABELS, countEntries, deleteEntry, getEntry, saveEntries, type Baby, type Category, type EntryItem, type OwnedEntry, type RemovedFiles } from "@/lib/db";
 import { clearDraft, decideDraft, draftOwner, DRAFT_KEY, entryContent, parseDraft, writeDraft, type Content, type Draft, type Files } from "@/lib/draft";
 import { dropFiles } from "@/lib/drop-files";
 import { reportError, track as trackEvent } from "@/lib/monitoring";
 import { audioExists, audioUri, copyRecording, deleteUri, storeRecording } from "@/lib/audio";
 import { copyPhoto, pickPhotos, photoExists, photoUri, storePhoto } from "@/lib/photos";
+import { rateAfter } from "@/lib/rating-device";
 import { catColor, makeStyles, radius, type, useTheme, FONT } from "@/theme";
 
 const CATEGORIES = Object.keys(CATEGORY_LABELS) as Category[];
@@ -566,6 +567,7 @@ function Composer({ baby, babies, seq, saved, draft, dateParam, onDiscarded }: {
       if (!unmountedRef.current) {
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
         router.back();
+        if (!failed && !audioFailed) rateAfter({ kind: "entries", edit: !!saved, count: () => countEntries(db) });
       }
     } catch {
       setError(tr("common.saveFailed"));

@@ -10,6 +10,7 @@ import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
 import { createBook, yearCount, yearHasEntries } from "@/lib/book";
 import { reportError, track } from "@/lib/monitoring";
+import { rateAfter } from "@/lib/rating-device";
 import { makeStyles, radius, type, useTheme } from "@/theme";
 
 export default function Book() {
@@ -40,6 +41,7 @@ export default function Book() {
     setProgress([0, 1]);
     try {
       if ((await createBook(db, baby, year, (done, total) => setProgress([done, total]))) !== "ok") setError(true);
+      else rateAfter({ kind: "book" });
     } catch (e) {
       reportError("book", e);
       setError(true);

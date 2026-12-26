@@ -276,6 +276,7 @@ function Composer({ baby, babies, seq, saved, draft, dateParam, onDiscarded }: {
   const [photos, setPhotos] = useState<Photo[]>(() => (src?.photos ?? []).map((name) => ({ key: name, uri: photoUri(name), name })));
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [saving, setSaving] = useState(false); // busy because of Save: only then does Save show a spinner
   const [also, setAlso] = useState<Record<string, boolean>>({}); // not in the draft: a restored draft starts with every switch off
   const twinIds = useRef(new Map<string, string>()); // entry id per twin, stable across retries so a retry never saves twice
   // Sync guard shared by Save/Cancel/Delete/Add: state alone lags a double tap.
@@ -375,6 +376,7 @@ function Composer({ baby, babies, seq, saved, draft, dateParam, onDiscarded }: {
   const end = () => {
     busyRef.current = false;
     setBusy(false);
+    setSaving(false);
   };
 
   async function onAdd() {
@@ -494,6 +496,7 @@ function Composer({ baby, babies, seq, saved, draft, dateParam, onDiscarded }: {
   const onSave = () => track(doSave());
   async function doSave() {
     if (!valid || !begin()) return;
+    setSaving(true);
     setError(null);
     const c = ctx.current;
     const copies: Files = { photos: [], audio: [] }; // the twins' own files
@@ -726,7 +729,7 @@ function Composer({ baby, babies, seq, saved, draft, dateParam, onDiscarded }: {
             </Row>
           ) : null,
         )}
-      <Button testID="compose-save" label={tr("common.save")} accessibilityLabel={tr("common.save")} accessibilityState={{ disabled: !valid }} disabled={!valid} onPress={onSave} style={styles.save} />
+      <Button testID="compose-save" loading={saving} label={tr("common.save")} accessibilityLabel={tr("common.save")} accessibilityState={{ disabled: !valid }} disabled={!valid} onPress={onSave} style={styles.save} />
       <Button testID="compose-cancel" variant="ghost" label={tr("common.cancel")} accessibilityLabel={tr("common.cancel")} disabled={busy} onPress={onCancel} />
       {saved && <Button testID="compose-delete" variant="danger" icon="trash" label={tr("compose.deleteEntry")} accessibilityLabel={tr("compose.deleteEntry")} disabled={busy} onPress={onDelete} />}
     </ScrollView>

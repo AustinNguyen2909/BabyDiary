@@ -9,7 +9,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { DeleteBaby } from "@/components/DeleteBaby";
 import { DateField } from "@/components/DateField";
 import { RestoreBackup } from "@/components/RestoreBackup";
-import { Button, Chip, Hint, Icon, Input, Label, Row, Select, Switch } from "@/components/ui";
+import { Button, Chip, Hint, Icon, Input, Label, Progress, Row, Section, Select, Switch } from "@/components/ui";
 import { LANG_NAMES, type Lang, type TKey } from "@/i18n";
 import { lang, setLang, t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
@@ -22,7 +22,7 @@ import { applyThemeOverride, getThemeOverride, type ThemeOverride } from "@/lib/
 import { ensureChannel, syncVaccineReminders } from "@/lib/reminders";
 import { COUNTRIES, scheduleFor } from "@/lib/vaccines";
 import { parseISO } from "@/lib/compose";
-import { cardShadow, makeStyles, radius, type, useTheme, FONT } from "@/theme";
+import { makeStyles, radius, type, useTheme, FONT } from "@/theme";
 
 const LANGS = Object.keys(LANG_NAMES) as Lang[];
 // Picking a language remounts the screen: this carries unsaved edits across it.
@@ -53,7 +53,7 @@ export default function Settings() {
   const [noPasscode, setNoPasscode] = useState(false);
   const [restoring, setRestoring] = useState(false);
   const [deleting, setDeleting] = useState(false); // the delete dialog is open
-  const { exporting, exportError, exportLabel, doExport } = useExport();
+  const { exporting, exportError, exportStatus, doExport } = useExport();
   const [mode, setMode] = useState<ThemeOverride>(getThemeOverride);
   const styles = useStyles();
   const { tokens: t } = useTheme();
@@ -137,7 +137,7 @@ export default function Settings() {
       <Text accessibilityRole="header" style={styles.title}>{tr("settings.title")}</Text>
 
       <Label>{tr("common.babyName")}</Label>
-      <Input testID="settings-name" accessibilityLabel={tr("common.babyName")} value={name} onChangeText={setName} placeholder={tr("common.name")} error={!trimmed} />
+      <Input testID="settings-name" accessibilityLabel={tr("common.babyName")} value={name} onChangeText={setName} placeholder={tr("common.namePlaceholder")} error={!trimmed} />
       {!trimmed && <Hint>{tr("common.nameRequired")}</Hint>}
 
       <Label>{tr("common.birthDate")}</Label>
@@ -204,71 +204,70 @@ export default function Settings() {
       <Button testID="settings-add-baby" variant="soft" label={tr("settings.addBaby")} accessibilityLabel={tr("settings.addBaby")} onPress={() => router.push("/add-baby")} />
 
       {(scheduleFor(country) || babies.some((b) => b.id !== baby.id && scheduleFor(b.country))) && (
-        <View style={styles.section}>
+        <Section>
           <Row label={tr("settings.reminders")} helper={tr("settings.remindersHelper")}>
             <Switch testID="settings-reminders" accessibilityLabel={tr("settings.reminders")} value={remind} disabled={saving} onValueChange={toggleReminders} />
           </Row>
           {denied && <Text style={styles.body}>{tr("settings.notifOff")}</Text>}
-        </View>
+        </Section>
       )}
 
-      <View style={styles.section}>
+      <Section>
         <Row label={tr("lock.setting")} helper={tr("lock.limit")}>
           <Switch testID="lock-switch" accessibilityLabel={tr("lock.setting")} value={lock} onValueChange={toggleLock} />
         </Row>
         {noPasscode && <Hint>{tr("lock.noPasscode")}</Hint>}
-      </View>
+      </Section>
 
-      <View style={styles.section}>
+      <Section>
         <Row label={tr("settings.diagnostics")} helper={tr("settings.diagnosticsHelper")}>
           <Switch testID="settings-share-diagnostics" accessibilityLabel={tr("settings.diagnostics")} value={diagnostics} onValueChange={(on) => setDiagnostics(setConsent(on) === "on")} />
         </Row>
-      </View>
+      </Section>
 
-      <View style={styles.section}>
+      <Section>
         <Text style={styles.sectionTitle}>{tr("help.title")}</Text>
         <Text style={styles.body}>{tr("help.helper")}</Text>
         <Button testID="settings-report-problem" variant="soft" label={tr("help.problem")} accessibilityLabel={tr("help.problem")} onPress={() => router.push({ pathname: "/feedback", params: { kind: "problem" } })} />
-        <Button testID="settings-suggest-feature" variant="soft" label={tr("help.feature")} accessibilityLabel={tr("help.feature")} onPress={() => router.push({ pathname: "/feedback", params: { kind: "feature" } })} style={styles.exportBtn} />
-      </View>
+        <Button testID="settings-suggest-feature" variant="soft" label={tr("help.feature")} accessibilityLabel={tr("help.feature")} onPress={() => router.push({ pathname: "/feedback", params: { kind: "feature" } })} />
+      </Section>
 
-      <View style={styles.section}>
+      <Section>
         <Text style={styles.sectionTitle}>{tr("settings.bookTitle")}</Text>
         <Text style={styles.body}>{tr("settings.bookHelper")}</Text>
-        <Button testID="settings-book" variant="soft" label={tr("settings.bookButton")} accessibilityLabel={tr("settings.bookButton")} onPress={() => router.push("/book")} style={styles.exportBtn} />
-      </View>
+        <Button testID="settings-book" variant="soft" label={tr("settings.bookButton")} accessibilityLabel={tr("settings.bookButton")} onPress={() => router.push("/book")} />
+      </Section>
 
-      <View style={styles.section}>
+      <Section>
         <Text style={styles.sectionTitle}>{tr("settings.exportTitle")}</Text>
         <Text style={styles.body}>{tr("settings.exportHelper")}</Text>
         {!!exportError && <Hint>{tr(exportError === "noSpace" ? "settings.exportNoSpace" : "settings.exportError")}</Hint>}
+        <Progress>{exportStatus}</Progress>
         <Button
           testID="settings-export"
           variant="soft"
-          label={exportLabel}
-          accessibilityLabel={exportLabel}
+          label={tr("settings.exportButton")}
+          loading={exporting}
           accessibilityState={{ disabled: exporting || restoring }}
           disabled={exporting || restoring}
           onPress={doExport}
-          style={styles.exportBtn}
         />
-      </View>
+      </Section>
 
-      <View style={styles.section}>
+      <Section>
         <Text style={styles.sectionTitle}>{tr("settings.restoreTitle")}</Text>
         <Text style={styles.body}>{tr("settings.restoreHelper")}</Text>
         <RestoreBackup
           testID="settings-restore"
           disabled={exporting}
           onBusyChange={setRestoring}
-          style={styles.exportBtn}
           onRestored={(restored) => {
             setBabies(restored); // a restore replaces every baby
             router.dismissTo("/"); // at once: the form above still holds the old baby; saving it would overwrite the restored one
             syncVaccineReminders(db); // not awaited; swallows its own errors
           }}
         />
-      </View>
+      </Section>
 
       <DeleteBaby disabled={exporting || restoring} onBusyChange={setDeleting} />
 
@@ -286,7 +285,5 @@ const useStyles = makeStyles((t) => ({
   muted: { ...type.caption, color: t.textMuted, marginTop: 12, textAlign: "center" },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   cta: { marginTop: 12 },
-  sectionTitle: { ...type.bodyMedium, color: t.text, marginTop: 12 },
-  exportBtn: { marginBottom: 12 },
-  section: { marginTop: 12, paddingHorizontal: 16, paddingVertical: 4, gap: 8, backgroundColor: t.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: t.border, ...cardShadow(t) },
+  sectionTitle: { ...type.bodyMedium, color: t.text },
 }));

@@ -1,6 +1,6 @@
 # BabyDiary: UI Improvement Plan
 
-Status: 🔄 **in progress** (decisions agreed 2026-12-26). Task status: `mobile/PROGRESS.md`, "UI improvements". Source: `docs/ui-improve.txt` (items 1 to 14 use its numbers) plus the owner's additions of 2026-12-26 (items 15 to 19).
+Status: 🔄 **in progress** (decisions agreed 2026-12-26). Task status: `mobile/PROGRESS.md`, "UI improvements". Source: `docs/ui-improve.txt` (items 1 to 14 use its numbers) plus the owner's additions of 2026-12-26 (items 15 to 20).
 
 Paths are relative to `mobile/`. Tasks follow `docs/workflow.md`; checks follow `mobile/VALIDATION.md`.
 
@@ -252,6 +252,13 @@ Cake icon on the birth date and on each yearly birthday up to next month. A 29 F
 - Closing a form drops what was typed, the same as Cancel.
 - The dimmed area gets a "Close" label for screen readers, as in `Select`.
 
+### Item 20: Bigger splash icon (owner, 2026-12-26; done last)
+
+- The icon opens at `imageWidth: 120` in `app.json`. Target: 3 times bigger, 360.
+- **iOS:** 360 pt fits every supported iPhone (375 pt and wider), almost edge to edge.
+- **Android:** the system draws the opening icon and cuts it to a circle of about 192 dp. At 360 the notebook would be cropped, so use the largest size at which the whole picture stays inside the circle.
+- It's a native change: run prebuild and rebuild both apps. Check cold start in light and dark on both platforms.
+
 ## 4. Shared code changes
 
 ### 4.1 New files
@@ -306,7 +313,8 @@ Each task is one reviewable diff that leaves the app working and its E2E flows g
 | **U7** | 3 | Pink theme, preview blocks, `onPrimarySoft` | U6 |
 | **U8** | 12, 15 to 18 | Calendar, entries before birth, birthdays, conception, upcoming vaccines | U6 |
 | **U9** | 14 | Add menu | U4, U6 |
-| **U10** | | Documents (§4.5), full run on both platforms, real phones | all |
+| **U10** | 20 | Splash icon (native rebuild) | U1 to U9 |
+| **U11** | | Documents (§4.5), full run on both platforms, real phones | all |
 
 U6 is the largest and breaks the most tests. U7, U8 and U9 are independent of each other.
 

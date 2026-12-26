@@ -120,7 +120,7 @@ export default function ShareCard() {
         <Switch testID="share-age" accessibilityLabel={tr("share.age")} value={showAge} onValueChange={setShowAge} />
       </Row>
       {!!error && <Hint>{error}</Hint>}
-      <Button testID="share-go" icon="share" label={tr("share.go")} accessibilityLabel={tr("share.go")} disabled={!entry || busy || (!!photo && !photoReady)} onPress={share} />
+      <Button testID="share-go" loading={busy} icon="share" label={tr("share.go")} accessibilityLabel={tr("share.go")} disabled={!entry || busy || (!!photo && !photoReady)} onPress={share} />
     </ScrollView>
   );
 }

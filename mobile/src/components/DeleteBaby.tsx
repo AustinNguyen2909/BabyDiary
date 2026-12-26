@@ -4,7 +4,7 @@ import kv from "expo-sqlite/kv-store";
 import { useEffect, useRef, useState } from "react";
 import { KeyboardAvoidingView, Modal, Platform, ScrollView, Text, View } from "react-native";
 
-import { Button, Hint, Icon, Input, Label } from "@/components/ui";
+import { Button, Hint, Icon, Input, Label, Progress } from "@/components/ui";
 import { t as tr } from "@/i18n/device";
 import { useBaby } from "@/lib/baby-context";
 import { countEntries } from "@/lib/db";
@@ -13,6 +13,7 @@ import { nameMatches } from "@/lib/delete-baby-name";
 import { dropFiles } from "@/lib/drop-files";
 import { exportAndShare } from "@/lib/export";
 import { syncVaccineReminders } from "@/lib/reminders";
+import { exportStatus } from "@/lib/use-export";
 import { makeStyles, radius, type, useTheme } from "@/theme";
 
 /** Settings section: button, confirmation modal and the delete itself. Rendered only when there is more than one baby. */
@@ -100,11 +101,6 @@ export function DeleteBaby({ disabled, onBusyChange }: { disabled?: boolean; onB
     router.dismissTo("/"); // the Settings form still holds the deleted baby; saving it would re-create it
   }
 
-  const exportLabel = !exporting
-    ? tr("restore.exportFirst")
-    : exportProgress
-      ? tr("settings.exportProgress", { n: Math.min(exportProgress[0] + 1, exportProgress[1]), total: exportProgress[1] })
-      : tr("settings.exportBusy");
   const label = tr("settings.deleteBaby", { name: baby.name });
   const matches = nameMatches(typed, baby.name);
 
@@ -121,12 +117,15 @@ export function DeleteBaby({ disabled, onBusyChange }: { disabled?: boolean; onB
                 <Text style={styles.text}>{tr("deleteBaby.body", { count })}</Text>
                 {!!exportError && <Hint>{tr(exportError === "noSpace" ? "settings.exportNoSpace" : "settings.exportError")}</Hint>}
                 {count > 0 && (
-                  <Button testID="delete-baby-export-first" variant="soft" label={exportLabel} accessibilityLabel={exportLabel} accessibilityState={{ disabled: busy, busy: exporting }} disabled={busy} onPress={exportFirst} />
+                  <>
+                    <Progress>{exporting && exportStatus(exportProgress)}</Progress>
+                    <Button testID="delete-baby-export-first" variant="soft" label={tr("restore.exportFirst")} loading={exporting} accessibilityState={{ disabled: busy }} disabled={busy} onPress={exportFirst} />
+                  </>
                 )}
                 <Label>{tr("deleteBaby.typeLabel", { name: baby.name })}</Label>
-                <Input testID="delete-baby-name" accessibilityLabel={tr("deleteBaby.typeLabel", { name: baby.name })} value={typed} onChangeText={setTyped} autoCorrect={false} editable={!busy} />
+                <Input testID="delete-baby-name" accessibilityLabel={tr("deleteBaby.typeLabel", { name: baby.name })} value={typed} onChangeText={setTyped} placeholder={tr("deleteBaby.namePlaceholder")} autoCorrect={false} editable={!busy} />
                 {failed && <Hint testID="delete-baby-error">{tr("deleteBaby.error")}</Hint>}
-                <Button testID="delete-baby-confirm" variant="danger" label={tr("common.delete")} accessibilityLabel={tr("common.delete")} accessibilityState={{ disabled: !matches || busy, busy: deleting }} disabled={!matches || busy} onPress={confirm} />
+                <Button testID="delete-baby-confirm" variant="danger" label={tr("common.delete")} accessibilityLabel={tr("common.delete")} loading={deleting} accessibilityState={{ disabled: !matches || busy }} disabled={!matches || busy} onPress={confirm} />
                 <Button testID="delete-baby-cancel" variant="quiet" label={tr("common.cancel")} accessibilityLabel={tr("common.cancel")} accessibilityState={{ disabled: busy }} disabled={busy} onPress={cancel} />
               </ScrollView>
             </View>

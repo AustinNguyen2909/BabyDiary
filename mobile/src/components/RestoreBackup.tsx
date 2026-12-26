@@ -2,13 +2,14 @@ import { useSQLiteContext } from "expo-sqlite";
 import { useEffect, useRef, useState } from "react";
 import { Modal, ScrollView, Text, View, type StyleProp, type ViewStyle } from "react-native";
 
-import { Button, Hint, Icon } from "@/components/ui";
+import { Button, Hint, Icon, Progress } from "@/components/ui";
 import { fmtDate, t as tr } from "@/i18n/device";
 import { useBaby } from "@/lib/baby-context";
 import { countEntries, type Baby } from "@/lib/db";
 import { exportAndShare } from "@/lib/export";
 import { pickAndOpenBackup, RestoreError, type OpenedBackup, type RestoreResult } from "@/lib/restore";
 import { exportDay, missingDays } from "@/lib/restore-ui";
+import { exportStatus } from "@/lib/use-export";
 import { makeStyles, radius, type, useTheme } from "@/theme";
 
 type Step = "idle" | "confirm" | "restoring" | "done";
@@ -167,24 +168,19 @@ export function RestoreBackup({ onRestored, disabled, onBusyChange, testID, quie
     }
   }
 
-  const label = opening ? tr("restore.busy") : tr("restore.button");
   const day = summary ? exportDay(summary.exportedAt) : null;
-  const exportLabel = !exporting
-    ? tr("restore.exportFirst")
-    : exportProgress
-      ? tr("settings.exportProgress", { n: Math.min(exportProgress[0] + 1, exportProgress[1]), total: exportProgress[1] })
-      : tr("settings.exportBusy");
   const miss = result ? missingDays(result.missing) : null;
 
   return (
     <>
       {!!error && <Hint testID="restore-error">{tr(ERRORS[error])}</Hint>}
+      <Progress>{opening && tr("restore.busy")}</Progress>
       <Button
         testID={testID}
         variant={quiet ? "quiet" : "soft"}
-        label={label}
-        accessibilityLabel={label}
-        accessibilityState={{ disabled: busy || !!disabled, busy: opening }}
+        label={tr("restore.button")}
+        loading={opening}
+        accessibilityState={{ disabled: busy || !!disabled }}
         disabled={busy || !!disabled}
         onPress={start}
         style={style}
@@ -213,7 +209,10 @@ export function RestoreBackup({ onRestored, disabled, onBusyChange, testID, quie
                   <Text style={styles.text}>{tr("restore.warning")}</Text>
                   {!!exportError && <Hint>{tr(exportError === "noSpace" ? "settings.exportNoSpace" : "settings.exportError")}</Hint>}
                   {phoneEntries > 0 && (
-                    <Button testID="restore-export-first" variant="soft" label={exportLabel} accessibilityLabel={exportLabel} accessibilityState={{ disabled: exporting, busy: exporting }} disabled={exporting} onPress={exportFirst} />
+                    <>
+                      <Progress>{exporting && exportStatus(exportProgress)}</Progress>
+                      <Button testID="restore-export-first" variant="soft" label={tr("restore.exportFirst")} loading={exporting} onPress={exportFirst} />
+                    </>
                   )}
                   <Button testID="restore-replace" variant="danger" label={tr("restore.replace")} accessibilityLabel={tr("restore.replace")} accessibilityState={{ disabled: exporting }} disabled={exporting} onPress={replace} />
                   <Button testID="restore-cancel" variant="quiet" label={tr("common.cancel")} accessibilityLabel={tr("common.cancel")} accessibilityState={{ disabled: exporting }} disabled={exporting} onPress={cancel} />

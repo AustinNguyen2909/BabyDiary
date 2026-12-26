@@ -114,15 +114,18 @@ export default function HealthEntry() {
           <Input testID="health-text" accessibilityLabel={tr(`health.${kind}`)} value={text} onChangeText={setText} placeholder={tr(kind === "symptom" ? "health.symptomPlaceholder" : "health.medicinePlaceholder")} multiline style={styles.note} />
         )}
         {(kind === "temperature" || kind === "visit") && (
-          <Input
-            testID="health-note"
-            accessibilityLabel={tr(kind === "visit" ? "health.visitPlaceholder" : "health.note")}
-            value={note}
-            onChangeText={setNote}
-            placeholder={tr(kind === "visit" ? "health.visitPlaceholder" : "health.note")}
-            multiline
-            style={styles.note}
-          />
+          <>
+            {kind === "temperature" && <Label>{tr("health.note")}</Label>}
+            <Input
+              testID="health-note"
+              accessibilityLabel={tr(kind === "visit" ? "health.visitPlaceholder" : "health.note")}
+              value={note}
+              onChangeText={setNote}
+              placeholder={tr(kind === "visit" ? "health.visitPlaceholder" : "common.notePlaceholder")}
+              multiline
+              style={styles.note}
+            />
+          </>
         )}
         {error && <Hint>{tr("common.saveFailed")}</Hint>}
         <View style={styles.actions}>

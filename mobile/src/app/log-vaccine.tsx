@@ -62,12 +62,14 @@ export default function LogVaccine() {
         <Label>{tr("vaccine.dateGiven")}</Label>
         <DateField label={tr("vaccine.dateGiven")} testID="log-vaccine-date" value={date} maximumDate={new Date()} onChange={setDate} />
         {!inRange && <Hint>{tr("common.dateRange", { from: fmtDate(baby.birth_date, { year: "numeric", month: "long", day: "numeric" }) })}</Hint>}
-        <Input testID="log-vaccine-note" accessibilityLabel={tr("vaccine.notePlaceholder")} value={note} onChangeText={setNote} placeholder={tr("vaccine.notePlaceholder")} multiline style={styles.note} />
+        <Label>{tr("vaccine.note")}</Label>
+        <Input testID="log-vaccine-note" accessibilityLabel={tr("vaccine.note")} value={note} onChangeText={setNote} placeholder={tr("common.notePlaceholder")} multiline style={styles.note} />
         {error && <Hint>{tr("common.saveFailed")}</Hint>}
         <View style={styles.actions}>
           <Button testID="log-vaccine-cancel" variant="ghost" label={tr("common.cancel")} accessibilityLabel={tr("common.cancel")} onPress={() => router.back()} style={styles.flex} />
           <Button
             testID="log-vaccine-save"
+            loading={saving}
             label={tr("vaccine.save")}
             accessibilityLabel={tr("common.save")}
             accessibilityState={{ disabled: !valid }}

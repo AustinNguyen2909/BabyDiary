@@ -37,6 +37,7 @@ export default function Onboarding() {
   const country = picked ?? fallback;
   const [leaps, setLeaps] = useState(draft?.leaps ?? true);
   const [saving, setSaving] = useState(false);
+  const [reminding, setReminding] = useState(false); // which of the two reminder buttons is working
   const [error, setError] = useState(false);
   const [step, setStep] = useState(1);
   const [babyId] = useState(() => Crypto.randomUUID()); // stable across double taps and retries
@@ -60,6 +61,7 @@ export default function Onboarding() {
   async function save(remind: boolean, done: Baby[] | null = restored) {
     if (saving) return; // double tap before the disabled state renders
     setSaving(true);
+    setReminding(remind);
     setError(false);
     try {
       let enabled = false;
@@ -109,7 +111,7 @@ export default function Onboarding() {
           <Text style={styles.modalTitle}>{tr("onb.remindTitle")}</Text>
           <Text style={styles.muted}>{tr("onb.remindBody")}</Text>
           {error && <Hint>{tr("common.saveFailed")}</Hint>}
-          <Button testID="reminders-yes" label={tr("onb.remindYes")} accessibilityLabel={tr("onb.remindYes")} disabled={saving} onPress={() => save(true)} style={styles.cta} />
+          <Button testID="reminders-yes" loading={saving && reminding} label={tr("onb.remindYes")} accessibilityLabel={tr("onb.remindYes")} disabled={saving} onPress={() => save(true)} style={styles.cta} />
           <Button testID="reminders-skip" variant="quiet" label={tr("onb.notNow")} accessibilityLabel={tr("onb.notNow")} disabled={saving} onPress={() => save(false)} />
         </View>
       </View>
@@ -139,7 +141,7 @@ export default function Onboarding() {
         value={name}
         onChangeText={setName}
         onBlur={() => setTouched(true)}
-        placeholder={tr("common.name")}
+        placeholder={tr("common.namePlaceholder")}
         error={touched && !trimmed}
       />
       {touched && !trimmed && <Hint>{tr("common.nameRequired")}</Hint>}

@@ -21,6 +21,8 @@ const dateOf = (iso: string) => {
   return new Date(y, m - 1, d);
 };
 type Texts = Record<Measure, string>;
+const EXAMPLES: Record<ReturnType<typeof unitKey>, number> = { kg: 6.2, lb: 13.5, cm: 62, in: 24.5 };
+const HEAD_EXAMPLES = { cm: 41, in: 16 };
 const EMPTY: Texts = { weight: "", length: "", head: "" };
 
 export default function GrowthEntry() {
@@ -130,6 +132,8 @@ export default function GrowthEntry() {
         {!inRange && <Hint>{tr("common.dateRange", { from: fmtDate(baby.birth_date, { year: "numeric", month: "long", day: "numeric" }) })}</Hint>}
         {MEASURES.map((m, i) => {
           const name = `${tr(`growth.${m}`)} (${tr(`growth.unit.${unitKey(m, units)}`)})`;
+          const unit = unitKey(m, units);
+          const example = m === "head" ? HEAD_EXAMPLES[unit as "cm" | "in"] : EXAMPLES[unit];
           return (
             <Fragment key={m}>
               <Label>{name}</Label>
@@ -138,13 +142,15 @@ export default function GrowthEntry() {
                 accessibilityLabel={name}
                 value={texts[m]}
                 onChangeText={(v) => setTexts((s) => ({ ...s, [m]: v }))}
+                placeholder={tr("common.example", { value: new Intl.NumberFormat(lang).format(example) })}
                 keyboardType="decimal-pad"
                 error={texts[m].trim() !== "" && parsed[i] === null}
               />
             </Fragment>
           );
         })}
-        <Input testID="growth-note" accessibilityLabel={tr("growth.note")} value={note} onChangeText={setNote} placeholder={tr("growth.note")} multiline style={styles.note} />
+        <Label>{tr("growth.note")}</Label>
+        <Input testID="growth-note" accessibilityLabel={tr("growth.note")} value={note} onChangeText={setNote} placeholder={tr("common.notePlaceholder")} multiline style={styles.note} />
         {error && <Hint>{tr("common.saveFailed")}</Hint>}
         <View style={styles.actions}>
           <Button testID="growth-cancel" variant="ghost" label={tr("common.cancel")} accessibilityLabel={tr("common.cancel")} onPress={() => router.back()} style={styles.flex} />

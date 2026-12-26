@@ -2,7 +2,7 @@ import * as Application from "expo-application";
 import { useEffect, useState } from "react";
 import { BackHandler, Linking, Platform, ScrollView, StyleSheet, Text, View } from "react-native";
 
-import { Button, Hint } from "@/components/ui";
+import { Button, Hint, Progress } from "@/components/ui";
 import { t as tr } from "@/i18n/device";
 import { useExport } from "@/lib/use-export";
 import { makeStyles, type } from "@/theme";
@@ -16,7 +16,7 @@ const STORE_LINKS =
 export function UpdateRequired({ message, canExport }: { message: string | null; canExport: boolean }) {
   const styles = useStyles();
   const [linkError, setLinkError] = useState(false);
-  const { exporting, exportError, exportLabel, doExport } = useExport();
+  const { exporting, exportError, exportStatus, doExport } = useExport();
 
   // Android Back does nothing, like the app lock: it would close the covered screens and drop unsaved text. exitApp can too: it may end the activity.
   useEffect(() => {
@@ -45,7 +45,10 @@ export function UpdateRequired({ message, canExport }: { message: string | null;
           <Button testID="update-open" label={tr("update.button")} accessibilityLabel={tr("update.button")} onPress={openStore} style={styles.btn} />
           {linkError && <Hint testID="update-error">{tr("update.storeError")}</Hint>}
           {canExport && (
-            <Button testID="update-export" variant="ghost" label={exportLabel} accessibilityLabel={exportLabel} accessibilityState={{ disabled: exporting }} disabled={exporting} onPress={doExport} style={styles.btn} />
+            <>
+              <Progress>{exportStatus}</Progress>
+              <Button testID="update-export" variant="ghost" label={tr("settings.exportButton")} loading={exporting} onPress={doExport} style={styles.btn} />
+            </>
           )}
           {!!exportError && <Hint testID="update-export-error">{tr(exportError === "noSpace" ? "settings.exportNoSpace" : "settings.exportError")}</Hint>}
         </View>

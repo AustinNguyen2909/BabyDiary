@@ -1,8 +1,8 @@
 import { SymbolView } from "expo-symbols";
 import { useEffect, useState, type ReactNode } from "react";
 import {
-  Modal, Pressable, ScrollView, StyleSheet, Switch as RNSwitch, Text, TextInput, View,
-  type ColorValue, type PressableProps, type StyleProp, type SwitchProps, type TextInputProps, type ViewStyle,
+  ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Switch as RNSwitch, Text, TextInput, View,
+  type ColorValue, type PressableProps, type StyleProp, type SwitchProps, type TextInputProps, type ViewProps, type ViewStyle,
 } from "react-native";
 
 import Animated, {
@@ -12,7 +12,7 @@ import Animated, {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { t as tr } from "@/i18n/device";
-import { makeStyles, radius, type, useTheme, FONT } from "@/theme";
+import { cardShadow, makeStyles, radius, type, useTheme, FONT } from "@/theme";
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 const SPRING = { damping: 20, stiffness: 180, mass: 0.9 };
@@ -96,25 +96,42 @@ type Variant = "primary" | "soft" | "secondary" | "ghost" | "quiet" | "danger" |
 
 /** Pill button (DESIGN.md §5.1). a11y/testID props pass straight through to the Pressable. */
 export function Button({
-  label, icon, variant = "primary", compact, style, disabled, ...rest
-}: PressableProps & { label: string; icon?: IconName; variant?: Variant; compact?: boolean; style?: StyleProp<ViewStyle> }) {
+  label, icon, variant = "primary", compact, loading, style, disabled, accessibilityState, ...rest
+}: PressableProps & { label: string; icon?: IconName; variant?: Variant; compact?: boolean; loading?: boolean; style?: StyleProp<ViewStyle> }) {
   const s = useStyles();
   const { tokens: t } = useTheme();
-  const press = usePressFeedback(disabled);
+  const press = usePressFeedback(disabled && !loading); // working is not unavailable: no dimming while the spinner shows
   const fg = { primary: t.onPrimary, soft: t.primary, secondary: t.onSecondarySoft, ghost: t.text, quiet: t.textMuted, danger: t.danger, alert: t.onAlert }[variant];
   return (
     <AnimatedPressable
       accessibilityRole="button"
-      disabled={disabled}
+      accessibilityLabel={label}
       {...rest}
+      disabled={disabled || loading}
+      accessibilityState={loading ? { ...accessibilityState, disabled: true, busy: true } : accessibilityState}
       onPressIn={(e) => (press.onPressIn(), rest.onPressIn?.(e))}
       onPressOut={(e) => (press.onPressOut(), rest.onPressOut?.(e))}
       style={[s.button, s[variant], compact && s.compact, style, press.style]}
     >
-      {icon && <Icon name={icon} size={18} color={fg} />}
-      <Text style={[s.label, compact && s.labelCompact, { color: fg }]}>{label}</Text>
+      {icon && <Icon name={icon} size={18} color={fg} style={loading ? s.hidden : undefined} />}
+      {/* stays laid out while loading so the width doesn't jump */}
+      <Text style={[s.label, compact && s.labelCompact, { color: fg }, loading && s.hidden]}>{label}</Text>
+      {loading && <ActivityIndicator color={fg} style={s.spinner} />}
     </AnimatedPressable>
   );
+}
+
+/** Progress of a long job, above its button (which shows the spinner). Renders nothing when there is none. */
+export function Progress({ children }: { children: ReactNode }) {
+  const s = useStyles();
+  if (!children) return null;
+  return <Text accessibilityLiveRegion="polite" style={s.progress}>{children}</Text>;
+}
+
+/** Card block with even padding (Settings, Feedback). */
+export function Section({ style, ...rest }: ViewProps) {
+  const s = useStyles();
+  return <View {...rest} style={[s.section, style]} />;
 }
 
 /** Selectable chip (filters, categories, countries). Optional category dot. */
@@ -273,6 +290,10 @@ const useStyles = makeStyles((t) => ({
   alert: { backgroundColor: t.alert },
   label: { ...type.bodyMedium },
   labelCompact: { fontFamily: FONT, fontSize: 14 },
+  hidden: { opacity: 0 },
+  spinner: { position: "absolute" },
+  progress: { ...type.caption, color: t.textMuted, textAlign: "center" },
+  section: { marginTop: 12, padding: 16, gap: 8, backgroundColor: t.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: t.border, ...cardShadow(t) },
   select: { minHeight: 48, alignSelf: "flex-start", maxWidth: "100%", flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 16, borderRadius: radius.pill, backgroundColor: t.surfaceAlt, borderWidth: 1, borderColor: t.border },
   selectText: { ...type.body, color: t.text, flexShrink: 1 },
   backdrop: { ...StyleSheet.absoluteFill, backgroundColor: t.scrim },

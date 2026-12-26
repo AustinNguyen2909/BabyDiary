@@ -5,12 +5,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, Text, View, type ScrollViewInstance } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { Button, Hint, Icon, Input, Label, Row, Switch } from "@/components/ui";
+import { Button, Hint, Icon, Input, Label, Row, Section, Switch } from "@/components/ui";
 import { t as tr } from "@/i18n/device";
 import { buildReport, cp, enqueue, LIMITS, recentReports, validate, type DeviceInfo, type FormError, type Kind, type OutboxRow } from "@/lib/feedback";
 import { deviceInfo, flush, installId, keepScreenshot, pickScreenshot } from "@/lib/feedback-device";
 import { track } from "@/lib/monitoring";
-import { makeStyles, radius, type, useTheme, FONT, cardShadow } from "@/theme";
+import { makeStyles, radius, type, useTheme, FONT } from "@/theme";
 
 const count = (s: string, max: number) => tr("feedback.count", { n: cp(s), max });
 
@@ -92,23 +92,23 @@ export default function Feedback() {
       <Text accessibilityRole="header" style={styles.title}>{tr(kind === "problem" ? "feedback.problemTitle" : "feedback.featureTitle")}</Text>
 
       {result && (
-        <View style={[styles.section, styles.result]} testID="feedback-result">
+        <Section testID="feedback-result">
           <Text style={styles.resultText}>{result.code ? tr("feedback.sent", { code: result.code }) : result.status === "failed" ? tr("feedback.failed") : tr("feedback.saved")}</Text>
-        </View>
+        </Section>
       )}
 
       <Label>{tr("feedback.titleLabel")}</Label>
-      <Input testID="feedback-title" accessibilityLabel={tr("feedback.titleLabel")} value={title} onChangeText={setTitle} maxLength={LIMITS.title * 2} error={show("title")} />
+      <Input testID="feedback-title" accessibilityLabel={tr("feedback.titleLabel")} value={title} onChangeText={setTitle} placeholder={tr(kind === "problem" ? "feedback.titlePlaceholderProblem" : "feedback.titlePlaceholderFeature")} maxLength={LIMITS.title * 2} error={show("title")} />
       {show("title") ? <Hint>{tr("feedback.titleError", { max: LIMITS.title })}</Hint> : <Text style={styles.count}>{count(title, LIMITS.title)}</Text>}
 
       <Label>{bodyLabel}</Label>
-      <Input testID="feedback-body" accessibilityLabel={bodyLabel} value={body} onChangeText={setBody} multiline error={show("body")} />
+      <Input testID="feedback-body" accessibilityLabel={bodyLabel} value={body} onChangeText={setBody} placeholder={tr(kind === "problem" ? "feedback.bodyPlaceholderProblem" : "feedback.bodyPlaceholderFeature")} multiline error={show("body")} />
       {show("body") ? <Hint>{tr("feedback.bodyError", { max: LIMITS.body })}</Hint> : <Text style={styles.count}>{count(body, LIMITS.body)}</Text>}
 
       {kind === "problem" && (
         <>
           <Label>{tr("feedback.steps")}</Label>
-          <Input testID="feedback-steps" accessibilityLabel={tr("feedback.steps")} value={steps} onChangeText={setSteps} multiline error={show("steps")} />
+          <Input testID="feedback-steps" accessibilityLabel={tr("feedback.steps")} value={steps} onChangeText={setSteps} placeholder={tr("feedback.stepsPlaceholder")} multiline error={show("steps")} />
           {show("steps") ? <Hint>{tr("feedback.stepsError", { max: LIMITS.steps })}</Hint> : <Text style={styles.count}>{count(steps, LIMITS.steps)}</Text>}
         </>
       )}
@@ -125,10 +125,10 @@ export default function Feedback() {
       {shotFailed && <Hint>{tr("feedback.screenshotError")}</Hint>}
 
       <Label note={tr("feedback.emailHint")}>{tr("feedback.email")}</Label>
-      <Input testID="feedback-email" accessibilityLabel={tr("feedback.email")} value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} error={show("email")} />
+      <Input testID="feedback-email" accessibilityLabel={tr("feedback.email")} value={email} onChangeText={setEmail} placeholder={tr("feedback.emailPlaceholder")} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} error={show("email")} />
       {show("email") && <Hint>{tr("feedback.emailError")}</Hint>}
 
-      <View style={styles.section}>
+      <Section>
         <Row label={tr("feedback.device")} helper={tr("feedback.deviceHelper")}>
           <Switch testID="feedback-device" accessibilityLabel={tr("feedback.device")} value={attach} onValueChange={setAttach} />
         </Row>
@@ -137,13 +137,13 @@ export default function Feedback() {
             {Object.entries(device).map(([key, v]) => `${key}: ${v}`).join("\n")}
           </Text>
         )}
-      </View>
+      </Section>
 
       {error && <Hint>{tr("common.saveFailed")}</Hint>}
-      <Button testID="feedback-send" label={tr("feedback.send")} accessibilityLabel={tr("feedback.send")} accessibilityState={{ disabled: busy }} disabled={busy} onPress={send} style={styles.cta} />
+      <Button testID="feedback-send" label={tr("feedback.send")} accessibilityLabel={tr("feedback.send")} loading={busy} onPress={send} style={styles.cta} />
 
       {rows.length > 0 && (
-        <View style={styles.section} testID="feedback-reports">
+        <Section testID="feedback-reports">
           <Text style={styles.sectionTitle}>{tr("feedback.reports")}</Text>
           {rows.map((r) => (
             <View key={r.id} style={styles.report} testID={`feedback-report-${r.id}`}>
@@ -151,7 +151,7 @@ export default function Feedback() {
               <Text style={styles.body}>{label(r)}</Text>
             </View>
           ))}
-        </View>
+        </Section>
       )}
     </ScrollView>
   );
@@ -167,11 +167,9 @@ const useStyles = makeStyles((t) => ({
   cta: { marginTop: 12 },
   shotRow: { flexDirection: "row", alignItems: "center", gap: 12 },
   thumb: { width: 64, height: 64, borderRadius: radius.md },
-  preview: { fontFamily: FONT, fontSize: 13, lineHeight: 18, color: t.textMuted, paddingBottom: 12 },
-  result: { paddingVertical: 14 },
+  preview: { fontFamily: FONT, fontSize: 13, lineHeight: 18, color: t.textMuted },
   resultText: { ...type.bodyMedium, color: t.text },
-  sectionTitle: { ...type.bodyMedium, color: t.text, marginTop: 12 },
+  sectionTitle: { ...type.bodyMedium, color: t.text },
   report: { flexDirection: "row", justifyContent: "space-between", gap: 12, paddingVertical: 6 },
   reportTitle: { ...type.caption, color: t.text, flex: 1 },
-  section: { marginTop: 12, paddingHorizontal: 16, paddingVertical: 4, gap: 8, backgroundColor: t.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: t.border, ...cardShadow(t) },
 }));

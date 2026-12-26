@@ -70,7 +70,7 @@ Ordered from immediate medical awareness to gentle daily context:
    * Lists chronological entries for that day + anchored **+ Add Entry** button.
 3. **Quick-Log Composer (Tapping `+`):**
    * Single-screen modal defaulting to today's date (editable).
-   * Photo picker (1–5 photos), quick note field, and one-tap category chips (`Diary`, `Milestone`, `Vaccine`, `Growth / Health`).
+   * Photo picker (1–5 photos), quick note field, and one-tap category chips (`Diary`, `Milestone`, `Vaccine`, `Health`).
 
 ### UX Guardrails
 * **Offline-First Storage:** All dashboard content, vaccine timelines, and diary entries work with zero internet connection.

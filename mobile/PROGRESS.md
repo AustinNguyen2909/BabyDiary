@@ -159,16 +159,17 @@ Test notes: an iOS simulator app is a Mac process: `kill -SEGV <pid>` from the M
 ## UI improvements (`../docs/ui_improve_plan.md`)
 | Task | Status | Commit | Notes |
 |---|---|---|---|
-| U1 Placeholders, block padding, Health label | 🔄 | | |
-| U2 Loading state on buttons | 🔄 | | |
-| U3 Fixed header + bottom action on pushed screens | ⬜ | | |
+| U1 Placeholders, block padding, Health label | ✅ Android emulator / ⏳ iOS, other languages | this commit | `Section` in `ui.tsx`; new strings need native-speaker review |
+| U2 Loading state on buttons | ✅ Android emulator / ⏳ iOS | this commit | `Button.loading`, `Progress`, `exportStatus()`; composer: only Save spins |
+| U3 Fixed header + bottom action on pushed screens | 🔄 | | |
 | U4 Pop-up forms, consent pop-up, tap outside to close | ⬜ | | |
 | U5 Baby menu, Edit baby screen | ⬜ | | |
 | U6 Four tabs, floating bar, new Settings | ⬜ | | |
 | U7 Pink theme + appearance previews | ⬜ | | |
 | U8 Scrolling calendar, entries before birth, markers | ⬜ | | |
 | U9 Add menu | ⬜ | | |
-| U10 Documents, full run on both platforms | ⬜ | | |
+| U10 Bigger splash icon (native rebuild) | ⬜ | | |
+| U11 Documents, full run on both platforms | ⬜ | | |
 
 ## Log
 - 2026-12-12 — Workflow set up (Planner Opus / Worker Sonnet / Reviewer agy Neon).

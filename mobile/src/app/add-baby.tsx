@@ -74,7 +74,7 @@ export default function AddBaby() {
         value={name}
         onChangeText={setName}
         onBlur={() => setTouched(true)}
-        placeholder={tr("common.name")}
+        placeholder={tr("common.namePlaceholder")}
         error={touched && !trimmed}
       />
       {touched && !trimmed && <Hint>{tr("common.nameRequired")}</Hint>}

@@ -1,6 +1,6 @@
 import { Text, View } from "react-native";
 
-import { Button, Hint, Icon } from "@/components/ui";
+import { Button, Hint, Icon, Progress } from "@/components/ui";
 import { fmtDate, t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import type { BackupDue } from "@/lib/backup-reminder";
@@ -11,7 +11,7 @@ import { cardShadow, makeStyles, radius, type, useTheme } from "@/theme";
 export function BackupCard({ due, onDone, onLater }: { due: BackupDue; onDone: () => void; onLater: () => void }) {
   const styles = useStyles();
   const { tokens: t } = useTheme();
-  const { exporting, exportError, exportLabel, doExport } = useExport(onDone);
+  const { exporting, exportError, exportStatus, doExport } = useExport(onDone);
   const body = due.lastExport
     ? tr("backup.bodyExported", { n: due.count, date: fmtDate(todayISO(new Date(due.lastExport)), { year: "numeric", month: "long", day: "numeric" }) })
     : tr("backup.bodyNever", { n: due.count });
@@ -27,7 +27,8 @@ export function BackupCard({ due, onDone, onLater }: { due: BackupDue; onDone: (
         </View>
       </View>
       {!!exportError && <Hint testID="backup-error">{tr(exportError === "noSpace" ? "settings.exportNoSpace" : "settings.exportError")}</Hint>}
-      <Button testID="backup-export" variant="soft" label={exportLabel} accessibilityLabel={exportLabel} accessibilityState={{ disabled: exporting }} disabled={exporting} onPress={doExport} />
+      <Progress>{exportStatus}</Progress>
+      <Button testID="backup-export" variant="soft" label={tr("settings.exportButton")} loading={exporting} onPress={doExport} />
       <Button testID="backup-later" variant="quiet" label={tr("onb.notNow")} accessibilityLabel={tr("onb.notNow")} accessibilityState={{ disabled: exporting }} disabled={exporting} onPress={onLater} />
     </View>
   );

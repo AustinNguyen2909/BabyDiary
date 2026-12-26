@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { Button, Chip, Hint, Icon } from "@/components/ui";
+import { Button, Chip, Hint, Icon, Progress } from "@/components/ui";
 import { t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
@@ -54,7 +54,6 @@ export default function Book() {
   const busy = !!progress;
   const none = years === 0 || has === false;
   const off = busy || none || has === null;
-  const label = progress ? tr("book.busy", { n: Math.min(progress[0] + 1, progress[1]), total: progress[1] }) : tr("book.create");
   return (
     <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: top + 16, paddingBottom: bottom + 40 }]}>
       <Pressable testID="book-back" accessibilityRole="button" accessibilityLabel={tr("common.back")} onPress={() => router.back()} hitSlop={8} style={styles.back}>
@@ -68,7 +67,8 @@ export default function Book() {
       </View>
       {none && <Hint testID="book-empty">{tr("book.empty")}</Hint>}
       {error && <Hint testID="book-error">{tr("book.error")}</Hint>}
-      <Button testID="book-create" label={label} accessibilityLabel={label} accessibilityState={{ disabled: off }} disabled={off} onPress={create} style={styles.cta} />
+      <Progress>{progress && tr("book.busy", { n: Math.min(progress[0] + 1, progress[1]), total: progress[1] })}</Progress>
+      <Button testID="book-create" label={tr("book.create")} loading={busy} accessibilityState={{ disabled: off }} disabled={off} onPress={create} style={styles.cta} />
     </ScrollView>
   );
 }

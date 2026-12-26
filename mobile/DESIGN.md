@@ -60,7 +60,7 @@ Used strictly as subtle 8px calendar dots, eyebrow labels, and small tinted icon
 | `catDiary` | `#B5A8E0` *(Dusk Lavender)* | `#7A6CB5` *(Muted Iris)* | Diary notes, `play_connection` focus card icon & badge |
 | `catMilestone` | `#E8C27A` *(Starlight Gold)* | `#C48F2D` *(Warm Honey Gold)* | Milestone entries, milestone tags, `safety_care` focus card shield icon & badge (keeps amber strictly for vaccines) |
 | `catVaccine` | `#E29564` *(Warm Candle Amber)* | `#C9703B` *(Warm Ochre Amber)* | Vaccine logs & scheduled vaccine calendar dot ONLY |
-| `catHealth` | `#8FB8A6` *(Moonlight Sage)* | `#4E8B76` *(Calm Sage Teal)* | Growth / Health entries, `health_routine` focus card heart icon & badge |
+| `catHealth` | `#8FB8A6` *(Moonlight Sage)* | `#4E8B76` *(Calm Sage Teal)* | Health entries, `health_routine` focus card heart icon & badge |
 
 ### Color Calibration Rules
 1. **Single Primary Accent:** `primary` (Candlelit Warm Peach) drives primary actions. `secondary` (Moonlight Sage) is strictly calm/supportive.
@@ -145,6 +145,10 @@ All components below exist in BabyDiary today and must conform to these exact st
   - Fill: `dangerSoft`, `minHeight: 48`, `borderRadius: 9999`, Label & trash line icon: `danger` (`16px`, SemiBold).
 - **Circular Icon Button** (Settings gear, Back chevron, `<` / `>` month arrows)
   - `48px × 48px` (`44px × 44px` compact calendar arrows with `hitSlop={8}`), `borderRadius: 9999`, `surface` (header actions) or `surfaceAlt` (calendar nav) + `1px` `border`, `1.75px` stroke line icons (`expo-symbols` / crisp vector icons — never raw emoji or mismatched text glyphs `⚙︎`).
+
+- **Loading Button** (`Button loading`: export, import, create book, send, share, delete baby, composer and vaccine save)
+  - Disabled, with an `ActivityIndicator` in the label colour instead of label and icon. The width doesn't change and the screen reader label stays. Not for instant local writes.
+  - Progress text ("Preparing 3 of 120…") goes on a `Progress` line above the button, never in its label.
 
 ### 5.2 Navigation Chrome
 - **Floating Bottom Tab Bar** (`src/app/(tabs)/_layout.tsx`)
@@ -264,7 +268,7 @@ Agents and design prompts MUST NEVER introduce:
 - **No Feed/Diaper Timers or Clinical Percentile Charts on Home:** Keep Home focused on gentle awareness + memory capture.
 - **No `Inter` or Generic Serif Fonts:** Stick to `Plus Jakarta Sans` (with system rounded sans fallback).
 - **No Nested Cards-Inside-Cards-Inside-Cards:** Maximum one card layer over `bg` (use subtle hairline dividers or negative space inside cards).
-- **No Raw Spinners for Content Loading:** Use calm layout-matched subtle placeholders or render instantaneously from local SQLite.
+- **No Raw Spinners for Content Loading:** Use calm layout-matched subtle placeholders or render instantaneously from local SQLite. (A spinner inside a button running a user action is fine, see §5.1.)
 - **No Unreachable Top-Only Primary CTAs:** Primary capture actions must remain easy to tap one-handed.
 
 ---

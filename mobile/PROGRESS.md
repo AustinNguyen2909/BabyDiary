@@ -156,6 +156,20 @@ iOS done 2026-12-25 (release, iPhone 17 sim): Maestro 20/20 (before the opt-out 
 iOS recheck 2026-12-26 with the final patch: crash right after opting out → relaunch asks, the report stays on disk until Send, then leaves the queue. Known: Performance events recorded while sharing was on can still upload after opting out.
 Test notes: an iOS simulator app is a Mac process: `kill -SEGV <pid>` from the Mac, repeated until it dies (Crashlytics' handler survives the first one). `simctl launch … -FIRDebugEnabled` + `log stream` shows every event.
 
+## UI improvements (`../docs/ui_improve_plan.md`)
+| Task | Status | Commit | Notes |
+|---|---|---|---|
+| U1 Placeholders, block padding, Health label | 🔄 | | |
+| U2 Loading state on buttons | 🔄 | | |
+| U3 Fixed header + bottom action on pushed screens | ⬜ | | |
+| U4 Pop-up forms, consent pop-up, tap outside to close | ⬜ | | |
+| U5 Baby menu, Edit baby screen | ⬜ | | |
+| U6 Four tabs, floating bar, new Settings | ⬜ | | |
+| U7 Pink theme + appearance previews | ⬜ | | |
+| U8 Scrolling calendar, entries before birth, markers | ⬜ | | |
+| U9 Add menu | ⬜ | | |
+| U10 Documents, full run on both platforms | ⬜ | | |
+
 ## Log
 - 2026-12-12 — Workflow set up (Planner Opus / Worker Sonnet / Reviewer agy Neon).
 - 2026-12-12 — W1.1 done. Fixed pre-existing Expo patch mismatches (6476c61).

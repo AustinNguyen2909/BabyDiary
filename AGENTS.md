@@ -16,6 +16,7 @@ Paths in `docs/` plans written before 2026-12-19 (`src/…`, `e2e/…`, `app.jso
 ## Plans
 - Phase 2 (local features, release): `docs/phase2_plan.md`
 - Pre-release (feedback, monitoring, admin, website): `docs/prerelease_plan.md`
+- UI improvements (in progress): `docs/ui_improve_plan.md`
 - Phase 3 (online + premium): `docs/phase3_plan.md`
 
 ## Rules for every part

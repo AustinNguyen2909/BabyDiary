@@ -167,11 +167,11 @@ Test notes: an iOS simulator app is a Mac process: `kill -SEGV <pid>` from the M
 | U6 Four tabs, floating bar, new Settings | ✅ Android emulator / ⏳ iOS, TalkBack, VoiceOver, Appium | `4257dcf` | `TabBar` + `useTabBarSpace`, `TabHeader`; Settings applies at once, country and leap windows for every baby. `dismissTo("/")` from another tab lands on Home. Open: a reminder tapped while the restore question is open may leave the question over Home; new strings need native-speaker review |
 | U7 Pink theme + appearance previews | ✅ Android emulator / ⏳ iOS (also the open status bar bug), TalkBack, VoiceOver | `b94e814` | `ThemePicker`, `theme-choice.ts`; `onPrimarySoft` fixes soft-button contrast in Light and Pink; `theme.test.ts` checks contrast. For U11: `AGENTS.md` and `../docs/workflow.md` still name only Dusk and Dawn |
 | U8 Scrolling calendar, entries before birth, markers | ✅ Android emulator / ⏳ iOS, TalkBack, VoiceOver | `f99277d` | One `FlatList` item per month with computed heights; `lib/date.ts` holds the date math. A logged vaccine entry can be moved before birth (allowed on purpose: pregnancy vaccines). New strings need native-speaker review |
-| U9 Add menu | ✅ Android emulator / ⏳ iOS, 3-button navigation, TalkBack, VoiceOver, Reduce Motion | this commit | `AddMenu` draws the + over a measured slot in the bar; levels and positions in `lib/add-menu.ts`. The Appium suite was edited but not run |
-| U10 Bigger splash icon (native rebuild) | ⬜ | | |
+| U9 Add menu | ✅ Android emulator / ⏳ iOS, 3-button navigation, TalkBack, VoiceOver, Reduce Motion | `26b2211` | `AddMenu` draws the + over a measured slot in the bar; levels and positions in `lib/add-menu.ts`. The Appium suite was edited but not run |
+| U10 Bigger splash icon | ✅ Android emulator, iOS simulator / ⏳ real phones | this commit | iOS 360 (3x), Android 180 (1.5x: the largest size the system's 192 dp circle doesn't crop, whole notebook visible; the owner can still ask for a closer crop) |
 | U11 Documents, full run on both platforms | ⬜ | | |
 
-**Next: U10** (splash icon, native rebuild), then U11 (documents, full run).
+**Next: U11** (documents, full run on both platforms, real phones).
 
 To resume on Android:
 - Emulator: `~/Library/Android/sdk/emulator/emulator -avd Mobile_Pixel_9_Pro_API_35 -memory 4096 -no-snapshot -no-boot-anim`. Its default 12 GB starves a 16 GB Mac: launches stall for over 60 s and flows fail at `name-input`.

@@ -3,11 +3,11 @@ import * as Haptics from "expo-haptics";
 import { router, useLocalSearchParams } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import { Fragment, useEffect, useRef, useState } from "react";
-import { Alert, Text, View } from "react-native";
+import { Alert, Text, View, type TextInputInstance } from "react-native";
 
 import { DateField } from "@/components/DateField";
 import { PopupCard } from "@/components/PopupCard";
-import { Button, Hint, Input, Label } from "@/components/ui";
+import { Button, DECIMAL_KEYBOARD, Hint, Input, Label } from "@/components/ui";
 import { fmtDate, lang, t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
@@ -39,6 +39,7 @@ export default function GrowthEntry() {
   const [saving, setSaving] = useState(false);
   const savingRef = useRef(false); // same-frame double tap would insert two rows
   const [error, setError] = useState(false);
+  const inputs = useRef<(TextInputInstance | null)[]>([]); // the measures in order, then the note
   const styles = useStyles();
 
   useEffect(() => {
@@ -147,14 +148,18 @@ export default function GrowthEntry() {
               value={texts[m]}
               onChangeText={(v) => setTexts((s) => ({ ...s, [m]: v }))}
               placeholder={tr("common.example", { value: new Intl.NumberFormat(lang).format(example) })}
-              keyboardType="decimal-pad"
+              keyboardType={DECIMAL_KEYBOARD}
+              ref={(r) => { inputs.current[i] = r; }}
+              returnKeyType="next"
+              submitBehavior="submit"
+              onSubmitEditing={() => inputs.current[i + 1]?.focus()}
               error={texts[m].trim() !== "" && parsed[i] === null}
             />
           </Fragment>
         );
       })}
       <Label>{tr("growth.note")}</Label>
-      <Input testID="growth-note" accessibilityLabel={tr("growth.note")} value={note} onChangeText={setNote} placeholder={tr("common.notePlaceholder")} multiline style={styles.note} />
+      <Input ref={(r) => { inputs.current[MEASURES.length] = r; }} returnKeyType="done" submitBehavior="blurAndSubmit" testID="growth-note" accessibilityLabel={tr("growth.note")} value={note} onChangeText={setNote} placeholder={tr("common.notePlaceholder")} multiline style={styles.note} />
       {error && <Hint>{tr("common.saveFailed")}</Hint>}
       <View style={styles.actions}>
         <Button testID="growth-cancel" variant="ghost" label={tr("common.cancel")} accessibilityLabel={tr("common.cancel")} accessibilityState={{ disabled: saving }} disabled={saving} onPress={() => router.back()} style={styles.flex} />

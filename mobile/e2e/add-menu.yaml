@@ -30,8 +30,7 @@ appId: com.app.colly.babyjournal
 - tapOn: { id: tab-add }
 - tapOn: { id: add-event }
 - extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
-- scrollUntilVisible: { element: { id: compose-cancel } }
-- tapOn: { id: compose-cancel }
+- tapOn: { id: compose-back }
 - extendedWaitUntil: { visible: { id: home-header }, timeout: 10000 }
 - assertNotVisible: { id: add-event }
 # 2: Foods

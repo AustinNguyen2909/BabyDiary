@@ -121,7 +121,7 @@ export function DeleteBaby({ baby, onBusyChange }: { baby: Baby; onBusyChange?: 
             </>
           )}
           <Label>{tr("deleteBaby.typeLabel", { name: baby.name })}</Label>
-          <Input testID="delete-baby-name" accessibilityLabel={tr("deleteBaby.typeLabel", { name: baby.name })} value={typed} onChangeText={setTyped} placeholder={tr("deleteBaby.namePlaceholder")} autoCorrect={false} editable={!busy} />
+          <Input testID="delete-baby-name" accessibilityLabel={tr("deleteBaby.typeLabel", { name: baby.name })} value={typed} onChangeText={setTyped} placeholder={tr("deleteBaby.namePlaceholder")} autoCorrect={false} editable={!busy} returnKeyType="done" />
           {failed && <Hint testID="delete-baby-error">{tr("deleteBaby.error")}</Hint>}
           <Button testID="delete-baby-confirm" variant="danger" label={tr("common.delete")} accessibilityLabel={tr("common.delete")} loading={deleting} accessibilityState={{ disabled: !matches || busy }} disabled={!matches || busy} onPress={confirm} />
           <Button testID="delete-baby-cancel" variant="quiet" label={tr("common.cancel")} accessibilityLabel={tr("common.cancel")} accessibilityState={{ disabled: busy }} disabled={busy} onPress={cancel} />

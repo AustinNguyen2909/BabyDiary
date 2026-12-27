@@ -1,6 +1,6 @@
 # Design System: BabyDiary — "Dusk & Lullaby"
 
-> **Single Source of Truth** for all UI design and implementation (Expo / React Native). Every screen, modal, and component MUST consume semantic tokens from this system and work in all three themes: **Dark ("Dusk")**, **Light ("Dawn")** and **Pink**.
+> **Single Source of Truth** for all UI design and implementation (Expo / React Native). Every screen, modal, and component MUST consume semantic tokens from this system and work in all six token sets: **Dark ("Dusk")** and **Light ("Dawn")**, each in **orange**, **pink** and **light green**.
 >
 > **Interactive Visual Reference:** [`../docs/babydiary_dusk_lullaby_design_system_ui_component_kit.html`](../docs/babydiary_dusk_lullaby_design_system_ui_component_kit.html) — live dual-mode specimen of every token, button, form input, voice recorder state, Home card, calendar grid, day detail card, and modal. *(Follow the HTML kit for visual design; keep actual product copy faithful to `src/app/` and the product spec, e.g., vaccine reminders fire 7 days and 1 day before.)*
 
@@ -63,9 +63,33 @@ Used strictly as subtle 8px calendar dots, eyebrow labels, and small tinted icon
 | `catVaccine` | `#E29564` *(Warm Candle Amber)* | `#C9703B` *(Warm Ochre Amber)* | Vaccine logs & scheduled vaccine calendar dot ONLY |
 | `catHealth` | `#8FB8A6` *(Moonlight Sage)* | `#4E8B76` *(Calm Sage Teal)* | Health entries, `health_routine` focus card heart icon & badge |
 
-### D. Pink
+### D. Primary colours
 
-A third token set with the same roles, on a light scheme (`isDark` false). Roles not listed here (sage, alert, danger, category, switch thumb, shadow opacity) are Dawn's.
+The user picks a mode (dark or light) and a primary colour (orange, pink, green): six token sets named `<mode>-<colour>`. Orange is the Dusk and Dawn tables above. **The `alert*` tokens follow the primary colour** (the vaccine banner matches the theme); `catVaccine` and the other category colours stay, so categories keep their meaning.
+
+**Dark pink / dark green** are Dusk except:
+
+| Semantic Token | Dark pink | Dark green |
+|---|---|---|
+| `primary` / `onPrimarySoft` | `#EFA3BC` | `#A9D8A0` |
+| `primarySoft` | `rgba(239, 163, 188, 0.14)` | `rgba(169, 216, 160, 0.14)` |
+| `alert` / `alertSurface` | `#E8829F` / `#2E2029` | `#86C27A` / `#1F2A26` |
+| `alertBorder` / `alertWell` | `alert` at .35 / .16 | `alert` at .35 / .16 |
+
+**Light pink / light green** have the roles below; the others (sage, danger, category, `onAlert`, switch thumb, shadow opacity) are Dawn's.
+
+| Semantic Token | **Light green** |
+|---|---|
+| `bg` / `surface` / `surfaceAlt` / `surfaceHigh` | `#F4F7F2` / `#FDFFFC` / `#E8EFE5` / `#FFFFFF` |
+| `border` / `borderStrong` | `#DAE4D6` / `#C0CFBB` |
+| `text` / `textMuted` / `textSubtle` | `#22302A` / `#566459` / `#7A887D` |
+| `primary` / `onPrimary` | `#9CCB8F` / `#22302A` |
+| `primarySoft` / `onPrimarySoft` | `rgba(95, 158, 80, 0.16)` / `#33602A` |
+| `alert` / `alertSurface` | `#5E9A4E` / `#EEF7EA` |
+| `alertBorder` / `alertWell` | `alert` at .30 / .14 |
+| `photoDim` | `rgba(34, 48, 42, 0)` |
+| `scrim` / `scrimStrong` / `onScrim` | `rgba(34, 48, 42, 0.55)` / `rgba(34, 48, 42, 0.78)` / `#F4F7F2` |
+| `shadow` | `#22302A` |
 
 | Semantic Token | **Pink** |
 |---|---|
@@ -76,6 +100,8 @@ A third token set with the same roles, on a light scheme (`isDark` false). Roles
 | `primarySoft` / `onPrimarySoft` | `rgba(214, 92, 132, 0.14)` / `#8E2F52` |
 | `photoDim` | `rgba(46, 32, 48, 0)` |
 | `scrim` / `scrimStrong` / `onScrim` | `rgba(46, 32, 48, 0.55)` / `rgba(46, 32, 48, 0.78)` / `#FBF4F6` |
+| `alert` / `alertSurface` | `#D0648A` / `#FDEFF4` |
+| `alertBorder` / `alertWell` | `alert` at .30 / .14 |
 | `shadow` | `#2E2030` |
 
 ### Color Calibration Rules
@@ -160,7 +186,7 @@ All components below exist in BabyDiary today and must conform to these exact st
 - **Destructive Soft Pill** (`Delete entry`)
   - Fill: `dangerSoft`, `minHeight: 48`, `borderRadius: 9999`, Label & trash line icon: `danger` (`16px`, SemiBold).
 - **Circular Icon Button** (header actions, Back chevron)
-  - `48px × 48px`, `borderRadius: 9999`, `surface` (Back) or `surfaceAlt` (calendar header actions) + `1px` `border`, `1.75px` stroke line icons (`expo-symbols` / crisp vector icons — never raw emoji or mismatched text glyphs `⚙︎`).
+  - `IconButton`: `32px` circle, `20px` icon, `48px` touch area (`hitSlop`; the parent must leave that room), `borderRadius: 9999`, `surface` (Back) or `surfaceAlt` (calendar header actions) + `1px` `border`, `1.75px` stroke line icons (`expo-symbols` / crisp vector icons — never raw emoji or mismatched text glyphs `⚙︎`).
 
 - **Loading Button** (`Button loading`: export, import, create book, send, share, delete baby, composer and vaccine save)
   - Disabled, with an `ActivityIndicator` in the label colour instead of label and icon. The width doesn't change and the screen reader label stays. Not for instant local writes.
@@ -185,7 +211,7 @@ All components below exist in BabyDiary today and must conform to these exact st
 
 ### 5.3 Home Screen Components (`src/app/(tabs)/index.tsx`)
 - **Home Header (`TabHeader`):**
-  - Left: Baby's name (`display` `28px` Bold, one line) with a chevron, always shown; it opens the **baby menu**. Under it the age (`14px` tabular-nums `textMuted`).
+  - Left: Baby's name (`display` `28px` Bold, one line) with a `27px` chevron, always shown; it opens the **baby menu**. Under it the age (`14px` tabular-nums `textMuted`).
   - Right, only when adjusted age is eligible: `48×48` circular switch (`secondarySoft` fill, `onSecondarySoft` swap icon). Its screen-reader label is the age text, its hint says what tapping does.
 - **Baby menu (`BabyMenu`):** fade modal over `scrim`; a card near the top left under the safe area (`surfaceHigh`, `radius.xl`, `1px` `border`, max width `320`, scrolls when long). One `48` row per baby (radio; selected row `primarySoft`) with a `48×48` pencil button that opens Edit baby, then an "Add a baby" row. Tapping outside or Android Back closes it.
 - **Upcoming Vaccine Banner (Conditional — Warm Amber ONLY Here):**
@@ -230,37 +256,41 @@ All components below exist in BabyDiary today and must conform to these exact st
 
 ### 5.5 Forms, Inputs, Media & Modals (`compose.tsx`, `log-vaccine.tsx`, `onboarding.tsx`, `(tabs)/settings.tsx`, `BabyForm.tsx`, `DateField.tsx`)
 - **Add / Edit baby (`BabyForm`):** header, name, birth date, optional due date, fixed Save. Edit baby adds the Memory book section and Delete under the fields. 
-- **Settings** (tab): app settings only, each applied at once, no Save. Top to bottom: Country and Language as two equal columns (country note under both); Appearance preview blocks; **For all babies** (vaccine reminders, developmental leap windows); Privacy (app lock, diagnostics); Help & feedback; Your data (Export and Import as two equal columns with short labels, errors and progress above them at full width); footer note.
+- **Settings** (tab): app settings only, each applied at once, no Save. Top to bottom: Country and Language as two equal columns (country note under both); Appearance (dark mode, primary color, live preview); **For all babies** (vaccine reminders, developmental leap windows); Privacy (app lock, diagnostics); Help & feedback; Your data (Export and Import as two equal columns with short labels, errors and progress above them at full width); footer note.
 - **Text Input & Multiline Note Area:**
   - Label above (`14px`, SemiBold, `text`), `6px` gap to input. Never use floating labels.
-  - Idle: `surfaceAlt`, `borderRadius: 16`, `1px` `border`, `minHeight: 48` (`minHeight: 120` multiline), `paddingHorizontal: 16`, `16px` `text`, placeholder in `textSubtle`.
+  - Idle: `surfaceAlt`, `borderRadius: 16`, `1px` `border`, `minHeight: 48` (multiline: `minHeight: 120`, `maxHeight: 200`, then it scrolls inside), `paddingHorizontal: 16`, `16px` `text`, placeholder in `textSubtle`.
+  - Single-line inputs show a clear button (`×`, `48px` wide) while they hold text; multiline inputs don't.
+  - Enter moves to the next input; on the last one it only closes the keyboard, it never saves. Long texts (diary note, feedback body) keep Enter for a new line.
   - Focused: `1.5px` `primary` border + soft `primarySoft` ring.
   - Error: `1.5px` `danger` border + `dangerSoft` fill + inline `13px` `danger` message with alert-circle icon below.
 - **Date Field (`DateField`):**
   - Android: Tappable `surfaceAlt` pill (`minHeight: 48`, `borderRadius: 9999`, `1px` `border`, calendar icon in `primary` + tabular date).
   - iOS: Native `DateTimePicker` with `themeVariant={colorScheme}` so dark/light picker chrome always matches the active theme.
-- **Select (`Select`, Country, Language):** `surfaceAlt` pill (`minHeight: 48`, `borderRadius: 9999`, `1px` `border`) with the selected label + `textMuted` chevron. Opens a fade modal over a `scrim` backdrop with a bottom sheet (`surfaceHigh`, `radius.xl` top corners, title + one `minHeight: 48` radio row per option, with an optional `8px` colour dot; selected row `primarySoft` fill + `text` SemiBold text). Country and Language are Selects, not chip groups. With `icon` the trigger is a `48×48` round icon button, with a `10px` `onPrimarySoft` dot while the value is not the first option (Calendar filter). Country has a `textMuted` caption note under its label (why it is asked: vaccine schedule); it defaults from the language. Language options show each name in its own language and switch the app live.
+- **Select (`Select`, Country, Language):** `surfaceAlt` pill (`minHeight: 48`, `borderRadius: 9999`, `1px` `border`) with the selected label + `textMuted` chevron. Opens a fade modal over a `scrim` backdrop with a bottom sheet (`surfaceHigh`, `radius.xl` top corners, title + one `minHeight: 48` radio row per option, with an optional `8px` colour dot; selected row `primarySoft` fill + `text` SemiBold text). Country and Language are Selects, not chip groups. With `icon` the trigger is an `IconButton`, with an `8px` `onPrimarySoft` dot while the value is not the first option (Calendar filter). Country has a `textMuted` caption note under its label (why it is asked: vaccine schedule); it defaults from the language. Language options show each name in its own language and switch the app live.
 - **Selectable Chip Groups (Categories, Milestone Presets):**
-  - Wrapping flex row (`gap: 8`), `minHeight: 42–44`, `paddingHorizontal: 16`, `borderRadius: 9999`.
+  - Wrapping flex row (`gap: 8`), `minHeight: 42–44`, `paddingHorizontal: 16`, `borderRadius: 9999`. Composer categories: two per row, equal halves. Health tabs and measures: equal widths across the row.
   - Idle: `surfaceAlt` + `1px` `border` + `text` (category chips include an `8px` category dot). Selected: `primary` + `onPrimary` SemiBold.
-- **Theme Preview Blocks (`ThemePicker`, Settings → Appearance):**
-  - Three equal radio blocks: Dark, Light, Pink. Each draws a card, two text lines and a button with **that theme's own tokens**, name underneath.
-  - Selected: `2px` `text` outline, filled radio dot and bold name (never colour alone). Before the first pick, the theme the phone shows is selected.
+- **Appearance (`ThemePicker`, Settings → Appearance):** two equal columns.
+  - Left: "Dark mode" label with a `Switch`, under it a labelled "Primary color" `Select` (orange, pink, green, each with a dot of its `primary` in the current mode).
+  - Right: one live preview in the current tokens (header line, card with two text lines and a primary button, vaccine-banner strip). Decorative: hidden from screen readers.
 - **Setting Toggle Row:**
   - `minHeight: 48–52`, label (`15px` SemiBold `text`) + optional 1-line helper (`13px` `textMuted`) on left; `Switch` on right using **`secondary`** (`#8FB8A6` / `#6D9C89`) active track + white thumb, and `surfaceAlt` track + `textMuted` thumb when off.
 - **Photo Attachment Strip (Composer):**
-  - Horizontal / wrapping row of `88×88` rounded (`16px`) thumbnails (`photoDimOpacity` veil). Top-right `28×28` circular remove button (`rgba(23, 21, 36, 0.78)` with `#ECE7F5` `×` icon, `hitSlop={8}`), followed by a dashed `88×88` `surfaceAlt` `"Add photos"` tile with camera line icon.
+  - Grid of three equal square columns (`8px` gap) of rounded (`16px`) thumbnails (`photoDimOpacity` veil). Top-right `28×28` circular remove button (`rgba(23, 21, 36, 0.78)` with `#ECE7F5` `×` icon, `hitSlop={8}`), followed by a dashed `surfaceAlt` `"Add photos (n/5)"` tile with camera line icon, hidden at 5.
+  - Tapping a photo (also a feedback screenshot) opens `PhotoViewer`: full screen over `scrimStrong`, swipe between photos, pinch or double tap to zoom, `n of m`, close button; Android Back closes it.
 - **Voice Note Control (Composer — 3 States):**
-  1. *Idle:* Full-width `surfaceAlt` rounded (`16px`) bar (`minHeight: 48`, mic icon in `primary` + `"Record a voice note"` left, `"Tap to start"` `textMuted` right).
+  1. *Idle:* Full-width `surfaceAlt` rounded (`16px`) bar (`minHeight: 52`, mic icon in `primary` + `"Record a voice note"` over `"Up to 2 min"` left, `"Tap to start"` `textMuted` right).
   2. *Recording:* `primarySoft` container (`borderRadius: 16`, `1px` `primary` border, `minHeight: 52`), gently pulsing `10px` `danger` dot + `"Recording"` + live tabular timer (`0:14`), and compact `primary` `"Stop"` pill button (`minHeight: 40`).
   3. *Recorded:* `surfaceAlt` bar (`borderRadius: 16`, `minHeight: 52`), `secondarySoft` `Play`/`Pause` pill left, minimal 7-bar sage waveform center, tabular duration (`0:18`), and `danger` `"Delete"` action right.
   - *Permission denied:* `dangerSoft` rounded (`16px`) inline banner with mic-off icon (`danger`) + calm `13px` `text` message.
-- **Footer Bar** (`FooterBar` in `ui.tsx`: Send, add-baby Save, Create book, Share)
+- **Footer Bar** (`FooterBar` in `ui.tsx`: Send, add-baby Save, composer Save, Create book, Share)
   - The screen's main action, fixed under the scroll view: solid `bg`, `1px` top `border`, `paddingHorizontal: 20`, `12px` padding plus the bottom inset (no inset while the keyboard is open). Stays above the keyboard: a screen with inputs wraps it and its scroll view in `KeyboardAvoidingView behavior="padding"`.
-  - General errors and progress text go in the bar above the button; field errors stay next to their field. Not used on Settings, the composer or the entry forms.
+  - General errors and progress text go in the bar above the button; field errors stay next to their field. Not used on Settings or the entry forms.
 - **Pop-ups** (`PopupCard`: health, food, growth and vaccine forms, crash report question, delete baby, restore)
-  - Centred card over `scrim`, `paddingHorizontal: 20`, max 90% height with inner scroll, stays above the keyboard on both platforms. The composer is not a pop-up: it stays a full-screen modal.
-  - Tapping outside (accessible label `common.close`) and Android Back close it and save nothing, except while saving, deleting, exporting, replacing or restoring. On the crash report question they mean "Not now".
+  - Centred card over `scrim`, `paddingHorizontal: 20`, max 90% height with inner scroll, stays above the keyboard on both platforms. The composer is not a pop-up: it is a pushed screen with `Header` and `FooterBar`, no Cancel; going back keeps a draft.
+  - Cards with a Cancel button: tapping outside only closes the keyboard, so typed input isn't lost. The crash report question closes on a tap outside.
+  - Android Back closes it and saves nothing, except while saving, deleting, exporting, replacing or restoring. On the crash report question closing means "Not now". There "Yes" is the primary button and "Not now" a ghost button (owner's choice, 2026-12-27).
   - Forms are `transparentModal` routes with a fade. The crash report question is an in-tree overlay (not a `Modal`) so the app lock covers it. Delete and restore use a RN `Modal`.
   - The screen behind is hidden from screen readers.
 - **Elevated Modal & Onboarding Cards (pop-ups, `onboarding.tsx` step 2):**
@@ -288,7 +318,7 @@ All components below exist in BabyDiary today and must conform to these exact st
 
 Every coding agent modifying UI files MUST follow these rules:
 
-1. **Single Theme Hook (`useTheme()`):** Never import a static `theme` object in screens; use `useTheme()` or `makeStyles` (one sheet per theme). The options are **Dark**, **Light** and **Pink** (Settings preview blocks); there is no "System" option. Until the first pick the app follows the phone (`app.json` `"userInterfaceStyle": "automatic"`), after that the pick stays. `isDark` is true only for Dark; only the theme previews read `themes.*` directly.
+1. **Single Theme Hook (`useTheme()`):** Never import a static `theme` object in screens; use `useTheme()` or `makeStyles` (one sheet per token set). The user picks dark mode on or off and a primary colour; there is no "System" option. Until the first toggle the mode follows the phone (`app.json` `"userInterfaceStyle": "automatic"`), also after a colour pick. `isDark` is true for the dark sets; only the colour dots read `themes.*` directly.
 2. **Zero Hardcoded Hex Colors in Screens:** Never write `#FFFFFF`, `#000000`, `#B3483F`, etc. inside `src/app/**` or `src/components/**`. Every color MUST come from `tokens.<role>`.
 3. **System Chrome Sync:**
    - Render `<StatusBar style={isDark ? "light" : "dark"} />` from `expo-status-bar`.
@@ -316,7 +346,7 @@ Agents and design prompts MUST NEVER introduce:
 
 ## 9. Agent Pre-Flight Checklist (Before Declaring Any UI Task Done)
 
-- [ ] Verified in **all three** themes (Dark, Light, Pink) with zero hardcoded hex values in screen/component files.
+- [ ] Verified in dark and light, in **all three** primary colours, with zero hardcoded hex values in screen/component files.
 - [ ] All text/background pairs meet WCAG AA (≥ 4.5:1 body, ≥ 3:1 large text); buttons use `onPrimary` dark plum ink on peach fills.
 - [ ] Alert colors (`alert` / `alertSurface`) appear **only** on vaccine due/overdue UI.
 - [ ] All tap targets are ≥ 48px (≥ 44px with `hitSlop` for compact icons); body text ≥ 16px.

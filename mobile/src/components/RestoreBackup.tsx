@@ -171,7 +171,7 @@ export function RestoreBackup({ onRestored, disabled, onBusyChange, testID, quie
     }
   }
 
-  // Outside tap and Android Back: confirm cancels, done finishes, nothing while restoring.
+  // Android Back: confirm cancels, done finishes, nothing while restoring.
   const close = () => (step === "confirm" ? cancel() : step === "done" ? finish() : undefined);
 
   const day = summary ? exportDay(summary.exportedAt) : null;

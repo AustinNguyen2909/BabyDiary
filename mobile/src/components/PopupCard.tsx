@@ -1,16 +1,18 @@
 import { router } from "expo-router";
 import { useCallback, useEffect, useRef, type ReactNode } from "react";
-import { BackHandler, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { BackHandler, Keyboard, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, View, type ScrollViewInstance } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { useKeepInputVisible } from "@/components/useKeepInputVisible";
 import { t as tr } from "@/i18n/device";
 import { makeStyles, radius } from "@/theme";
 
 /**
- * Centred card over a scrim, above the keyboard. Tapping outside and Android Back close it, unless `canClose` is false (work is running).
+ * Centred card over a scrim, above the keyboard. Android Back closes it, unless `canClose` is false (work is running).
+ * Tapping outside only closes the keyboard, so typed input isn't lost; `closeOnOutsideTap` is for cards without input.
  * `onClose` defaults to leaving the route. Not a Modal itself: the caller is a transparent route, a Modal or an in-tree overlay.
  */
-export function PopupCard({ onClose, canClose = true, testID, children }: { onClose?: () => void; canClose?: boolean; testID?: string; children: ReactNode }) {
+export function PopupCard({ onClose, canClose = true, closeOnOutsideTap, testID, children }: { onClose?: () => void; canClose?: boolean; closeOnOutsideTap?: boolean; testID?: string; children: ReactNode }) {
   const s = useStyles();
   const { top, bottom } = useSafeAreaInsets();
 
@@ -22,6 +24,9 @@ export function PopupCard({ onClose, canClose = true, testID, children }: { onCl
       router.back();
     }
   }, [onClose]);
+
+  const scroll = useRef<ScrollViewInstance>(null);
+  const keepInput = useKeepInputVisible(scroll);
 
   // Routes and overlays; inside a Modal, Back goes to its onRequestClose instead.
   useEffect(() => {
@@ -36,16 +41,16 @@ export function PopupCard({ onClose, canClose = true, testID, children }: { onCl
     <KeyboardAvoidingView behavior="padding" accessibilityViewIsModal style={s.scrim}>
       <Pressable
         testID="popup-backdrop"
-        accessibilityRole="button"
-        accessibilityLabel={tr("common.close")}
-        accessibilityState={{ disabled: !canClose }}
-        disabled={!canClose}
-        onPress={close}
+        accessible={!!closeOnOutsideTap}
+        accessibilityRole={closeOnOutsideTap ? "button" : undefined}
+        accessibilityLabel={closeOnOutsideTap ? tr("common.close") : undefined}
+        disabled={closeOnOutsideTap && !canClose}
+        onPress={closeOnOutsideTap ? close : Keyboard.dismiss}
         style={StyleSheet.absoluteFill}
       />
       <View pointerEvents="box-none" style={[s.area, { marginTop: top, marginBottom: bottom }]}>
-        <View testID={testID} style={s.card}>
-          <ScrollView contentContainerStyle={s.body} bounces={false} keyboardShouldPersistTaps="handled">{children}</ScrollView>
+        <View testID={testID} style={s.card} onFocus={() => requestAnimationFrame(keepInput.onLayout)}>
+          <ScrollView ref={scroll} {...keepInput} contentContainerStyle={s.body} bounces={false} keyboardShouldPersistTaps="handled">{children}</ScrollView>
         </View>
       </View>
     </KeyboardAvoidingView>

@@ -56,7 +56,7 @@ async function newEntry({ note, date, photo = false }) {
   }
   await typeInto(d, "compose-note", note);
   if (photo) await pickPhoto();
-  await tapId(d, "compose-save");
+  await (await waitId(d, "compose-save")).click(); // fixed footer: below scrollToId's safe height
   await waitId(d, "home-header", 20_000).catch(() => scrollToId(d, "tab-home"));
 }
 
@@ -119,7 +119,7 @@ run("voice note records to the 2-minute cap, auto-stops, plays and saves", { tim
   assert.ok(await (await byText(d, "2:00")).isDisplayed(), "saved length is not 2:00");
   await tapId(d, "voice-play");
   await sleep(2_000); // playback starts without an error
-  await tapId(d, "compose-save");
+  await (await waitId(d, "compose-save")).click(); // fixed footer: below scrollToId's safe height
   await scrollToId(d, "recent-voice", 20_000);
 });
 

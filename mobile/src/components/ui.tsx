@@ -1,8 +1,8 @@
 import { SymbolView } from "expo-symbols";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from "react";
 import {
   ActivityIndicator, Keyboard, Modal, Platform, Pressable, ScrollView, StyleSheet, Switch as RNSwitch, Text, TextInput, View,
-  type ColorValue, type PressableProps, type StyleProp, type SwitchProps, type TextInputProps, type ViewProps, type ViewStyle,
+  type ColorValue, type PressableProps, type StyleProp, type SwitchProps, type TextInputInstance, type TextInputProps, type ViewProps, type ViewStyle,
 } from "react-native";
 
 import Animated, {
@@ -30,12 +30,12 @@ export function usePressFeedback(disabled?: boolean | null) {
 }
 
 /** Chevron that turns 180° when open (220 ms); snaps without animation under Reduce Motion. */
-export function Chevron({ open, color }: { open: boolean; color: ColorValue }) {
+export function Chevron({ open, color, size = 18 }: { open: boolean; color: ColorValue; size?: number }) {
   const reduce = useReducedMotion();
   const a = useAnimatedStyle(() => ({ transform: [{ rotate: reduce ? (open ? "180deg" : "0deg") : withTiming(open ? "180deg" : "0deg", { duration: 220 }) }] }));
   return (
     <Animated.View style={a}>
-      <Icon name="chevronDown" size={18} color={color} />
+      <Icon name="chevronDown" size={size} color={color} />
     </Animated.View>
   );
 }
@@ -84,7 +84,7 @@ const ICONS = {
   bell: { ios: "bell", android: "notifications" },
   archive: { ios: "archivebox", android: "archive" },
   alertCircle: { ios: "exclamationmark.circle", android: "error" },
-  pencil: { ios: "pencil", android: "edit" },
+  pencil: { ios: "square.and.pencil", android: "edit_square" },
   cake: { ios: "birthday.cake", android: "cake" },
   food: { ios: "fork.knife", android: "restaurant" },
   growth: { ios: "ruler", android: "straighten" },
@@ -96,6 +96,23 @@ export type IconName = keyof typeof ICONS;
 
 export function Icon({ name, size = 22, color, style }: { name: IconName; size?: number; color: ColorValue; style?: StyleProp<ViewStyle> }) {
   return <SymbolView name={ICONS[name]} size={size} tintColor={color} style={style} />;
+}
+
+/** Round header button: 32 pt circle, 48 pt touch area (the parent must leave that much room, or hitSlop is clipped). */
+export function IconButton({ style, disabled, ...rest }: PressableProps & { style?: StyleProp<ViewStyle> }) {
+  const s = useStyles();
+  const press = usePressFeedback(disabled);
+  return (
+    <AnimatedPressable
+      accessibilityRole="button"
+      hitSlop={8}
+      {...rest}
+      disabled={disabled}
+      onPressIn={(e) => (press.onPressIn(), rest.onPressIn?.(e))}
+      onPressOut={(e) => (press.onPressOut(), rest.onPressOut?.(e))}
+      style={[s.iconButton, style, press.style]}
+    />
+  );
 }
 
 type Variant = "primary" | "soft" | "secondary" | "ghost" | "quiet" | "danger" | "alert";
@@ -159,7 +176,7 @@ export function Section({ style, ...rest }: ViewProps) {
 }
 
 /** Selectable chip (filters, categories, countries). Optional category dot. */
-export function Chip({ label, selected, dot, ...rest }: PressableProps & { label: string; selected: boolean; dot?: ColorValue }) {
+export function Chip({ label, selected, dot, style, ...rest }: PressableProps & { label: string; selected: boolean; dot?: ColorValue; style?: StyleProp<ViewStyle> }) {
   const s = useStyles();
   const press = usePressFeedback();
   return (
@@ -169,7 +186,7 @@ export function Chip({ label, selected, dot, ...rest }: PressableProps & { label
       {...rest}
       onPressIn={(e) => (press.onPressIn(), rest.onPressIn?.(e))}
       onPressOut={(e) => (press.onPressOut(), rest.onPressOut?.(e))}
-      style={[s.chip, selected && s.chipOn, press.style]}
+      style={[s.chip, selected && s.chipOn, style, press.style]}
     >
       {dot && <View style={[s.dot, { backgroundColor: dot }]} />}
       <Text style={[s.chipText, selected && s.chipTextOn]}>{label}</Text>
@@ -194,28 +211,26 @@ export function Select<V extends string>({
   const current = options.find((o) => o.value === value)?.label ?? "";
   return (
     <>
-      <AnimatedPressable
-        testID={testID}
-        accessibilityRole="button"
-        accessibilityLabel={`${label}, ${current}`}
-        accessibilityState={{ expanded: open }}
-        onPress={() => setOpen(true)}
-        onPressIn={press.onPressIn}
-        onPressOut={press.onPressOut}
-        style={[icon ? s.iconTrigger : s.select, style, press.style]}
-      >
-        {icon ? (
-          <>
-            <Icon name={icon} size={20} color={t.text} />
-            {value !== options[0]?.value && <View style={s.iconDot} />}
-          </>
-        ) : (
-          <>
-            <Text style={s.selectText} numberOfLines={1}>{current}</Text>
-            <Chevron open={open} color={t.textMuted} />
-          </>
-        )}
-      </AnimatedPressable>
+      {icon ? (
+        <IconButton testID={testID} accessibilityLabel={`${label}, ${current}`} accessibilityState={{ expanded: open }} onPress={() => setOpen(true)} style={style}>
+          <Icon name={icon} size={20} color={t.text} />
+          {value !== options[0]?.value && <View style={s.iconDot} />}
+        </IconButton>
+      ) : (
+        <AnimatedPressable
+          testID={testID}
+          accessibilityRole="button"
+          accessibilityLabel={`${label}, ${current}`}
+          accessibilityState={{ expanded: open }}
+          onPress={() => setOpen(true)}
+          onPressIn={press.onPressIn}
+          onPressOut={press.onPressOut}
+          style={[s.select, style, press.style]}
+        >
+          <Text style={s.selectText} numberOfLines={1}>{current}</Text>
+          <Chevron open={open} color={t.textMuted} />
+        </AnimatedPressable>
+      )}
       <Modal transparent animationType="fade" visible={open} onRequestClose={() => setOpen(false)}>
         <Pressable accessibilityRole="button" accessibilityLabel={tr("common.close")} style={s.backdrop} onPress={() => setOpen(false)} />
         <View style={s.sheetWrap} pointerEvents="box-none">
@@ -274,20 +289,45 @@ export function Switch(props: SwitchProps) {
   );
 }
 
-/** Recessed text input with focus ring and error state. */
-export function Input({ error, style, multiline, onFocus, onBlur, ...rest }: TextInputProps & { error?: boolean }) {
+/** iOS `decimal-pad` has no Return key, so Enter couldn't move to the next field. */
+export const DECIMAL_KEYBOARD = Platform.OS === "ios" ? "numbers-and-punctuation" : "decimal-pad";
+
+/** Recessed text input with focus ring and error state. Single-line inputs get a clear button while they hold text. */
+export function Input({ error, style, multiline, onFocus, onBlur, ref, ...rest }: TextInputProps & { error?: boolean; ref?: Ref<TextInputInstance> }) {
   const s = useStyles();
   const { tokens: t } = useTheme();
   const [focused, setFocused] = useState(false);
-  return (
+  const own = useRef<TextInputInstance>(null);
+  useImperativeHandle(ref, () => own.current!, []);
+  const clearable = !multiline && !!rest.value && rest.editable !== false;
+  const input = (
     <TextInput
+      ref={own}
       placeholderTextColor={t.textSubtle}
       multiline={multiline}
       {...rest}
       onFocus={(e) => (setFocused(true), onFocus?.(e))}
       onBlur={(e) => (setFocused(false), onBlur?.(e))}
-      style={[s.input, multiline && s.inputMulti, focused && s.inputFocus, error && s.inputError, style]}
+      style={[s.input, multiline && s.inputMulti, focused && s.inputFocus, error && s.inputError, multiline && style, clearable && s.inputClearable]}
     />
+  );
+  if (multiline) return input;
+  // always wrapped: a wrapper that came and went with the text would remount the input and drop the keyboard
+  return (
+    <View style={style as StyleProp<ViewStyle>}>
+      {input}
+      {clearable && (
+        <Pressable
+          testID={rest.testID && `${rest.testID}-clear`}
+          accessibilityRole="button"
+          accessibilityLabel={tr("common.clear")}
+          onPress={() => (rest.onChangeText?.(""), own.current?.focus())}
+          style={s.clear}
+        >
+          <Icon name="close" size={16} color={t.textMuted} />
+        </Pressable>
+      )}
+    </View>
   );
 }
 
@@ -325,7 +365,7 @@ const useStyles = makeStyles((t) => ({
   quiet: { minHeight: 48 },
   danger: { backgroundColor: t.dangerSoft, minHeight: 48 },
   alert: { backgroundColor: t.alert },
-  label: { ...type.bodyMedium },
+  label: { ...type.bodyMedium, flexShrink: 1, textAlign: "center" },
   labelCompact: { fontFamily: FONT, fontSize: 14 },
   hidden: { opacity: 0 },
   spinner: { position: "absolute" },
@@ -339,14 +379,14 @@ const useStyles = makeStyles((t) => ({
   sheet: { backgroundColor: t.surfaceHigh, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, borderWidth: 1, borderColor: t.border, padding: 16, maxHeight: "80%" },
   sheetTitle: { ...type.cardTitle, color: t.text, paddingHorizontal: 8, paddingBottom: 8 },
   option: { minHeight: 48, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 16, borderRadius: radius.pill },
-  iconTrigger: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: t.surfaceAlt, borderWidth: 1, borderColor: t.border, alignItems: "center", justifyContent: "center" },
-  iconDot: { position: "absolute", top: 9, right: 9, width: 10, height: 10, borderRadius: 5, backgroundColor: t.onPrimarySoft },
+  iconButton: { width: 32, height: 32, borderRadius: radius.pill, backgroundColor: t.surfaceAlt, borderWidth: 1, borderColor: t.border, alignItems: "center", justifyContent: "center" },
+  iconDot: { position: "absolute", top: 3, right: 3, width: 8, height: 8, borderRadius: 4, backgroundColor: t.onPrimarySoft },
   optionOn: { backgroundColor: t.primarySoft },
   optionText: { ...type.body, color: t.text },
   optionTextOn: { ...type.bodyMedium, color: t.text }, // primary on primarySoft is too faint in the light themes
   chip: { minHeight: 44, paddingHorizontal: 16, borderRadius: radius.pill, backgroundColor: t.surfaceAlt, borderWidth: 1, borderColor: t.border, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 },
   chipOn: { backgroundColor: t.primary, borderColor: t.primary },
-  chipText: { ...type.caption, color: t.text },
+  chipText: { ...type.caption, color: t.text, flexShrink: 1, textAlign: "center" },
   chipTextOn: { color: t.onPrimary, fontWeight: "600" },
   dot: { width: 8, height: 8, borderRadius: 4 },
   row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: 52, gap: 12 },
@@ -354,7 +394,9 @@ const useStyles = makeStyles((t) => ({
   rowLabel: { fontFamily: FONT, fontSize: 15, fontWeight: "600", lineHeight: 21, color: t.text },
   rowHelper: { fontFamily: FONT, fontSize: 13, lineHeight: 18, color: t.textMuted },
   input: { ...type.body, minHeight: 48, color: t.text, backgroundColor: t.surfaceAlt, borderRadius: radius.md, borderWidth: 1, borderColor: t.border, paddingHorizontal: 16, paddingVertical: 12 },
-  inputMulti: { minHeight: 120, textAlignVertical: "top" },
+  inputClearable: { paddingRight: 48 },
+  clear: { position: "absolute", top: 0, bottom: 0, right: 0, width: 48, alignItems: "center", justifyContent: "center" },
+  inputMulti: { minHeight: 120, maxHeight: 200, textAlignVertical: "top" }, // a long text scrolls inside itself, so the cursor stays in sight above the keyboard
   inputFocus: { borderWidth: 1.5, borderColor: t.primary },
   inputError: { borderWidth: 1.5, borderColor: t.danger, backgroundColor: t.dangerSoft },
   fieldLabel: { fontFamily: FONT, fontSize: 14, fontWeight: "600", lineHeight: 19, color: t.text, marginBottom: -6 }, // label sits 6px above its input inside 12px-gap stacks

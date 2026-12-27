@@ -14,11 +14,14 @@ import { useSQLiteContext, type SQLiteDatabase } from "expo-sqlite";
 import kv from "expo-sqlite/kv-store";
 import * as Haptics from "expo-haptics";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Alert, AppState, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Alert, AppState, Keyboard, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DateField } from "@/components/DateField";
-import { BreathingDot, Button, Chip, Hint, Icon, Input, Label, Row, Switch } from "@/components/ui";
+import { Header } from "@/components/Header";
+import { PhotoViewer } from "@/components/PhotoViewer";
+import { BreathingDot, Button, Chip, FooterBar, Hint, Icon, Input, Label, Row, Switch } from "@/components/ui";
+import { useKeepInputVisible } from "@/components/useKeepInputVisible";
 import { fmtDate, t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
@@ -59,7 +62,7 @@ type Ctx = {
   names: Record<string, string>; // photo key -> stored name, known the moment a store resolves (state only learns it after a render)
   live: Live;
   babyId: string; // the baby this composer works for
-  closed: boolean; // Save, Cancel, Delete or Discard went through: nothing may write the draft any more
+  closed: boolean; // Save, Delete or Discard went through: nothing may write the draft any more
   seq: number;
 };
 
@@ -130,7 +133,7 @@ function saveNow(c: Ctx) {
 }
 
 /**
- * Left without Save/Cancel/Delete/Discard: keep the content as a draft and delete the session files it does not use.
+ * Left without Save/Delete/Discard (back button, Android back, iOS swipe): keep the content as a draft and delete the session files it does not use.
  * Photos still being stored are added once they finish, unless a newer composer has taken over meanwhile.
  */
 async function leave(db: SQLiteDatabase, c: Ctx) {
@@ -161,7 +164,7 @@ const present = (d: Draft): Draft => ({ ...d, photos: d.photos.filter(photoExist
 
 export default function Compose() {
   const db = useSQLiteContext();
-  const { top, bottom } = useSafeAreaInsets();
+  const { bottom } = useSafeAreaInsets();
   const { id, date: dateParam } = useLocalSearchParams<{ id?: string; date?: string }>();
   const styles = useStyles();
   // Nothing in flight: read the slot now, so a new entry without a draft renders at once. Otherwise wait first.
@@ -215,19 +218,14 @@ export default function Compose() {
   const ownerOf = (saved: OwnedEntry | null, draft: Draft | null) => (saved && babies.find((b) => b.id === saved.baby_id)) || (draft && draftOwner(draft, babies)) || active;
 
   const shell = (children: ReactNode) => (
-    <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: top + 20, paddingBottom: bottom + 20 }]}>
-      {children}
-    </ScrollView>
+    <View style={styles.screen}>
+      <Header backTestID="compose-back" title={tr(id ? "compose.edit" : "compose.new")} />
+      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: bottom + 20 }]}>{children}</ScrollView>
+    </View>
   );
   if (view.kind === "loading") return shell(null);
   if (view.kind === "error")
-    return shell(
-      <>
-        <Text style={styles.title}>{tr(id ? "compose.edit" : "compose.new")}</Text>
-        <Hint>{tr("compose.errLoad")}</Hint>
-        <Button testID="compose-cancel" variant="ghost" label={tr("common.cancel")} accessibilityLabel={tr("common.cancel")} onPress={() => router.back()} />
-      </>,
-    );
+    return shell(<Hint>{tr("compose.errLoad")}</Hint>);
   if (view.kind === "choice") {
     const { draft, draftEntry, saved, seq } = view;
     const choose = () => {
@@ -268,7 +266,6 @@ export default function Compose() {
 
 function Composer({ baby, babies, seq, saved, draft, dateParam, onDiscarded }: { baby: Baby | null; babies: Baby[]; seq: number; saved: OwnedEntry | null; draft: Draft | null; dateParam?: string; onDiscarded: () => void }) {
   const db = useSQLiteContext();
-  const { top, bottom } = useSafeAreaInsets();
   const src = draft ?? (saved ? entryContent(saved) : null);
   const [date, setDate] = useState(() => parseISO(src?.date ?? dateParam) ?? new Date());
   const [category, setCategory] = useState<Category>(src?.category ?? "diary");
@@ -278,9 +275,12 @@ function Composer({ baby, babies, seq, saved, draft, dateParam, onDiscarded }: {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [saving, setSaving] = useState(false); // busy because of Save: only then does Save show a spinner
+  const [viewing, setViewing] = useState<number | null>(null); // photo open in the viewer
+  const scroll = useRef<ScrollViewInstance>(null);
+  const keepInput = useKeepInputVisible(scroll);
   const [also, setAlso] = useState<Record<string, boolean>>({}); // not in the draft: a restored draft starts with every switch off
   const twinIds = useRef(new Map<string, string>()); // entry id per twin, stable across retries so a retry never saves twice
-  // Sync guard shared by Save/Cancel/Delete/Add: state alone lags a double tap.
+  // Sync guard shared by Save/Delete/Discard/Add: state alone lags a double tap.
   const busyRef = useRef(false);
   const committedRef = useRef(false);
   const unmountedRef = useRef(false);
@@ -332,7 +332,7 @@ function Composer({ baby, babies, seq, saved, draft, dateParam, onDiscarded }: {
     return () => sub.remove();
   }, []);
 
-  // Dismissed without Save/Cancel/Delete/Discard (iOS swipe, Android back, a tapped notification): keep a draft.
+  // Left without Save/Delete/Discard (back button, Android back, iOS swipe, a tapped notification): keep a draft.
   useEffect(() => {
     const c = ctx.current; // the object is only mutated, never replaced
     const rec = recorderRef.current;
@@ -361,7 +361,7 @@ function Composer({ baby, babies, seq, saved, draft, dateParam, onDiscarded }: {
 
   const sessionFiles = async () => (await Promise.all(ctx.current.jobs.photos)).filter(isName);
   const audioSessionFiles = async () => (await Promise.all(ctx.current.jobs.audio)).filter(isName);
-  /** Cancel, Discard, Delete: the draft is gone, then every session file and the draft's `added` files that no row uses. */
+  /** Discard, Delete: the draft is gone, then every session file and the draft's `added` files that no row uses. */
   const closeAndDrop = async (extra: Files = { photos: [], audio: [] }) => {
     const c = ctx.current;
     c.closed = true;
@@ -588,15 +588,6 @@ function Composer({ baby, babies, seq, saved, draft, dateParam, onDiscarded }: {
     clearSlot(ctx.current);
   };
 
-  const onCancel = () => track(doCancel());
-  async function doCancel() {
-    if (!begin()) return;
-    closeDraft();
-    await finishRecording(); // a recording in progress is stored, then removed with the rest of the session files
-    await closeAndDrop();
-    if (!unmountedRef.current) router.back();
-  }
-
   const onDiscardDraft = () => track(doDiscard());
   async function doDiscard() {
     if (!begin()) return;
@@ -637,124 +628,147 @@ function Composer({ baby, babies, seq, saved, draft, dateParam, onDiscarded }: {
     }
   }
 
+  const voiceLimit = tr("compose.voiceLimit", { n: MAX_VOICE_MS / 60_000 });
+  const photoCount = `(${tr("feedback.count", { n: photos.length, max: MAX_PHOTOS })})`;
+
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: top + 20, paddingBottom: bottom + 20 }]} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
-      <Text style={styles.title}>{tr(saved ? "compose.edit" : "compose.new")}</Text>
-      {babies.length > 1 && <Text style={styles.muted}>{tr("compose.forBaby", { name: baby.name })}</Text>}
-      {draft && (
-        <View style={styles.banner}>
-          <Text testID="draft-restored" style={styles.bannerText}>{tr("draft.restored")}</Text>
-          <Button testID="draft-discard" variant="ghost" label={tr("draft.discard")} accessibilityLabel={tr("draft.discard")} disabled={busy} onPress={onDiscardDraft} />
-        </View>
-      )}
-      <Label>{tr("common.date")}</Label>
-      <DateField label={tr("common.date")} testID="compose-date" value={date} maximumDate={new Date()} onChange={setDate} />
-      {!inRange && <Hint>{tr("common.dateRange", { from: fmtDate(earliest, { year: "numeric", month: "long", day: "numeric" }) })}</Hint>}
-      <View style={styles.row}>
-        {CATEGORIES.map((c) => (
-          <Chip key={c} testID={`category-${c}`} accessibilityLabel={tr(CATEGORY_LABELS[c])} label={tr(CATEGORY_LABELS[c])} dot={catColor(t, c)} selected={category === c} onPress={() => setCategory(c)} />
-        ))}
-      </View>
-      {category === "milestone" && (
+    <KeyboardAvoidingView behavior="padding" style={styles.screen}>
+      <Header backTestID="compose-back" title={tr(saved ? "compose.edit" : "compose.new")} />
+      <ScrollView ref={scroll} {...keepInput} style={styles.scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        {babies.length > 1 && <Text style={styles.muted}>{tr("compose.forBaby", { name: baby.name })}</Text>}
+        {draft && (
+          <View style={styles.banner}>
+            <Text testID="draft-restored" style={styles.bannerText}>{tr("draft.restored")}</Text>
+            <Button testID="draft-discard" variant="ghost" label={tr("draft.discard")} accessibilityLabel={tr("draft.discard")} disabled={busy} onPress={onDiscardDraft} />
+          </View>
+        )}
+        <Label>{tr("common.date")}</Label>
+        <DateField label={tr("common.date")} testID="compose-date" value={date} maximumDate={new Date()} onChange={setDate} />
+        {!inRange && <Hint>{tr("common.dateRange", { from: fmtDate(earliest, { year: "numeric", month: "long", day: "numeric" }) })}</Hint>}
         <View style={styles.row}>
-          {MILESTONES.map((m) => (
-            <Chip key={m.tag} testID={`milestone-${slug(m.tag)}`} accessibilityLabel={tr(m.key)} label={tr(m.key)} selected={tag === m.tag} onPress={() => setTag(tag === m.tag ? null : m.tag)} />
+          {CATEGORIES.map((c) => (
+            <Chip key={c} testID={`category-${c}`} accessibilityLabel={tr(CATEGORY_LABELS[c])} label={tr(CATEGORY_LABELS[c])} dot={catColor(t, c)} selected={category === c} onPress={() => setCategory(c)} style={styles.category} />
           ))}
         </View>
-      )}
-      <Input testID="compose-note" accessibilityLabel={tr("common.note")} value={note} onChangeText={setNote} placeholder={tr("compose.notePlaceholder")} multiline />
-      <View style={styles.row}>
-        {photos.map((p, i) => (
-          <View key={p.key} style={styles.thumbWrap}>
-            <Image testID={`photo-thumb-${i}`} source={{ uri: p.uri }} style={styles.thumb} accessibilityLabel={tr("compose.photo", { n: i + 1 })} />
-            <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.dim]} />
-            <Pressable
-              testID={`photo-remove-${i}`}
-              accessibilityRole="button"
-              accessibilityLabel={tr("compose.removePhoto", { n: i + 1 })}
-              hitSlop={8}
-              disabled={busy}
-              onPress={() => setPhotos((cur) => cur.filter((x) => x.key !== p.key))}
-              style={styles.remove}
-            >
-              <Icon name="close" size={14} color={t.onScrim} />
+        {category === "milestone" && (
+          <View style={styles.row}>
+            {MILESTONES.map((m) => (
+              <Chip key={m.tag} testID={`milestone-${slug(m.tag)}`} accessibilityLabel={tr(m.key)} label={tr(m.key)} selected={tag === m.tag} onPress={() => setTag(tag === m.tag ? null : m.tag)} />
+            ))}
+          </View>
+        )}
+        <Input testID="compose-note" accessibilityLabel={tr("common.note")} value={note} onChangeText={setNote} placeholder={tr("compose.notePlaceholder")} multiline />
+        <View style={styles.grid}>
+          {photos.map((p, i) => (
+            <View key={p.key} style={styles.cell}>
+              <View style={styles.thumbWrap}>
+                <Pressable testID={`photo-thumb-${i}`} accessibilityRole="button" accessibilityLabel={tr("compose.photo", { n: i + 1 })} onPress={() => { Keyboard.dismiss(); setViewing(i); }} style={styles.thumb}>
+                  <Image source={{ uri: p.uri }} style={styles.thumb} />
+                </Pressable>
+                <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.dim]} />
+                <Pressable
+                  testID={`photo-remove-${i}`}
+                  accessibilityRole="button"
+                  accessibilityLabel={tr("compose.removePhoto", { n: i + 1 })}
+                  hitSlop={8}
+                  disabled={busy}
+                  onPress={() => setPhotos((cur) => cur.filter((x) => x.key !== p.key))}
+                  style={styles.remove}
+                >
+                  <Icon name="close" size={14} color={t.onScrim} />
+                </Pressable>
+              </View>
+            </View>
+          ))}
+          {photos.length < MAX_PHOTOS && (
+            <View style={styles.cell}>
+              <Pressable testID="compose-add-photos" accessibilityRole="button" accessibilityLabel={`${tr("compose.addPhotos")} ${photoCount}`} disabled={busy} onPress={onAdd} style={[styles.addTile, busy && styles.disabled]}>
+                <Icon name="camera" size={22} color={t.textMuted} />
+                <Text style={styles.addText}>{tr("compose.addPhotos")}</Text>
+                <Text style={styles.addText}>{photoCount}</Text>
+              </Pressable>
+            </View>
+          )}
+        </View>
+        {recording ? (
+          <View style={[styles.voice, styles.voiceRecording]}>
+            <BreathingDot style={styles.recDot} />
+            <Text style={styles.voiceLabel}>{tr("compose.recording")}</Text>
+            <Text testID="voice-timer" style={styles.timer}>{formatDuration(recState.durationMillis)}</Text>
+            <Button testID="voice-stop" compact label={tr("compose.stop")} accessibilityLabel={tr("compose.stopRecording")} disabled={busy} onPress={onStop} style={styles.voiceEnd} />
+          </View>
+        ) : voice ? (
+          <View style={styles.voice}>
+            <Pressable testID="voice-play" accessibilityRole="button" accessibilityLabel={tr(playing ? "voice.pause" : "voice.play")} disabled={busy || !voice.uri} onPress={onPlay} style={styles.play}>
+              <Icon name={playing ? "pause" : "play"} size={16} color={t.onSecondarySoft} />
+              <Text style={styles.playText}>{tr(playing ? "common.pause" : "common.play")}</Text>
+            </Pressable>
+            <Text style={styles.timer}>{formatDuration(voice.durationMs)}</Text>
+            <Pressable testID="voice-delete" accessibilityRole="button" accessibilityLabel={tr("voice.delete")} hitSlop={8} disabled={busy} onPress={() => { player.pause(); setVoice(null); }} style={[styles.voiceEnd, styles.voiceDelete]}>
+              <Icon name="trash" size={16} color={t.danger} />
+              <Text style={styles.deleteText}>{tr("common.delete")}</Text>
             </Pressable>
           </View>
-        ))}
-        {photos.length < MAX_PHOTOS && (
-          <Pressable testID="compose-add-photos" accessibilityRole="button" accessibilityLabel={tr("compose.addPhotos")} disabled={busy} onPress={onAdd} style={[styles.addTile, busy && styles.disabled]}>
-            <Icon name="camera" size={22} color={t.textMuted} />
-            <Text style={styles.addText}>{tr("compose.addPhotos")}</Text>
+        ) : (
+          <Pressable testID="voice-record" accessibilityRole="button" accessibilityLabel={`${tr("compose.record")}, ${voiceLimit}`} disabled={busy} onPress={onRecord} style={[styles.voice, busy && styles.disabled]}>
+            <Icon name="mic" size={20} color={t.primary} />
+            <View style={styles.voiceText}>
+              <Text style={styles.voiceLabel}>{tr("compose.record")}</Text>
+              <Text style={styles.muted}>{voiceLimit}</Text>
+            </View>
+            <Text style={[styles.muted, styles.voiceHint]}>{tr("compose.tapToStart")}</Text>
           </Pressable>
         )}
-      </View>
-      {recording ? (
-        <View style={[styles.voice, styles.voiceRecording]}>
-          <BreathingDot style={styles.recDot} />
-          <Text style={styles.voiceLabel}>{tr("compose.recording")}</Text>
-          <Text testID="voice-timer" style={styles.timer}>{formatDuration(recState.durationMillis)}</Text>
-          <Button testID="voice-stop" compact label={tr("compose.stop")} accessibilityLabel={tr("compose.stopRecording")} disabled={busy} onPress={onStop} style={styles.voiceEnd} />
-        </View>
-      ) : voice ? (
-        <View style={styles.voice}>
-          <Pressable testID="voice-play" accessibilityRole="button" accessibilityLabel={tr(playing ? "voice.pause" : "voice.play")} disabled={busy || !voice.uri} onPress={onPlay} style={styles.play}>
-            <Icon name={playing ? "pause" : "play"} size={16} color={t.onSecondarySoft} />
-            <Text style={styles.playText}>{tr(playing ? "common.pause" : "common.play")}</Text>
-          </Pressable>
-          <Text style={styles.timer}>{formatDuration(voice.durationMs)}</Text>
-          <Pressable testID="voice-delete" accessibilityRole="button" accessibilityLabel={tr("voice.delete")} hitSlop={8} disabled={busy} onPress={() => { player.pause(); setVoice(null); }} style={[styles.voiceEnd, styles.voiceDelete]}>
-            <Icon name="trash" size={16} color={t.danger} />
-            <Text style={styles.deleteText}>{tr("common.delete")}</Text>
-          </Pressable>
-        </View>
-      ) : (
-        <Pressable testID="voice-record" accessibilityRole="button" accessibilityLabel={tr("compose.record")} disabled={busy} onPress={onRecord} style={[styles.voice, busy && styles.disabled]}>
-          <Icon name="mic" size={20} color={t.primary} />
-          <Text style={styles.voiceLabel}>{tr("compose.record")}</Text>
-          <Text style={[styles.muted, styles.voiceEnd]}>{tr("compose.tapToStart")}</Text>
-        </Pressable>
-      )}
-      {denied && (
-        <View style={styles.denied}>
-          <Icon name="micOff" size={18} color={t.danger} />
-          <Text testID="voice-denied" style={styles.deniedText}>
-            {tr("compose.micOff")}
-          </Text>
-        </View>
-      )}
-      {error && <Hint>{error}</Hint>}
-      {!saved &&
-        babies.map((b, i) =>
-          twinsFor([b], baby.id, iso).length ? (
-            <Row key={b.id} label={tr("compose.alsoFor", { name: b.name })}>
-              <Switch testID={`also-for-${i}`} accessibilityLabel={tr("compose.alsoFor", { name: b.name })} value={!!also[b.id]} disabled={busy} onValueChange={(on) => setAlso((cur) => ({ ...cur, [b.id]: on }))} />
-            </Row>
-          ) : null,
+        {denied && (
+          <View style={styles.denied}>
+            <Icon name="micOff" size={18} color={t.danger} />
+            <Text testID="voice-denied" style={styles.deniedText}>
+              {tr("compose.micOff")}
+            </Text>
+          </View>
         )}
-      <Button testID="compose-save" loading={saving} label={tr("common.save")} accessibilityLabel={tr("common.save")} accessibilityState={{ disabled: !valid }} disabled={!valid} onPress={onSave} style={styles.save} />
-      <Button testID="compose-cancel" variant="ghost" label={tr("common.cancel")} accessibilityLabel={tr("common.cancel")} disabled={busy} onPress={onCancel} />
-      {saved && <Button testID="compose-delete" variant="danger" icon="trash" label={tr("compose.deleteEntry")} accessibilityLabel={tr("compose.deleteEntry")} disabled={busy} onPress={onDelete} />}
-    </ScrollView>
+        {!saved &&
+          babies.map((b, i) =>
+            twinsFor([b], baby.id, iso).length ? (
+              <Row key={b.id} label={tr("compose.alsoFor", { name: b.name })}>
+                <Switch testID={`also-for-${i}`} accessibilityLabel={tr("compose.alsoFor", { name: b.name })} value={!!also[b.id]} disabled={busy} onValueChange={(on) => setAlso((cur) => ({ ...cur, [b.id]: on }))} />
+              </Row>
+            ) : null,
+          )}
+        {saved && <Button testID="compose-delete" variant="danger" icon="trash" label={tr("compose.deleteEntry")} accessibilityLabel={tr("compose.deleteEntry")} disabled={busy} onPress={onDelete} />}
+      </ScrollView>
+      <FooterBar>
+        {error && <Hint>{error}</Hint>}
+        <Button testID="compose-save" loading={saving} label={tr("common.save")} accessibilityLabel={tr("common.save")} accessibilityState={{ disabled: !valid }} disabled={!valid} onPress={onSave} />
+      </FooterBar>
+      <PhotoViewer uris={photos.map((p) => p.uri)} index={viewing} onClose={() => setViewing(null)} />
+    </KeyboardAvoidingView>
   );
 }
 
 const useStyles = makeStyles((t) => ({
-  screen: { backgroundColor: t.bg },
-  content: { paddingHorizontal: 20, gap: 12 },
+  screen: { flex: 1, backgroundColor: t.bg },
+  scroll: { flex: 1 },
+  content: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 16, gap: 12 },
   title: { ...type.title, color: t.text, marginBottom: 4 },
   muted: { ...type.caption, color: t.textMuted },
   row: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  thumbWrap: { width: 88, height: 88, borderRadius: radius.md, overflow: "hidden", borderWidth: 1, borderColor: t.border },
+  category: { flexBasis: "48%", flexGrow: 1 }, // two per row, equal halves
+  grid: { flexDirection: "row", flexWrap: "wrap", margin: -4 }, // the cells' padding makes the 8 gap
+  cell: { width: "33.33%", aspectRatio: 1, padding: 4 },
+  thumbWrap: { flex: 1, borderRadius: radius.md, overflow: "hidden", borderWidth: 1, borderColor: t.border },
   thumb: { width: "100%", height: "100%" },
   dim: { backgroundColor: t.photoDim },
   remove: { position: "absolute", top: 4, right: 4, width: 28, height: 28, borderRadius: radius.pill, backgroundColor: t.scrimStrong, justifyContent: "center", alignItems: "center" },
-  addTile: { width: 88, height: 88, borderRadius: radius.md, borderWidth: 1.5, borderStyle: "dashed", borderColor: t.borderStrong, backgroundColor: t.surfaceAlt, alignItems: "center", justifyContent: "center", gap: 4 },
-  addText: { fontFamily: FONT, fontSize: 12, fontWeight: "600", color: t.textMuted },
+  addTile: { flex: 1, borderRadius: radius.md, borderWidth: 1.5, borderStyle: "dashed", borderColor: t.borderStrong, backgroundColor: t.surfaceAlt, alignItems: "center", justifyContent: "center", gap: 2, padding: 4 },
+  addText: { fontFamily: FONT, fontSize: 12, fontWeight: "600", color: t.textMuted, textAlign: "center" },
   disabled: { opacity: 0.45 },
   voice: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 52, paddingHorizontal: 14, paddingVertical: 4, borderRadius: radius.md, backgroundColor: t.surfaceAlt },
   voiceRecording: { backgroundColor: t.primarySoft, borderWidth: 1, borderColor: t.primary },
   voiceLabel: { ...type.bodyMedium, color: t.text, flexShrink: 1 },
   voiceEnd: { marginLeft: "auto" },
+  voiceText: { flex: 1 },
+  voiceHint: { flexShrink: 1, maxWidth: "35%", textAlign: "right" },
   recDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: t.danger },
   timer: { ...type.num, ...type.bodyMedium, color: t.text },
   play: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 44, paddingHorizontal: 16, borderRadius: radius.pill, backgroundColor: t.secondarySoft },
@@ -763,7 +777,6 @@ const useStyles = makeStyles((t) => ({
   deleteText: { fontFamily: FONT, fontSize: 14, fontWeight: "600", color: t.danger },
   denied: { flexDirection: "row", alignItems: "center", gap: 10, padding: 12, borderRadius: radius.md, backgroundColor: t.dangerSoft },
   deniedText: { flexShrink: 1, fontFamily: FONT, fontSize: 13, lineHeight: 18, color: t.text },
-  save: { marginTop: 8 },
   banner: { flexDirection: "row", alignItems: "center", gap: 12, paddingLeft: 14, paddingVertical: 4, paddingRight: 4, borderRadius: radius.md, backgroundColor: t.surfaceAlt },
   bannerText: { ...type.bodyMedium, color: t.text, flexShrink: 1 },
   choice: { gap: 12 },

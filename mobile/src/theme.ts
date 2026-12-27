@@ -1,6 +1,6 @@
 import { StyleSheet, useColorScheme, type ImageStyle, type TextStyle, type ViewStyle } from "react-native";
 
-import type { ThemeName } from "./lib/theme-choice.ts";
+import { splitTheme, type ThemeName } from "./lib/theme-choice.ts";
 import { useThemeOverride } from "./lib/theme-override.ts";
 
 // "Dusk & Lullaby" tokens — see DESIGN.md §2. Screens never use hex: only these roles.
@@ -80,8 +80,8 @@ export const lightTheme: Tokens = {
   shadowOpacity: 0.05,
 };
 
-export const pinkTheme: Tokens = {
-  ...lightTheme, // alert, danger, category and sage roles are the light ones
+const pinkLight: Tokens = {
+  ...lightTheme, // danger, category and sage roles are the light ones
   bg: "#FBF4F6",
   surface: "#FFFCFD",
   surfaceAlt: "#F5E9ED",
@@ -95,6 +95,10 @@ export const pinkTheme: Tokens = {
   onPrimary: "#2E2030",
   primarySoft: "rgba(214, 92, 132, 0.14)",
   onPrimarySoft: "#8E2F52",
+  alert: "#D0648A",
+  alertSurface: "#FDEFF4",
+  alertBorder: "rgba(208, 100, 138, 0.30)",
+  alertWell: "rgba(208, 100, 138, 0.14)",
   photoDim: "rgba(46, 32, 48, 0)",
   scrim: "rgba(46, 32, 48, 0.55)",
   scrimStrong: "rgba(46, 32, 48, 0.78)",
@@ -102,7 +106,63 @@ export const pinkTheme: Tokens = {
   shadow: "#2E2030",
 };
 
-export const themes: Record<ThemeName, Tokens> = { dark: darkTheme, light: lightTheme, pink: pinkTheme };
+const greenLight: Tokens = {
+  ...lightTheme,
+  bg: "#F4F7F2",
+  surface: "#FDFFFC",
+  surfaceAlt: "#E8EFE5",
+  surfaceHigh: "#FFFFFF",
+  border: "#DAE4D6",
+  borderStrong: "#C0CFBB",
+  text: "#22302A",
+  textMuted: "#566459",
+  textSubtle: "#7A887D",
+  primary: "#9CCB8F",
+  onPrimary: "#22302A",
+  primarySoft: "rgba(95, 158, 80, 0.16)",
+  onPrimarySoft: "#33602A",
+  alert: "#5E9A4E",
+  alertSurface: "#EEF7EA",
+  alertBorder: "rgba(94, 154, 78, 0.30)",
+  alertWell: "rgba(94, 154, 78, 0.14)",
+  photoDim: "rgba(34, 48, 42, 0)",
+  scrim: "rgba(34, 48, 42, 0.55)",
+  scrimStrong: "rgba(34, 48, 42, 0.78)",
+  onScrim: "#F4F7F2",
+  shadow: "#22302A",
+};
+
+// Dusk keeps its plum surfaces in every colour; only the primary and alert roles change.
+const pinkDark: Tokens = {
+  ...darkTheme,
+  primary: "#EFA3BC",
+  primarySoft: "rgba(239, 163, 188, 0.14)",
+  onPrimarySoft: "#EFA3BC",
+  alert: "#E8829F",
+  alertSurface: "#2E2029",
+  alertBorder: "rgba(232, 130, 159, 0.35)",
+  alertWell: "rgba(232, 130, 159, 0.16)",
+};
+
+const greenDark: Tokens = {
+  ...darkTheme,
+  primary: "#A9D8A0",
+  primarySoft: "rgba(169, 216, 160, 0.14)",
+  onPrimarySoft: "#A9D8A0",
+  alert: "#86C27A",
+  alertSurface: "#1F2A26",
+  alertBorder: "rgba(134, 194, 122, 0.35)",
+  alertWell: "rgba(134, 194, 122, 0.16)",
+};
+
+export const themes: Record<ThemeName, Tokens> = {
+  "dark-orange": darkTheme,
+  "dark-pink": pinkDark,
+  "dark-green": greenDark,
+  "light-orange": lightTheme,
+  "light-pink": pinkLight,
+  "light-green": greenLight,
+};
 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24, xxxl: 32 };
 export const radius = { sm: 12, md: 16, lg: 22, xl: 28, pill: 9999 };
@@ -122,22 +182,24 @@ export const type = {
   num,
 } satisfies Record<string, TextStyle>;
 
-// The user's pick, else the phone's scheme; null/unspecified falls back to Dusk, the signature default.
+// The picked colour, in the picked mode or else the phone's; null/unspecified falls back to Dusk, the signature default.
 export function useTheme() {
   const system = useColorScheme();
-  const name: ThemeName = useThemeOverride() ?? (system === "light" ? "light" : "dark");
-  return { name, tokens: themes[name], isDark: name === "dark" };
+  const [picked, colour] = splitTheme(useThemeOverride());
+  const mode = picked !== "auto" ? picked : system === "light" ? "light" : "dark";
+  const name: ThemeName = `${mode}-${colour}`;
+  return { name, tokens: themes[name], isDark: mode === "dark", colour };
 }
 
 /** Light-mode card elevation; Dusk gets none (shadowOpacity 0). */
 export const cardShadow = (t: Tokens) =>
   ({ shadowColor: t.shadow, shadowOpacity: t.shadowOpacity, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: t.shadowOpacity ? 2 : 0 }) as const;
 
-/** Builds the three sheets once at import; the returned hook picks the active one. */
+/** Builds the six sheets once at import; the returned hook picks the active one. */
 type Styles = Record<string, ViewStyle | TextStyle | ImageStyle>;
 // `S & Styles` mirrors StyleSheet.create's signature so literal style values ("row", "700") don't widen.
 export function makeStyles<S extends Styles>(f: (t: Tokens) => S & Styles) {
-  const sheets = { dark: StyleSheet.create(f(darkTheme)), light: StyleSheet.create(f(lightTheme)), pink: StyleSheet.create(f(pinkTheme)) };
+  const sheets = Object.fromEntries(Object.entries(themes).map(([name, t]) => [name, StyleSheet.create(f(t))])) as Record<ThemeName, S>;
   return () => sheets[useTheme().name];
 }
 

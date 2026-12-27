@@ -6,7 +6,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { SQLiteProvider, useSQLiteContext, type SQLiteDatabase } from "expo-sqlite";
 import Storage from "expo-sqlite/kv-store";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Alert, AppState, LogBox, Platform, Text, View } from "react-native";
+import { Alert, AppState, LogBox, Text, View } from "react-native";
 
 import { AppLock } from "@/components/AppLock";
 import { ConsentPrompt } from "@/components/ConsentPrompt";
@@ -14,7 +14,7 @@ import { UpdateRequired } from "@/components/UpdateRequired";
 import { t as tr, useLang } from "@/i18n/device";
 import { applyThemeOverride, getThemeOverride } from "@/lib/theme-override";
 import { BabyContext } from "@/lib/baby-context";
-import { darkTheme, useTheme, FONT } from "@/theme";
+import { useTheme, FONT } from "@/theme";
 import { flush as flushFeedback } from "@/lib/feedback-device";
 import { syncVaccineReminders, tappedBabyId } from "@/lib/reminders";
 import { Baby, DB_NAME, getBabies, initDb } from "@/lib/db";
@@ -98,11 +98,9 @@ function Gate() {
   }, [route]);
 
   // Root view behind screens/modals: avoids a white flash during transitions in Dusk.
-  // iOS 18 and older show it above the composer sheet and force white status bar text there, so it is dark while the sheet is open.
-  const behind = Platform.OS === "ios" && route === "compose" ? darkTheme.bg : t.bg;
   useEffect(() => {
-    SystemUI.setBackgroundColorAsync(behind).catch(() => {});
-  }, [behind]);
+    SystemUI.setBackgroundColorAsync(t.bg).catch(() => {});
+  }, [t.bg]);
 
   const activate = (id: string) => {
     setActiveId(id);
@@ -238,7 +236,7 @@ function Gate() {
           <Stack.Screen name="add-baby" />
           <Stack.Screen name="edit-baby" />
           <Stack.Screen name="log-vaccine" options={popup} />
-          <Stack.Screen name="compose" options={{ presentation: "modal" }} />
+          <Stack.Screen name="compose" />
         </Stack.Protected>
       </Stack>
       </View>
@@ -251,7 +249,7 @@ function Gate() {
           }}
         />
       )}
-      {/* Over the Stack, not instead of it: an open entry keeps its draft (a native modal covers this until it is closed). */}
+      {/* Over the Stack, not instead of it: an open entry keeps its draft. */}
       {blocked && config && <UpdateRequired message={updateMessage(config, lang)} canExport={hasBabies} />}
       {baby && <ReminderTapOpensBaby babies={babies} onOpen={activate} />}
     </BabyContext.Provider>

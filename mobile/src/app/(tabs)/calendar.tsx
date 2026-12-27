@@ -7,7 +7,7 @@ import { FlatList, Pressable, StyleSheet, Text, useWindowDimensions, View } from
 
 import { TabHeader } from "@/components/Header";
 import { useTabBarSpace } from "@/components/TabBar";
-import { Icon, Select } from "@/components/ui";
+import { Icon, IconButton, Select } from "@/components/ui";
 import { fmtDate, lang, t as tr } from "@/i18n/device";
 import { weekdayNames, type TKey } from "@/i18n";
 import { todayISO } from "@/lib/age";
@@ -100,12 +100,12 @@ function Calendar() {
                 setFilter(v);
               }}
             />
-            <Pressable testID="open-search" onPress={() => router.push("/search")} accessibilityRole="button" accessibilityLabel={tr("search.open")} style={styles.search}>
+            <IconButton testID="open-search" onPress={() => router.push("/search")} accessibilityLabel={tr("search.open")}>
               <Icon name="search" size={20} color={t.text} />
-            </Pressable>
-            <Pressable testID="open-firsts" onPress={() => router.push("/firsts")} accessibilityRole="button" accessibilityLabel={tr("firsts.open")} style={styles.search}>
+            </IconButton>
+            <IconButton testID="open-firsts" onPress={() => router.push("/firsts")} accessibilityLabel={tr("firsts.open")}>
               <Icon name="star" size={20} color={t.text} />
-            </Pressable>
+            </IconButton>
           </>
         }
       />
@@ -245,7 +245,6 @@ const Month = memo(function Month({ year, month, cell, titleHeight, today, birth
 
 const useStyles = makeStyles((t) => ({
   screen: { flex: 1, backgroundColor: t.bg },
-  search: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: t.surfaceAlt, borderWidth: 1, borderColor: t.border, alignItems: "center", justifyContent: "center" },
   weekdays: { flexDirection: "row", justifyContent: "center", paddingHorizontal: PAD, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: t.border },
   weekday: { textAlign: "center", fontFamily: FONT, fontSize: 12, fontWeight: "600", color: t.textMuted },
   monthTitle: { justifyContent: "flex-end", paddingHorizontal: PAD, paddingBottom: 4 },

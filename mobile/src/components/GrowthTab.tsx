@@ -55,7 +55,7 @@ export function GrowthTab({ babyId }: { babyId: string }) {
       </View>
       <View style={styles.row}>
         {MEASURES.map((m) => (
-          <Chip key={m} testID={`growth-chart-${m}`} label={tr(`growth.${m}`)} selected={measure === m} onPress={() => setMeasure(m)} />
+          <Chip key={m} testID={`growth-chart-${m}`} label={tr(`growth.${m}`)} selected={measure === m} onPress={() => setMeasure(m)} style={styles.part} />
         ))}
       </View>
       <View testID="growth-chart" style={styles.chart} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
@@ -115,6 +115,7 @@ const useStyles = makeStyles((t) => ({
   wrap: { gap: 12 },
   row: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 },
   add: { minHeight: 48, paddingHorizontal: 14 },
+  part: { flex: 1, paddingHorizontal: 8 },
   chart: { minHeight: H, backgroundColor: t.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: t.border, justifyContent: "center", overflow: "hidden" },
   card: { gap: 4, minHeight: 48, backgroundColor: t.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: t.border, padding: 14, ...cardShadow(t) },
   meta: { ...type.caption, color: t.textMuted },

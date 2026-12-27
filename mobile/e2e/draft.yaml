@@ -44,8 +44,7 @@ appId: com.app.colly.babyjournal
 - tapOn: { id: add-event }
 - extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
 - assertNotVisible: { id: draft-restored }
-- scrollUntilVisible: { element: { id: compose-cancel } }
-- tapOn: { id: compose-cancel }
+- tapOn: { id: compose-back }
 
 # Edit: killed; a new entry asks first, and Discard brings back the saved text
 - scrollUntilVisible: { element: { id: recent-memory }, centerElement: true, timeout: 60000 }
@@ -73,8 +72,7 @@ appId: com.app.colly.babyjournal
 - tapOn: { id: draft-discard }
 - extendedWaitUntil: { notVisible: { id: draft-restored }, timeout: 10000 }
 - assertVisible: { id: compose-note, text: "First bath" }
-- scrollUntilVisible: { element: { id: compose-cancel } }
-- tapOn: { id: compose-cancel }
+- tapOn: { id: compose-back }
 - scrollUntilVisible: { element: { id: recent-memory }, centerElement: true, timeout: 60000 }
 - assertVisible: ".*First bath.*"
 - assertNotVisible: ".*at home.*"

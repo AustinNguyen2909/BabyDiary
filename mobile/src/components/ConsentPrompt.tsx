@@ -5,17 +5,17 @@ import { Button } from "@/components/ui";
 import { t as tr } from "@/i18n/device";
 import { makeStyles, type } from "@/theme";
 
-/** In-tree overlay (not a Modal), so the app lock cover, mounted after it, always sits above. Two equal buttons; nothing pre-selected. */
+/** In-tree overlay (not a Modal), so the app lock cover, mounted after it, always sits above. Yes is the primary button (owner's choice); nothing is shared until it is pressed. */
 export function ConsentPrompt({ onAnswer }: { onAnswer: (share: boolean) => void }) {
   const styles = useStyles();
   return (
     <View testID="consent-prompt" accessibilityViewIsModal style={styles.cover}>
       {/* tapping outside and Android Back are "Not now": sharing stays off */}
-      <PopupCard onClose={() => onAnswer(false)}>
+      <PopupCard closeOnOutsideTap onClose={() => onAnswer(false)}>
         <Text accessibilityRole="header" style={styles.title}>{tr("consent.title")}</Text>
         <Text style={styles.body}>{tr("consent.body")}</Text>
         <View style={styles.buttons}>
-          <Button testID="consent-yes" variant="ghost" label={tr("consent.yes")} accessibilityLabel={tr("consent.yes")} onPress={() => onAnswer(true)} style={styles.btn} />
+          <Button testID="consent-yes" label={tr("consent.yes")} accessibilityLabel={tr("consent.yes")} onPress={() => onAnswer(true)} style={styles.btn} />
           <Button testID="consent-no" variant="ghost" label={tr("consent.no")} accessibilityLabel={tr("consent.no")} onPress={() => onAnswer(false)} style={styles.btn} />
         </View>
       </PopupCard>

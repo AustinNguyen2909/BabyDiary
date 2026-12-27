@@ -3,11 +3,11 @@ import * as Haptics from "expo-haptics";
 import { router, useLocalSearchParams } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import { useEffect, useRef, useState } from "react";
-import { Alert, Text, View } from "react-native";
+import { Alert, Text, View, type TextInputInstance } from "react-native";
 
 import { DateField } from "@/components/DateField";
 import { PopupCard } from "@/components/PopupCard";
-import { Button, Hint, Input, Label } from "@/components/ui";
+import { Button, DECIMAL_KEYBOARD, Hint, Input, Label } from "@/components/ui";
 import { t as tr } from "@/i18n/device";
 import { useBaby } from "@/lib/baby-context";
 import { addHealth, atOf, dateOfAt, deleteHealth, getHealth, HEALTH_KINDS, parseTemp, plausibleTemp, updateHealth, type HealthKind } from "@/lib/health";
@@ -26,6 +26,7 @@ export default function HealthEntry() {
   const [saving, setSaving] = useState(false);
   const savingRef = useRef(false); // same-frame double tap would insert two rows
   const [error, setError] = useState(false);
+  const noteInput = useRef<TextInputInstance>(null);
   const styles = useStyles();
 
   useEffect(() => {
@@ -110,17 +111,20 @@ export default function HealthEntry() {
       {kind === "temperature" && (
         <>
           <Label>{tr("health.tempLabel")}</Label>
-          <Input testID="health-temp" accessibilityLabel={tr("health.tempLabel")} value={temp} onChangeText={setTemp} placeholder={tr("health.tempPlaceholder")} keyboardType="decimal-pad" error={tempBad} />
+          <Input testID="health-temp" accessibilityLabel={tr("health.tempLabel")} value={temp} onChangeText={setTemp} placeholder={tr("health.tempPlaceholder")} keyboardType={DECIMAL_KEYBOARD} error={tempBad} returnKeyType="next" submitBehavior="submit" onSubmitEditing={() => noteInput.current?.focus()} />
           {tempBad && <Hint testID="health-check-number">{tr("health.checkNumber")}</Hint>}
         </>
       )}
       {(kind === "symptom" || kind === "medicine") && (
-        <Input testID="health-text" accessibilityLabel={tr(`health.${kind}`)} value={text} onChangeText={setText} placeholder={tr(kind === "symptom" ? "health.symptomPlaceholder" : "health.medicinePlaceholder")} multiline style={styles.note} />
+        <Input returnKeyType="done" submitBehavior="blurAndSubmit" testID="health-text" accessibilityLabel={tr(`health.${kind}`)} value={text} onChangeText={setText} placeholder={tr(kind === "symptom" ? "health.symptomPlaceholder" : "health.medicinePlaceholder")} multiline style={styles.note} />
       )}
       {(kind === "temperature" || kind === "visit") && (
         <>
           {kind === "temperature" && <Label>{tr("health.note")}</Label>}
           <Input
+            ref={noteInput}
+            returnKeyType="done"
+            submitBehavior="blurAndSubmit"
             testID="health-note"
             accessibilityLabel={tr(kind === "visit" ? "health.visitPlaceholder" : "health.note")}
             value={note}

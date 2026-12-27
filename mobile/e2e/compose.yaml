@@ -63,8 +63,6 @@ appId: com.app.colly.babyjournal
 - scrollUntilVisible:
     element:
       id: compose-save
-- swipe: { start: "50%,60%", end: "50%,20%" } # iOS: the title can be scrolled away, so the keyboard stays open and covers half of Save
-- waitForAnimationToEnd
 - tapOn:
     id: compose-save
 - scrollUntilVisible:

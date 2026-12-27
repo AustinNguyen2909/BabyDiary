@@ -1,6 +1,6 @@
 appId: com.app.colly.babyjournal
 ---
-# Appearance: each preview block applies at once and the last pick is still selected after a restart.
+# Appearance: the dark-mode toggle and each primary colour apply at once, and the pick is still there after a restart.
 - launchApp:
     clearState: true
 - extendedWaitUntil:
@@ -20,17 +20,29 @@ appId: com.app.colly.babyjournal
 - extendedWaitUntil: { visible: { id: home-header }, timeout: 10000 }
 - tapOn: { id: tab-settings }
 - extendedWaitUntil: { visible: { id: settings-country }, timeout: 10000 }
-- scrollUntilVisible: { element: { id: settings-theme-dark }, centerElement: true }
-- tapOn: { id: settings-theme-dark }
-- assertVisible: { id: settings-theme-dark, selected: true }
-- tapOn: { id: settings-theme-light }
-- assertVisible: { id: settings-theme-light, selected: true }
-- tapOn: { id: settings-theme-pink }
-- assertVisible: { id: settings-theme-pink, selected: true }
+- scrollUntilVisible: { element: { id: settings-dark-mode }, centerElement: true }
+# the first state follows the device, so make sure it starts off before toggling
+- runFlow:
+    when:
+      visible: { id: settings-dark-mode, checked: true }
+    commands:
+      - tapOn: { id: settings-dark-mode }
+- assertVisible: { id: settings-dark-mode, checked: false }
+- tapOn: { id: settings-dark-mode }
+- assertVisible: { id: settings-dark-mode, checked: true }
+- tapOn: { id: settings-color }
+- tapOn: { id: settings-color-orange }
+- assertVisible: { id: settings-color, text: ".*Orange.*" }
+- tapOn: { id: settings-color }
+- tapOn: { id: settings-color-pink }
+- assertVisible: { id: settings-color, text: ".*Pink.*" }
+- tapOn: { id: settings-color }
+- tapOn: { id: settings-color-green }
+- assertVisible: { id: settings-color, text: ".*Green.*" }
 - stopApp
 - launchApp
 - extendedWaitUntil: { visible: { id: home-header }, timeout: 90000 }
 - tapOn: { id: tab-settings }
-- scrollUntilVisible: { element: { id: settings-theme-pink }, centerElement: true }
-- assertVisible: { id: settings-theme-pink, selected: true }
-- assertVisible: { id: settings-theme-light, selected: false }
+- scrollUntilVisible: { element: { id: settings-dark-mode }, centerElement: true }
+- assertVisible: { id: settings-dark-mode, checked: true }
+- assertVisible: { id: settings-color, text: ".*Green.*" }

@@ -12,7 +12,7 @@ import { BackupCard } from "@/components/BackupCard";
 import { TabHeader } from "@/components/Header";
 import { MemoryCards } from "@/components/MemoryCards";
 import { useTabBarSpace } from "@/components/TabBar";
-import { Button, Chevron, Icon } from "@/components/ui";
+import { Button, Chevron, Icon, IconButton } from "@/components/ui";
 import { fmtDate, lang, t as tr } from "@/i18n/device";
 import { currentWeek, daysBetween, formatAge, pillAge, todayISO } from "@/lib/age";
 import { backupDue, SNOOZED_KEY, type BackupDue } from "@/lib/backup-reminder";
@@ -106,16 +106,15 @@ function Home() {
     <TabHeader
       testID="home-header"
       right={eligible && (
-        <Pressable
+        <IconButton
           style={styles.ageSwitch}
           testID="age-pill"
           onPress={toggle}
-          accessibilityRole="button"
           accessibilityLabel={text}
           accessibilityHint={tr(adjusted ? "home.ageHintChronological" : "home.ageHintAdjusted")}
         >
           <Icon name="swap" size={20} color={t.onSecondarySoft} />
-        </Pressable>
+        </IconButton>
       )}
     >
       <Text testID={eligible ? undefined : "age-pill"} style={styles.age}>{text}</Text>
@@ -303,7 +302,7 @@ function Bullet({ text, color }: { text: string; color: string }) {
 const useStyles = makeStyles((t) => ({
   screen: { flex: 1, backgroundColor: t.bg },
   age: { ...type.num, ...type.caption, color: t.textMuted },
-  ageSwitch: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: t.secondarySoft, alignItems: "center", justifyContent: "center" },
+  ageSwitch: { backgroundColor: t.secondarySoft, borderColor: t.secondarySoft },
   card: { backgroundColor: t.surface, borderWidth: 1, borderColor: t.border, borderRadius: radius.lg, marginTop: 16, ...cardShadow(t) },
   banner: { flexDirection: "row", alignItems: "center", gap: 12, marginTop: 24, padding: 16, borderRadius: radius.lg, borderWidth: 1, borderColor: t.alertBorder, backgroundColor: t.alertSurface },
   bannerWell: { width: 40, height: 40, borderRadius: radius.md, backgroundColor: t.alertWell, alignItems: "center", justifyContent: "center" },

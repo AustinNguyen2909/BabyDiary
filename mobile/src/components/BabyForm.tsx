@@ -60,6 +60,7 @@ export function BabyForm({ title, ids, initial, disabled, onSave, children }: {
           onChangeText={setName}
           onBlur={() => setTouched(true)}
           placeholder={tr("common.namePlaceholder")}
+          returnKeyType="done"
           error={touched && !trimmed}
         />
         {touched && !trimmed && <Hint>{tr("common.nameRequired")}</Hint>}

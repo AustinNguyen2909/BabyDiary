@@ -422,8 +422,35 @@ On each task with UI, beyond `VALIDATION.md`:
 - [ ] Reminder tap from the Health and Settings tabs opens Home on the right baby.
 - [ ] Keyboard open on every screen with a fixed button, both platforms.
 
-## 7. Not in this plan
+## 7. Round 2: owner feedback (2026-12-27)
+
+Done before the rest of U11's tests. Where an item here differs from §2 to §6, this section wins (it replaces D2's three themes, D5, D10 and item 19 for forms).
+
+| # | Item | Decision |
+|---|---|---|
+| **F1** | Vaccine banner stays orange in Pink | The `alert*` tokens follow the primary colour. The vaccine *category* colour (dots, chips) stays, so categories keep their meaning |
+| **F2** | Baby chevron 1.5x bigger (first asked: 2.5x and an own screen; changed by the owner the same day) | Chevron 18 → 27 pt. The dropdown over the header stays as it was |
+| **F3** | Composer: 4 categories, 2 per row, full width | Equal halves |
+| **F4** | Composer: fixed header with back, fixed Save, no Cancel | A normal pushed screen, no longer a sheet. **Back keeps the draft**, as a swipe back does, so nothing typed is lost; the draft banner has Discard. Delete stays at the end of the scroll for saved entries |
+| **F5** | Photo and voice limits shown; photos fill the row | "Add photos (n/5)"; 3 equal columns over the full width, the add tile is one of them; "Up to 2 min" on the voice row |
+| **F6** | Header icon buttons half the size, same icon | Circle 48 → 32 pt with the icon at 20 pt (24 pt would touch the icon). The touch area stays 48 pt through `hitSlop` |
+| **F7** | Clear button in inputs | Every single-line input, shown while it has text. Not on multi-line notes: one tap would wipe a long text |
+| **F8** | Search: loading first | Spinner until the first load ends; the empty text only when there is really nothing. A failed load ends the spinner too |
+| **F9** | Health: even widths | Log / Foods / Growth in three equal parts; the 4 log kinds 2 per row; Add a food and Had a reaction in halves |
+| **F10** | Enter moves to the next input; on the last it only closes the keyboard | Pop-up forms, Add/Edit baby, report form. Never saves or sends. Long texts (diary note, report description and steps) keep Enter as a new line |
+| **F11** | Tapping outside doesn't close a pop-up that has Cancel | 4 entry forms, delete baby, restore. It closes the keyboard only. Android Back still works as Cancel. Dropdowns, the add menu and the consent card still close on an outside tap |
+| **F12** | Settings: Report and Suggestion on one row | Equal halves; Report in the `danger` style |
+| **F13** | Photo viewer | `components/PhotoViewer.tsx`: full screen, swipe between photos, pinch and double-tap zoom, close button, "2 of 5". Composer and the report screenshot |
+| **F14** | Edit icon | Pen in a square: `square.and.pencil` / `edit_square` |
+| **F15** | Appearance: dark/light toggle + primary colour | Left: toggle, colour dropdown under it. Right: one live preview. Colours: orange, pink, light green, each in dark and light (6 token sets). Until the first toggle the mode follows the phone |
+| **F16** | Crash report question: Yes is the primary button | `ConsentPrompt`: Yes `primary`, "Not now" stays `ghost`. Nothing is shared until Yes is pressed |
+
+**Stored theme (F15):** one value, `<dark|light|auto>-<orange|pink|green>`. Old values are read as: `dark` → dark-orange, `light` → light-orange, `pink` → light-pink. No migration.
+
+**Build order:** R2-A theme and Settings (F1, F12, F15) · R2-B shared controls, forms, Health, Search, baby menu chevron (F2, F6 to F11, F14) · R2-C composer and photo viewer (F3 to F5, F13). Then one review, both platforms, and the rest of U11.
+
+## 8. Not in this plan
 
 - A "Today" button in the calendar.
 - Closing the pop-ups by swiping.
-- Any change to the composer beyond how it's opened and its earliest date.
+- Any change to the composer beyond how it's opened, its earliest date and round 2 (§7).

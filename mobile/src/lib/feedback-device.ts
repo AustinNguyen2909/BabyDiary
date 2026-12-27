@@ -13,7 +13,7 @@ import { Platform } from "react-native";
 import { lang } from "@/i18n/device";
 import { countEntries } from "./db";
 import { flushOutbox, MAX_IMAGE_BYTES, type DeviceInfo } from "./feedback";
-import type { ThemeName } from "./theme-choice";
+import { splitTheme, type Colour, type Mode, type ThemeName } from "./theme-choice";
 
 const ID_KEY = "feedback:installId";
 const outboxDir = () => new Directory(Paths.document, "feedback");
@@ -27,6 +27,7 @@ export function installId(): string {
 
 /** Exactly the fields sent: app/OS/model, language, theme and two counts. Never the device name, diary text, names or dates. */
 export async function deviceInfo(db: SQLiteDatabase, theme: ThemeName): Promise<DeviceInfo> {
+  const [mode, colour] = splitTheme<Mode>(theme);
   const babies = (await db.getFirstAsync<{ n: number }>("SELECT COUNT(*) AS n FROM baby"))?.n ?? 0;
   return {
     app: Constants.expoConfig?.version ?? "",
@@ -35,7 +36,7 @@ export async function deviceInfo(db: SQLiteDatabase, theme: ThemeName): Promise<
     osVersion: String(Platform.Version),
     ...(Device.modelName ? { model: Device.modelName } : {}),
     lang,
-    theme: { dark: "dusk", light: "dawn", pink: "pink" }[theme],
+    theme: `${mode === "dark" ? "dusk" : "dawn"}-${colour}` satisfies `${"dusk" | "dawn"}-${Colour}`,
     babies,
     entries: await countEntries(db),
   };

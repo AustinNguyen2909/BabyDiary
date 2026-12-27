@@ -80,13 +80,14 @@ function Health({ babyId }: { babyId: string }) {
         ListHeaderComponent={
           <View style={styles.header}>
             <Button testID="health-doctor-summary" variant="secondary" icon="health" label={tr("summary.open")} accessibilityLabel={tr("summary.open")} onPress={() => router.push("/doctor-summary")} style={styles.add} />
-            <View style={styles.adds}>
+            <View style={styles.split}>
               {TABS.map((k) => (
                 <Chip
                   key={k}
                   testID={`health-tab-${k}`}
                   label={tr(`health.tab.${k}`)}
                   selected={active === k}
+                  style={styles.part}
                   onPress={() => {
                     setTab(k);
                     if (date) router.setParams({ date: "" });
@@ -105,7 +106,7 @@ function Health({ babyId }: { babyId: string }) {
                   label={tr(`health.${k}`)}
                   accessibilityLabel={`${tr("health.add")}: ${tr(`health.${k}`)}`}
                   onPress={() => router.push({ pathname: "/health-entry", params: { kind: k } })}
-                  style={styles.add}
+                  style={styles.kind}
                 />
               ))}
             </View>
@@ -122,9 +123,9 @@ function Health({ babyId }: { babyId: string }) {
           active === "growth" ? <GrowthTab babyId={babyId} /> : active === "log" ? undefined : (
             <View style={styles.foods}>
               <Text accessibilityRole="header" style={styles.day}>{tr("food.title")}</Text>
-              <View style={styles.adds}>
-                <Button testID="food-add" variant="soft" icon="plus" label={tr("food.add")} accessibilityLabel={tr("food.add")} onPress={() => router.push("/food-entry")} style={styles.add} />
-                <Chip testID="food-filter-reaction" label={tr("food.reaction")} selected={onlyReaction} onPress={() => setOnlyReaction((v) => !v)} />
+              <View style={styles.split}>
+                <Button testID="food-add" variant="soft" icon="plus" label={tr("food.add")} accessibilityLabel={tr("food.add")} onPress={() => router.push("/food-entry")} style={[styles.add, styles.part]} />
+                <Chip testID="food-filter-reaction" label={tr("food.reaction")} selected={onlyReaction} onPress={() => setOnlyReaction((v) => !v)} style={styles.part} />
               </View>
               {foods.length === 0 && <Text testID="food-empty" style={styles.empty}>{tr(onlyReaction ? "food.emptyReaction" : "food.empty")}</Text>}
               {foods.map((f) => {
@@ -188,6 +189,9 @@ const useStyles = makeStyles((t) => ({
   header: { gap: 12, marginBottom: 8 },
   adds: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   add: { minHeight: 48, paddingHorizontal: 14 },
+  split: { flexDirection: "row", gap: 8 },
+  part: { flex: 1, paddingHorizontal: 8 },
+  kind: { minHeight: 48, paddingHorizontal: 12, flexBasis: "45%", flexGrow: 1 }, // two per row
   day: { ...type.section, color: t.text, marginTop: 16, marginBottom: 8 },
   card: { flexDirection: "row", gap: 12, minHeight: 48, marginBottom: 8, backgroundColor: t.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: t.border, padding: 14, ...cardShadow(t) },
   icon: { width: 36, height: 36, borderRadius: radius.pill, backgroundColor: t.surfaceAlt, alignItems: "center", justifyContent: "center" },

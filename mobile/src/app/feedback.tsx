@@ -2,10 +2,12 @@ import { useLocalSearchParams } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import { Image } from "expo-image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, View, type LayoutChangeEvent, type ScrollViewInstance } from "react-native";
+import { Keyboard, KeyboardAvoidingView, Pressable, ScrollView, Text, View, type LayoutChangeEvent, type ScrollViewInstance, type TextInputInstance } from "react-native";
 
 import { Header } from "@/components/Header";
+import { PhotoViewer } from "@/components/PhotoViewer";
 import { Button, FooterBar, Hint, Input, Label, Row, Section, Switch } from "@/components/ui";
+import { useKeepInputVisible } from "@/components/useKeepInputVisible";
 import { t as tr } from "@/i18n/device";
 import { buildReport, cp, enqueue, LIMITS, recentReports, validate, type DeviceInfo, type FormError, type Kind, type OutboxRow } from "@/lib/feedback";
 import { deviceInfo, flush, installId, keepScreenshot, pickScreenshot } from "@/lib/feedback-device";
@@ -26,32 +28,21 @@ export default function Feedback() {
   const [email, setEmail] = useState("");
   const [shot, setShot] = useState<string | null>(null);
   const [shotFailed, setShotFailed] = useState(false);
+  const [viewShot, setViewShot] = useState(false);
   const [attach, setAttach] = useState(true);
   const [device, setDevice] = useState<DeviceInfo | null>(null);
   const [touched, setTouched] = useState(false);
   const [busy, setBusy] = useState(false);
   const busyRef = useRef(false);
   const scroll = useRef<ScrollViewInstance>(null);
+  const bodyInput = useRef<TextInputInstance>(null);
   const [error, setError] = useState(false);
   const [result, setResult] = useState<OutboxRow | null>(null);
   const [rows, setRows] = useState<OutboxRow[]>([]);
 
   const fieldY = useRef<Partial<Record<FormError, number>>>({});
-  const offset = useRef(0);
+  const keepInput = useKeepInputVisible(scroll);
   const place = (name: FormError, e: LayoutChangeEvent) => { fieldY.current[name] = e.nativeEvent.layout.y; };
-  // The keyboard shrinks the scroll view; iOS does not bring the focused input back by itself.
-  function keepInputVisible() {
-    // Android keeps the focus after the keyboard is closed; iOS reports the keyboard only after this layout
-    if (Platform.OS === "android" && !Keyboard.isVisible()) return;
-    const input = TextInput.State.currentlyFocusedInput();
-    const view = scroll.current?.getNativeScrollRef();
-    input?.measureInWindow((_x, y, _w, h) =>
-      view?.measureInWindow((_sx, top, _sw, height) => {
-        const hidden = Math.min(y + h + 12 - (top + height), y - top);
-        if (hidden > 0) scroll.current?.scrollTo({ y: offset.current + hidden, animated: true });
-      }),
-    );
-  }
 
   const refresh = useCallback(() => recentReports(db).then(setRows, () => {}), [db]);
   useEffect(() => {
@@ -75,7 +66,7 @@ export default function Feedback() {
 
   async function send() {
     setTouched(true);
-    Keyboard.dismiss(); // or keepInputVisible would scroll back to the focused input
+    Keyboard.dismiss(); // or useKeepInputVisible would scroll back to the focused input
     // validate() lists the fields top to bottom
     if (bad.length) scroll.current?.scrollTo({ y: fieldY.current[bad[0]] ?? 0, animated: true });
     if (bad.length || busyRef.current) return;
@@ -106,7 +97,7 @@ export default function Feedback() {
   return (
     <KeyboardAvoidingView behavior="padding" style={styles.screen}>
       <Header backTestID="feedback-back" title={tr(kind === "problem" ? "feedback.problemTitle" : "feedback.featureTitle")} />
-      <ScrollView ref={scroll} onLayout={keepInputVisible} onContentSizeChange={keepInputVisible} onScroll={(e) => { offset.current = e.nativeEvent.contentOffset.y; }} scrollEventThrottle={16} style={styles.scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView ref={scroll} {...keepInput} style={styles.scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {result && (
           <Section testID="feedback-result">
             <Text style={styles.resultText}>{result.code ? tr("feedback.sent", { code: result.code }) : result.status === "failed" ? tr("feedback.failed") : tr("feedback.saved")}</Text>
@@ -115,13 +106,13 @@ export default function Feedback() {
 
         <View style={styles.field} onLayout={(e) => place("title", e)}>
           <Label>{tr("feedback.titleLabel")}</Label>
-          <Input testID="feedback-title" accessibilityLabel={tr("feedback.titleLabel")} value={title} onChangeText={setTitle} placeholder={tr(kind === "problem" ? "feedback.titlePlaceholderProblem" : "feedback.titlePlaceholderFeature")} maxLength={LIMITS.title * 2} error={show("title")} />
+          <Input testID="feedback-title" accessibilityLabel={tr("feedback.titleLabel")} value={title} onChangeText={setTitle} placeholder={tr(kind === "problem" ? "feedback.titlePlaceholderProblem" : "feedback.titlePlaceholderFeature")} maxLength={LIMITS.title * 2} error={show("title")} returnKeyType="next" submitBehavior="submit" onSubmitEditing={() => bodyInput.current?.focus()} />
           {show("title") ? <Hint>{tr("feedback.titleError", { max: LIMITS.title })}</Hint> : <Text style={styles.count}>{count(title, LIMITS.title)}</Text>}
         </View>
 
         <View style={styles.field} onLayout={(e) => place("body", e)}>
           <Label>{bodyLabel}</Label>
-          <Input testID="feedback-body" accessibilityLabel={bodyLabel} value={body} onChangeText={setBody} placeholder={tr(kind === "problem" ? "feedback.bodyPlaceholderProblem" : "feedback.bodyPlaceholderFeature")} multiline error={show("body")} />
+          <Input ref={bodyInput} onFocus={() => requestAnimationFrame(keepInput.onLayout)} testID="feedback-body" accessibilityLabel={bodyLabel} value={body} onChangeText={setBody} placeholder={tr(kind === "problem" ? "feedback.bodyPlaceholderProblem" : "feedback.bodyPlaceholderFeature")} multiline error={show("body")} />
           {show("body") ? <Hint>{tr("feedback.bodyError", { max: LIMITS.body })}</Hint> : <Text style={styles.count}>{count(body, LIMITS.body)}</Text>}
         </View>
 
@@ -136,7 +127,9 @@ export default function Feedback() {
         <Label>{tr("feedback.screenshot")}</Label>
         {shot ? (
           <View style={styles.shotRow}>
-            <Image source={{ uri: shot }} style={styles.thumb} accessibilityLabel={tr("feedback.screenshot")} />
+            <Pressable testID="feedback-shot-thumb" accessibilityRole="button" accessibilityLabel={tr("feedback.screenshot")} onPress={() => { Keyboard.dismiss(); setViewShot(true); }}>
+              <Image source={{ uri: shot }} style={styles.thumb} />
+            </Pressable>
             <Button testID="feedback-shot-remove" variant="soft" label={tr("feedback.removeScreenshot")} accessibilityLabel={tr("feedback.removeScreenshot")} onPress={() => setShot(null)} />
           </View>
         ) : (
@@ -146,7 +139,7 @@ export default function Feedback() {
 
         <View style={styles.field} onLayout={(e) => place("email", e)}>
           <Label note={tr("feedback.emailHint")}>{tr("feedback.email")}</Label>
-          <Input testID="feedback-email" accessibilityLabel={tr("feedback.email")} value={email} onChangeText={setEmail} placeholder={tr("feedback.emailPlaceholder")} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} error={show("email")} />
+          <Input testID="feedback-email" accessibilityLabel={tr("feedback.email")} value={email} onChangeText={setEmail} placeholder={tr("feedback.emailPlaceholder")} keyboardType="email-address" returnKeyType="done" autoCapitalize="none" autoCorrect={false} error={show("email")} />
           {show("email") && <Hint>{tr("feedback.emailError")}</Hint>}
         </View>
 
@@ -173,6 +166,7 @@ export default function Feedback() {
           </Section>
         )}
       </ScrollView>
+      <PhotoViewer uris={shot ? [shot] : []} index={viewShot && shot ? 0 : null} onClose={() => setViewShot(false)} />
       <FooterBar>
         {error && <Hint>{tr("common.saveFailed")}</Hint>}
         <Button testID="feedback-send" label={tr("feedback.send")} accessibilityLabel={tr("feedback.send")} loading={busy} onPress={send} />

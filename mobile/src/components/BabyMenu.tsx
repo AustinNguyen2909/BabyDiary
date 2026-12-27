@@ -30,7 +30,7 @@ export function BabyMenu() {
         accessibilityState={{ expanded: open }}
       >
         <Text style={s.name} numberOfLines={1}>{baby.name}</Text>
-        <Chevron open={open} color={t.textMuted} />
+        <Chevron open={open} size={27} color={t.textMuted} />
       </Pressable>
       <Modal transparent animationType="fade" visible={open} onRequestClose={close}>
         <Pressable testID="popup-backdrop" accessibilityRole="button" accessibilityLabel={tr("common.close")} style={s.backdrop} onPress={close} />

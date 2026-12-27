@@ -3,7 +3,7 @@ import * as Haptics from "expo-haptics";
 import { router, useLocalSearchParams } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import { useEffect, useRef, useState } from "react";
-import { Alert, Text, View } from "react-native";
+import { Alert, Text, View, type TextInputInstance } from "react-native";
 
 import { DateField } from "@/components/DateField";
 import { PopupCard } from "@/components/PopupCard";
@@ -31,6 +31,7 @@ export default function FoodEntry() {
   const [saving, setSaving] = useState(false);
   const savingRef = useRef(false); // same-frame double tap would insert two rows
   const [error, setError] = useState(false);
+  const noteInput = useRef<TextInputInstance>(null);
   const styles = useStyles();
 
   useEffect(() => {
@@ -97,7 +98,7 @@ export default function FoodEntry() {
       <Text style={styles.eyebrow}>{tr("food.title")}</Text>
       <Text accessibilityRole="header" style={styles.title}>{tr(id ? "food.edit" : "food.add")}</Text>
       <Label>{tr("food.name")}</Label>
-      <Input testID="food-name" accessibilityLabel={tr("food.name")} value={name} onChangeText={setName} placeholder={tr("food.namePlaceholder")} />
+      <Input testID="food-name" accessibilityLabel={tr("food.name")} value={name} onChangeText={setName} placeholder={tr("food.namePlaceholder")} returnKeyType="next" submitBehavior="submit" onSubmitEditing={() => noteInput.current?.focus()} />
       <Label>{tr("food.date")}</Label>
       <DateField label={tr("food.date")} testID="food-date" value={date} maximumDate={new Date()} onChange={setDate} />
       {!inRange && <Hint>{tr("common.dateRange", { from: fmtDate(baby.birth_date, { year: "numeric", month: "long", day: "numeric" }) })}</Hint>}
@@ -105,7 +106,7 @@ export default function FoodEntry() {
         <Switch testID="food-reaction" accessibilityLabel={tr("food.reaction")} value={reaction} onValueChange={setReaction} />
       </Row>
       <Label>{tr("food.note")}</Label>
-      <Input testID="food-note" accessibilityLabel={tr("food.note")} value={note} onChangeText={setNote} placeholder={tr("common.notePlaceholder")} multiline style={styles.note} />
+      <Input ref={noteInput} returnKeyType="done" submitBehavior="blurAndSubmit" testID="food-note" accessibilityLabel={tr("food.note")} value={note} onChangeText={setNote} placeholder={tr("common.notePlaceholder")} multiline style={styles.note} />
       {error && <Hint>{tr("common.saveFailed")}</Hint>}
       <View style={styles.actions}>
         <Button testID="food-cancel" variant="ghost" label={tr("common.cancel")} accessibilityLabel={tr("common.cancel")} accessibilityState={{ disabled: saving }} disabled={saving} onPress={() => router.back()} style={styles.flex} />

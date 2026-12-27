@@ -107,8 +107,7 @@ appId: com.app.colly.babyjournal
 - extendedWaitUntil: { notVisible: { id: draft-restored }, timeout: 10000 }
 - assertVisible: "For Leo"
 - assertVisible: { id: compose-note, text: "Leo note" }
-- scrollUntilVisible: { element: { id: compose-cancel } }
-- tapOn: { id: compose-cancel }
+- tapOn: { id: compose-back }
 
 # Twins: one save, two independent entries (Maya is active)
 - extendedWaitUntil: { visible: { id: tab-add }, timeout: 10000 }
@@ -118,7 +117,7 @@ appId: com.app.colly.babyjournal
 - tapOn: { id: compose-note }
 - inputText: Both smiled
 - tapOn: ".*New entry"
-- scrollUntilVisible: { element: { id: compose-save } }
+- scrollUntilVisible: { element: { id: also-for-1 } }
 - assertVisible: "Also save for Leo"
 - tapOn: { id: also-for-1 }
 - tapOn: { id: compose-save }

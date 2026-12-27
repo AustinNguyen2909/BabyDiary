@@ -164,8 +164,10 @@ export default function Settings() {
         <Section>
           <Text style={styles.sectionTitle}>{tr("help.title")}</Text>
           <Text style={styles.body}>{tr("help.helper")}</Text>
-          <Button testID="settings-report-problem" variant="soft" label={tr("help.problem")} accessibilityLabel={tr("help.problem")} onPress={() => router.push({ pathname: "/feedback", params: { kind: "problem" } })} />
-          <Button testID="settings-suggest-feature" variant="soft" label={tr("help.feature")} accessibilityLabel={tr("help.feature")} onPress={() => router.push({ pathname: "/feedback", params: { kind: "feature" } })} />
+          <View style={styles.columns}>
+            <Button testID="settings-report-problem" variant="danger" label={tr("help.problemShort")} accessibilityLabel={tr("help.problem")} onPress={() => router.push({ pathname: "/feedback", params: { kind: "problem" } })} style={styles.column} />
+            <Button testID="settings-suggest-feature" variant="soft" label={tr("help.featureShort")} accessibilityLabel={tr("help.feature")} onPress={() => router.push({ pathname: "/feedback", params: { kind: "feature" } })} style={styles.column} />
+          </View>
         </Section>
 
         <Section>

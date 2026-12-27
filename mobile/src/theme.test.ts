@@ -36,6 +36,7 @@ for (const [name, t] of Object.entries(themes)) {
       ["text/bg", solid(t.text), solid(t.bg)],
       ["textMuted/surfaceAlt", solid(t.textMuted), solid(t.surfaceAlt)],
       ["onPrimary/primary", solid(t.onPrimary), solid(t.primary)],
+      ["onAlert/alert", solid(t.onAlert), solid(t.alert)],
       ...(["bg", "surface", "surfaceAlt", "surfaceHigh"] as const).map(
         (s): [string, RGB, RGB] => [`onPrimarySoft/primarySoft on ${s}`, solid(t.onPrimarySoft), over(t.primarySoft, solid(t[s]))],
       ),
@@ -45,5 +46,9 @@ for (const [name, t] of Object.entries(themes)) {
       if (process.env.CONTRAST) console.log(name, label, r.toFixed(2));
       assert.ok(r >= 4.5, `${label}: ${r.toFixed(2)}`);
     }
+    // the banner's countdown, icon and border accent: large or non-text contrast
+    const alert = ratio(solid(t.alert), solid(t.alertSurface));
+    if (process.env.CONTRAST) console.log(name, "alert/alertSurface", alert.toFixed(2));
+    assert.ok(alert >= 3, `alert/alertSurface: ${alert.toFixed(2)}`);
   });
 }

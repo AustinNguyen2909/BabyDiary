@@ -2,7 +2,7 @@ import { Image } from "expo-image";
 import { router, useIsFocused } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { FlatList, Keyboard, Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, FlatList, Keyboard, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Header } from "@/components/Header";
@@ -34,7 +34,7 @@ function Search({ birth, babyId }: { birth: string; babyId: string }) {
   const styles = useStyles();
   const { tokens: t } = useTheme();
   const focused = useIsFocused();
-  const [rows, setRows] = useState<SearchEntry[]>([]);
+  const [rows, setRows] = useState<SearchEntry[] | null>(null); // null until the first load ends
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<Category | "all">("all");
   const [age, setAge] = useState("any");
@@ -50,7 +50,7 @@ function Search({ birth, babyId }: { birth: string; babyId: string }) {
     let cancelled = false;
     traced("search_query", () => searchEntries(db, babyId))
       .then((r) => !cancelled && setRows(r))
-      .catch(() => {}); // an empty list beats an error prompt
+      .catch(() => !cancelled && setRows((r) => r ?? [])); // an empty list beats an error prompt
     return () => {
       cancelled = true;
     };
@@ -71,7 +71,7 @@ function Search({ birth, babyId }: { birth: string; babyId: string }) {
     return [{ value: "any", label: tr("search.anyAge") }, ...Array.from({ length: last + 1 }, (_, n) => ({ value: String(n), label: tr("age.month", { count: n }) }))];
   }, [birth]);
   const shown = useMemo(
-    () => filterEntries(rows, { query, category, month: age === "any" ? null : +age, birth, label: milestoneLabel }),
+    () => filterEntries(rows ?? [], { query, category, month: age === "any" ? null : +age, birth, label: milestoneLabel }),
     [rows, query, category, age, birth],
   );
   return (
@@ -98,7 +98,13 @@ function Search({ birth, babyId }: { birth: string; babyId: string }) {
             <Select testID="search-age" label={tr("search.age")} value={age} options={ageOptions} onChange={setAge} />
           </View>
         }
-        ListEmptyComponent={<Text testID="search-empty" style={styles.empty}>{tr("search.empty")}</Text>}
+        ListEmptyComponent={
+          rows ? (
+            <Text testID="search-empty" style={styles.empty}>{tr("search.empty")}</Text>
+          ) : (
+            <ActivityIndicator testID="search-loading" accessibilityLabel={tr("common.loading")} color={t.primary} style={styles.empty} />
+          )
+        }
         renderItem={({ item: e }) => {
           const color = catColor(t, e.category);
           const category = tr(CATEGORY_LABELS[e.category]);

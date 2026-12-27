@@ -82,7 +82,7 @@ export default function DayDetail() {
               {date >= baby.birth_date ? tr("age.wasOld", { name: baby.name, age: formatAge(ageOn(baby.birth_date, date), lang) }) : ""}
             </Text>
             {healthCount > 0 && (
-              <Pressable testID="day-health" accessibilityRole="button" onPress={() => router.push({ pathname: "/health", params: { date } })} style={styles.healthLine}>
+              <Pressable testID="day-health" accessibilityRole="button" onPress={() => router.dismissTo({ pathname: "/health", params: { date } })} style={styles.healthLine}>
                 <Icon name="health" size={18} color={t.textMuted} />
                 <Text style={styles.muted}>{tr("health.dayCount", { count: healthCount })}</Text>
               </Pressable>

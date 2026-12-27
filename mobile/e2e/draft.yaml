@@ -34,7 +34,7 @@ appId: com.app.colly.babyjournal
 - assertVisible: { id: milestone-first-smile }
 - scrollUntilVisible: { element: { id: compose-save } }
 - tapOn: { id: compose-save }
-- scrollUntilVisible: { element: { id: recent-memory } }
+- scrollUntilVisible: { element: { id: recent-memory }, centerElement: true }
 - assertVisible: ".*First bath.*"
 
 # Saving cleared the draft
@@ -45,7 +45,7 @@ appId: com.app.colly.babyjournal
 - tapOn: { id: compose-cancel }
 
 # Edit: killed; a new entry asks first, and Discard brings back the saved text
-- scrollUntilVisible: { element: { id: recent-memory } }
+- scrollUntilVisible: { element: { id: recent-memory }, centerElement: true }
 - tapOn: { id: recent-memory }
 - extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
 - tapOn: { id: compose-note }
@@ -70,6 +70,6 @@ appId: com.app.colly.babyjournal
 - assertVisible: { id: compose-note, text: "First bath" }
 - scrollUntilVisible: { element: { id: compose-cancel } }
 - tapOn: { id: compose-cancel }
-- scrollUntilVisible: { element: { id: recent-memory } }
+- scrollUntilVisible: { element: { id: recent-memory }, centerElement: true }
 - assertVisible: ".*First bath.*"
 - assertNotVisible: ".*at home.*"

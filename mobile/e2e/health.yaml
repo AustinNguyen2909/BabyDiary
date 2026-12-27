@@ -12,7 +12,7 @@ appId: com.app.colly.babyjournal
 - tapOn: { id: continue-button }
 - tapOn: { id: reminders-skip, optional: true }
 - tapOn: { id: consent-no, optional: true }
-- extendedWaitUntil: { visible: { id: open-settings }, timeout: 10000 }
+- extendedWaitUntil: { visible: { id: home-header }, timeout: 10000 }
 - tapOn: { id: tab-add }
 - extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
 - tapOn: { id: compose-note }
@@ -22,7 +22,7 @@ appId: com.app.colly.babyjournal
 - tapOn: { id: compose-save }
 # local date from the host JS engine; can differ from the device date only around midnight
 - evalScript: ${output.today = (function () { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); })()}
-- tapOn: { id: open-health }
+- tapOn: { id: tab-health }
 - extendedWaitUntil: { visible: { id: health-empty }, timeout: 10000 }
 # temperature: 385 is a typo and does not save; 38,5 does
 - tapOn: { id: health-add-temperature }
@@ -105,6 +105,7 @@ appId: com.app.colly.babyjournal
 - extendedWaitUntil: { visible: { id: health-add-symptom }, timeout: 10000 }
 - assertNotVisible: ".*Cough.*Cough.*"
 # edit and delete the symptom
+- scrollUntilVisible: { element: ".*Cough.*", centerElement: true }
 - tapOn: ".*Cough.*"
 - extendedWaitUntil: { visible: { id: health-delete }, timeout: 10000 }
 - tapOn: { id: health-delete }
@@ -116,12 +117,12 @@ appId: com.app.colly.babyjournal
     when: { platform: Android }
     commands:
       - tapOn: Delete
-- extendedWaitUntil: { visible: { id: health-back }, timeout: 10000 }
+- extendedWaitUntil: { notVisible: { id: health-delete }, timeout: 10000 }
 - assertNotVisible: ".*Cough.*"
 - assertVisible: ".*Vitamin D drops.*"
 # the day detail shows one line that opens that day's log
-- tapOn: { id: health-back }
 - tapOn: { id: tab-calendar }
+- scrollUntilVisible: { element: { id: "cal-day-${output.today}" }, centerElement: true }
 - tapOn:
     id: cal-day-${output.today}
 - extendedWaitUntil: { visible: { id: day-health }, timeout: 10000 }
@@ -129,6 +130,24 @@ appId: com.app.colly.babyjournal
 - tapOn: { id: day-health }
 - extendedWaitUntil: { visible: { id: health-all-days }, timeout: 10000 }
 - assertVisible: ".*Vitamin D drops.*"
+# the day filter survives a form opened above the tabs
+- tapOn: { id: health-add-symptom }
+- extendedWaitUntil: { visible: { id: health-cancel }, timeout: 10000 }
+- tapOn: { id: health-cancel }
+- extendedWaitUntil: { visible: { id: health-all-days }, timeout: 10000 }
+# and is gone after leaving the tab
+- tapOn: { id: tab-home }
+- extendedWaitUntil: { visible: { id: home-header }, timeout: 10000 }
+- tapOn: { id: tab-health }
+- extendedWaitUntil: { visible: { id: health-add-symptom }, timeout: 10000 }
+- assertNotVisible: { id: health-all-days }
+# the chip clears it too
+- tapOn: { id: tab-calendar }
+- tapOn:
+    id: cal-day-${output.today}
+- extendedWaitUntil: { visible: { id: day-health }, timeout: 10000 }
+- tapOn: { id: day-health }
+- extendedWaitUntil: { visible: { id: health-all-days }, timeout: 10000 }
 - tapOn: { id: health-all-days }
 - assertNotVisible: { id: health-all-days }
 - assertVisible: ".*Vitamin D drops.*"

@@ -151,19 +151,22 @@ All components below exist in BabyDiary today and must conform to these exact st
   - Progress text ("Preparing 3 of 120…") goes on a `Progress` line above the button, never in its label.
 
 ### 5.2 Navigation Chrome
-- **Floating Bottom Tab Bar** (`src/app/(tabs)/_layout.tsx`)
-  - Floating capsule (`surfaceHigh` fill, `1px` `border`, `borderRadius: 9999`, subtle modal shadow; optional `expo-glass-effect` on supported iOS).
-  - Items: **Home** (left, `minHeight: 48`, `minWidth: 92`), centered **Quick Add (`+`)** circular button (`56px × 56px`, gently protruding `-12px` vertically, `primary` fill, `onPrimary` `2px`-stroke plus icon, soft warm elevation), **Calendar** (right).
+- **Floating Bottom Tab Bar** (`TabBar` in `src/components/TabBar.tsx`)
+  - Floating capsule over the content (`surfaceHigh` fill, `1px` `border`, `borderRadius: 9999`, subtle modal shadow); nothing around it is painted and touches beside it reach the content.
+  - Five equal slots (`flex: 1`, `minHeight: 48`): **Home**, **Calendar**, **Quick Add (`+`)** circular button (`56px × 56px`, protruding above the capsule, `primary` fill, `onPrimary` plus icon, soft warm elevation), **Health**, **Settings**. Labels are one line.
   - Active tab: `primary` icon + `12px` SemiBold label; Inactive tab: `textMuted`.
+  - Every tab's scroll view takes `useTabBarSpace()` as bottom padding, so the last item scrolls clear of the bar.
   - *Note:* Always render proper vector/SF Symbol icons on both iOS and Android (no empty box fallbacks).
 
+- **Tab Header** (`TabHeader` in `src/components/Header.tsx`, the four tabs)
+  - Fixed above the scroll view like the screen header. The **baby menu** on the left takes the free width (name truncates); Home puts the age under it. Right: Home the adjusted-age switch (only when there is a due date to adjust for), Calendar search and firsts (`48×48`), Health and Settings nothing.
 - **Screen Header** (`src/components/Header.tsx`, every pushed screen)
   - Fixed above the scroll view, solid `bg`, covers the top inset. `48×48` circular Back button (`surface`, `1px` `border`) on the left, centred one-line title (`18px` Bold, header role), optional right slot as wide as Back so the title stays centred. Tapping the bar closes the keyboard.
 
 ### 5.3 Home Screen Components (`src/app/(tabs)/index.tsx`)
-- **Home Header:**
-  - Left: Baby's name (`display` `28px` Bold, one line) with a chevron, always shown; it opens the **baby menu**. Then the inline **Age Pill** (`secondarySoft` fill, `onSecondarySoft` `13px` SemiBold tabular-nums, `minHeight: 40`, `borderRadius: 9999`). Include swap arrows icon (`⇄`, `1.75px` stroke) when adjusted age is eligible.
-  - Right: `48×48` circular Settings icon button (`surface` fill, `1px` `border`, `text` icon).
+- **Home Header (`TabHeader`):**
+  - Left: Baby's name (`display` `28px` Bold, one line) with a chevron, always shown; it opens the **baby menu**. Under it the age (`14px` tabular-nums `textMuted`).
+  - Right, only when adjusted age is eligible: `48×48` circular switch (`secondarySoft` fill, `onSecondarySoft` swap icon). Its screen-reader label is the age text, its hint says what tapping does.
 - **Baby menu (`BabyMenu`):** fade modal over `scrim`; a card near the top left under the safe area (`surfaceHigh`, `radius.xl`, `1px` `border`, max width `320`, scrolls when long). One `48` row per baby (radio; selected row `primarySoft`) with a `48×48` pencil button that opens Edit baby, then an "Add a baby" row. Tapping outside or Android Back closes it.
 - **Upcoming Vaccine Banner (Conditional — Warm Amber ONLY Here):**
   - Background: `alertSurface`, Border: `1px` `alertBorder`, `borderRadius: 22`, `padding: 16`.
@@ -205,8 +208,9 @@ All components below exist in BabyDiary today and must conform to these exact st
   - Note body (`16px`), 2-column or wrapping photo grid (`borderRadius: 16`, `photoDimOpacity` veil), and inline recessed **Voice Player Bar** (`surfaceAlt`, `borderRadius: 9999`, `secondarySoft` `Play`/`Pause` pill left + tabular duration right).
 - **Empty Day State:** Centered `surface` card (`borderRadius: 22`, `padding: 20`) with `44×44` `secondarySoft` crescent-moon icon circle, `"Nothing saved for this day yet."` (`16px` SemiBold), subtle reassurance (`"Quiet days are part of growing too."` in `textMuted`), and `primarySoft` `"+ Add to this day"` button.
 
-### 5.5 Forms, Inputs, Media & Modals (`compose.tsx`, `log-vaccine.tsx`, `onboarding.tsx`, `settings.tsx`, `BabyForm.tsx`, `DateField.tsx`)
-- **Add / Edit baby (`BabyForm`):** header, name, birth date, optional due date, fixed Save. Edit baby adds the Memory book section and Delete under the fields. Settings holds no baby profile; its form is country and leap windows with Save.
+### 5.5 Forms, Inputs, Media & Modals (`compose.tsx`, `log-vaccine.tsx`, `onboarding.tsx`, `(tabs)/settings.tsx`, `BabyForm.tsx`, `DateField.tsx`)
+- **Add / Edit baby (`BabyForm`):** header, name, birth date, optional due date, fixed Save. Edit baby adds the Memory book section and Delete under the fields. 
+- **Settings** (tab): app settings only, each applied at once, no Save. Top to bottom: Country and Language as two equal columns (country note under both); Appearance chips; **For all babies** (vaccine reminders, developmental leap windows); Privacy (app lock, diagnostics); Help & feedback; Your data (Export and Import as two equal columns with short labels, errors and progress above them at full width); footer note.
 - **Text Input & Multiline Note Area:**
   - Label above (`14px`, SemiBold, `text`), `6px` gap to input. Never use floating labels.
   - Idle: `surfaceAlt`, `borderRadius: 16`, `1px` `border`, `minHeight: 48` (`minHeight: 120` multiline), `paddingHorizontal: 16`, `16px` `text`, placeholder in `textSubtle`.

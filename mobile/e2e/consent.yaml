@@ -24,10 +24,11 @@ appId: com.app.colly.babyjournal
 - assertNotVisible:
     id: consent-yes
 - tapOn:
-    id: open-settings
+    id: tab-settings
 - scrollUntilVisible:
     element:
       id: settings-share-diagnostics
+    centerElement: true
 - assertVisible:
     id: settings-share-diagnostics
     checked: true
@@ -56,8 +57,8 @@ appId: com.app.colly.babyjournal
 - extendedWaitUntil: { visible: { id: consent-yes }, timeout: 10000 }
 - tapOn: { point: "2%,50%" } # the scrim beside the card, on any phone size
 - assertNotVisible: { id: consent-yes }
-- tapOn: { id: open-settings }
-- scrollUntilVisible: { element: { id: settings-share-diagnostics } }
+- tapOn: { id: tab-settings }
+- scrollUntilVisible: { element: { id: settings-share-diagnostics }, centerElement: true }
 - assertVisible: { id: settings-share-diagnostics, checked: false }
 - stopApp
 - launchApp

@@ -50,16 +50,17 @@ test("language picker: device default, live switch, country follows it until pic
   await tapId(d, "consent-no", 10_000); // the diagnostics question follows onboarding
   await waitId(d, "home-header");
 
-  // Settings: switch live to Vietnamese; the saved country does not change, Save returns Home.
-  await tapId(d, "open-settings");
+  // Settings: switch live to Vietnamese; the screen stays on Settings and the saved country does not change.
+  await tapId(d, "tab-settings");
   await shown("設定");
   await pick("settings-language", "vi");
   await shown("Cài đặt");
+  await waitId(d, "settings-country"); // still on Settings after the remount
   await scrollToId(d, "settings-country");
   await shown("Hoa Kỳ");
   await scrollToId(d, "settings-language"); // the remount scrolls back to the top
   await shown("Tiếng Việt");
-  await tapId(d, "settings-save");
+  await tapId(d, "tab-home");
   await waitId(d, "home-header");
 
   // Edit baby in the new language: a new name shows on Home.
@@ -73,6 +74,6 @@ test("language picker: device default, live switch, country follows it until pic
   await d.terminateApp(APP);
   await d.activateApp(APP);
   await waitId(d, "home-header", 20_000);
-  await tapId(d, "open-settings");
+  await tapId(d, "tab-settings");
   await shown("Cài đặt");
 });

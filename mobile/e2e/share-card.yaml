@@ -12,7 +12,7 @@ appId: com.app.colly.babyjournal
 - tapOn: { id: continue-button }
 - tapOn: { id: reminders-skip, optional: true }
 - tapOn: { id: consent-no, optional: true }
-- extendedWaitUntil: { visible: { id: open-settings }, timeout: 10000 }
+- extendedWaitUntil: { visible: { id: home-header }, timeout: 10000 }
 - tapOn: { id: tab-add }
 - extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
 - tapOn: { id: compose-note }
@@ -23,6 +23,7 @@ appId: com.app.colly.babyjournal
 # local date from the host JS engine; can differ from the device date only around midnight
 - evalScript: ${output.today = (function () { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); })()}
 - tapOn: { id: tab-calendar }
+- scrollUntilVisible: { element: { id: "cal-day-${output.today}" }, centerElement: true }
 - tapOn:
     id: cal-day-${output.today}
 - extendedWaitUntil: { visible: { id: day-title }, timeout: 10000 }

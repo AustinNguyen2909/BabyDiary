@@ -4,17 +4,17 @@ import { useSQLiteContext } from "expo-sqlite";
 import Storage from "expo-sqlite/kv-store";
 import { useRef, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { Header } from "@/components/Header";
+import { TabHeader } from "@/components/Header";
 import { RestoreBackup } from "@/components/RestoreBackup";
+import { useTabBarSpace } from "@/components/TabBar";
 import { Button, Chip, Hint, Label, Progress, Row, Section, Select, Switch } from "@/components/ui";
 import { LANG_NAMES, type Lang, type TKey } from "@/i18n";
 import { lang, setLang, t as tr } from "@/i18n/device";
 import { getConsent, setConsent, track } from "@/lib/monitoring";
 import { authenticate, isLockEnabled, setLockEnabled } from "@/lib/app-lock-auth";
 import { useBaby } from "@/lib/baby-context";
-import { saveBaby } from "@/lib/db";
+import { getBabies, setAllCountry, setAllShowLeaps } from "@/lib/db";
 import { useExport } from "@/lib/use-export";
 import { applyThemeOverride, getThemeOverride, type ThemeOverride } from "@/lib/theme-override";
 import { ensureChannel, syncVaccineReminders } from "@/lib/reminders";
@@ -22,23 +22,16 @@ import { COUNTRIES, scheduleFor } from "@/lib/vaccines";
 import { makeStyles, type, FONT } from "@/theme";
 
 const LANGS = Object.keys(LANG_NAMES) as Lang[];
-// Picking a language remounts the screen: this carries unsaved edits across it.
-let draft: { country: string; leaps: boolean } | null = null;
 
+// App settings only, each applied at once. The tab stays mounted: country and leaps are read from the context,
+// and the other switches can only be changed here (or before the tabs exist).
 export default function Settings() {
   const db = useSQLiteContext();
-  const { baby, babies, setBaby, setBabies } = useBaby();
-  const { bottom } = useSafeAreaInsets();
-  const [initial] = useState(() => {
-    const d = draft; // consumed once, so a later visit starts from the saved baby
-    draft = null;
-    return d;
-  });
-  const [country, setCountry] = useState(initial?.country ?? baby?.country ?? "WHO");
-  const [leaps, setLeaps] = useState(initial?.leaps ?? baby?.show_leaps ?? true);
-  const [saving, setSaving] = useState(false); // also true while the reminders toggle awaits permission
-  const busyRef = useRef(false); // sync guard: a same-frame double tap, or Save during the toggle, must not run twice
-  const [error, setError] = useState(false);
+  const { baby, babies, setBabies } = useBaby();
+  const space = useTabBarSpace();
+  const [toggling, setToggling] = useState(false); // the reminders switch awaits permission
+  const busyRef = useRef(false); // sync guard: a same-frame double tap on the reminders or lock switch must not run twice
+  const [failed, setFailed] = useState<"region" | "all" | null>(null);
   const [remind, setRemind] = useState(() => Storage.getItemSync("reminders:enabled") === "1");
   const [denied, setDenied] = useState(false);
   const [lock, setLock] = useState(isLockEnabled);
@@ -50,28 +43,22 @@ export default function Settings() {
   const styles = useStyles();
   if (!baby) return null;
 
-  async function save() {
-    if (saving || !baby || busyRef.current) return;
-    busyRef.current = true;
-    setSaving(true);
-    setError(false);
-    const next = { ...baby, country, show_leaps: leaps };
+  // Re-read after the write, never a list built from this render: two quick changes must not undo each other.
+  async function saveForAll(block: "region" | "all", write: () => Promise<unknown>, then?: () => void) {
+    setFailed(null);
     try {
-      await saveBaby(db, next);
-      setBaby(next);
-      await syncVaccineReminders(db); // swallows its own errors
-      router.back();
+      await write();
+      then?.();
+      setBabies(await getBabies(db));
     } catch {
-      setError(true);
-      busyRef.current = false;
-      setSaving(false);
+      setFailed(block);
     }
   }
 
   async function toggleReminders(on: boolean) {
     if (busyRef.current) return;
     busyRef.current = true;
-    setSaving(true);
+    setToggling(true);
     setDenied(false);
     let enabled = false;
     if (on) {
@@ -87,7 +74,7 @@ export default function Settings() {
     setRemind(enabled);
     syncVaccineReminders(db); // off: cancels everything scheduled
     busyRef.current = false;
-    setSaving(false);
+    setToggling(false);
   }
 
   async function toggleLock(on: boolean) {
@@ -108,35 +95,43 @@ export default function Settings() {
 
   return (
     <View style={styles.screen}>
-      <Header backTestID="settings-back" title={tr("settings.title")} />
+      <TabHeader />
       <ScrollView
         style={styles.scroll}
-        contentContainerStyle={[styles.content, { paddingBottom: bottom + 40 }]}
+        contentContainerStyle={[styles.content, { paddingBottom: space }]}
         keyboardShouldPersistTaps="handled"
       >
-        <Label note={tr("common.countryWhy")}>{tr("common.country")}</Label>
-        <Select
-          testID="settings-country"
-          label={tr("common.country")}
-          value={country}
-          options={COUNTRIES.map((c) => ({ value: c, label: c === "WHO" ? tr("common.other") : tr(`country.${c}` as TKey) }))}
-          onChange={setCountry}
-        />
-
-        <Label>{tr("common.language")}</Label>
-        <Select
-          testID="settings-language"
-          label={tr("common.language")}
-          value={lang}
-          options={LANGS.map((l) => ({ value: l, label: LANG_NAMES[l] }))}
-          onChange={(l) => {
-            if (l === lang) return; // no remount would consume the draft
-            draft = { country, leaps };
-            setLang(l); // remounts the screen; the draft restores the form
-            track("settings_language", { lang: l });
-            syncVaccineReminders(db); // reschedule with copy in the new language; swallows its own errors
-          }}
-        />
+        <View style={styles.columns}>
+          <View style={styles.column}>
+            <Label>{tr("common.country")}</Label>
+            <Select
+              testID="settings-country"
+              label={tr("common.country")}
+              value={baby.country}
+              options={COUNTRIES.map((c) => ({ value: c, label: c === "WHO" ? tr("common.other") : tr(`country.${c}` as TKey) }))}
+              onChange={(c) => saveForAll("region", () => setAllCountry(db, c), () => syncVaccineReminders(db))} // not awaited; swallows its own errors
+              style={styles.select}
+            />
+          </View>
+          <View style={styles.column}>
+            <Label>{tr("common.language")}</Label>
+            <Select
+              testID="settings-language"
+              label={tr("common.language")}
+              value={lang}
+              options={LANGS.map((l) => ({ value: l, label: LANG_NAMES[l] }))}
+              onChange={(l) => {
+                if (l === lang) return;
+                setLang(l); // remounts the screen
+                track("settings_language", { lang: l });
+                syncVaccineReminders(db); // reschedule with copy in the new language; swallows its own errors
+              }}
+              style={styles.select}
+            />
+          </View>
+        </View>
+        <Text style={styles.body}>{tr("common.countryWhy")}</Text>
+        {failed === "region" && <Hint>{tr("common.saveFailed")}</Hint>}
 
         <Label>{tr("settings.appearance")}</Label>
         <View style={styles.chips}>
@@ -152,38 +147,27 @@ export default function Settings() {
           ))}
         </View>
 
-        <Row label={tr("common.leaps")}>
-          <Switch testID="settings-leaps" accessibilityLabel={tr("common.leaps")} value={leaps} onValueChange={setLeaps} />
-        </Row>
-
-        {error && <Hint>{tr("common.saveFailed")}</Hint>}
-        <Button
-          testID="settings-save"
-          label={tr("common.save")}
-          accessibilityLabel={tr("common.save")}
-          accessibilityState={{ disabled: saving }}
-          disabled={saving}
-          onPress={save}
-          style={styles.cta}
-        />
-
-        {(scheduleFor(country) || babies.some((b) => b.id !== baby.id && scheduleFor(b.country))) && (
-          <Section>
-            <Row label={tr("settings.reminders")} helper={tr("settings.remindersHelper")}>
-              <Switch testID="settings-reminders" accessibilityLabel={tr("settings.reminders")} value={remind} disabled={saving} onValueChange={toggleReminders} />
-            </Row>
-            {denied && <Text style={styles.body}>{tr("settings.notifOff")}</Text>}
-          </Section>
-        )}
+        <Section>
+          <Text style={styles.sectionTitle}>{tr("settings.allBabies")}</Text>
+          {babies.some((b) => scheduleFor(b.country)) && (
+            <>
+              <Row label={tr("settings.reminders")} helper={tr("settings.remindersHelper")}>
+                <Switch testID="settings-reminders" accessibilityLabel={tr("settings.reminders")} value={remind} disabled={toggling} onValueChange={toggleReminders} />
+              </Row>
+              {denied && <Text style={styles.body}>{tr("settings.notifOff")}</Text>}
+            </>
+          )}
+          <Row label={tr("common.leaps")}>
+            <Switch testID="settings-leaps" accessibilityLabel={tr("common.leaps")} value={baby.show_leaps} onValueChange={(on) => saveForAll("all", () => setAllShowLeaps(db, on))} />
+          </Row>
+          {failed === "all" && <Hint>{tr("common.saveFailed")}</Hint>}
+        </Section>
 
         <Section>
           <Row label={tr("lock.setting")} helper={tr("lock.limit")}>
             <Switch testID="lock-switch" accessibilityLabel={tr("lock.setting")} value={lock} onValueChange={toggleLock} />
           </Row>
           {noPasscode && <Hint>{tr("lock.noPasscode")}</Hint>}
-        </Section>
-
-        <Section>
           <Row label={tr("settings.diagnostics")} helper={tr("settings.diagnosticsHelper")}>
             <Switch testID="settings-share-diagnostics" accessibilityLabel={tr("settings.diagnostics")} value={diagnostics} onValueChange={(on) => setDiagnostics(setConsent(on) === "on")} />
           </Row>
@@ -197,33 +181,34 @@ export default function Settings() {
         </Section>
 
         <Section>
-          <Text style={styles.sectionTitle}>{tr("settings.exportTitle")}</Text>
+          <Text style={styles.sectionTitle}>{tr("settings.yourData")}</Text>
           <Text style={styles.body}>{tr("settings.exportHelper")}</Text>
+          <Text style={styles.body}>{tr("settings.restoreHelper")}</Text>
           {!!exportError && <Hint>{tr(exportError === "noSpace" ? "settings.exportNoSpace" : "settings.exportError")}</Hint>}
           <Progress>{exportStatus}</Progress>
-          <Button
-            testID="settings-export"
-            variant="soft"
-            label={tr("settings.exportButton")}
-            loading={exporting}
-            accessibilityState={{ disabled: exporting || restoring }}
-            disabled={exporting || restoring}
-            onPress={doExport}
-          />
-        </Section>
-
-        <Section>
-          <Text style={styles.sectionTitle}>{tr("settings.restoreTitle")}</Text>
-          <Text style={styles.body}>{tr("settings.restoreHelper")}</Text>
           <RestoreBackup
             testID="settings-restore"
+            label={tr("settings.importShort")}
             disabled={exporting}
             onBusyChange={setRestoring}
             onRestored={(restored) => {
               setBabies(restored); // a restore replaces every baby
-              router.dismissTo("/"); // at once: the form above still holds the old baby's country and leaps
+              router.dismissTo("/");
               syncVaccineReminders(db); // not awaited; swallows its own errors
             }}
+            beside={
+              <Button
+                testID="settings-export"
+                variant="soft"
+                label={tr("settings.exportShort")}
+                accessibilityLabel={tr("settings.exportButton")}
+                loading={exporting}
+                accessibilityState={{ disabled: exporting || restoring }}
+                disabled={exporting || restoring}
+                onPress={doExport}
+                style={styles.column}
+              />
+            }
           />
         </Section>
 
@@ -237,9 +222,11 @@ const useStyles = makeStyles((t) => ({
   screen: { flex: 1, backgroundColor: t.bg },
   scroll: { flex: 1 },
   content: { paddingHorizontal: 20, gap: 12, paddingTop: 8 },
+  columns: { flexDirection: "row", gap: 8 },
+  column: { flex: 1, gap: 12 },
+  select: { alignSelf: "stretch", justifyContent: "space-between" },
   body: { fontFamily: FONT, fontSize: 13, lineHeight: 18, color: t.textMuted },
   muted: { ...type.caption, color: t.textMuted, marginTop: 12, textAlign: "center" },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  cta: { marginTop: 12 },
   sectionTitle: { ...type.bodyMedium, color: t.text },
 }));

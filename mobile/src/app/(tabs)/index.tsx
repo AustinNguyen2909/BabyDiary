@@ -4,14 +4,14 @@ import { useSQLiteContext } from "expo-sqlite";
 import Storage from "expo-sqlite/kv-store";
 import { useEffect, useState } from "react";
 import { AppState, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import Animated, { FadeIn, useReducedMotion } from "react-native-reanimated";
 
 import { AnnouncementCard } from "@/components/AnnouncementCard";
-import { BabyMenu } from "@/components/BabyMenu";
 import { BackupCard } from "@/components/BackupCard";
+import { TabHeader } from "@/components/Header";
 import { MemoryCards } from "@/components/MemoryCards";
+import { useTabBarSpace } from "@/components/TabBar";
 import { Button, Chevron, Icon } from "@/components/ui";
 import { fmtDate, lang, t as tr } from "@/i18n/device";
 import { currentWeek, daysBetween, formatAge, pillAge, todayISO } from "@/lib/age";
@@ -37,7 +37,7 @@ export default function HomeRoute() {
 function Home() {
   const { baby } = useBaby();
   const db = useSQLiteContext();
-  const { top } = useSafeAreaInsets();
+  const space = useTabBarSpace();
   const styles = useStyles();
   const { tokens: t } = useTheme();
   const reduce = useReducedMotion();
@@ -102,50 +102,25 @@ function Home() {
   const days = vaccine ? daysBetween(today, vaccine.dueDate) : 0;
   const recentPhoto = recent?.photos[0];
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={{ paddingTop: top + 16, paddingBottom: 32, paddingHorizontal: 20 }}>
-      <View style={styles.header} testID="home-header">
-        <View style={styles.headerText}>
-          <BabyMenu />
-          {eligible ? (
-            <Pressable
-              style={styles.pill}
-              testID="age-pill"
-              hitSlop={8}
-              onPress={toggle}
-              accessibilityRole="button"
-              accessibilityLabel={text}
-              accessibilityHint={tr(adjusted ? "home.ageHintChronological" : "home.ageHintAdjusted")}
-            >
-              <Text style={styles.pillText}>{text}</Text>
-              <Icon name="swap" size={14} color={t.onSecondarySoft} />
-            </Pressable>
-          ) : (
-            <View style={styles.pill} testID="age-pill">
-              <Text style={styles.pillText}>{text}</Text>
-            </View>
-          )}
-        </View>
+    <View style={styles.screen}>
+    <TabHeader
+      testID="home-header"
+      right={eligible && (
         <Pressable
-          testID="open-health"
+          style={styles.ageSwitch}
+          testID="age-pill"
+          onPress={toggle}
           accessibilityRole="button"
-          accessibilityLabel={tr("home.health")}
-          hitSlop={8}
-          onPress={() => router.push("/health")}
-          style={styles.iconButton}
+          accessibilityLabel={text}
+          accessibilityHint={tr(adjusted ? "home.ageHintChronological" : "home.ageHintAdjusted")}
         >
-          <Icon name="health" color={t.text} />
+          <Icon name="swap" size={20} color={t.onSecondarySoft} />
         </Pressable>
-        <Pressable
-          testID="open-settings"
-          accessibilityRole="button"
-          accessibilityLabel={tr("home.settings")}
-          hitSlop={8}
-          onPress={() => router.push("/settings")}
-          style={styles.iconButton}
-        >
-          <Icon name="settings" color={t.text} />
-        </Pressable>
-      </View>
+      )}
+    >
+      <Text testID={eligible ? undefined : "age-pill"} style={styles.age}>{text}</Text>
+    </TabHeader>
+    <ScrollView style={styles.screen} contentContainerStyle={{ paddingTop: 8, paddingBottom: space, paddingHorizontal: 20 }}>
       {vaccine && (
         <View style={styles.banner} testID="vaccine-banner">
           <View style={styles.bannerWell}>
@@ -305,6 +280,7 @@ function Home() {
         </View>
       </View>
     </ScrollView>
+    </View>
   );
 }
 
@@ -326,11 +302,8 @@ function Bullet({ text, color }: { text: string; color: string }) {
 
 const useStyles = makeStyles((t) => ({
   screen: { flex: 1, backgroundColor: t.bg },
-  header: { flexDirection: "row", alignItems: "center", gap: 12 },
-  headerText: { flex: 1, flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 10 },
-  pill: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 40, paddingHorizontal: 14, borderRadius: radius.pill, backgroundColor: t.secondarySoft },
-  pillText: { ...type.num, fontSize: 13, fontWeight: "600", color: t.onSecondarySoft },
-  iconButton: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: t.surface, borderWidth: 1, borderColor: t.border, alignItems: "center", justifyContent: "center" },
+  age: { ...type.num, ...type.caption, color: t.textMuted },
+  ageSwitch: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: t.secondarySoft, alignItems: "center", justifyContent: "center" },
   card: { backgroundColor: t.surface, borderWidth: 1, borderColor: t.border, borderRadius: radius.lg, marginTop: 16, ...cardShadow(t) },
   banner: { flexDirection: "row", alignItems: "center", gap: 12, marginTop: 24, padding: 16, borderRadius: radius.lg, borderWidth: 1, borderColor: t.alertBorder, backgroundColor: t.alertSurface },
   bannerWell: { width: 40, height: 40, borderRadius: radius.md, backgroundColor: t.alertWell, alignItems: "center", justifyContent: "center" },

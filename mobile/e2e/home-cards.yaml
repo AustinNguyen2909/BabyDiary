@@ -17,6 +17,10 @@ appId: com.app.colly.babyjournal
 - tapOn: { id: reminders-skip, optional: true }
 - tapOn: { id: consent-no, optional: true }
 - assertVisible: Adjusting to the Outside World
+- scrollUntilVisible:
+    element:
+      id: phase-toggle
+    centerElement: true
 - tapOn:
     id: phase-toggle
 - assertVisible: ".*Short sleepy stretches.*"
@@ -24,12 +28,14 @@ appId: com.app.colly.babyjournal
     element:
       id: focus-card-w0-3-safety
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: focus-card-w0-3-safety
 - scrollUntilVisible:
     element:
       id: dismiss-w0-3-safety
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: dismiss-w0-3-safety
 - assertNotVisible:

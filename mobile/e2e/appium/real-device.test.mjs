@@ -56,7 +56,7 @@ async function newEntry({ note, date, photo = false }) {
   await typeInto(d, "compose-note", note);
   if (photo) await pickPhoto();
   await tapId(d, "compose-save");
-  await waitId(d, "home-header", 20_000).catch(() => scrollToId(d, "open-settings"));
+  await waitId(d, "home-header", 20_000).catch(() => scrollToId(d, "tab-home"));
 }
 
 run("notification is delivered when the clock reaches the reminder", { timeout: 300_000 }, async () => {
@@ -94,10 +94,10 @@ run("airplane mode: photo entry, export and memory book work offline", { timeout
   try {
     await newEntry({ note: "Offline photo", photo: true });
     await scrollToId(d, "recent-memory");
-    await tapId(d, "open-settings");
+    await tapId(d, "tab-settings");
     await tapId(d, "settings-export");
     await expectShareSheet(60_000);
-    await tapId(d, "settings-back");
+    await tapId(d, "tab-home");
     await openEditBaby(d);
     await tapId(d, "edit-baby-book");
     await (await waitId(d, "book-create")).click(); // fixed footer: below scrollToId's safe height
@@ -141,7 +141,7 @@ run("restore: a backup file brings back the entry with its photo and the health 
   // Not a round trip through the app's own export: the share sheet cannot save a file for the test, so the backup is built in the export format.
   pushBackup(join(tmpdir(), BACKUP_NAME), PHOTO);
   await onboard(d, { name: "Kai" });
-  await tapId(d, "open-settings");
+  await tapId(d, "tab-settings");
   await tapId(d, "settings-restore");
   await (await byText(d, BACKUP_NAME)).waitForDisplayed({ timeout: 20_000, timeoutMsg: "backup not listed in the file picker" });
   await (await byText(d, BACKUP_NAME)).click();
@@ -150,13 +150,14 @@ run("restore: a backup file brings back the entry with its photo and the health 
   assert.ok(await (await byText(d, ".*Restored Kai.*")).isDisplayed(), "backup summary does not name the baby");
   await tapId(d, "restore-replace");
   await tapId(d, "restore-done", 60_000);
+  await waitId(d, "home-header", 20_000); // restored from Settings, lands on the Home tab
   await (await byText(d, "Restored Kai")).waitForDisplayed({ timeout: 20_000 });
   await scrollToId(d, "recent-memory", 20_000);
   assert.ok(await (await byDesc(d, ".*From the backup.*")).isDisplayed(), "restored note not on Home"); // the card is one button: its text is in the label
   await tapId(d, "recent-memory");
   await waitId(d, "photo-thumb-0", 20_000); // the photo came back with the entry
   await d.back();
-  await tapId(d, "open-health");
+  await tapId(d, "tab-health");
   await (await byText(d, ".*Vitamin D drops.*")).waitForDisplayed({ timeout: 15_000, timeoutMsg: "health note not restored" });
 });
 
@@ -167,7 +168,7 @@ run("app lock: cold start and a 65 s background lock the diary, the device PIN u
   pinSet = true;
   try {
     await onboard(d, { name: "Kai" });
-    await tapId(d, "open-settings");
+    await tapId(d, "tab-settings");
     await tapId(d, "lock-switch");
     await enterPin(d, PIN);
     await d.waitUntil(async () => (await (await byId(d, "lock-switch")).getAttribute("checked")) === "true", { timeout: 10_000, timeoutMsg: "lock did not turn on" });
@@ -187,7 +188,7 @@ run("app lock: cold start and a 65 s background lock the diary, the device PIN u
     await waitId(d, "home-header");
 
     // turn the lock off again
-    await tapId(d, "open-settings");
+    await tapId(d, "tab-settings");
     await tapId(d, "lock-switch");
     await enterPin(d, PIN);
     await d.waitUntil(async () => (await (await byId(d, "lock-switch")).getAttribute("checked")) === "false", { timeout: 10_000, timeoutMsg: "lock did not turn off" });

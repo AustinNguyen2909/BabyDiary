@@ -46,6 +46,10 @@ export async function saveBaby(db: TxDb, b: Baby) {
   );
 }
 
+// Country and leap windows are one setting for every baby (Settings); only that column is written.
+export const setAllCountry = (db: TxDb, country: string) => db.runAsync("UPDATE baby SET country = ?", country);
+export const setAllShowLeaps = (db: TxDb, on: boolean) => db.runAsync("UPDATE baby SET show_leaps = ?", on ? 1 : 0);
+
 export async function getDoneVaccineIds(db: TxDb, babyId: string): Promise<Set<string>> {
   const rows = await db.getAllAsync<{ schedule_item_id: string }>("SELECT schedule_item_id FROM vaccine_record WHERE baby_id = ?", babyId);
   return new Set(rows.map((r) => r.schedule_item_id));

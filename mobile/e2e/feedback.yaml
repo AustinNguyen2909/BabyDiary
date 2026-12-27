@@ -20,13 +20,14 @@ appId: com.app.colly.babyjournal
 - tapOn: { id: consent-no, optional: true }
 - extendedWaitUntil:
     visible:
-      id: open-settings
+      id: home-header
     timeout: 10000
 - tapOn:
-    id: open-settings
+    id: tab-settings
 - scrollUntilVisible:
     element:
       id: settings-report-problem
+    centerElement: true
     direction: DOWN
 - tapOn:
     id: settings-report-problem

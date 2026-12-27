@@ -1,5 +1,5 @@
 import { useSQLiteContext } from "expo-sqlite";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Modal, Text, View, type StyleProp, type ViewStyle } from "react-native";
 
 import { PopupCard } from "@/components/PopupCard";
@@ -25,13 +25,15 @@ const ERRORS = {
 const longDate = (iso: string) => fmtDate(iso, { year: "numeric", month: "long", day: "numeric" });
 
 /** Button, error hint and modal for "Restore from a backup". `onRestored` runs when the user closes the final step. */
-export function RestoreBackup({ onRestored, disabled, onBusyChange, testID, quiet, style }: {
+export function RestoreBackup({ onRestored, disabled, onBusyChange, testID, quiet, style, label, beside }: {
   onRestored: (babies: Baby[]) => void;
   disabled?: boolean; // the screen is busy with something else (an export)
   onBusyChange?: (busy: boolean) => void;
   testID: string;
   quiet?: boolean;
   style?: StyleProp<ViewStyle>;
+  label?: string; // a shorter visible text; screen readers still get the full one
+  beside?: ReactNode; // shares a row with the button; the error and progress stay above it at full width
 }) {
   const db = useSQLiteContext();
   const { baby: current } = useBaby();
@@ -175,20 +177,32 @@ export function RestoreBackup({ onRestored, disabled, onBusyChange, testID, quie
   const day = summary ? exportDay(summary.exportedAt) : null;
   const miss = result ? missingDays(result.missing) : null;
 
+  const button = (
+    <Button
+      testID={testID}
+      variant={quiet ? "quiet" : "soft"}
+      label={label ?? tr("restore.button")}
+      accessibilityLabel={tr("restore.button")}
+      loading={opening}
+      accessibilityState={{ disabled: busy || !!disabled }}
+      disabled={busy || !!disabled}
+      onPress={start}
+      style={[beside ? styles.half : null, style]}
+    />
+  );
+
   return (
     <>
       {!!error && <Hint testID="restore-error">{tr(ERRORS[error])}</Hint>}
       <Progress>{opening && tr("restore.busy")}</Progress>
-      <Button
-        testID={testID}
-        variant={quiet ? "quiet" : "soft"}
-        label={tr("restore.button")}
-        loading={opening}
-        accessibilityState={{ disabled: busy || !!disabled }}
-        disabled={busy || !!disabled}
-        onPress={start}
-        style={style}
-      />
+      {beside ? (
+        <View style={styles.pair}>
+          {beside}
+          {button}
+        </View>
+      ) : (
+        button
+      )}
       <Modal transparent animationType="fade" visible={step !== "idle"} onRequestClose={close}>
         <PopupCard onClose={close} canClose={step !== "restoring" && !exporting} testID={step === "confirm" ? "restore-confirm" : undefined}>
           {step === "confirm" && summary && (
@@ -251,4 +265,6 @@ const useStyles = makeStyles((t) => ({
   strong: { ...type.bodyMedium, color: t.text, marginTop: 6 },
   text: { ...type.body, color: t.textMuted },
   cta: { marginTop: 12 },
+  pair: { flexDirection: "row", gap: 8 },
+  half: { flex: 1 },
 }));

@@ -19,6 +19,7 @@ appId: com.app.colly.babyjournal
 - scrollUntilVisible:
     element:
       id: add-entry
+    centerElement: true
 - tapOn:
     id: add-entry
 - tapOn:
@@ -38,9 +39,6 @@ appId: com.app.colly.babyjournal
     visible:
       id: cal-month-title
     timeout: 10000
-- assertVisible: # iOS hides the cell's children (dots/testID) from the a11y tree, so match the cell's label
-    id: cal-day-${output.today}
-    text: ".*entr.*"
 - copyTextFrom:
     id: cal-month-title
 - evalScript: ${output.month = maestro.copiedText}
@@ -48,6 +46,13 @@ appId: com.app.colly.babyjournal
 - tapOn:
     id: cal-prev
 - assertVisible: ${output.month}
+- scrollUntilVisible: # today's row can sit under the floating bar
+    element:
+      id: cal-day-${output.today}
+    centerElement: true
+- assertVisible: # iOS hides the cell's children (dots/testID) from the a11y tree, so match the cell's label
+    id: cal-day-${output.today}
+    text: ".*entr.*"
 # Day detail
 - tapOn:
     id: cal-day-${output.today}
@@ -61,6 +66,10 @@ appId: com.app.colly.babyjournal
 - tapOn:
     id: day-back
 # Filters: the entry is a diary entry
+- scrollUntilVisible:
+    element:
+      id: cal-filter-milestone
+    direction: UP
 - tapOn:
     id: cal-filter-milestone
 - assertNotVisible:

@@ -8,7 +8,7 @@ import { t as tr } from "@/i18n/device";
 import { useBaby } from "@/lib/baby-context";
 import { makeStyles, radius, type, useTheme } from "@/theme";
 
-/** The baby's name on Home: opens a panel to pick, edit or add a baby. */
+/** The baby's name in the tabs' header: opens a panel to pick, edit or add a baby. */
 export function BabyMenu() {
   const { baby, babies, setBaby } = useBaby();
   const [open, setOpen] = useState(false);

@@ -4,8 +4,9 @@ import { useSQLiteContext } from "expo-sqlite";
 import Storage from "expo-sqlite/kv-store";
 import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, ScrollView, Text, useWindowDimensions, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { TabHeader } from "@/components/Header";
+import { useTabBarSpace } from "@/components/TabBar";
 import { Chip, Icon } from "@/components/ui";
 import { fmtDate, lang, t as tr } from "@/i18n/device";
 import { weekdayNames, type TKey } from "@/i18n";
@@ -38,7 +39,7 @@ function Calendar() {
   const WEEKDAYS = weekdayNames(lang);
   const { baby } = useBaby();
   const db = useSQLiteContext();
-  const { top } = useSafeAreaInsets();
+  const space = useTabBarSpace();
   const { width } = useWindowDimensions();
   const styles = useStyles();
   const { tokens: t } = useTheme();
@@ -70,18 +71,23 @@ function Calendar() {
   const cell = Math.floor((width - PAD * 2 - GRID_PAD * 2 - 2) / 7);
   const go = (d: number) => setCur(addMonths(year, month, d));
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={{ paddingTop: top + 16, paddingHorizontal: PAD, paddingBottom: 24 }}>
-      <View style={styles.topRow}>
-        <Text style={[styles.eyebrow, styles.grow]}>{tr("cal.eyebrow")}</Text>
-        <Pressable testID="open-search" onPress={() => router.push("/search")} hitSlop={8} accessibilityRole="button" accessibilityLabel={tr("search.open")} style={styles.search}>
-          <Icon name="search" size={20} color={t.text} />
-        </Pressable>
-        <Pressable testID="open-firsts" onPress={() => router.push("/firsts")} hitSlop={8} accessibilityRole="button" accessibilityLabel={tr("firsts.open")} style={styles.search}>
-          <Icon name="star" size={20} color={t.text} />
-        </Pressable>
-      </View>
+    <View style={styles.screen}>
+    <TabHeader
+      right={
+        <>
+          <Pressable testID="open-search" onPress={() => router.push("/search")} accessibilityRole="button" accessibilityLabel={tr("search.open")} style={styles.search}>
+            <Icon name="search" size={20} color={t.text} />
+          </Pressable>
+          <Pressable testID="open-firsts" onPress={() => router.push("/firsts")} accessibilityRole="button" accessibilityLabel={tr("firsts.open")} style={styles.search}>
+            <Icon name="star" size={20} color={t.text} />
+          </Pressable>
+        </>
+      }
+    />
+    <ScrollView style={styles.screen} contentContainerStyle={{ paddingTop: 8, paddingHorizontal: PAD, paddingBottom: space }}>
       <View style={styles.header}>
         <View style={styles.headerText}>
+          <Text style={styles.eyebrow}>{tr("cal.eyebrow")}</Text>
           <Text testID="cal-month-title" style={styles.title} accessibilityRole="header">{fmtDate(dayISO(year, month, 1), { month: "long", year: "numeric" })}</Text>
         </View>
         <Pressable testID="cal-prev" disabled={!canPrev} onPress={() => go(-1)} hitSlop={8} accessibilityRole="button" accessibilityLabel={tr("cal.prev")} accessibilityState={{ disabled: !canPrev }} style={[styles.nav, !canPrev && styles.dim]}>
@@ -169,13 +175,12 @@ function Calendar() {
         </View>
       </View>
     </ScrollView>
+    </View>
   );
 }
 
 const useStyles = makeStyles((t) => ({
   screen: { flex: 1, backgroundColor: t.bg },
-  topRow: { flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 4 },
-  grow: { flex: 1 },
   header: { flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 16 },
   headerText: { flex: 1, gap: 2 },
   eyebrow: { ...type.eyebrow, color: t.textMuted },

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
 import { bookEntries, yearHasEntries } from "./book.ts";
-import { dayEntries, getBabies, getDoneVaccineIds, getEntry, latestEntry, logVaccinesDone, memoryEntries, monthSummary, saveBaby, saveEntry, type Baby } from "./db.ts";
+import { dayEntries, getBabies, getDoneVaccineIds, getEntry, latestEntry, logVaccinesDone, memoryEntries, monthSummary, saveBaby, saveEntry, setAllCountry, setAllShowLeaps, type Baby } from "./db.ts";
 import { exportData } from "./export.ts";
 import { migrateDb } from "./schema.ts";
 
@@ -97,6 +97,19 @@ test("saving with another baby's id edits the entry but keeps it with its baby",
   assert.equal((await getEntry(db, "a1"))?.baby_id, "A");
   assert.deepEqual((await dayEntries(db, "A", "2026-03-05")).map((x) => x.id), ["a1"]);
   assert.deepEqual((await dayEntries(db, "B", "2026-03-05")).map((x) => x.id), ["b1"]);
+});
+
+test("country and leap windows change every baby and nothing else", async () => {
+  const db = await two();
+  const entries = () => db.raw.prepare("SELECT * FROM entry ORDER BY id").all();
+  const before = entries();
+  await setAllCountry(db, "JP");
+  assert.deepEqual(await getBabies(db), [{ ...mia, country: "JP" }, { ...leo, country: "JP" }]);
+  await setAllShowLeaps(db, false);
+  assert.deepEqual(await getBabies(db), [{ ...mia, country: "JP", show_leaps: false }, { ...leo, country: "JP" }]);
+  await setAllShowLeaps(db, true);
+  assert.deepEqual(await getBabies(db), [{ ...mia, country: "JP" }, { ...leo, country: "JP", show_leaps: true }]);
+  assert.deepEqual(entries(), before);
 });
 
 test("getBabies returns every baby in insertion order", async () => {

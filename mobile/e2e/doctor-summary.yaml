@@ -12,8 +12,8 @@ appId: com.app.colly.babyjournal
 - tapOn: { id: continue-button }
 - tapOn: { id: reminders-skip, optional: true }
 - tapOn: { id: consent-no, optional: true }
-- extendedWaitUntil: { visible: { id: open-settings }, timeout: 10000 }
-- tapOn: { id: open-health }
+- extendedWaitUntil: { visible: { id: home-header }, timeout: 10000 }
+- tapOn: { id: tab-health }
 - extendedWaitUntil: { visible: { id: health-add-symptom }, timeout: 10000 }
 - tapOn: { id: health-add-symptom }
 - tapOn: { id: health-text }

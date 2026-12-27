@@ -174,9 +174,9 @@ export function Chip({ label, selected, dot, ...rest }: PressableProps & { label
 
 /** Dropdown: recessed pill that opens a modal sheet with one radio row per option. */
 export function Select<V extends string>({
-  label, value, options, onChange, testID,
+  label, value, options, onChange, testID, style,
 }: {
-  label: string; value: V; options: { value: V; label: string }[]; onChange: (v: V) => void; testID: string;
+  label: string; value: V; options: { value: V; label: string }[]; onChange: (v: V) => void; testID: string; style?: StyleProp<ViewStyle>;
 }) {
   const s = useStyles();
   const { tokens: t } = useTheme();
@@ -194,9 +194,9 @@ export function Select<V extends string>({
         onPress={() => setOpen(true)}
         onPressIn={press.onPressIn}
         onPressOut={press.onPressOut}
-        style={[s.select, press.style]}
+        style={[s.select, style, press.style]}
       >
-        <Text style={s.selectText}>{current}</Text>
+        <Text style={s.selectText} numberOfLines={1}>{current}</Text>
         <Chevron open={open} color={t.textMuted} />
       </AnimatedPressable>
       <Modal transparent animationType="fade" visible={open} onRequestClose={() => setOpen(false)}>

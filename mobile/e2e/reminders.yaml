@@ -22,6 +22,6 @@ appId: com.app.colly.babyjournal
 - tapOn: { id: consent-no, optional: true }
 - assertVisible: Rio
 # The permission answer must really be saved as "on" (iOS once failed here silently).
-- tapOn: { id: open-settings }
+- tapOn: { id: tab-settings }
 - scrollUntilVisible: { element: { id: settings-reminders }, centerElement: true }
 - assertVisible: { id: settings-reminders, checked: true }

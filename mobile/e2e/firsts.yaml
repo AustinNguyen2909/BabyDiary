@@ -12,7 +12,7 @@ appId: com.app.colly.babyjournal
 - tapOn: { id: continue-button }
 - tapOn: { id: reminders-skip, optional: true }
 - tapOn: { id: consent-no, optional: true }
-- extendedWaitUntil: { visible: { id: open-settings }, timeout: 10000 }
+- extendedWaitUntil: { visible: { id: home-header }, timeout: 10000 }
 - tapOn: { id: tab-calendar }
 - tapOn: { id: open-firsts }
 - extendedWaitUntil: { visible: { id: firsts-empty }, timeout: 10000 }

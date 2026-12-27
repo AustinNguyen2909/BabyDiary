@@ -55,21 +55,24 @@ export async function tapId(d, id, timeout) {
   await (await scrollToId(d, id, timeout)).click();
 }
 
-// Displayed and its center above the system navigation bar (bottom ~7%): a tap there presses Home.
-async function tappable(d, el) {
+// Displayed, and its center above what would take the tap instead: the floating tab bar (its raised + is the highest point)
+// on the four tabs, else the system navigation bar (bottom ~7%, a tap there presses Home).
+async function tappable(d, el, id) {
   if (!(await el.isDisplayed().catch(() => false))) return false;
   const [{ y, height }, win] = await Promise.all([el.getLocation().then(async (l) => ({ ...l, ...(await el.getSize()) })), d.getWindowSize()]);
-  return y + height / 2 < win.height * 0.93;
+  const add = await byId(d, "tab-add");
+  const overBar = !id.startsWith("tab-") && (await add.isDisplayed().catch(() => false));
+  return y + height / 2 < (overBar ? (await add.getLocation()).y : win.height * 0.93);
 }
 
 /** Scrolls the first scrollable view (either way) until the testID is on screen. */
 export async function scrollToId(d, id, timeout = 15_000) {
   const el = await byId(d, id);
-  if (await tappable(d, el)) return el;
+  if (await tappable(d, el, id)) return el;
   for (const dir of ["down", "up"]) {
     for (let i = 0; i < 8; i++) {
       await d.execute("mobile: scrollGesture", { left: 100, top: 400, width: 800, height: 1200, direction: dir, percent: 0.7 }).catch(() => {});
-      if (await tappable(d, el)) return el;
+      if (await tappable(d, el, id)) return el;
     }
   }
   return waitId(d, id, timeout);

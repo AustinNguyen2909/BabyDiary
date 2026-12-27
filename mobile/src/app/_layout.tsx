@@ -225,13 +225,11 @@ function Gate() {
           <Stack.Screen name="day/[date]" />
           <Stack.Screen name="search" />
           <Stack.Screen name="firsts" />
-          <Stack.Screen name="health" />
           <Stack.Screen name="doctor-summary" />
           <Stack.Screen name="health-entry" options={popup} />
           <Stack.Screen name="food-entry" options={popup} />
           <Stack.Screen name="growth-entry" options={popup} />
           <Stack.Screen name="share-card" />
-          <Stack.Screen name="settings" />
           <Stack.Screen name="feedback" />
           <Stack.Screen name="book" />
           <Stack.Screen name="add-baby" />

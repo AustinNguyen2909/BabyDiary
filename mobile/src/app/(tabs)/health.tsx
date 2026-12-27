@@ -1,11 +1,11 @@
-import { router, useIsFocused, useLocalSearchParams } from "expo-router";
+import { router, useIsFocused, useLocalSearchParams, useNavigation } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import { useEffect, useState } from "react";
 import { Pressable, SectionList, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { GrowthTab } from "@/components/GrowthTab";
-import { Header } from "@/components/Header";
+import { TabHeader } from "@/components/Header";
+import { useTabBarSpace } from "@/components/TabBar";
 import { Button, Chip, Icon, type IconName } from "@/components/ui";
 import { fmtDate, fmtTime, lang, t as tr } from "@/i18n/device";
 import { listFood, type Food } from "@/lib/food";
@@ -26,7 +26,7 @@ export default function HealthRoute() {
 
 function Health({ babyId }: { babyId: string }) {
   const db = useSQLiteContext();
-  const { bottom } = useSafeAreaInsets();
+  const space = useTabBarSpace();
   const styles = useStyles();
   const { tokens: t } = useTheme();
   const focused = useIsFocused();
@@ -36,6 +36,18 @@ function Health({ babyId }: { babyId: string }) {
   const [items, setItems] = useState<HealthItem[]>([]);
   const [foods, setFoods] = useState<Food[]>([]);
   const [onlyReaction, setOnlyReaction] = useState(false);
+  // The day filter ends when the user leaves this tab. A form or summary opened above the tabs keeps it: Health stays
+  // the tabs' focused route. A state listener, not blur: the tab can also change while a form is on top (reminder tap).
+  const navigation = useNavigation();
+  useEffect(
+    () =>
+      navigation.addListener("state", () => {
+        const s = navigation.getState();
+        const own = s?.routes.find((r) => r.name === "health");
+        if (s && s.routes[s.index].name !== "health" && (own?.params as { date?: string } | undefined)?.date) navigation.setParams({ date: "" } as never);
+      }),
+    [navigation],
+  );
   useEffect(() => {
     if (!focused) return;
     let cancelled = false;
@@ -60,10 +72,10 @@ function Health({ babyId }: { babyId: string }) {
   const num = new Intl.NumberFormat(lang);
   return (
     <View style={styles.screen}>
-      <Header backTestID="health-back" title={tr("health.title")} />
+      <TabHeader />
       <SectionList
         style={styles.list}
-        contentContainerStyle={[styles.content, { paddingBottom: bottom + 20 }]}
+        contentContainerStyle={[styles.content, { paddingBottom: space }]}
         sections={active === "log" ? sections : []}
         keyExtractor={(h) => h.id}
         stickySectionHeadersEnabled={false}

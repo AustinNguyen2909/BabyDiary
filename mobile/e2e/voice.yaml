@@ -19,6 +19,7 @@ appId: com.app.colly.babyjournal
 - scrollUntilVisible:
     element:
       id: add-entry
+    centerElement: true
 - tapOn:
     id: add-entry
 - scrollUntilVisible:
@@ -52,5 +53,6 @@ appId: com.app.colly.babyjournal
 - scrollUntilVisible:
     element:
       id: recent-memory
+    centerElement: true
 - assertVisible:
     id: recent-voice

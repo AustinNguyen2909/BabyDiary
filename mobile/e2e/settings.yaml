@@ -1,5 +1,6 @@
 appId: com.app.colly.babyjournal
 ---
+# Settings: country, reminders and leap windows apply at once (no Save), and are still set on the next visit.
 - launchApp:
     clearState: true
 - extendedWaitUntil:
@@ -16,32 +17,27 @@ appId: com.app.colly.babyjournal
     id: continue-button
 - tapOn: { id: reminders-skip, optional: true }
 - tapOn: { id: consent-no, optional: true }
-- extendedWaitUntil:
-    visible:
-      id: open-settings
-    timeout: 10000
-- tapOn:
-    id: open-settings
-- extendedWaitUntil:
-    visible:
-      id: settings-country
-    timeout: 10000
-- scrollUntilVisible:
-    element:
-      id: settings-leaps
-    direction: DOWN
-- tapOn:
-    id: settings-leaps
-- scrollUntilVisible:
-    element:
-      id: settings-save
-    direction: DOWN
-- tapOn:
-    id: settings-save
-- extendedWaitUntil:
-    visible:
-      id: baby-switch
-    timeout: 10000
+- extendedWaitUntil: { visible: { id: home-header }, timeout: 10000 }
+- tapOn: { id: tab-settings }
+- extendedWaitUntil: { visible: { id: settings-country }, timeout: 10000 }
+- assertNotVisible: { id: settings-save }
+# "Other" has no vaccine schedule, so the reminders switch goes; back to the US and it returns
+- assertVisible: { id: settings-reminders }
+- tapOn: { id: settings-country }
+- tapOn: { id: settings-country-WHO }
+- extendedWaitUntil: { notVisible: { id: settings-reminders }, timeout: 10000 }
+- tapOn: { id: settings-country }
+- tapOn: { id: settings-country-US }
+- extendedWaitUntil: { visible: { id: settings-reminders }, timeout: 10000 }
+- scrollUntilVisible: { element: { id: settings-reminders }, centerElement: true }
+- tapOn: { id: settings-reminders }
+- tapOn: { text: Allow, optional: true }
+- assertVisible: { id: settings-reminders, checked: true }
+- scrollUntilVisible: { element: { id: settings-leaps }, centerElement: true }
+- tapOn: { id: settings-leaps }
+- assertVisible: { id: settings-leaps, checked: false }
+- tapOn: { id: tab-home }
+- extendedWaitUntil: { visible: { id: home-header }, timeout: 10000 }
 - assertNotVisible:
     id: phase-card
 - scrollUntilVisible:
@@ -50,3 +46,7 @@ appId: com.app.colly.babyjournal
     direction: DOWN
 - assertVisible:
     id: "focus-card-.*"
+- tapOn: { id: tab-settings }
+- scrollUntilVisible: { element: { id: settings-leaps }, centerElement: true }
+- assertVisible: { id: settings-leaps, checked: false }
+- assertVisible: { id: settings-reminders, checked: true }

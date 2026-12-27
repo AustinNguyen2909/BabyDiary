@@ -1,0 +1,36 @@
+appId: com.app.colly.babyjournal
+---
+# Appearance: each preview block applies at once and the last pick is still selected after a restart.
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: name-input
+    timeout: 90000 # dev build: first JS load from Metro can take ~40s on the emulator
+- tapOn:
+    id: name-input
+- inputText: Kai
+- hideKeyboard
+- tapOn: { id: country-select }
+- tapOn: { id: country-select-US }
+- tapOn:
+    id: continue-button
+- tapOn: { id: reminders-skip, optional: true }
+- tapOn: { id: consent-no, optional: true }
+- extendedWaitUntil: { visible: { id: home-header }, timeout: 10000 }
+- tapOn: { id: tab-settings }
+- extendedWaitUntil: { visible: { id: settings-country }, timeout: 10000 }
+- scrollUntilVisible: { element: { id: settings-theme-dark }, centerElement: true }
+- tapOn: { id: settings-theme-dark }
+- assertVisible: { id: settings-theme-dark, selected: true }
+- tapOn: { id: settings-theme-light }
+- assertVisible: { id: settings-theme-light, selected: true }
+- tapOn: { id: settings-theme-pink }
+- assertVisible: { id: settings-theme-pink, selected: true }
+- stopApp
+- launchApp
+- extendedWaitUntil: { visible: { id: home-header }, timeout: 90000 }
+- tapOn: { id: tab-settings }
+- scrollUntilVisible: { element: { id: settings-theme-pink }, centerElement: true }
+- assertVisible: { id: settings-theme-pink, selected: true }
+- assertVisible: { id: settings-theme-light, selected: false }

@@ -102,7 +102,7 @@ export function Button({
   const s = useStyles();
   const { tokens: t } = useTheme();
   const press = usePressFeedback(disabled && !loading); // working is not unavailable: no dimming while the spinner shows
-  const fg = { primary: t.onPrimary, soft: t.primary, secondary: t.onSecondarySoft, ghost: t.text, quiet: t.textMuted, danger: t.danger, alert: t.onAlert }[variant];
+  const fg = { primary: t.onPrimary, soft: t.onPrimarySoft, secondary: t.onSecondarySoft, ghost: t.text, quiet: t.textMuted, danger: t.danger, alert: t.onAlert }[variant];
   return (
     <AnimatedPressable
       accessibilityRole="button"
@@ -323,7 +323,7 @@ const useStyles = makeStyles((t) => ({
   option: { minHeight: 48, justifyContent: "center", paddingHorizontal: 16, borderRadius: radius.pill },
   optionOn: { backgroundColor: t.primarySoft },
   optionText: { ...type.body, color: t.text },
-  optionTextOn: { ...type.bodyMedium, color: t.text }, // primary on primarySoft is too faint in Dawn
+  optionTextOn: { ...type.bodyMedium, color: t.text }, // primary on primarySoft is too faint in the light themes
   chip: { minHeight: 44, paddingHorizontal: 16, borderRadius: radius.pill, backgroundColor: t.surfaceAlt, borderWidth: 1, borderColor: t.border, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 },
   chipOn: { backgroundColor: t.primary, borderColor: t.primary },
   chipText: { ...type.caption, color: t.text },

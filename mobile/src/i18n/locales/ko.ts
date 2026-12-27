@@ -270,9 +270,9 @@ export const ko: Record<keyof typeof en, string> = {
   "restore.err.noSpace": "이 백업을 복원할 저장 공간이 부족해요. 공간을 확보한 뒤 다시 시도해 주세요. 이 휴대폰의 내용은 바뀌지 않았어요.",
   "restore.err.other": "이 백업을 복원하지 못했어요. 이 휴대폰의 내용은 바뀌지 않았어요. 다시 시도해 주세요.",
   "settings.appearance": "화면 모드",
-  "settings.theme.system": "시스템",
-  "settings.theme.dark": "다크 (Dusk)",
-  "settings.theme.light": "라이트 (Dawn)",
+  "settings.theme.dark": "다크",
+  "settings.theme.light": "라이트",
+  "settings.theme.pink": "핑크",
 
   "reminder.channel": "예방접종 알림",
   "reminder.title": "곧 예방접종 시기예요",

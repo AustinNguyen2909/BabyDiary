@@ -270,9 +270,9 @@ export const es: Record<keyof typeof en, string> = {
   "restore.err.noSpace": "No hay espacio libre suficiente para restaurar esta copia. Libera espacio e inténtalo de nuevo. No se cambió nada en este teléfono.",
   "restore.err.other": "No se pudo restaurar esta copia. No se cambió nada en este teléfono. Inténtalo de nuevo.",
   "settings.appearance": "Apariencia",
-  "settings.theme.system": "Sistema",
-  "settings.theme.dark": "Oscuro (Dusk)",
-  "settings.theme.light": "Claro (Dawn)",
+  "settings.theme.dark": "Oscuro",
+  "settings.theme.light": "Claro",
+  "settings.theme.pink": "Rosa",
 
   "reminder.channel": "Recordatorios de vacunas",
   "reminder.title": "Vacunas próximas",

@@ -19,7 +19,7 @@ export default function Feedback() {
   const { kind: k } = useLocalSearchParams<{ kind?: string }>();
   const kind: Kind = k === "feature" ? "feature" : "problem";
   const styles = useStyles();
-  const { isDark } = useTheme();
+  const { name: theme } = useTheme();
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [steps, setSteps] = useState("");
@@ -56,8 +56,8 @@ export default function Feedback() {
   const refresh = useCallback(() => recentReports(db).then(setRows, () => {}), [db]);
   useEffect(() => {
     refresh();
-    deviceInfo(db, isDark).then(setDevice, () => {});
-  }, [db, isDark, refresh]);
+    deviceInfo(db, theme).then(setDevice, () => {});
+  }, [db, theme, refresh]);
 
   const form = { kind, title, body, steps, email };
   const bad: FormError[] = validate(form);

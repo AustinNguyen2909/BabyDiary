@@ -270,9 +270,9 @@ export const ja: Record<keyof typeof en, string> = {
   "restore.err.noSpace": "このバックアップを復元するための空き容量がありません。空き容量を増やして、もう一度お試しください。このスマートフォンの内容は変更されていません。",
   "restore.err.other": "このバックアップを復元できませんでした。このスマートフォンの内容は変更されていません。もう一度お試しください。",
   "settings.appearance": "外観",
-  "settings.theme.system": "システム",
-  "settings.theme.dark": "ダーク（Dusk）",
-  "settings.theme.light": "ライト（Dawn）",
+  "settings.theme.dark": "ダーク",
+  "settings.theme.light": "ライト",
+  "settings.theme.pink": "ピンク",
 
   "reminder.channel": "予防接種のお知らせ",
   "reminder.title": "もうすぐ予防接種です",

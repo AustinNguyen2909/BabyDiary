@@ -1,6 +1,6 @@
 # Design System: BabyDiary — "Dusk & Lullaby"
 
-> **Single Source of Truth** for all UI design and implementation (Expo / React Native). Every screen, modal, and component MUST consume semantic tokens from this system and support both **Dark Mode ("Dusk")** and **Light Mode ("Dawn")** automatically.
+> **Single Source of Truth** for all UI design and implementation (Expo / React Native). Every screen, modal, and component MUST consume semantic tokens from this system and work in all three themes: **Dark ("Dusk")**, **Light ("Dawn")** and **Pink**.
 >
 > **Interactive Visual Reference:** [`../docs/babydiary_dusk_lullaby_design_system_ui_component_kit.html`](../docs/babydiary_dusk_lullaby_design_system_ui_component_kit.html) — live dual-mode specimen of every token, button, form input, voice recorder state, Home card, calendar grid, day detail card, and modal. *(Follow the HTML kit for visual design; keep actual product copy faithful to `src/app/` and the product spec, e.g., vaccine reminders fire 7 days and 1 day before.)*
 
@@ -16,7 +16,7 @@
 
 ---
 
-## 2. Dual-Mode Color Palette & Semantic Tokens
+## 2. Color Palette & Semantic Tokens
 
 Both themes share the exact same **warm-plum neutral undertone** and **candlelit peach + moonlight sage** palette so switching between day and night feels seamless and never shifts between cool and warm grays.
 
@@ -36,6 +36,7 @@ Both themes share the exact same **warm-plum neutral undertone** and **candlelit
 | `primary` | `#EBB096` *(Candlelit Warm Peach)* | `#E49D83` *(Warm Terracotta Peach)* | Primary CTAs (`Save`, `Continue`, `+`), selected chips, active tab tint. |
 | `onPrimary` | `#1E1826` *(Deep Plum Ink)* | `#252134` *(Deep Plum Charcoal)* | Text/icons on `primary` fills. (Dark: ~9.0:1, Light: ~7.0:1 AAA) |
 | `primarySoft` | `rgba(235, 176, 150, 0.14)` | `rgba(217, 136, 107, 0.15)` | Subtle highlight pill fill, selected soft states, today cell tint. |
+| `onPrimarySoft` | `#EBB096` | `#8A4630` | Text/icons on `primarySoft` fills (soft buttons). Never `primary` there. At least 4.5:1 on every surface. |
 | `secondary` | `#8FB8A6` *(Moonlight Sage)* | `#6D9C89` *(Eucalyptus Sage)* | Calm secondary emphasis: age pill accent, voice note controls, developmental accents. |
 | `secondarySoft` | `rgba(143, 184, 166, 0.15)` | `rgba(109, 156, 137, 0.14)` | Age pill background, secondary buttons (`Add photos`, `Play voice note`), phase eyebrow badge. |
 | `onSecondarySoft` | `#CBE3D8` *(Pale Mint-Mist)* | `#2B4A3E` *(Deep Eucalyptus)* | High-contrast text/icons on `secondarySoft` backgrounds. |
@@ -61,6 +62,21 @@ Used strictly as subtle 8px calendar dots, eyebrow labels, and small tinted icon
 | `catMilestone` | `#E8C27A` *(Starlight Gold)* | `#C48F2D` *(Warm Honey Gold)* | Milestone entries, milestone tags, `safety_care` focus card shield icon & badge (keeps amber strictly for vaccines) |
 | `catVaccine` | `#E29564` *(Warm Candle Amber)* | `#C9703B` *(Warm Ochre Amber)* | Vaccine logs & scheduled vaccine calendar dot ONLY |
 | `catHealth` | `#8FB8A6` *(Moonlight Sage)* | `#4E8B76` *(Calm Sage Teal)* | Health entries, `health_routine` focus card heart icon & badge |
+
+### D. Pink
+
+A third token set with the same roles, on a light scheme (`isDark` false). Roles not listed here (sage, alert, danger, category, switch thumb, shadow opacity) are Dawn's.
+
+| Semantic Token | **Pink** |
+|---|---|
+| `bg` / `surface` / `surfaceAlt` / `surfaceHigh` | `#FBF4F6` / `#FFFCFD` / `#F5E9ED` / `#FFFFFF` |
+| `border` / `borderStrong` | `#EBDCE2` / `#D9C2CC` |
+| `text` / `textMuted` / `textSubtle` | `#2E2030` / `#6B5870` / `#8C7890` |
+| `primary` / `onPrimary` | `#E58FAB` / `#2E2030` |
+| `primarySoft` / `onPrimarySoft` | `rgba(214, 92, 132, 0.14)` / `#8E2F52` |
+| `photoDim` | `rgba(46, 32, 48, 0)` |
+| `scrim` / `scrimStrong` / `onScrim` | `rgba(46, 32, 48, 0.55)` / `rgba(46, 32, 48, 0.78)` / `#FBF4F6` |
+| `shadow` | `#2E2030` |
 
 ### Color Calibration Rules
 1. **Single Primary Accent:** `primary` (Candlelit Warm Peach) drives primary actions. `secondary` (Moonlight Sage) is strictly calm/supportive.
@@ -134,7 +150,7 @@ All components below exist in BabyDiary today and must conform to these exact st
   - Fill: `primary`, Label: `onPrimary` (`16px`, SemiBold).
   - States: Pressed → `scale(0.98)` + `opacity: 0.9`; Disabled → `opacity: 0.45` (never change color to low-contrast gray-on-gray).
 - **Soft Primary Pill Button** (`+ Add today's note`, `+ Add to this day`)
-  - Fill: `primarySoft`, Label & `+` icon: `primary` (`15px`, SemiBold), `minHeight: 48`, `borderRadius: 9999`.
+  - Fill: `primarySoft`, Label & `+` icon: `onPrimarySoft` (`15px`, SemiBold), `minHeight: 48`, `borderRadius: 9999`.
 - **Secondary Sage Pill Button** (`Add today's note` alt, voice `Play` pill)
   - Fill: `secondarySoft`, Label & icon: `onSecondarySoft` (`15–16px`, SemiBold), `minHeight: 48` (or `40px` compact inline inside cards).
 - **Ghost Outlined Button** (`Cancel`)
@@ -210,7 +226,7 @@ All components below exist in BabyDiary today and must conform to these exact st
 
 ### 5.5 Forms, Inputs, Media & Modals (`compose.tsx`, `log-vaccine.tsx`, `onboarding.tsx`, `(tabs)/settings.tsx`, `BabyForm.tsx`, `DateField.tsx`)
 - **Add / Edit baby (`BabyForm`):** header, name, birth date, optional due date, fixed Save. Edit baby adds the Memory book section and Delete under the fields. 
-- **Settings** (tab): app settings only, each applied at once, no Save. Top to bottom: Country and Language as two equal columns (country note under both); Appearance chips; **For all babies** (vaccine reminders, developmental leap windows); Privacy (app lock, diagnostics); Help & feedback; Your data (Export and Import as two equal columns with short labels, errors and progress above them at full width); footer note.
+- **Settings** (tab): app settings only, each applied at once, no Save. Top to bottom: Country and Language as two equal columns (country note under both); Appearance preview blocks; **For all babies** (vaccine reminders, developmental leap windows); Privacy (app lock, diagnostics); Help & feedback; Your data (Export and Import as two equal columns with short labels, errors and progress above them at full width); footer note.
 - **Text Input & Multiline Note Area:**
   - Label above (`14px`, SemiBold, `text`), `6px` gap to input. Never use floating labels.
   - Idle: `surfaceAlt`, `borderRadius: 16`, `1px` `border`, `minHeight: 48` (`minHeight: 120` multiline), `paddingHorizontal: 16`, `16px` `text`, placeholder in `textSubtle`.
@@ -219,10 +235,13 @@ All components below exist in BabyDiary today and must conform to these exact st
 - **Date Field (`DateField`):**
   - Android: Tappable `surfaceAlt` pill (`minHeight: 48`, `borderRadius: 9999`, `1px` `border`, calendar icon in `primary` + tabular date).
   - iOS: Native `DateTimePicker` with `themeVariant={colorScheme}` so dark/light picker chrome always matches the active theme.
-- **Select (`Select`, Country, Language):** `surfaceAlt` pill (`minHeight: 48`, `borderRadius: 9999`, `1px` `border`) with the selected label + `textMuted` chevron. Opens a fade modal over a `scrim` backdrop with a bottom sheet (`surfaceHigh`, `radius.xl` top corners, title + one `minHeight: 48` radio row per option; selected row `primarySoft` fill + `primary` SemiBold text). Country and Language are Selects, not chip groups. Country has a `textMuted` caption note under its label (why it is asked: vaccine schedule); it defaults from the language. Language options show each name in its own language and switch the app live.
-- **Selectable Chip Groups (Categories, Milestone Presets, Theme):**
+- **Select (`Select`, Country, Language):** `surfaceAlt` pill (`minHeight: 48`, `borderRadius: 9999`, `1px` `border`) with the selected label + `textMuted` chevron. Opens a fade modal over a `scrim` backdrop with a bottom sheet (`surfaceHigh`, `radius.xl` top corners, title + one `minHeight: 48` radio row per option; selected row `primarySoft` fill + `text` SemiBold text). Country and Language are Selects, not chip groups. Country has a `textMuted` caption note under its label (why it is asked: vaccine schedule); it defaults from the language. Language options show each name in its own language and switch the app live.
+- **Selectable Chip Groups (Categories, Milestone Presets):**
   - Wrapping flex row (`gap: 8`), `minHeight: 42–44`, `paddingHorizontal: 16`, `borderRadius: 9999`.
   - Idle: `surfaceAlt` + `1px` `border` + `text` (category chips include an `8px` category dot). Selected: `primary` + `onPrimary` SemiBold.
+- **Theme Preview Blocks (`ThemePicker`, Settings → Appearance):**
+  - Three equal radio blocks: Dark, Light, Pink. Each draws a card, two text lines and a button with **that theme's own tokens**, name underneath.
+  - Selected: `2px` `text` outline, filled radio dot and bold name (never colour alone). Before the first pick, the theme the phone shows is selected.
 - **Setting Toggle Row:**
   - `minHeight: 48–52`, label (`15px` SemiBold `text`) + optional 1-line helper (`13px` `textMuted`) on left; `Switch` on right using **`secondary`** (`#8FB8A6` / `#6D9C89`) active track + white thumb, and `surfaceAlt` track + `textMuted` thumb when off.
 - **Photo Attachment Strip (Composer):**
@@ -260,11 +279,11 @@ All components below exist in BabyDiary today and must conform to these exact st
 
 ---
 
-## 7. Dark / Light Mode Implementation Rules for Agents
+## 7. Theme Implementation Rules for Agents
 
 Every coding agent modifying UI files MUST follow these rules:
 
-1. **Single Theme Hook (`useTheme()`):** Never import a static light-only `theme` object in screens. Expose `darkTheme`, `lightTheme`, and `useTheme()` backed by React Native's `useColorScheme()` (respecting `app.json` `"userInterfaceStyle": "automatic"`). Optionally support a user override in Settings (`System` / `Dark (Dusk)` / `Light (Dawn)`).
+1. **Single Theme Hook (`useTheme()`):** Never import a static `theme` object in screens; use `useTheme()` or `makeStyles` (one sheet per theme). The options are **Dark**, **Light** and **Pink** (Settings preview blocks); there is no "System" option. Until the first pick the app follows the phone (`app.json` `"userInterfaceStyle": "automatic"`), after that the pick stays. `isDark` is true only for Dark; only the theme previews read `themes.*` directly.
 2. **Zero Hardcoded Hex Colors in Screens:** Never write `#FFFFFF`, `#000000`, `#B3483F`, etc. inside `src/app/**` or `src/components/**`. Every color MUST come from `tokens.<role>`.
 3. **System Chrome Sync:**
    - Render `<StatusBar style={isDark ? "light" : "dark"} />` from `expo-status-bar`.
@@ -292,7 +311,7 @@ Agents and design prompts MUST NEVER introduce:
 
 ## 9. Agent Pre-Flight Checklist (Before Declaring Any UI Task Done)
 
-- [ ] Verified in **both** Dark Mode (`Dusk`) and Light Mode (`Dawn`) with zero hardcoded hex values in screen/component files.
+- [ ] Verified in **all three** themes (Dark, Light, Pink) with zero hardcoded hex values in screen/component files.
 - [ ] All text/background pairs meet WCAG AA (≥ 4.5:1 body, ≥ 3:1 large text); buttons use `onPrimary` dark plum ink on peach fills.
 - [ ] Alert colors (`alert` / `alertSurface`) appear **only** on vaccine due/overdue UI.
 - [ ] All tap targets are ≥ 48px (≥ 44px with `hitSlop` for compact icons); body text ≥ 16px.

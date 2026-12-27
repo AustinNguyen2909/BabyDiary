@@ -1,17 +1,29 @@
+import { useSyncExternalStore } from "react";
 import { Appearance } from "react-native";
 import Storage from "expo-sqlite/kv-store";
 
-export type ThemeOverride = "system" | "dark" | "light";
-const KEY = "theme:override";
+import { parseTheme, type ThemeName } from "./theme-choice.ts";
 
-export function getThemeOverride(): ThemeOverride {
-  const v = Storage.getItemSync(KEY);
-  return v === "dark" || v === "light" ? v : "system";
+const KEY = "theme:override";
+let choice = parseTheme(Storage.getItemSync(KEY));
+const listeners = new Set<() => void>();
+
+export const getThemeOverride = () => choice;
+
+// Light and Pink are both the "light" colour scheme, so a switch between them needs its own subscription.
+export function useThemeOverride() {
+  return useSyncExternalStore(
+    (l) => (listeners.add(l), () => void listeners.delete(l)),
+    getThemeOverride,
+    getThemeOverride, // server snapshot: web.output is "server"
+  );
 }
 
-/** Applies to the whole app (useColorScheme, StatusBar, native pickers); null-ish "unspecified" follows the OS. */
+/** Applies to the whole app (useTheme, StatusBar, native pickers); "unspecified" follows the OS. */
 // setColorScheme is missing on web, which the release export renders for its server manifest.
-export function applyThemeOverride(mode: ThemeOverride, persist = false) {
-  if (persist) Storage.setItemSync(KEY, mode);
-  Appearance.setColorScheme?.(mode === "system" ? "unspecified" : mode);
+export function applyThemeOverride(next: ThemeName | null, persist = false) {
+  if (persist && next) Storage.setItemSync(KEY, next);
+  choice = next;
+  Appearance.setColorScheme?.(next === null ? "unspecified" : next === "dark" ? "dark" : "light");
+  listeners.forEach((l) => l());
 }

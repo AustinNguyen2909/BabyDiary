@@ -164,21 +164,21 @@ Test notes: an iOS simulator app is a Mac process: `kill -SEGV <pid>` from the M
 | U3 Fixed header + bottom action on pushed screens | ✅ Android emulator / ⏳ iOS, long titles, large fonts | `d550164` | `Header`, `HeaderBar`, `FooterBar`; Settings and Health move to tabs in U6 |
 | U4 Pop-up forms, consent pop-up, tap outside to close | ✅ Android emulator / ⏳ iOS, TalkBack, VoiceOver | `065b2a9` | `PopupCard`; pop-ups stay open while saving, deleting, exporting or restoring |
 | U5 Baby menu, Edit baby screen | ✅ Android emulator / ⏳ iOS, TalkBack, VoiceOver, Appium | `d02c28d` | `BabyMenu`, `BabyForm`, `edit-baby`; editing or deleting another baby keeps the active one. A v2 restore keeps the baby ids, so the active baby also stays active after a restore if the backup has it. New strings need native-speaker review |
-| U6 Four tabs, floating bar, new Settings | ✅ Android emulator / ⏳ iOS, TalkBack, VoiceOver, Appium | this commit | `TabBar` + `useTabBarSpace`, `TabHeader`; Settings applies at once, country and leap windows for every baby. `dismissTo("/")` from another tab lands on Home. Open: a reminder tapped while the restore question is open may leave the question over Home; new strings need native-speaker review |
-| U7 Pink theme + appearance previews | ⬜ | | |
+| U6 Four tabs, floating bar, new Settings | ✅ Android emulator / ⏳ iOS, TalkBack, VoiceOver, Appium | `4257dcf` | `TabBar` + `useTabBarSpace`, `TabHeader`; Settings applies at once, country and leap windows for every baby. `dismissTo("/")` from another tab lands on Home. Open: a reminder tapped while the restore question is open may leave the question over Home; new strings need native-speaker review |
+| U7 Pink theme + appearance previews | ✅ Android emulator / ⏳ iOS (also the open status bar bug), TalkBack, VoiceOver | this commit | `ThemePicker`, `theme-choice.ts`; `onPrimarySoft` fixes soft-button contrast in Light and Pink; `theme.test.ts` checks contrast. For U11: `AGENTS.md` and `../docs/workflow.md` still name only Dusk and Dawn |
 | U8 Scrolling calendar, entries before birth, markers | ⬜ | | |
 | U9 Add menu | ⬜ | | |
 | U10 Bigger splash icon (native rebuild) | ⬜ | | |
 | U11 Documents, full run on both platforms | ⬜ | | |
 
-**Next: U7** (Pink theme, preview blocks, `onPrimarySoft`; plan item 3 "Appearance", §6). Then U8 and U9, which don't depend on it.
+**Next: U8** (scrolling calendar, entries before birth, birthdays, conception, upcoming vaccines; plan items 12 and 15 to 18, §6), then U9 (add menu).
 
 To resume on Android:
 - Emulator: `~/Library/Android/sdk/emulator/emulator -avd Mobile_Pixel_9_Pro_API_35 -memory 4096 -no-snapshot -no-boot-anim`. Its default 12 GB starves a 16 GB Mac: launches stall for over 60 s and flows fail at `name-input`.
 - Metro, from `mobile/`: `EXPO_PUBLIC_E2E=1 npx expo start --port 8081`, then `adb reverse tcp:8081 tcp:8081`. The debug build is installed; U5 to U9 need no native rebuild, U10 does.
 - Run lint, tsc and unit tests before the flows, not alongside. Don't edit `src/` while Maestro runs. Pass several flows to one `maestro test`.
 
-Open questions for the owner (neither blocks U7 to U9):
+Open questions for the owner (neither blocks U8 and U9):
 - Entries from before birth in the memory book? Default: left out.
 - Android splash icon: about 1.5x with the whole notebook (default), or crop closer to the baby so it looks bigger? iOS gets the full 3x.
 

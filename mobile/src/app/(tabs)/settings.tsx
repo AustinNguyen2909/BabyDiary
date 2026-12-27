@@ -8,7 +8,8 @@ import { ScrollView, Text, View } from "react-native";
 import { TabHeader } from "@/components/Header";
 import { RestoreBackup } from "@/components/RestoreBackup";
 import { useTabBarSpace } from "@/components/TabBar";
-import { Button, Chip, Hint, Label, Progress, Row, Section, Select, Switch } from "@/components/ui";
+import { ThemePicker } from "@/components/ThemePicker";
+import { Button, Hint, Label, Progress, Row, Section, Select, Switch } from "@/components/ui";
 import { LANG_NAMES, type Lang, type TKey } from "@/i18n";
 import { lang, setLang, t as tr } from "@/i18n/device";
 import { getConsent, setConsent, track } from "@/lib/monitoring";
@@ -16,7 +17,6 @@ import { authenticate, isLockEnabled, setLockEnabled } from "@/lib/app-lock-auth
 import { useBaby } from "@/lib/baby-context";
 import { getBabies, setAllCountry, setAllShowLeaps } from "@/lib/db";
 import { useExport } from "@/lib/use-export";
-import { applyThemeOverride, getThemeOverride, type ThemeOverride } from "@/lib/theme-override";
 import { ensureChannel, syncVaccineReminders } from "@/lib/reminders";
 import { COUNTRIES, scheduleFor } from "@/lib/vaccines";
 import { makeStyles, type, FONT } from "@/theme";
@@ -39,7 +39,6 @@ export default function Settings() {
   const [noPasscode, setNoPasscode] = useState(false);
   const [restoring, setRestoring] = useState(false);
   const { exporting, exportError, exportStatus, doExport } = useExport();
-  const [mode, setMode] = useState<ThemeOverride>(getThemeOverride);
   const styles = useStyles();
   if (!baby) return null;
 
@@ -134,18 +133,7 @@ export default function Settings() {
         {failed === "region" && <Hint>{tr("common.saveFailed")}</Hint>}
 
         <Label>{tr("settings.appearance")}</Label>
-        <View style={styles.chips}>
-          {(["system", "dark", "light"] as const).map((m) => (
-            <Chip
-              key={m}
-              testID={`settings-theme-${m}`}
-              accessibilityLabel={tr(`settings.theme.${m}`)}
-              label={tr(`settings.theme.${m}`)}
-              selected={mode === m}
-              onPress={() => (setMode(m), applyThemeOverride(m, true))}
-            />
-          ))}
-        </View>
+        <ThemePicker />
 
         <Section>
           <Text style={styles.sectionTitle}>{tr("settings.allBabies")}</Text>
@@ -227,6 +215,5 @@ const useStyles = makeStyles((t) => ({
   select: { alignSelf: "stretch", justifyContent: "space-between" },
   body: { fontFamily: FONT, fontSize: 13, lineHeight: 18, color: t.textMuted },
   muted: { ...type.caption, color: t.textMuted, marginTop: 12, textAlign: "center" },
-  chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   sectionTitle: { ...type.bodyMedium, color: t.text },
 }));

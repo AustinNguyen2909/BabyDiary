@@ -270,9 +270,9 @@ export const vi: Record<keyof typeof en, string> = {
   "restore.err.noSpace": "Không đủ dung lượng trống để khôi phục bản sao lưu này. Hãy giải phóng bộ nhớ rồi thử lại. Không có gì trên điện thoại này bị thay đổi.",
   "restore.err.other": "Không thể khôi phục bản sao lưu này. Không có gì trên điện thoại này bị thay đổi. Vui lòng thử lại.",
   "settings.appearance": "Giao diện",
-  "settings.theme.system": "Theo hệ thống",
-  "settings.theme.dark": "Tối (Dusk)",
-  "settings.theme.light": "Sáng (Dawn)",
+  "settings.theme.dark": "Tối",
+  "settings.theme.light": "Sáng",
+  "settings.theme.pink": "Hồng",
 
   "reminder.channel": "Nhắc lịch tiêm",
   "reminder.title": "Sắp đến lịch tiêm",

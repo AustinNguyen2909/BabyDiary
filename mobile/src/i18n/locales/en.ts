@@ -269,9 +269,9 @@ export const en = {
   "restore.err.noSpace": "Not enough free space to restore this backup. Free up some space and try again. Nothing on this phone was changed.",
   "restore.err.other": "Couldn't restore this backup. Nothing on this phone was changed. Please try again.",
   "settings.appearance": "Appearance",
-  "settings.theme.system": "System",
-  "settings.theme.dark": "Dark (Dusk)",
-  "settings.theme.light": "Light (Dawn)",
+  "settings.theme.dark": "Dark",
+  "settings.theme.light": "Light",
+  "settings.theme.pink": "Pink",
 
   "reminder.channel": "Vaccine reminders",
   "reminder.title": "Vaccines coming up",

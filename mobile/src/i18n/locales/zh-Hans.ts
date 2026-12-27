@@ -270,9 +270,9 @@ export const zhHans: Record<keyof typeof en, string> = {
   "restore.err.noSpace": "可用空间不足，无法恢复这个备份。请清理空间后重试。这部手机上的内容没有任何改动。",
   "restore.err.other": "无法恢复这个备份。这部手机上的内容没有任何改动。请重试。",
   "settings.appearance": "外观",
-  "settings.theme.system": "跟随系统",
-  "settings.theme.dark": "深色（Dusk）",
-  "settings.theme.light": "浅色（Dawn）",
+  "settings.theme.dark": "深色",
+  "settings.theme.light": "浅色",
+  "settings.theme.pink": "粉色",
 
   "reminder.channel": "疫苗提醒",
   "reminder.title": "疫苗接种时间快到了",

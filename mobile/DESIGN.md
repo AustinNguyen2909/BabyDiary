@@ -172,6 +172,10 @@ All components below exist in BabyDiary today and must conform to these exact st
   - Five equal slots (`flex: 1`, `minHeight: 48`): **Home**, **Calendar**, **Quick Add (`+`)** circular button (`56px × 56px`, protruding above the capsule, `primary` fill, `onPrimary` plus icon, soft warm elevation), **Health**, **Settings**. Labels are one line.
   - Active tab: `primary` icon + `12px` SemiBold label; Inactive tab: `textMuted`.
   - Every tab's scroll view takes `useTabBarSpace()` as bottom padding, so the last item scrolls clear of the bar.
+- **Add Menu** (`src/components/AddMenu.tsx`, table in `src/lib/add-menu.ts`)
+  - `+` turns into `×` and fans out buttons over a `scrimStrong` scrim: **Event**, **Health** → **Log**, **Foods**, **Growth** → **Temperature**, **Symptom**, **Medicine**, **Doctor visit**. `×` and the scrim close it; Android Back goes up one level.
+  - Button: `52px` `surfaceHigh` circle with a `text` icon, `onScrim` `12px` SemiBold label under it, `72px` wide, two lines at most. Offsets from the centre of `+` are pulled in on screens narrower than `324px`.
+  - In the tree, not a `Modal`, so the consent, update and lock screens cover it. Screen readers can't reach what is behind.
   - *Note:* Always render proper vector/SF Symbol icons on both iOS and Android (no empty box fallbacks).
 
 - **Tab Header** (`TabHeader` in `src/components/Header.tsx`, the four tabs)
@@ -274,6 +278,7 @@ All components below exist in BabyDiary today and must conform to these exact st
   - *Button press:* Subtle `scale(0.98)` spring press-in.
   - *Accordion expand (Phase & Focus cards):* Smooth chevron `180°` rotation + gentle opacity/layout fade (`220ms`).
   - *Voice recording indicator:* Slow, calm breathing pulse (`opacity: 0.45 → 1.0`, `scale: 0.86 → 1.0`, `1800ms` ease-in-out loop).
+  - *Add menu:* `+` rotates `45°`; a level's buttons spring out from behind `+` while the previous ones fade (`150ms`). Reduce Motion: fade only.
   - *Save entry confirmation:* Gentle subtle haptic feedback (light impact) — zero confetti explosions.
 - **Accessibility:** Always honor `useReducedMotion()` — disable transforms/pulses and fall back to instant or soft `150ms` opacity transitions when Reduce Motion is enabled.
 

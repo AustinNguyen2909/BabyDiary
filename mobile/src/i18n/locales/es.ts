@@ -68,6 +68,7 @@ export const es: Record<keyof typeof en, string> = {
   "tab.home": "Inicio",
   "tab.calendar": "Calendario",
   "tab.add": "Añadir un recuerdo",
+  "add.event": "Evento",
 
   "root.openError": "No pudimos abrir tu diario. Reinicia la app.",
 

@@ -6,14 +6,12 @@ import { Pressable, SectionList, Text, View } from "react-native";
 import { GrowthTab } from "@/components/GrowthTab";
 import { TabHeader } from "@/components/Header";
 import { useTabBarSpace } from "@/components/TabBar";
-import { Button, Chip, Icon, type IconName } from "@/components/ui";
+import { Button, Chip, Icon } from "@/components/ui";
 import { fmtDate, fmtTime, lang, t as tr } from "@/i18n/device";
 import { listFood, type Food } from "@/lib/food";
 import { useBaby } from "@/lib/baby-context";
-import { dateOfAt, groupByDay, HEALTH_KINDS, listHealth, listHealthDay, type HealthItem, type HealthKind } from "@/lib/health";
+import { dateOfAt, groupByDay, HEALTH_KINDS, KIND_ICON, listHealth, listHealthDay, type HealthItem } from "@/lib/health";
 import { cardShadow, makeStyles, radius, type, useTheme } from "@/theme";
-
-const KIND_ICON: Record<HealthKind, IconName> = { temperature: "thermometer", symptom: "note", medicine: "pill", visit: "health" };
 
 // Three tabs: Log, Foods, Growth. Vaccines join as another section later.
 type Tab = "log" | "foods" | "growth";

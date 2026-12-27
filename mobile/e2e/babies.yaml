@@ -20,6 +20,7 @@ appId: com.app.colly.babyjournal
 - assertVisible: { id: baby-switch } # shown with one baby too
 
 - tapOn: { id: tab-add }
+- tapOn: { id: add-event }
 - extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
 - tapOn: { id: compose-note }
 - inputText: Maya note
@@ -44,6 +45,7 @@ appId: com.app.colly.babyjournal
 
 # A draft for Leo, then the app is killed: Leo is still active
 - tapOn: { id: tab-add }
+- tapOn: { id: add-event }
 - extendedWaitUntil: { visible: "For Leo", timeout: 10000 }
 - tapOn: { id: compose-note }
 - inputText: Leo note
@@ -62,6 +64,7 @@ appId: com.app.colly.babyjournal
 - scrollUntilVisible: { element: { id: recent-memory }, centerElement: true }
 - assertVisible: ".*Maya note.*"
 - tapOn: { id: tab-add }
+- tapOn: { id: add-event }
 - extendedWaitUntil: { visible: { id: draft-continue }, timeout: 10000 }
 - assertVisible: "For Leo"
 - tapOn: { id: draft-continue }
@@ -96,6 +99,7 @@ appId: com.app.colly.babyjournal
 - extendedWaitUntil: { notVisible: { id: baby-option-0 }, timeout: 10000 }
 - assertVisible: "Maya"
 - tapOn: { id: tab-add }
+- tapOn: { id: add-event }
 - extendedWaitUntil: { visible: { id: draft-continue }, timeout: 10000 }
 - tapOn: { id: draft-continue }
 - extendedWaitUntil: { visible: { id: draft-discard }, timeout: 10000 }
@@ -109,6 +113,7 @@ appId: com.app.colly.babyjournal
 # Twins: one save, two independent entries (Maya is active)
 - extendedWaitUntil: { visible: { id: tab-add }, timeout: 10000 }
 - tapOn: { id: tab-add }
+- tapOn: { id: add-event }
 - extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
 - tapOn: { id: compose-note }
 - inputText: Both smiled

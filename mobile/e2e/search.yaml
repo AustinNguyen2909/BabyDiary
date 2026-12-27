@@ -14,6 +14,7 @@ appId: com.app.colly.babyjournal
 - tapOn: { id: consent-no, optional: true }
 - extendedWaitUntil: { visible: { id: home-header }, timeout: 10000 }
 - tapOn: { id: tab-add }
+- tapOn: { id: add-event }
 - extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
 - tapOn: { id: compose-note }
 - inputText: Pear puree
@@ -21,6 +22,7 @@ appId: com.app.colly.babyjournal
 - scrollUntilVisible: { element: { id: compose-save } }
 - tapOn: { id: compose-save }
 - tapOn: { id: tab-add }
+- tapOn: { id: add-event }
 - extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
 - tapOn: { id: compose-note }
 - inputText: Big smile

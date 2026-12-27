@@ -1,0 +1,105 @@
+appId: com.app.colly.babyjournal
+# Add menu (U9): all 7 ways through it, × and the scrim close it, Android Back goes one level at a time, closed after a form.
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil: { visible: { id: name-input }, timeout: 90000 } # dev build: first JS load from Metro can take ~40s on the emulator
+- tapOn: { id: name-input }
+- inputText: Kai
+- hideKeyboard
+- tapOn: { id: country-select }
+- tapOn: { id: country-select-US }
+- tapOn: { id: continue-button }
+- tapOn: { id: reminders-skip, optional: true }
+- tapOn: { id: consent-no, optional: true }
+- extendedWaitUntil: { visible: { id: home-header }, timeout: 10000 }
+
+# × closes it
+- tapOn: { id: tab-add }
+- extendedWaitUntil: { visible: { id: add-event }, timeout: 10000 }
+- assertNotVisible: { id: add-foods }
+- tapOn: { id: tab-add }
+- extendedWaitUntil: { notVisible: { id: add-event }, timeout: 10000 }
+# so does tapping the dimmed area
+- tapOn: { id: tab-add }
+- extendedWaitUntil: { visible: { id: popup-backdrop }, timeout: 10000 }
+- tapOn: { id: popup-backdrop }
+- extendedWaitUntil: { notVisible: { id: add-event }, timeout: 10000 }
+
+# 1: Event
+- tapOn: { id: tab-add }
+- tapOn: { id: add-event }
+- extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
+- scrollUntilVisible: { element: { id: compose-cancel } }
+- tapOn: { id: compose-cancel }
+- extendedWaitUntil: { visible: { id: home-header }, timeout: 10000 }
+- assertNotVisible: { id: add-event }
+# 2: Foods
+- tapOn: { id: tab-add }
+- tapOn: { id: add-health }
+- tapOn: { id: add-foods }
+- extendedWaitUntil: { visible: { id: food-cancel }, timeout: 10000 }
+- tapOn: { id: food-cancel }
+- extendedWaitUntil: { visible: { id: home-header }, timeout: 10000 }
+- assertNotVisible: { id: add-foods }
+# 3: Growth
+- tapOn: { id: tab-add }
+- tapOn: { id: add-health }
+- tapOn: { id: add-growth }
+- extendedWaitUntil: { visible: { id: growth-cancel }, timeout: 10000 }
+- tapOn: { id: growth-cancel }
+- extendedWaitUntil: { visible: { id: home-header }, timeout: 10000 }
+# 4: Temperature
+- tapOn: { id: tab-add }
+- tapOn: { id: add-health }
+- tapOn: { id: add-log }
+- tapOn: { id: add-log-temperature }
+- extendedWaitUntil: { visible: { id: health-temp }, timeout: 10000 }
+- tapOn: { id: health-cancel }
+- extendedWaitUntil: { visible: { id: home-header }, timeout: 10000 }
+# 5: Symptom
+- tapOn: { id: tab-add }
+- tapOn: { id: add-health }
+- tapOn: { id: add-log }
+- tapOn: { id: add-log-symptom }
+- extendedWaitUntil: { visible: { id: health-text }, timeout: 10000 }
+- assertVisible: "Symptom"
+- tapOn: { id: health-cancel }
+- extendedWaitUntil: { visible: { id: home-header }, timeout: 10000 }
+# 6: Medicine
+- tapOn: { id: tab-add }
+- tapOn: { id: add-health }
+- tapOn: { id: add-log }
+- tapOn: { id: add-log-medicine }
+- extendedWaitUntil: { visible: { id: health-text }, timeout: 10000 }
+- assertVisible: "Medicine"
+- tapOn: { id: health-cancel }
+- extendedWaitUntil: { visible: { id: home-header }, timeout: 10000 }
+# 7: Doctor visit
+- tapOn: { id: tab-add }
+- tapOn: { id: add-health }
+- tapOn: { id: add-log }
+- tapOn: { id: add-log-visit }
+- extendedWaitUntil: { visible: { id: health-note }, timeout: 10000 }
+- assertVisible: "Doctor visit"
+- tapOn: { id: health-cancel }
+- extendedWaitUntil: { visible: { id: home-header }, timeout: 10000 }
+- assertNotVisible: { id: add-log-visit }
+
+# Android Back: one level at a time, then gone, still in the app on the same tab
+- runFlow:
+    when: { platform: Android }
+    commands:
+      - tapOn: { id: tab-add }
+      - tapOn: { id: add-health }
+      - tapOn: { id: add-log }
+      - extendedWaitUntil: { visible: { id: add-log-temperature }, timeout: 10000 }
+      - back
+      - extendedWaitUntil: { visible: { id: add-log }, timeout: 10000 }
+      - assertNotVisible: { id: add-log-temperature }
+      - back
+      - extendedWaitUntil: { visible: { id: add-event }, timeout: 10000 }
+      - assertNotVisible: { id: add-log }
+      - back
+      - extendedWaitUntil: { notVisible: { id: add-event }, timeout: 10000 }
+      - assertVisible: { id: home-header }

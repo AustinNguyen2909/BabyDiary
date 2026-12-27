@@ -15,7 +15,7 @@ import { t as tr } from "@/i18n/device";
 import { cardShadow, makeStyles, radius, type, useTheme, FONT } from "@/theme";
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
-const SPRING = { damping: 20, stiffness: 180, mass: 0.9 };
+export const SPRING = { damping: 20, stiffness: 180, mass: 0.9 };
 
 /** Spring press-in (DESIGN.md §6): scale 0.98 + opacity 0.9; opacity only with Reduce Motion. Disabled rests at 0.45 opacity. */
 export function usePressFeedback(disabled?: boolean | null) {
@@ -86,6 +86,9 @@ const ICONS = {
   alertCircle: { ios: "exclamationmark.circle", android: "error" },
   pencil: { ios: "pencil", android: "edit" },
   cake: { ios: "birthday.cake", android: "cake" },
+  food: { ios: "fork.knife", android: "restaurant" },
+  growth: { ios: "ruler", android: "straighten" },
+  log: { ios: "list.bullet.clipboard", android: "assignment" },
   filter: { ios: "line.3.horizontal.decrease.circle", android: "filter_list" },
 } as const;
 

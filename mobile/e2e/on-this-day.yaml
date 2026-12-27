@@ -26,6 +26,7 @@ appId: com.app.colly.babyjournal
       - assertVisible: "Kai is 1 month today"
       - assertNotVisible: { id: memory-card }
       - tapOn: { id: tab-add }
+      - tapOn: { id: add-event }
       - extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
       - tapOn: { id: compose-note }
       - inputText: A month ago

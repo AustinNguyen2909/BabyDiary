@@ -1,16 +1,13 @@
-import { router, type Tabs } from "expo-router";
-import type { ComponentProps } from "react";
+import type { Tabs } from "expo-router";
+import { useRef, type ComponentProps, type ComponentRef, type RefObject } from "react";
 import { Pressable, Text, View } from "react-native";
-import Animated from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { Icon, usePressFeedback } from "@/components/ui";
+import { Icon } from "@/components/ui";
 import { t as tr } from "@/i18n/device";
 import { makeStyles, radius, useTheme, FONT } from "@/theme";
 
 type TabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>["tabBar"]>>[0];
-
-const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 const TABS = {
   index: { label: "tab.home", icon: "home", testID: "tab-home" },
@@ -29,11 +26,15 @@ export function useTabBarSpace() {
 }
 
 // Floating capsule over the content: Home · Calendar · Quick Add · Health · Settings (DESIGN.md §5.2).
-export function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
+// The + itself is drawn by AddMenu, above its scrim; here is its empty place, reported relative to `root`.
+export function TabBar({ state, emitter, navigateToTab, root, onPlus }: TabBarProps & { root: RefObject<ComponentRef<typeof View> | null>; onPlus: (centre: { x: number; y: number }) => void }) {
   const s = useStyles();
   const { tokens: t } = useTheme();
   const { bottom } = useSafeAreaInsets();
-  const press = usePressFeedback();
+  const plus = useRef<ComponentRef<typeof View>>(null);
+  const measure = () => {
+    if (root.current) plus.current?.measureLayout(root.current, (x, y, w, h) => onPlus({ x: x + w / 2, y: y + h / 2 }));
+  };
   const tab = (name: keyof typeof TABS) => {
     const route = state.routes.find((r) => r.name === name);
     if (!route) return null;
@@ -58,14 +59,12 @@ export function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
     );
   };
   return (
-    <View pointerEvents="box-none" style={[s.wrap, { paddingBottom: bottom + GAP }]}>
+    <View pointerEvents="box-none" onLayout={measure} style={[s.wrap, { paddingBottom: bottom + GAP }]}>
       <View style={s.bar}>
         {tab("index")}
         {tab("calendar")}
         <View style={s.slot}>
-          <AnimatedPressable testID="tab-add" accessibilityRole="button" accessibilityLabel={tr("tab.add")} onPress={() => router.push("/compose")} onPressIn={press.onPressIn} onPressOut={press.onPressOut} style={[s.add, press.style]}>
-            <Icon name="plus" size={26} color={t.onPrimary} />
-          </AnimatedPressable>
+          <View ref={plus} collapsable={false} style={s.plus} />
         </View>
         {tab("health")}
         {tab("settings")}
@@ -84,8 +83,5 @@ const useStyles = makeStyles((t) => ({
   tab: { flex: 1, minHeight: 48, alignItems: "center", justifyContent: "center", gap: 2 },
   slot: { flex: 1, alignItems: "center" },
   label: { fontFamily: FONT, fontSize: 12, fontWeight: "600" },
-  add: {
-    width: 56, height: 56, borderRadius: radius.pill, backgroundColor: t.primary, alignItems: "center", justifyContent: "center", marginTop: -24,
-    shadowColor: t.shadow, shadowOpacity: 0.18, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4,
-  },
+  plus: { width: 56, height: 56, marginTop: -24 },
 }));

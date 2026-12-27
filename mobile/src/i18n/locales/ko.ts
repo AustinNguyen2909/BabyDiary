@@ -68,6 +68,7 @@ export const ko: Record<keyof typeof en, string> = {
   "tab.home": "홈",
   "tab.calendar": "캘린더",
   "tab.add": "추억 추가",
+  "add.event": "이벤트",
 
   "root.openError": "일기를 열지 못했어요. 앱을 다시 시작해 주세요.",
 

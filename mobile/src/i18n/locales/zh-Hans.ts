@@ -68,6 +68,7 @@ export const zhHans: Record<keyof typeof en, string> = {
   "tab.home": "首页",
   "tab.calendar": "日历",
   "tab.add": "添加回忆",
+  "add.event": "事件",
 
   "root.openError": "没能打开你的日记，请重新启动应用。",
 

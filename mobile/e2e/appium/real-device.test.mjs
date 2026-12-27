@@ -49,6 +49,7 @@ async function pickPhoto() {
 
 async function newEntry({ note, date, photo = false }) {
   await tapId(d, "tab-add");
+  await tapId(d, "add-event");
   if (date) {
     await tapId(d, "compose-date");
     await pickDate(d, new Date(), date);
@@ -110,6 +111,7 @@ run("airplane mode: photo entry, export and memory book work offline", { timeout
 run("voice note records to the 2-minute cap, auto-stops, plays and saves", { timeout: 300_000 }, async () => {
   await onboard(d, { name: "Rio" });
   await tapId(d, "tab-add");
+  await tapId(d, "add-event");
   await tapId(d, "voice-record");
   await tapIfShown(d, "(?i)while using the app|allow");
   await waitId(d, "voice-stop");

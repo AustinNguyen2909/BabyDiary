@@ -18,6 +18,7 @@ appId: com.app.colly.babyjournal
 
 # New entry: killed, then restored and saved
 - tapOn: { id: tab-add }
+- tapOn: { id: add-event }
 - extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
 - assertNotVisible: { id: draft-restored }
 - tapOn: { id: compose-note }
@@ -29,6 +30,7 @@ appId: com.app.colly.babyjournal
 - launchApp
 - extendedWaitUntil: { visible: { id: tab-add }, timeout: 90000 }
 - tapOn: { id: tab-add }
+- tapOn: { id: add-event }
 - extendedWaitUntil: { visible: { id: draft-restored }, timeout: 10000 }
 - assertVisible: { id: compose-note, text: "First bath" }
 - assertVisible: { id: milestone-first-smile }
@@ -39,6 +41,7 @@ appId: com.app.colly.babyjournal
 
 # Saving cleared the draft
 - tapOn: { id: tab-add }
+- tapOn: { id: add-event }
 - extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
 - assertNotVisible: { id: draft-restored }
 - scrollUntilVisible: { element: { id: compose-cancel } }
@@ -56,10 +59,12 @@ appId: com.app.colly.babyjournal
 - launchApp
 - extendedWaitUntil: { visible: { id: tab-add }, timeout: 90000 }
 - tapOn: { id: tab-add }
+- tapOn: { id: add-event }
 - extendedWaitUntil: { visible: { id: draft-later }, timeout: 10000 }
 - tapOn: { id: draft-later }
 - extendedWaitUntil: { visible: { id: tab-add }, timeout: 10000 }
 - tapOn: { id: tab-add }
+- tapOn: { id: add-event }
 - extendedWaitUntil: { visible: { id: draft-continue }, timeout: 10000 }
 - tapOn: { id: draft-continue }
 - extendedWaitUntil: { visible: { id: draft-restored }, timeout: 10000 }

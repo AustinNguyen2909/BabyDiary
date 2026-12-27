@@ -22,12 +22,14 @@ appId: com.app.colly.babyjournal
       - tapOn: { id: consent-no, optional: true }
       # Android Back keeps the composer's draft; the restore below must clear it
       - tapOn: { id: tab-add }
+      - tapOn: { id: add-event }
       - tapOn: { id: compose-note }
       - inputText: Old draft
       - hideKeyboard
       - back
       - extendedWaitUntil: { visible: { id: tab-add }, timeout: 10000 }
       - tapOn: { id: tab-add }
+      - tapOn: { id: add-event }
       - extendedWaitUntil: { visible: { id: draft-restored }, timeout: 10000 }
       - back
       - extendedWaitUntil: { visible: { id: home-header }, timeout: 10000 }
@@ -47,6 +49,7 @@ appId: com.app.colly.babyjournal
       - extendedWaitUntil: { visible: { id: home-header }, timeout: 20000 } # restored from Settings, lands on the Home tab
       - extendedWaitUntil: { visible: "Restored Mia", timeout: 20000 }
       - tapOn: { id: tab-add }
+      - tapOn: { id: add-event }
       - extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
       - assertNotVisible: { id: draft-restored }
       - back

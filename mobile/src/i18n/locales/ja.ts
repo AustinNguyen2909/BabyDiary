@@ -68,6 +68,7 @@ export const ja: Record<keyof typeof en, string> = {
   "tab.home": "ホーム",
   "tab.calendar": "カレンダー",
   "tab.add": "思い出を追加",
+  "add.event": "できごと",
 
   "root.openError": "日記を開けませんでした。アプリを再起動してください。",
 

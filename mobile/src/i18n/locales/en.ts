@@ -67,6 +67,7 @@ export const en = {
   "tab.home": "Home",
   "tab.calendar": "Calendar",
   "tab.add": "Add a memory",
+  "add.event": "Event",
 
   "root.openError": "Couldn't open your diary. Please restart the app.",
 

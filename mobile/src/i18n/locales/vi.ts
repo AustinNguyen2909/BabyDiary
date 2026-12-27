@@ -68,6 +68,7 @@ export const vi: Record<keyof typeof en, string> = {
   "tab.home": "Trang chủ",
   "tab.calendar": "Lịch",
   "tab.add": "Thêm kỷ niệm",
+  "add.event": "Sự kiện",
 
   "root.openError": "Không mở được nhật ký của bạn. Vui lòng khởi động lại ứng dụng.",
 

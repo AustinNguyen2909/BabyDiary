@@ -1,6 +1,9 @@
+import type { IconName } from "../components/ui.tsx";
+
 // Health log: stores and lists what the parent typed. Never interprets it (no thresholds, colors or advice).
 export const HEALTH_KINDS = ["temperature", "symptom", "medicine", "visit"] as const;
 export type HealthKind = (typeof HEALTH_KINDS)[number];
+export const KIND_ICON: Record<HealthKind, IconName> = { temperature: "thermometer", symptom: "note", medicine: "pill", visit: "health" };
 
 export type HealthItem = { id: string; baby_id: string; at: string; kind: HealthKind; temp_c: number | null; text: string | null; note: string | null };
 

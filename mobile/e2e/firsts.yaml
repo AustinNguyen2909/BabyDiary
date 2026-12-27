@@ -18,6 +18,7 @@ appId: com.app.colly.babyjournal
 - extendedWaitUntil: { visible: { id: firsts-empty }, timeout: 10000 }
 - tapOn: { id: firsts-back }
 - tapOn: { id: tab-add }
+- tapOn: { id: add-event }
 - extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
 - tapOn: { id: compose-note }
 - inputText: Plain day
@@ -25,6 +26,7 @@ appId: com.app.colly.babyjournal
 - scrollUntilVisible: { element: { id: compose-save } }
 - tapOn: { id: compose-save }
 - tapOn: { id: tab-add }
+- tapOn: { id: add-event }
 - extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
 - tapOn: { id: compose-note }
 - inputText: First bath

@@ -80,7 +80,7 @@ Reasoning, checked against the code (2026-12-18):
 Phone backups: iOS and Android may back up app data to the user's iCloud or Google account. That is done by the operating system, not by the app, and does not count as collection by the developer. The app does not claim otherwise: the text above says the phone's own backup may include the diary. Android backs up only small app data (about 25 MB), so the export file stays the way to keep a large diary safe.
 
 Other store answers:
-- Google Play Data safety: no data collected, no data shared. Data is not encrypted in transit because it is never in transit. The user can delete data by deleting the app or a baby's diary in Settings.
+- Google Play Data safety: no data collected, no data shared. Data is not encrypted in transit because it is never in transit. The user can delete data by deleting the app or a baby's diary in Edit baby.
 - Apple: no tracking, so no App Tracking Transparency prompt. Export compliance: uses no encryption beyond what the OS provides (`ITSAppUsesNonExemptEncryption` check before submission).
 - Content rights, ads and in-app purchases: none.
 

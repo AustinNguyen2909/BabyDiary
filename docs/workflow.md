@@ -39,7 +39,7 @@ Put these in every Worker brief that touches UI, and check them yourself before 
 **Design system** (`mobile/DESIGN.md`, visual reference `docs/babydiary_dusk_lullaby_design_system_ui_component_kit.html`)
 - Colors only from theme tokens: `makeStyles((t) => …)` / `useTheme()` from `mobile/src/theme.ts`. No hex/rgba in `mobile/src/app/**` or `mobile/src/components/**`.
 - Reuse `mobile/src/components/ui.tsx` (`Button`, `Chip`, `Input`, `Label`, `Hint`, `Row`, `Switch`, `Icon`) before writing a new control. Icons come from `Icon` (SF Symbols on iOS, Material Symbols on Android); no emoji or text glyphs as icons.
-- Works in **Dusk (dark) and Dawn (light)**: check both on a device. Use `type.*` text styles, `radius.*`, and 48 px tap targets.
+- Works in **Dusk (dark), Dawn (light) and Pink**: check all three on a device. Use `type.*` text styles, `radius.*`, and 48 px tap targets.
 - Motion uses the shared press spring and respects Reduce Motion.
 - Keep every existing `testID` and accessibility prop.
 

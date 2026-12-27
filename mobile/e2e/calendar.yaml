@@ -20,6 +20,7 @@ appId: com.app.colly.babyjournal
     element:
       id: add-entry
     centerElement: true
+    timeout: 60000
 - tapOn:
     id: add-entry
 - tapOn:

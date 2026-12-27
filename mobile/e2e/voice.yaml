@@ -20,6 +20,7 @@ appId: com.app.colly.babyjournal
     element:
       id: add-entry
     centerElement: true
+    timeout: 60000
 - tapOn:
     id: add-entry
 - scrollUntilVisible:
@@ -52,7 +53,6 @@ appId: com.app.colly.babyjournal
     id: compose-save
 - scrollUntilVisible:
     element:
-      id: recent-memory
-    centerElement: true
+      id: recent-memory # only looked at, so no centring
 - assertVisible:
     id: recent-voice

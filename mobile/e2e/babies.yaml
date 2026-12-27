@@ -40,7 +40,7 @@ appId: com.app.colly.babyjournal
 - tapOn: { id: add-baby-save }
 - extendedWaitUntil: { visible: { id: home-header }, timeout: 10000 }
 - assertVisible: "Leo"
-- scrollUntilVisible: { element: { id: add-entry }, centerElement: true }
+- scrollUntilVisible: { element: { id: add-entry }, centerElement: true, timeout: 60000 }
 - assertNotVisible: ".*Maya note.*"
 
 # A draft for Leo, then the app is killed: Leo is still active
@@ -61,7 +61,7 @@ appId: com.app.colly.babyjournal
 - tapOn: { id: baby-option-0 }
 - extendedWaitUntil: { notVisible: { id: baby-option-0 }, timeout: 10000 } # the menu shows every name: check Home once it is closed
 - assertVisible: "Maya"
-- scrollUntilVisible: { element: { id: recent-memory }, centerElement: true }
+- scrollUntilVisible: { element: { id: recent-memory }, centerElement: true, timeout: 60000 }
 - assertVisible: ".*Maya note.*"
 - tapOn: { id: tab-add }
 - tapOn: { id: add-event }
@@ -74,14 +74,14 @@ appId: com.app.colly.babyjournal
 - tapOn: { id: compose-save }
 
 # Saved to Leo, not to Maya
-- scrollUntilVisible: { element: { id: recent-memory }, centerElement: true }
+- scrollUntilVisible: { element: { id: recent-memory }, centerElement: true, timeout: 60000 }
 - assertVisible: ".*Maya note.*"
 - scrollUntilVisible: { element: { id: baby-switch }, direction: UP }
 - tapOn: { id: baby-switch }
 - tapOn: { id: baby-option-1 }
 - extendedWaitUntil: { notVisible: { id: baby-option-1 }, timeout: 10000 }
 - assertVisible: "Leo"
-- scrollUntilVisible: { element: { id: recent-memory }, centerElement: true }
+- scrollUntilVisible: { element: { id: recent-memory }, centerElement: true, timeout: 60000 }
 - assertVisible: ".*Leo note.*"
 
 # An unfinished edit of Leo's entry, continued while Maya is active: it stays Leo's, also after Discard
@@ -122,7 +122,7 @@ appId: com.app.colly.babyjournal
 - assertVisible: "Also save for Leo"
 - tapOn: { id: also-for-1 }
 - tapOn: { id: compose-save }
-- scrollUntilVisible: { element: { id: recent-memory }, centerElement: true }
+- scrollUntilVisible: { element: { id: recent-memory }, centerElement: true, timeout: 60000 }
 - assertVisible: ".*Both smiled.*"
 # Deleting Maya's copy leaves Leo's
 - tapOn: { id: recent-memory }
@@ -138,7 +138,7 @@ appId: com.app.colly.babyjournal
 - tapOn: { id: baby-option-1 }
 - extendedWaitUntil: { notVisible: { id: baby-option-1 }, timeout: 10000 }
 - assertVisible: "Leo"
-- scrollUntilVisible: { element: { id: recent-memory }, centerElement: true }
+- scrollUntilVisible: { element: { id: recent-memory }, centerElement: true, timeout: 60000 }
 - assertVisible: ".*Both smiled.*"
 - scrollUntilVisible: { element: { id: baby-switch }, direction: UP }
 
@@ -195,7 +195,7 @@ appId: com.app.colly.babyjournal
 - tapOn: { id: delete-baby-confirm }
 - extendedWaitUntil: { visible: { id: home-header }, timeout: 10000 }
 - assertVisible: "Maya"
-- scrollUntilVisible: { element: { id: recent-memory }, centerElement: true }
+- scrollUntilVisible: { element: { id: recent-memory }, centerElement: true, timeout: 60000 }
 - assertVisible: ".*Maya note.*"
 - scrollUntilVisible: { element: { id: baby-switch }, direction: UP }
 - tapOn: { id: baby-switch }

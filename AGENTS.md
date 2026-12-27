@@ -21,7 +21,7 @@ Paths in `docs/` plans written before 2026-12-19 (`src/…`, `e2e/…`, `app.jso
 
 ## Rules for every part
 - **Privacy:** no diary content, photos, voice notes, baby details or health data ever leaves the phone through monitoring, feedback or the backend. See section 0 of `docs/prerelease_plan.md`.
-- **Design:** follow the folder's `DESIGN.md`; brand tokens come from `mobile/DESIGN.md` ("Dusk & Lullaby", dark and light; see `DESIGN.md`) and the visual reference `docs/babydiary_dusk_lullaby_design_system_ui_component_kit.html`.
+- **Design:** follow the folder's `DESIGN.md`; brand tokens come from `mobile/DESIGN.md` ("Dusk & Lullaby": Dark, Light and Pink; see `DESIGN.md`) and the visual reference `docs/babydiary_dusk_lullaby_design_system_ui_component_kit.html`.
 - **Languages:** user-facing text ships in English, Vietnamese, Spanish, Japanese, Korean and Simplified Chinese. The admin portal is English only.
 - **Secrets:** never commit keys, tokens or `.dev.vars`; use Wrangler secrets and EAS secrets.
 

@@ -108,7 +108,7 @@ Colly is made for parents and caregivers, not for children to use, and it isn't 
 
 ## 7. Your choices and rights
 
-- **Diary data:** you're in full control on your phone. Delete an entry, delete a baby's diary in Settings (Delete [name]'s diary), or delete the app.
+- **Diary data:** you're in full control on your phone. Delete an entry, delete a baby's diary (tap the baby's name, then the pencil, then Delete [name]'s diary), or delete the app.
 - **Diagnostics:** turn "Help improve Colly" off in Settings at any time.
 - **Feedback:** you can ask us to see, correct or delete a report you sent. Give us the reference code shown after sending (for example BD-7K2Q), or the email address you used.
 

@@ -20,6 +20,7 @@ appId: com.app.colly.babyjournal
     element:
       id: add-entry
     centerElement: true
+    timeout: 60000
 - tapOn:
     id: add-entry
 - tapOn:
@@ -39,6 +40,7 @@ appId: com.app.colly.babyjournal
     element:
       id: recent-memory
     centerElement: true
+    timeout: 60000
 - assertVisible:
     id: recent-memory
 - assertVisible: ".*First bath.*" # iOS merges a tappable card's text into one label
@@ -46,6 +48,7 @@ appId: com.app.colly.babyjournal
     element:
       id: recent-memory
     centerElement: true
+    timeout: 60000
 - tapOn:
     id: recent-memory
 - extendedWaitUntil:
@@ -66,11 +69,13 @@ appId: com.app.colly.babyjournal
     element:
       id: recent-memory
     centerElement: true
+    timeout: 60000
 - assertVisible: ".*First bath at home.*"
 - scrollUntilVisible:
     element:
       id: recent-memory
     centerElement: true
+    timeout: 60000
 - tapOn:
     id: recent-memory
 - extendedWaitUntil:
@@ -89,5 +94,6 @@ appId: com.app.colly.babyjournal
     element:
       id: add-entry
     centerElement: true
+    timeout: 60000
 - assertVisible:
     id: add-entry

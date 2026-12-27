@@ -159,8 +159,8 @@ All components below exist in BabyDiary today and must conform to these exact st
   - `minHeight: 44–48`, `surfaceAlt` pill (`Hide for this week`) or transparent (`Not now`), Label: `textMuted`.
 - **Destructive Soft Pill** (`Delete entry`)
   - Fill: `dangerSoft`, `minHeight: 48`, `borderRadius: 9999`, Label & trash line icon: `danger` (`16px`, SemiBold).
-- **Circular Icon Button** (Settings gear, Back chevron, `<` / `>` month arrows)
-  - `48px × 48px` (`44px × 44px` compact calendar arrows with `hitSlop={8}`), `borderRadius: 9999`, `surface` (header actions) or `surfaceAlt` (calendar nav) + `1px` `border`, `1.75px` stroke line icons (`expo-symbols` / crisp vector icons — never raw emoji or mismatched text glyphs `⚙︎`).
+- **Circular Icon Button** (header actions, Back chevron)
+  - `48px × 48px`, `borderRadius: 9999`, `surface` (Back) or `surfaceAlt` (calendar header actions) + `1px` `border`, `1.75px` stroke line icons (`expo-symbols` / crisp vector icons — never raw emoji or mismatched text glyphs `⚙︎`).
 
 - **Loading Button** (`Button loading`: export, import, create book, send, share, delete baby, composer and vaccine save)
   - Disabled, with an `ActivityIndicator` in the label colour instead of label and icon. The width doesn't change and the screen reader label stays. Not for instant local writes.

@@ -38,13 +38,13 @@ The app lock uses your phone's own passcode, so follow Apple's or Google's steps
 Not yet. Each phone has its own diary. You can send an export to your partner's phone, but restoring it replaces their diary.
 
 **How do I add twins or another baby?**
-Settings → **Add another baby**. Switch between babies on Home. An entry can be saved for more than one baby at once.
+Tap your baby's name at the top of Home, Calendar, Health or Settings, then **Add a baby**. Switch between babies in the same menu. An entry can be saved for more than one baby at once.
 
 **How do I change the language?**
 Colly follows your phone's language (English, Tiếng Việt, Español, 日本語, 한국어, 简体中文). You can choose another one in Settings → Language.
 
 **How do I delete my data?**
-Delete one entry from the entry itself, one baby's whole diary in Settings → Delete [name]'s diary, or everything by deleting the app. To delete a feedback report you sent us, email us with its reference code.
+Delete one entry from the entry itself, one baby's whole diary from the menu under your baby's name (tap the pencil next to the baby, then **Delete [name]'s diary**), or everything by deleting the app. To delete a feedback report you sent us, email us with its reference code.
 
 **Is Colly free?**
 Yes. No ads and no locked features. [TODO: update if Phase 3 premium ships]

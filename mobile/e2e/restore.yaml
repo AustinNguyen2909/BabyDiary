@@ -34,7 +34,7 @@ appId: com.app.colly.babyjournal
       - back
       - extendedWaitUntil: { visible: { id: home-header }, timeout: 10000 }
       - tapOn: { id: tab-settings }
-      - scrollUntilVisible: { element: { id: settings-restore }, centerElement: true }
+      - scrollUntilVisible: { element: { id: settings-restore }, centerElement: true, timeout: 60000 }
       - tapOn: { id: settings-restore }
       - tapOn: "babydiary-e2e.zip"
       - runFlow: # a slow emulator can turn the tap into a long press

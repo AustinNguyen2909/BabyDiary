@@ -80,6 +80,7 @@ test("two babies never see each other's rows", async () => {
   await saveEntry(only, "A", e("a1", "2026-03-05"), []);
   assert.equal(await yearHasEntries(only, "A", "2026-01-01", 1, "2026-12-31"), true);
   assert.equal(await yearHasEntries(only, "B", "2026-01-01", 1, "2026-12-31"), false);
+  assert.equal(await yearHasEntries(only, "A", "2026-06-01", 1, "2026-12-31"), true); // only an entry from before birth
   // export
   const all = await exportData(db);
   assert.deepEqual(all.babies.map((x) => x.name), ["Mia", "Leo"]);

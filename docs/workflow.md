@@ -4,7 +4,7 @@
 |---|---|---|---|
 | **Planner** | Claude Opus 5.5 (main Claude Code session) | Splits `docs/phase2_plan.md` into small tasks, briefs the Worker, reads the review, decides, commits | Writes feature code itself (except tiny fixes) |
 | **Worker** | `worker` subagent, Claude Sonnet (`.claude/agents/worker.md`) | Implements one task, runs lint/typecheck/tests | Commits, expands scope |
-| **Reviewer** | `agy` with Gemini 4 Neon (`scripts/review.sh`) | Reviews uncommitted diff vs task, returns JSON verdict | Edits files, runs commands |
+| **Reviewer** | `agy` with Gemini Helium High (`scripts/review.sh`) | Reviews uncommitted diff vs task, returns JSON verdict | Edits files, runs commands |
 
 ## Loop (one task at a time)
 
@@ -54,6 +54,6 @@ Put these in every Worker brief that touches UI, and check them yourself before 
 
 ## Setup notes
 - Requires a baseline commit first so the Reviewer only sees the current task's diff (right now the whole scaffold is untracked).
-- Reviewer model can be changed: `REVIEW_MODEL=gemini-4-neon-xhigh scripts/review.sh "..."` (see `agy models`).
+- Reviewer model can be changed: `REVIEW_MODEL=gemini-helium-xhigh scripts/review.sh "..."` (see `agy models`).
 - The Reviewer runs headless with shell commands denied; it reviews the diff and may read files.
 - Lock files and images are excluded from the review diff.

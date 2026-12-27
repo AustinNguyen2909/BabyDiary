@@ -206,6 +206,7 @@ export const en = {
   "book.error": "Couldn't create the book right now. Please try again.",
   "book.born": "Born {date}",
   "book.firstMonth": "First month",
+  "book.beforeBirth": "Before birth",
   "book.dialog": "Save your memory book",
   "book.voice_one": "{count} voice note recorded",
   "book.voice_other": "{count} voice notes recorded",

@@ -207,6 +207,7 @@ export const ko: Record<keyof typeof en, string> = {
   "book.error": "지금은 책을 만들 수 없어요. 다시 시도해 주세요.",
   "book.born": "{date} 출생",
   "book.firstMonth": "첫 달",
+  "book.beforeBirth": "태어나기 전",
   "book.dialog": "추억 책 저장",
   "book.voice_one": "음성 메모 {count}개 녹음됨",
   "book.voice_other": "음성 메모 {count}개 녹음됨",

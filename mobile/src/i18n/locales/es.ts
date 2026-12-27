@@ -207,6 +207,7 @@ export const es: Record<keyof typeof en, string> = {
   "book.error": "No se pudo crear el libro ahora. Inténtalo de nuevo.",
   "book.born": "Nació el {date}",
   "book.firstMonth": "Primer mes",
+  "book.beforeBirth": "Antes de nacer",
   "book.dialog": "Guardar tu libro de recuerdos",
   "book.voice_one": "{count} nota de voz grabada",
   "book.voice_other": "{count} notas de voz grabadas",

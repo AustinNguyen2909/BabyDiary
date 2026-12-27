@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Reviewer: runs agy (Gemini 4 Neon) read-only on the uncommitted changes and prints a JSON verdict.
+# Reviewer: runs agy (Gemini Helium High) read-only on the uncommitted changes and prints a JSON verdict.
 # Usage: scripts/review.sh "<task description from a plan in docs/>"
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
 TASK="${1:?usage: scripts/review.sh \"<task description>\"}"
-MODEL="${REVIEW_MODEL:-gemini-4-neon-high}"
+MODEL="${REVIEW_MODEL:-gemini-helium-high}"
 
 EXCLUDE=(':!package-lock.json' ':!bun.lock' ':!*.png' ':!*.jpg')
 # tracked changes + new untracked files, without touching the git index

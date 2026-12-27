@@ -27,4 +27,4 @@ Paths in `docs/` plans written before 2026-12-19 (`src/…`, `e2e/…`, `app.jso
 
 ## Team workflow
 
-Feature work follows `docs/workflow.md`: the main session is the **Planner**, the `worker` subagent (Sonnet) implements one task at a time, and `scripts/review.sh` (agy, Gemini 4 Neon) reviews the diff. The Planner decides accept / rework / escalate and commits.
+Feature work follows `docs/workflow.md`: the main session is the **Planner**, the `worker` subagent (Sonnet) implements one task at a time, and `scripts/review.sh` (agy, Gemini Helium High) reviews the diff. The Planner decides accept / rework / escalate and commits.

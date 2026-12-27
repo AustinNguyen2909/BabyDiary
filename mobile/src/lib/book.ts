@@ -1,4 +1,5 @@
 import { formatAge } from "./age.ts";
+import { earliestEntryDate, PREGNANCY_MONTHS } from "./calendar.ts";
 import { MILESTONES } from "./compose.ts";
 import { addDays, addMonths } from "./date.ts";
 import { monitoring } from "./events.ts";
@@ -18,11 +19,14 @@ export function yearCount(birth: string, today: string): number {
   return n;
 }
 
-/** Month k (0-based since birth) spans [birth + k months, birth + k+1 months - 1 day], clipped to the year and today. */
+/** Year 1 also holds the entries from before birth. */
+const yearStart = (birth: string, year: number) => (year === 1 ? earliestEntryDate(birth) : addMonths(birth, 12 * (year - 1)));
+
+/** Month k (0-based since birth, negative before it in year 1) spans [birth + k months, birth + k+1 months - 1 day], clipped to the year and today. */
 export function yearMonths(birth: string, year: number, today: string): { k: number; from: string; to: string }[] {
   const yearEnd = addDays(addMonths(birth, 12 * year), -1);
   const out: { k: number; from: string; to: string }[] = [];
-  for (let k = 12 * (year - 1); k < 12 * year; k++) {
+  for (let k = year === 1 ? -PREGNANCY_MONTHS : 12 * (year - 1); k < 12 * year; k++) {
     const from = addMonths(birth, k);
     if (from > today) break;
     const to = [addDays(addMonths(birth, k + 1), -1), yearEnd, today].sort()[0];
@@ -88,7 +92,7 @@ export async function bookEntries(db: Db, babyId: string, from: string, to: stri
 /** True when the year (clipped to today) has at least one entry. */
 export async function yearHasEntries(db: Db, babyId: string, birth: string, year: number, today: string): Promise<boolean> {
   const to = addDays(addMonths(birth, 12 * year), -1);
-  const r = await db.getAllAsync<{ x: number }>("SELECT 1 AS x FROM entry WHERE baby_id = ? AND date BETWEEN ? AND ? LIMIT 1", babyId, addMonths(birth, 12 * (year - 1)), to < today ? to : today);
+  const r = await db.getAllAsync<{ x: number }>("SELECT 1 AS x FROM entry WHERE baby_id = ? AND date BETWEEN ? AND ? LIMIT 1", babyId, yearStart(birth, year), to < today ? to : today);
   return r.length > 0;
 }
 
@@ -131,14 +135,14 @@ li b { color: ${TERRACOTTA}; font-weight: normal; }
 
 /** One HTML document: cover + one page per month in `model.months` (already filtered; photos are data URIs). */
 export function bookHtml(model: BookModel, tr: Translate, lang: Lang, fmt: (iso: string) => string): string {
-  const cover = model.months.flatMap((m) => m.photos)[0];
+  const cover = [...model.months.filter((m) => m.k >= 0), ...model.months].flatMap((m) => m.photos)[0]; // the baby, not a scan, when there is a choice
   const tagName = (tag: string) => {
     const m = MILESTONES.find((x) => x.tag === tag);
     return m ? tr(m.key) : tag;
   };
   const polaroids = (ps: string[]) => (ps.length ? `<div class="photos">${ps.map((s) => `<div class="polaroid"><img src="${s}"></div>`).join("")}</div>` : "");
   const page = (m: BookMonth) => `<section class="page">
-<h2>${esc(m.k === 0 ? tr("book.firstMonth") : formatAge({ kind: "months", months: m.k, weeks: 0 }, lang))}</h2>
+<h2>${esc(m.k < 0 ? tr("book.beforeBirth") : m.k === 0 ? tr("book.firstMonth") : formatAge({ kind: "months", months: m.k, weeks: 0 }, lang))}</h2>
 <p class="meta">${esc(fmt(m.from))} – ${esc(fmt(m.to))}</p><hr class="rule">
 ${m.milestones.length ? `<h3>${esc(tr("cat.milestone"))}</h3><ul>${m.milestones.map((x) => `<li>${x.tag ? `<b>${esc(tagName(x.tag))}</b>` : ""}${x.tag && x.note ? " – " : ""}${x.note ? esc(x.note) : ""}</li>`).join("")}</ul>` : ""}
 ${polaroids(m.photos)}
@@ -185,7 +189,7 @@ export async function createBook(db: Db, baby: { id: string; name: string; birth
   if (!(await Sharing.isAvailableAsync())) return "unavailable";
 
   const today = todayISO();
-  const first = addMonths(baby.birth_date, 12 * (year - 1));
+  const first = yearStart(baby.birth_date, year);
   const last = addDays(addMonths(baby.birth_date, 12 * year), -1);
   const months = bookMonths(baby.birth_date, year, today, await bookEntries(db, baby.id, first, last < today ? last : today));
   if (!months.length) return "empty";

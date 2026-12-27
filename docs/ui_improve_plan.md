@@ -226,7 +226,7 @@ closed ──+──▶ root ──Event───▶ composer
 - Health log, food, growth and vaccine forms keep the birth date as their limit: none of them make sense earlier.
 - **Day detail** shows no age before birth today. Show "{age} before {name} was born" instead. `ageOn` throws for a date before birth, so call it with the dates swapped.
 - Already safe: Firsts and the share card skip the age before birth; "On this day" never goes past birth; restore accepts any valid date.
-- **Limit:** the memory book starts at birth, so these entries aren't in it. See §7.
+- **Memory book:** year 1 starts 10 months before birth, one "Before birth" page per month with entries (owner, 2026-12-27). The cover prefers a photo from after birth.
 
 ### Item 16: Birthdays
 
@@ -256,7 +256,7 @@ Cake icon on the birth date and on each yearly birthday up to next month. A 29 F
 
 - The icon opens at `imageWidth: 120` in `app.json`. Target: 3 times bigger, 360.
 - **iOS:** 360 pt fits every supported iPhone (375 pt and wider), almost edge to edge.
-- **Android:** the system draws the opening icon and cuts it to a circle of about 192 dp. At 360 the notebook would be cropped, so use the largest size at which the whole picture stays inside the circle.
+- **Android:** the system draws the opening icon and cuts it to a circle of about 192 dp. At 360 the notebook would be cropped, so only the middle shows: the whole baby, without the notebook's edges. The owner chose this over a smaller, uncropped notebook (2026-12-27).
 - It's a native change: run prebuild and rebuild both apps. Check cold start in light and dark on both platforms.
 
 ## 4. Shared code changes
@@ -424,7 +424,6 @@ On each task with UI, beyond `VALIDATION.md`:
 
 ## 7. Not in this plan
 
-- Entries from before birth in the memory book. A "Before birth" chapter in year 1 would fit. **Owner to decide.**
 - A "Today" button in the calendar.
 - Closing the pop-ups by swiping.
 - Any change to the composer beyond how it's opened and its earliest date.

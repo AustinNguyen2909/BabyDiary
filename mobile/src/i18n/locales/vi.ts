@@ -207,6 +207,7 @@ export const vi: Record<keyof typeof en, string> = {
   "book.error": "Chưa thể tạo sách lúc này. Vui lòng thử lại.",
   "book.born": "Sinh ngày {date}",
   "book.firstMonth": "Tháng đầu tiên",
+  "book.beforeBirth": "Trước khi chào đời",
   "book.dialog": "Lưu sách kỷ niệm",
   "book.voice_one": "Đã ghi {count} ghi âm",
   "book.voice_other": "Đã ghi {count} ghi âm",

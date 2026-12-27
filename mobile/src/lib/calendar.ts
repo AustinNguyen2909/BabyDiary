@@ -30,7 +30,8 @@ export function monthRange(birthISO: string, todayISO: string) {
 }
 
 /** Diary entries may date from the pregnancy. */
-export const earliestEntryDate = (birth: string) => shiftDate(birth, -10);
+export const PREGNANCY_MONTHS = 10;
+export const earliestEntryDate = (birth: string) => shiftDate(birth, -PREGNANCY_MONTHS);
 
 /** The birth date and each yearly one; 29 February falls on 28 February in other years. */
 export const isBirthday = (birth: string, date: string) => date >= birth && shiftDate(birth, 12 * (+date.slice(0, 4) - +birth.slice(0, 4))) === date;

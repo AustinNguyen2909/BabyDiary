@@ -113,8 +113,7 @@ function Gate() {
     activate(b.id);
   };
   const setBabies = (list: Baby[]) => {
-    setBabyList(list);
-    if (list[0]) activate(list[0].id);
+    setBabyList(list); // pickActive falls back to the first baby when the active one is gone
   };
 
   useEffect(() => {
@@ -236,6 +235,7 @@ function Gate() {
           <Stack.Screen name="feedback" />
           <Stack.Screen name="book" />
           <Stack.Screen name="add-baby" />
+          <Stack.Screen name="edit-baby" />
           <Stack.Screen name="log-vaccine" options={popup} />
           <Stack.Screen name="compose" options={{ presentation: "modal" }} />
         </Stack.Protected>

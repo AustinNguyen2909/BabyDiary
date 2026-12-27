@@ -6,7 +6,7 @@ export const BabyContext = createContext<{
   babies: Baby[];
   /** Adds or replaces b in the list (by id) and makes it the active baby. */
   setBaby: (b: Baby) => void;
-  /** Replaces the whole list; the first baby becomes active. */
+  /** Replaces the whole list. The active baby stays; if it is gone, the first one is. */
   setBabies: (list: Baby[]) => void;
 }>({ baby: null, babies: [], setBaby: () => {}, setBabies: () => {} });
 

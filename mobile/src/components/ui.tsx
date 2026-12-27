@@ -84,6 +84,7 @@ const ICONS = {
   bell: { ios: "bell", android: "notifications" },
   archive: { ios: "archivebox", android: "archive" },
   alertCircle: { ios: "exclamationmark.circle", android: "error" },
+  pencil: { ios: "pencil", android: "edit" },
 } as const;
 
 export type IconName = keyof typeof ICONS;

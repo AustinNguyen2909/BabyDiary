@@ -29,3 +29,10 @@ test("per-baby keys: migrated baby falls back to the old key, new key wins", () 
   assert.equal(readBabyKey(store({ k: "1" }), "k", uuid), null);
   assert.equal(readBabyKey(store({ [babyKey("k", uuid)]: "1" }), "k", uuid), "1");
 });
+
+test("editing or removing a baby that isn't active keeps the active one", () => {
+  const l = [b("a"), b("b"), b("c")];
+  assert.equal(pickActive(upsertBaby(l, b("c", "C2")), "b")?.id, "b");
+  assert.equal(pickActive(l.filter((x) => x.id !== "c"), "b")?.id, "b");
+  assert.equal(pickActive(l.filter((x) => x.id !== "b"), "b")?.id, "a");
+});

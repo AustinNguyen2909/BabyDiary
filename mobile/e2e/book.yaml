@@ -1,6 +1,6 @@
 appId: com.app.colly.babyjournal
 ---
-# Memory book: one diary note, then Settings → Memory book → Create opens the share sheet with the PDF.
+# Memory book: one diary note, then Edit baby → Memory book → Create opens the share sheet with the PDF.
 - launchApp:
     clearState: true
 - extendedWaitUntil:
@@ -33,15 +33,17 @@ appId: com.app.colly.babyjournal
     id: compose-save
 - scrollUntilVisible: # Home is still scrolled down to the add-entry button
     element:
-      id: open-settings
+      id: baby-switch
     direction: UP
 - tapOn:
-    id: open-settings
+    id: baby-switch
+- tapOn:
+    id: baby-edit-0
 - scrollUntilVisible:
     element:
-      id: settings-book
+      id: edit-baby-book
 - tapOn:
-    id: settings-book
+    id: edit-baby-book
 - extendedWaitUntil:
     visible:
       id: book-create

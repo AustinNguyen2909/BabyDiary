@@ -24,13 +24,8 @@ appId: com.app.colly.babyjournal
     id: open-settings
 - extendedWaitUntil:
     visible:
-      id: settings-name
+      id: settings-country
     timeout: 10000
-- tapOn:
-    id: settings-name
-- eraseText: 10
-- inputText: Kaia
-- hideKeyboard
 - scrollUntilVisible:
     element:
       id: settings-leaps
@@ -44,7 +39,8 @@ appId: com.app.colly.babyjournal
 - tapOn:
     id: settings-save
 - extendedWaitUntil:
-    visible: Kaia
+    visible:
+      id: baby-switch
     timeout: 10000
 - assertNotVisible:
     id: phase-card

@@ -6,7 +6,8 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
-  adb, addDays, addMonths, APP, BACKUP_NAME, byDesc, byId, byText, clearPin, enterPin, newSession, onboard, pickDate, pushBackup,
+  adb, addDays, addMonths, APP, BACKUP_NAME, byDesc, byId, byText, clearPin, enterPin, newSession, onboard,
+  openEditBaby, pickDate, pushBackup,
   pushPhoto, removeBackup, removePhotos, setPin, scrollToId, TEST_PHOTO_DESC, sleep, tapId, tapIfShown, typeInto, waitId,
 } from "./lib.mjs";
 
@@ -96,7 +97,9 @@ run("airplane mode: photo entry, export and memory book work offline", { timeout
     await tapId(d, "open-settings");
     await tapId(d, "settings-export");
     await expectShareSheet(60_000);
-    await tapId(d, "settings-book");
+    await tapId(d, "settings-back");
+    await openEditBaby(d);
+    await tapId(d, "edit-baby-book");
     await (await waitId(d, "book-create")).click(); // fixed footer: below scrollToId's safe height
     await expectShareSheet(120_000);
   } finally {
@@ -124,8 +127,8 @@ run("12-month memory book with a photo every month", { timeout: 1_800_000 }, asy
   for (let m = 0; m < 12; m++) {
     await newEntry({ note: `Month ${m}`, date: addDays(addMonths(birth, m), 3), photo: true });
   }
-  await tapId(d, "open-settings");
-  await tapId(d, "settings-book");
+  await openEditBaby(d);
+  await tapId(d, "edit-baby-book");
   await tapId(d, "book-year-1");
   const t0 = Date.now();
   await (await waitId(d, "book-create")).click();

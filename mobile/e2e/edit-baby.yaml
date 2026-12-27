@@ -1,0 +1,41 @@
+appId: com.app.colly.babyjournal
+---
+# Edit baby, opened from the menu with one baby: no delete, an empty name can't be saved, a new name shows on Home.
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: name-input
+    timeout: 90000 # dev build: first JS load from Metro can take ~40s on the emulator
+- tapOn:
+    id: name-input
+- inputText: Kai
+- hideKeyboard
+- tapOn: { id: country-select }
+- tapOn: { id: country-select-US }
+- tapOn:
+    id: continue-button
+- tapOn: { id: reminders-skip, optional: true }
+- tapOn: { id: consent-no, optional: true }
+- extendedWaitUntil:
+    visible:
+      id: open-settings
+    timeout: 10000
+- tapOn: { id: baby-switch }
+- tapOn: { id: baby-edit-0 }
+- extendedWaitUntil: { visible: { id: edit-baby-name }, timeout: 10000 }
+- scrollUntilVisible: { element: { id: edit-baby-book } }
+- assertNotVisible: { id: edit-baby-delete } # the only baby
+- scrollUntilVisible: { element: { id: edit-baby-name }, direction: UP }
+- tapOn: { id: edit-baby-name }
+- eraseText: 10
+- assertVisible: "Please enter a name"
+- tapOn: "Edit baby" # closes the keyboard; hideKeyboard can press Save on iOS
+- tapOn: { id: edit-baby-save }
+- assertVisible: { id: edit-baby-name }
+- tapOn: { id: edit-baby-name }
+- inputText: Kaia
+- tapOn: "Edit baby"
+- tapOn: { id: edit-baby-save }
+- extendedWaitUntil: { visible: { id: baby-switch }, timeout: 10000 }
+- assertVisible: "Kaia"

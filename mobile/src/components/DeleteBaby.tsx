@@ -8,7 +8,7 @@ import { PopupCard } from "@/components/PopupCard";
 import { Button, Hint, Icon, Input, Label, Progress } from "@/components/ui";
 import { t as tr } from "@/i18n/device";
 import { useBaby } from "@/lib/baby-context";
-import { countEntries } from "@/lib/db";
+import { countEntries, type Baby } from "@/lib/db";
 import { removeBaby } from "@/lib/delete-baby";
 import { nameMatches } from "@/lib/delete-baby-name";
 import { dropFiles } from "@/lib/drop-files";
@@ -17,10 +17,10 @@ import { syncVaccineReminders } from "@/lib/reminders";
 import { exportStatus } from "@/lib/use-export";
 import { makeStyles, radius, type, useTheme } from "@/theme";
 
-/** Settings section: button, confirmation modal and the delete itself. Rendered only when there is more than one baby. */
-export function DeleteBaby({ disabled, onBusyChange }: { disabled?: boolean; onBusyChange?: (busy: boolean) => void }) {
+/** Edit baby: button, confirmation modal and the delete itself. Rendered only when there is more than one baby. */
+export function DeleteBaby({ baby, onBusyChange }: { baby: Baby; onBusyChange?: (busy: boolean) => void }) {
   const db = useSQLiteContext();
-  const { baby, babies, setBabies } = useBaby();
+  const { babies, setBabies } = useBaby();
   const styles = useStyles();
   const { tokens: t } = useTheme();
   const mounted = useRef(true);
@@ -42,11 +42,11 @@ export function DeleteBaby({ disabled, onBusyChange }: { disabled?: boolean; onB
   }, []);
   useEffect(() => { onBusyChange?.(open); }, [open, onBusyChange]);
 
-  if (!baby || babies.length < 2) return null;
+  if (babies.length < 2) return null;
   const busy = deleting || exporting;
 
   async function show() {
-    if (act.current || disabled || !baby) return;
+    if (act.current) return;
     setTyped("");
     setFailed(false);
     setExportError("");
@@ -61,7 +61,7 @@ export function DeleteBaby({ disabled, onBusyChange }: { disabled?: boolean; onB
   }
 
   async function exportFirst() {
-    if (act.current || !baby) return;
+    if (act.current) return;
     act.current = true;
     setExporting(true);
     setExportError("");
@@ -78,7 +78,7 @@ export function DeleteBaby({ disabled, onBusyChange }: { disabled?: boolean; onB
   }
 
   async function confirm() {
-    if (act.current || !baby || !nameMatches(typed, baby.name)) return;
+    if (act.current || !nameMatches(typed, baby.name)) return;
     act.current = true;
     setDeleting(true);
     setFailed(false);
@@ -99,7 +99,7 @@ export function DeleteBaby({ disabled, onBusyChange }: { disabled?: boolean; onB
     if (!mounted.current) return;
     setDeleting(false);
     setOpen(false);
-    router.dismissTo("/"); // the Settings form still holds the deleted baby; saving it would re-create it
+    router.dismissTo("/"); // Edit baby still holds the deleted baby
   }
 
   const label = tr("settings.deleteBaby", { name: baby.name });
@@ -107,7 +107,7 @@ export function DeleteBaby({ disabled, onBusyChange }: { disabled?: boolean; onB
 
   return (
     <>
-      <Button testID="settings-delete-baby" variant="danger" label={label} accessibilityLabel={label} accessibilityState={{ disabled: !!disabled }} disabled={!!disabled} onPress={show} />
+      <Button testID="edit-baby-delete" variant="danger" label={label} accessibilityLabel={label} onPress={show} />
       <Modal transparent animationType="fade" visible={open} onRequestClose={cancel}>
         <PopupCard onClose={cancel} canClose={!busy}>
           <View style={styles.tile}><Icon name="alertCircle" size={22} color={t.onSecondarySoft} /></View>

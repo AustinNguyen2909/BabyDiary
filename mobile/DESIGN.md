@@ -162,8 +162,9 @@ All components below exist in BabyDiary today and must conform to these exact st
 
 ### 5.3 Home Screen Components (`src/app/(tabs)/index.tsx`)
 - **Home Header:**
-  - Left: Baby's name (`display` `28px` Bold) + inline **Age Pill** (`secondarySoft` fill, `onSecondarySoft` `13px` SemiBold tabular-nums, `minHeight: 40`, `borderRadius: 9999`). Include swap arrows icon (`⇄`, `1.75px` stroke) when adjusted age is eligible.
+  - Left: Baby's name (`display` `28px` Bold, one line) with a chevron, always shown; it opens the **baby menu**. Then the inline **Age Pill** (`secondarySoft` fill, `onSecondarySoft` `13px` SemiBold tabular-nums, `minHeight: 40`, `borderRadius: 9999`). Include swap arrows icon (`⇄`, `1.75px` stroke) when adjusted age is eligible.
   - Right: `48×48` circular Settings icon button (`surface` fill, `1px` `border`, `text` icon).
+- **Baby menu (`BabyMenu`):** fade modal over `scrim`; a card near the top left under the safe area (`surfaceHigh`, `radius.xl`, `1px` `border`, max width `320`, scrolls when long). One `48` row per baby (radio; selected row `primarySoft`) with a `48×48` pencil button that opens Edit baby, then an "Add a baby" row. Tapping outside or Android Back closes it.
 - **Upcoming Vaccine Banner (Conditional — Warm Amber ONLY Here):**
   - Background: `alertSurface`, Border: `1px` `alertBorder`, `borderRadius: 22`, `padding: 16`.
   - Left: `40×40` rounded (`16px`) icon well (`rgba(226, 149, 100, 0.16)`, syringe icon in `alert`), Title (`15px` Bold `text`), vaccine list (`13px` `textMuted`), due countdown (`13px` SemiBold tabular-nums in `alert`).
@@ -204,7 +205,8 @@ All components below exist in BabyDiary today and must conform to these exact st
   - Note body (`16px`), 2-column or wrapping photo grid (`borderRadius: 16`, `photoDimOpacity` veil), and inline recessed **Voice Player Bar** (`surfaceAlt`, `borderRadius: 9999`, `secondarySoft` `Play`/`Pause` pill left + tabular duration right).
 - **Empty Day State:** Centered `surface` card (`borderRadius: 22`, `padding: 20`) with `44×44` `secondarySoft` crescent-moon icon circle, `"Nothing saved for this day yet."` (`16px` SemiBold), subtle reassurance (`"Quiet days are part of growing too."` in `textMuted`), and `primarySoft` `"+ Add to this day"` button.
 
-### 5.5 Forms, Inputs, Media & Modals (`compose.tsx`, `log-vaccine.tsx`, `onboarding.tsx`, `settings.tsx`, `DateField.tsx`)
+### 5.5 Forms, Inputs, Media & Modals (`compose.tsx`, `log-vaccine.tsx`, `onboarding.tsx`, `settings.tsx`, `BabyForm.tsx`, `DateField.tsx`)
+- **Add / Edit baby (`BabyForm`):** header, name, birth date, optional due date, fixed Save. Edit baby adds the Memory book section and Delete under the fields. Settings holds no baby profile; its form is country and leap windows with Save.
 - **Text Input & Multiline Note Area:**
   - Label above (`14px`, SemiBold, `text`), `6px` gap to input. Never use floating labels.
   - Idle: `surfaceAlt`, `borderRadius: 16`, `1px` `border`, `minHeight: 48` (`minHeight: 120` multiline), `paddingHorizontal: 16`, `16px` `text`, placeholder in `textSubtle`.

@@ -2,8 +2,9 @@ import type { en } from "./en.ts";
 
 export const zhHans: Record<keyof typeof en, string> = {
   "common.cancel": "取消",
-  "home.switchHint": "切换宝宝",
-  "settings.addBaby": "再添加一位宝宝",
+  "home.switchHint": "切换、编辑或添加宝宝",
+  "babyMenu.edit": "编辑{name}",
+  "editBaby.title": "编辑宝宝",
   "addBaby.title": "添加宝宝",
   "compose.forBaby": "{name}的记录",
   "compose.alsoFor": "同时保存给{name}",

@@ -1,8 +1,9 @@
 // Source of truth. Flat keys grouped by screen; `key_one` / `key_other` are plural pairs picked by `count`.
 export const en = {
   "common.cancel": "Cancel",
-  "home.switchHint": "Switch baby",
-  "settings.addBaby": "Add another baby",
+  "home.switchHint": "Switch, edit or add a baby",
+  "babyMenu.edit": "Edit {name}",
+  "editBaby.title": "Edit baby",
   "addBaby.title": "Add a baby",
   "compose.forBaby": "For {name}",
   "compose.alsoFor": "Also save for {name}",

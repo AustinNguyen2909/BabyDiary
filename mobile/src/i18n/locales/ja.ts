@@ -2,8 +2,9 @@ import type { en } from "./en.ts";
 
 export const ja: Record<keyof typeof en, string> = {
   "common.cancel": "キャンセル",
-  "home.switchHint": "赤ちゃんを切り替える",
-  "settings.addBaby": "もう1人の赤ちゃんを追加",
+  "home.switchHint": "赤ちゃんの切り替え・編集・追加",
+  "babyMenu.edit": "{name}を編集",
+  "editBaby.title": "赤ちゃんを編集",
   "addBaby.title": "赤ちゃんを追加",
   "compose.forBaby": "{name}の記録",
   "compose.alsoFor": "{name}にも保存",

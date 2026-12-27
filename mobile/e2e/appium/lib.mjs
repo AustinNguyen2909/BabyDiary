@@ -75,6 +75,12 @@ export async function scrollToId(d, id, timeout = 15_000) {
   return waitId(d, id, timeout);
 }
 
+/** Home → the baby menu → Edit baby for the first baby. No scroll gesture inside the menu: it would hit its backdrop. */
+export async function openEditBaby(d) {
+  await tapId(d, "baby-switch");
+  await (await waitId(d, "baby-edit-0")).click();
+}
+
 export async function typeInto(d, id, text) {
   const el = await waitId(d, id);
   await el.click();

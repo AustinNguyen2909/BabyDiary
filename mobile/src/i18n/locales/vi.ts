@@ -2,8 +2,9 @@ import type { en } from "./en.ts";
 
 export const vi: Record<keyof typeof en, string> = {
   "common.cancel": "Hủy",
-  "home.switchHint": "Đổi bé",
-  "settings.addBaby": "Thêm bé khác",
+  "home.switchHint": "Đổi, sửa hoặc thêm bé",
+  "babyMenu.edit": "Sửa {name}",
+  "editBaby.title": "Sửa thông tin bé",
   "addBaby.title": "Thêm bé",
   "compose.forBaby": "Cho {name}",
   "compose.alsoFor": "Lưu cả cho {name}",

@@ -1,3 +1,4 @@
+import { useLocalSearchParams } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import { useEffect, useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
@@ -14,7 +15,9 @@ import { makeStyles } from "@/theme";
 
 export default function Book() {
   const db = useSQLiteContext();
-  const { baby } = useBaby();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const { babies } = useBaby();
+  const baby = babies.find((b) => b.id === id) ?? null; // no fallback: a book of the wrong child is worse than none
   const years = baby ? yearCount(baby.birth_date, todayISO()) : 0;
   const [year, setYear] = useState(Math.max(years, 1));
   const [progress, setProgress] = useState<[number, number] | null>(null);

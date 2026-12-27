@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 
-import { APP, byText, freshLaunch, newSession, scrollToId, tapId, typeInto, waitId } from "./lib.mjs";
+import { APP, byText, freshLaunch, newSession, openEditBaby, scrollToId, tapId, typeInto, waitId } from "./lib.mjs";
 
 let d;
 before(async () => (d = await newSession()));
@@ -50,18 +50,22 @@ test("language picker: device default, live switch, country follows it until pic
   await tapId(d, "consent-no", 10_000); // the diagnostics question follows onboarding
   await waitId(d, "home-header");
 
-  // Settings: switch live to Vietnamese; unsaved edits survive, the saved country does not change, Save returns Home.
+  // Settings: switch live to Vietnamese; the saved country does not change, Save returns Home.
   await tapId(d, "open-settings");
   await shown("設定");
-  await typeInto(d, "settings-name", "Linh Nova");
   await pick("settings-language", "vi");
   await shown("Cài đặt");
-  assert.equal(await (await scrollToId(d, "settings-name")).getText(), "Linh Nova");
   await scrollToId(d, "settings-country");
   await shown("Hoa Kỳ");
   await scrollToId(d, "settings-language"); // the remount scrolls back to the top
   await shown("Tiếng Việt");
   await tapId(d, "settings-save");
+  await waitId(d, "home-header");
+
+  // Edit baby in the new language: a new name shows on Home.
+  await openEditBaby(d);
+  await typeInto(d, "edit-baby-name", "Linh Nova");
+  await (await waitId(d, "edit-baby-save")).click(); // fixed footer: below scrollToId's safe height
   await waitId(d, "home-header");
   await shown("Linh Nova");
 

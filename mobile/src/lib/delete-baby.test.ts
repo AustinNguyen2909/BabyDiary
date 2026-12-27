@@ -119,6 +119,29 @@ test("removeBaby leaves the other baby's draft and files alone", async () => {
   assert.deepEqual(sorted(s.dropped[0].photos), ["a.jpg", "a2.jpg"]);
 });
 
+test("removeBaby of the second baby leaves everything of the first", async () => {
+  const db = await two();
+  const rows = (id: string) =>
+    [
+      "SELECT * FROM baby WHERE id = ?",
+      "SELECT * FROM entry WHERE baby_id = ?",
+      "SELECT p.* FROM photo p JOIN entry e ON e.id = p.entry_id WHERE e.baby_id = ?",
+      "SELECT a.* FROM audio a JOIN entry e ON e.id = a.entry_id WHERE e.baby_id = ?",
+      "SELECT * FROM vaccine_record WHERE baby_id = ?",
+      "SELECT * FROM health_log WHERE baby_id = ?",
+      "SELECT * FROM food WHERE baby_id = ?",
+      "SELECT * FROM growth WHERE baby_id = ?",
+    ].map((q) => db.raw.prepare(`${q} ORDER BY 1`).all(id));
+  const before = rows("A");
+  const s = setup(db, draftOf({ babyId: "B" }));
+  await removeBaby(db, leo, await getBabies(db), s.deps);
+  assert.deepEqual(rows("A"), before);
+  assert.deepEqual(rows("B").flat(), []);
+  assert.equal(s.kv.has(DRAFT_KEY), false);
+  assert.deepEqual(sorted(s.dropped[0].photos), ["b.jpg", "d.jpg"]);
+  assert.deepEqual(sorted(s.dropped[0].audio), ["b.m4a", "d.m4a"]);
+});
+
 test("removeBaby keeps a file the other baby's row still uses", async () => {
   const db = await two();
   const s = setup(db, draftOf({ added: { photos: ["b.jpg"], audio: [] } }));

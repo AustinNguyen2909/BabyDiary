@@ -6,14 +6,11 @@ import { useRef, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { DeleteBaby } from "@/components/DeleteBaby";
-import { DateField } from "@/components/DateField";
 import { Header } from "@/components/Header";
 import { RestoreBackup } from "@/components/RestoreBackup";
-import { Button, Chip, Hint, Input, Label, Progress, Row, Section, Select, Switch } from "@/components/ui";
+import { Button, Chip, Hint, Label, Progress, Row, Section, Select, Switch } from "@/components/ui";
 import { LANG_NAMES, type Lang, type TKey } from "@/i18n";
 import { lang, setLang, t as tr } from "@/i18n/device";
-import { todayISO } from "@/lib/age";
 import { getConsent, setConsent, track } from "@/lib/monitoring";
 import { authenticate, isLockEnabled, setLockEnabled } from "@/lib/app-lock-auth";
 import { useBaby } from "@/lib/baby-context";
@@ -22,12 +19,11 @@ import { useExport } from "@/lib/use-export";
 import { applyThemeOverride, getThemeOverride, type ThemeOverride } from "@/lib/theme-override";
 import { ensureChannel, syncVaccineReminders } from "@/lib/reminders";
 import { COUNTRIES, scheduleFor } from "@/lib/vaccines";
-import { parseISO } from "@/lib/compose";
 import { makeStyles, type, FONT } from "@/theme";
 
 const LANGS = Object.keys(LANG_NAMES) as Lang[];
 // Picking a language remounts the screen: this carries unsaved edits across it.
-let draft: { name: string; birth: Date; hasDue: boolean; due: Date; country: string; leaps: boolean } | null = null;
+let draft: { country: string; leaps: boolean } | null = null;
 
 export default function Settings() {
   const db = useSQLiteContext();
@@ -38,10 +34,6 @@ export default function Settings() {
     draft = null;
     return d;
   });
-  const [name, setName] = useState(initial?.name ?? baby?.name ?? "");
-  const [birth, setBirth] = useState(() => initial?.birth ?? parseISO(baby?.birth_date) ?? new Date());
-  const [hasDue, setHasDue] = useState(initial?.hasDue ?? !!baby?.due_date);
-  const [due, setDue] = useState(() => initial?.due ?? parseISO(baby?.due_date ?? undefined) ?? new Date());
   const [country, setCountry] = useState(initial?.country ?? baby?.country ?? "WHO");
   const [leaps, setLeaps] = useState(initial?.leaps ?? baby?.show_leaps ?? true);
   const [saving, setSaving] = useState(false); // also true while the reminders toggle awaits permission
@@ -53,28 +45,17 @@ export default function Settings() {
   const [diagnostics, setDiagnostics] = useState(() => getConsent() === "on");
   const [noPasscode, setNoPasscode] = useState(false);
   const [restoring, setRestoring] = useState(false);
-  const [deleting, setDeleting] = useState(false); // the delete dialog is open
   const { exporting, exportError, exportStatus, doExport } = useExport();
   const [mode, setMode] = useState<ThemeOverride>(getThemeOverride);
   const styles = useStyles();
   if (!baby) return null;
 
-  const trimmed = name.trim();
-  const valid = !saving && !deleting && trimmed.length > 0 && todayISO(birth) <= todayISO();
-
   async function save() {
-    if (!valid || !baby || busyRef.current) return;
+    if (saving || !baby || busyRef.current) return;
     busyRef.current = true;
     setSaving(true);
     setError(false);
-    const next = {
-      id: baby.id,
-      name: trimmed,
-      birth_date: todayISO(birth),
-      due_date: hasDue ? todayISO(due) : null,
-      country,
-      show_leaps: leaps,
-    };
+    const next = { ...baby, country, show_leaps: leaps };
     try {
       await saveBaby(db, next);
       setBaby(next);
@@ -133,18 +114,6 @@ export default function Settings() {
         contentContainerStyle={[styles.content, { paddingBottom: bottom + 40 }]}
         keyboardShouldPersistTaps="handled"
       >
-        <Label>{tr("common.babyName")}</Label>
-        <Input testID="settings-name" accessibilityLabel={tr("common.babyName")} value={name} onChangeText={setName} placeholder={tr("common.namePlaceholder")} error={!trimmed} />
-        {!trimmed && <Hint>{tr("common.nameRequired")}</Hint>}
-
-        <Label>{tr("common.birthDate")}</Label>
-        <DateField label={tr("common.birthDate")} testID="settings-birth-date" value={birth} maximumDate={new Date()} onChange={setBirth} />
-
-        <Row label={tr("common.addDueDate")}>
-          <Switch testID="settings-due-toggle" accessibilityLabel={tr("common.addDueDate")} value={hasDue} onValueChange={setHasDue} />
-        </Row>
-        {hasDue && <DateField label={tr("common.dueDate")} testID="settings-due-date" value={due} onChange={setDue} />}
-
         <Label note={tr("common.countryWhy")}>{tr("common.country")}</Label>
         <Select
           testID="settings-country"
@@ -162,7 +131,7 @@ export default function Settings() {
           options={LANGS.map((l) => ({ value: l, label: LANG_NAMES[l] }))}
           onChange={(l) => {
             if (l === lang) return; // no remount would consume the draft
-            draft = { name, birth, hasDue, due, country, leaps };
+            draft = { country, leaps };
             setLang(l); // remounts the screen; the draft restores the form
             track("settings_language", { lang: l });
             syncVaccineReminders(db); // reschedule with copy in the new language; swallows its own errors
@@ -192,13 +161,11 @@ export default function Settings() {
           testID="settings-save"
           label={tr("common.save")}
           accessibilityLabel={tr("common.save")}
-          accessibilityState={{ disabled: !valid }}
-          disabled={!valid}
+          accessibilityState={{ disabled: saving }}
+          disabled={saving}
           onPress={save}
           style={styles.cta}
         />
-
-        <Button testID="settings-add-baby" variant="soft" label={tr("settings.addBaby")} accessibilityLabel={tr("settings.addBaby")} onPress={() => router.push("/add-baby")} />
 
         {(scheduleFor(country) || babies.some((b) => b.id !== baby.id && scheduleFor(b.country))) && (
           <Section>
@@ -230,12 +197,6 @@ export default function Settings() {
         </Section>
 
         <Section>
-          <Text style={styles.sectionTitle}>{tr("settings.bookTitle")}</Text>
-          <Text style={styles.body}>{tr("settings.bookHelper")}</Text>
-          <Button testID="settings-book" variant="soft" label={tr("settings.bookButton")} accessibilityLabel={tr("settings.bookButton")} onPress={() => router.push("/book")} />
-        </Section>
-
-        <Section>
           <Text style={styles.sectionTitle}>{tr("settings.exportTitle")}</Text>
           <Text style={styles.body}>{tr("settings.exportHelper")}</Text>
           {!!exportError && <Hint>{tr(exportError === "noSpace" ? "settings.exportNoSpace" : "settings.exportError")}</Hint>}
@@ -260,13 +221,11 @@ export default function Settings() {
             onBusyChange={setRestoring}
             onRestored={(restored) => {
               setBabies(restored); // a restore replaces every baby
-              router.dismissTo("/"); // at once: the form above still holds the old baby; saving it would overwrite the restored one
+              router.dismissTo("/"); // at once: the form above still holds the old baby's country and leaps
               syncVaccineReminders(db); // not awaited; swallows its own errors
             }}
           />
         </Section>
-
-        <DeleteBaby disabled={exporting || restoring} onBusyChange={setDeleting} />
 
         <Text style={styles.muted}>{tr("settings.stays")}</Text>
       </ScrollView>

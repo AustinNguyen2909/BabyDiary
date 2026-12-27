@@ -9,9 +9,10 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated, { FadeIn, useReducedMotion } from "react-native-reanimated";
 
 import { AnnouncementCard } from "@/components/AnnouncementCard";
+import { BabyMenu } from "@/components/BabyMenu";
 import { BackupCard } from "@/components/BackupCard";
 import { MemoryCards } from "@/components/MemoryCards";
-import { Button, Chevron, Chip, Icon } from "@/components/ui";
+import { Button, Chevron, Icon } from "@/components/ui";
 import { fmtDate, lang, t as tr } from "@/i18n/device";
 import { currentWeek, daysBetween, formatAge, pillAge, todayISO } from "@/lib/age";
 import { backupDue, SNOOZED_KEY, type BackupDue } from "@/lib/backup-reminder";
@@ -34,8 +35,7 @@ export default function HomeRoute() {
 }
 
 function Home() {
-  const { baby, babies, setBaby } = useBaby();
-  const [switching, setSwitching] = useState(false);
+  const { baby } = useBaby();
   const db = useSQLiteContext();
   const { top } = useSafeAreaInsets();
   const styles = useStyles();
@@ -105,22 +105,7 @@ function Home() {
     <ScrollView style={styles.screen} contentContainerStyle={{ paddingTop: top + 16, paddingBottom: 32, paddingHorizontal: 20 }}>
       <View style={styles.header} testID="home-header">
         <View style={styles.headerText}>
-          {babies.length > 1 ? (
-            <Pressable
-              testID="baby-switch"
-              style={styles.switch}
-              onPress={() => setSwitching(!switching)}
-              accessibilityRole="button"
-              accessibilityLabel={baby.name}
-              accessibilityHint={tr("home.switchHint")}
-              accessibilityState={{ expanded: switching }}
-            >
-              <Text style={styles.name}>{baby.name}</Text>
-              <Chevron open={switching} color={t.textMuted} />
-            </Pressable>
-          ) : (
-            <Text style={styles.name}>{baby.name}</Text>
-          )}
+          <BabyMenu />
           {eligible ? (
             <Pressable
               style={styles.pill}
@@ -161,23 +146,6 @@ function Home() {
           <Icon name="settings" color={t.text} />
         </Pressable>
       </View>
-      {switching && (
-        <View style={styles.options}>
-          {babies.map((b, i) => (
-            <Chip
-              key={b.id}
-              testID={`baby-option-${i}`}
-              label={b.name}
-              accessibilityLabel={b.name}
-              selected={b.id === baby.id}
-              onPress={() => {
-                if (b.id !== baby.id) setBaby(b);
-                setSwitching(false);
-              }}
-            />
-          ))}
-        </View>
-      )}
       {vaccine && (
         <View style={styles.banner} testID="vaccine-banner">
           <View style={styles.bannerWell}>
@@ -360,9 +328,6 @@ const useStyles = makeStyles((t) => ({
   screen: { flex: 1, backgroundColor: t.bg },
   header: { flexDirection: "row", alignItems: "center", gap: 12 },
   headerText: { flex: 1, flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 10 },
-  switch: { flexShrink: 1, flexDirection: "row", alignItems: "center", gap: 6, minHeight: 48 },
-  options: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 16 },
-  name: { ...type.display, color: t.text, flexShrink: 1 },
   pill: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 40, paddingHorizontal: 14, borderRadius: radius.pill, backgroundColor: t.secondarySoft },
   pillText: { ...type.num, fontSize: 13, fontWeight: "600", color: t.onSecondarySoft },
   iconButton: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: t.surface, borderWidth: 1, borderColor: t.border, alignItems: "center", justifyContent: "center" },

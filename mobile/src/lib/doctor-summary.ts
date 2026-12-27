@@ -1,5 +1,5 @@
 // Read-only facts for the doctor screen. Oldest first, like a timeline. Nothing is interpreted.
-import { addDays } from "./book.ts";
+import { addDays } from "./date.ts";
 import type { Food } from "./food.ts";
 import type { Growth } from "./growth.ts";
 import type { HealthItem } from "./health.ts";

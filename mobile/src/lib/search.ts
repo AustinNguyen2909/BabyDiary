@@ -1,4 +1,4 @@
-import { addMonths } from "./book.ts";
+import { addMonths } from "./date.ts";
 
 export type SearchItem = { date: string; category: string; note: string | null; milestone_tag: string | null };
 

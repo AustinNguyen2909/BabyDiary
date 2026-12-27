@@ -42,7 +42,7 @@ const addDays = (iso: string, n: number) => {
 // Always the chronological birth date: vaccine schedules follow birth age, not due date.
 export const dueDate = (birth: string, item: VaccineItem) => addDays(birth, item.ageWeeks * 7);
 
-function groupByDue(birth: string, items: VaccineItem[], doneIds: Set<string>) {
+export function groupByDue(birth: string, items: VaccineItem[], doneIds: Set<string>) {
   const m = new Map<string, VaccineItem[]>();
   for (const it of items) {
     if (doneIds.has(it.id)) continue;

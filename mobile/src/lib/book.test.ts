@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { addMonths, bookHtml, bookMonths, trimNote, yearCount, yearMonths } from "./book.ts";
+import { bookHtml, bookMonths, trimNote, yearCount, yearMonths } from "./book.ts";
+import { addMonths } from "./date.ts";
 import { translate } from "../i18n/index.ts";
 import type { Entry } from "./db.ts";
 

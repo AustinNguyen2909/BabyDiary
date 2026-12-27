@@ -31,28 +31,23 @@ appId: com.app.colly.babyjournal
       id: compose-save
 - tapOn:
     id: compose-save
-# local date from the host JS engine; can differ from the device date only around midnight or across time zones
-- evalScript: ${output.today = (function () { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); })()}
+# Dates from the host JS engine; can differ from the device only around midnight or across time zones.
+# Kai is born today (US): HepB doses are due today (birth) and in 4 weeks, which is always before the end of next month.
+- evalScript: ${(function () { var f = function (n) { var d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }; output.today = f(0); output.yesterday = f(-1); output.conception = f(-266); output.noDose = f(27); output.dose = f(28); output.month = f(0).slice(0, 7); })()}
 - tapOn:
     id: tab-calendar
+# opens on the current month
 - extendedWaitUntil:
     visible:
-      id: cal-month-title
+      id: cal-month-${output.month}
     timeout: 10000
-- copyTextFrom:
-    id: cal-month-title
-- evalScript: ${output.month = maestro.copiedText}
-# Kai is born this month, so there is nothing before it: prev must not navigate.
-- tapOn:
-    id: cal-prev
-- assertVisible: ${output.month}
 - scrollUntilVisible: # today's row can sit under the floating bar
     element:
       id: cal-day-${output.today}
     centerElement: true
 - assertVisible: # iOS hides the cell's children (dots/testID) from the a11y tree, so match the cell's label
     id: cal-day-${output.today}
-    text: ".*entr.*"
+    text: ".*Kai's birthday.*entr.*"
 # Day detail
 - tapOn:
     id: cal-day-${output.today}
@@ -66,17 +61,74 @@ appId: com.app.colly.babyjournal
 - tapOn:
     id: day-back
 # Filters: the entry is a diary entry
-- scrollUntilVisible:
-    element:
-      id: cal-filter-milestone
-    direction: UP
-- tapOn:
-    id: cal-filter-milestone
+- tapOn: { id: cal-filter }
+- tapOn: { id: cal-filter-milestone }
 - assertNotVisible:
     id: cal-day-${output.today}
     text: ".*entr.*"
-- tapOn:
-    id: cal-filter-all
-- assertVisible: # iOS hides the cell's children (dots/testID) from the a11y tree, so match the cell's label
+- tapOn: { id: cal-filter }
+- tapOn: { id: cal-filter-all }
+- assertVisible:
     id: cal-day-${output.today}
     text: ".*entr.*"
+# a day before birth takes an entry
+- scrollUntilVisible:
+    element:
+      id: cal-day-${output.yesterday}
+    direction: UP
+    centerElement: true
+- tapOn:
+    id: cal-day-${output.yesterday}
+- extendedWaitUntil: { visible: { id: day-title }, timeout: 10000 }
+- assertVisible: ".*before Kai was born.*"
+- tapOn: { id: day-add }
+- extendedWaitUntil: { visible: { id: compose-note }, timeout: 10000 }
+- tapOn: { id: compose-note }
+- inputText: Waiting for Kai
+- tapOn: ".*New entry" # dismiss the keyboard
+- scrollUntilVisible: { element: { id: compose-save } }
+- tapOn: { id: compose-save }
+- extendedWaitUntil: { visible: ".*Waiting for Kai.*", timeout: 10000 }
+- tapOn: { id: day-back }
+- assertVisible:
+    id: cal-day-${output.yesterday}
+    text: ".*entr.*"
+# the estimated conception day, 266 days back
+- scrollUntilVisible:
+    element:
+      id: cal-day-${output.conception}
+    direction: UP
+    centerElement: true
+    timeout: 90000
+- assertVisible:
+    id: cal-day-${output.conception}
+    text: ".*Estimated conception.*"
+- tapOn:
+    id: cal-day-${output.conception}
+- extendedWaitUntil: { visible: { id: day-conception }, timeout: 10000 }
+- tapOn: { id: day-back }
+# a future day with a vaccine due opens and lists it
+- scrollUntilVisible:
+    element:
+      id: cal-day-${output.dose}
+    centerElement: true
+    timeout: 90000
+- assertVisible:
+    id: cal-day-${output.dose}
+    text: ".*Vaccine due.*"
+- tapOn:
+    id: cal-day-${output.dose}
+- extendedWaitUntil: { visible: { id: day-title }, timeout: 10000 }
+- assertVisible: ".*Hepatitis B.*"
+- assertNotVisible: { id: day-add }
+- assertNotVisible: { id: day-empty }
+- tapOn: { id: day-back }
+# any other future day doesn't open
+- scrollUntilVisible:
+    element:
+      id: cal-day-${output.noDose}
+    direction: UP
+- tapOn:
+    id: cal-day-${output.noDose}
+- waitForAnimationToEnd
+- assertNotVisible: { id: day-title }

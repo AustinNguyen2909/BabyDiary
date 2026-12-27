@@ -106,15 +106,16 @@ export const ko: Record<keyof typeof en, string> = {
   "home.monthDayYears_other": "오늘은 {name}의 {count}살이 되는 날이에요",
   "home.monthDayPhoto": "이번 달 사진 찍기",
 
-  "cal.eyebrow": "월별 추억",
-  "cal.prev": "이전 달",
-  "cal.next": "다음 달",
   "cal.filterAll": "전체",
   "cal.filterMilestone": "성장 기록",
   "cal.filterVaccine": "예방접종",
   "cal.filterHealth": "건강",
   "cal.filterDiary": "일기",
   "cal.filterPhotos": "사진 있음",
+  "cal.filter": "필터",
+  "cal.birthday": "{name} 생일",
+  "cal.conception": "추정 수정일",
+  "cal.vaccineDue": "예방접종 예정일",
   "cal.entries_one": "기록 {count}개",
   "cal.entries_other": "기록 {count}개",
 
@@ -132,6 +133,8 @@ export const ko: Record<keyof typeof en, string> = {
   "day.emptySub": "조용한 날도 자라는 시간의 일부예요.",
   "day.add": "이 날에 추가",
   "day.editEntry": "{category} 기록 수정",
+  "day.beforeBirth": "{name} 출생 {age} 전",
+  "day.vaccinesDue": "이날 예정된 예방접종",
 
   "compose.new": "새 기록",
   "compose.edit": "기록 수정",

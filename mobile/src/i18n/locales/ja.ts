@@ -106,15 +106,16 @@ export const ja: Record<keyof typeof en, string> = {
   "home.monthDayYears_other": "今日で{name}は{count}歳",
   "home.monthDayPhoto": "今月の写真を撮る",
 
-  "cal.eyebrow": "月ごとの思い出",
-  "cal.prev": "前の月",
-  "cal.next": "次の月",
   "cal.filterAll": "すべて",
   "cal.filterMilestone": "できたこと",
   "cal.filterVaccine": "予防接種",
   "cal.filterHealth": "健康",
   "cal.filterDiary": "日記",
   "cal.filterPhotos": "写真あり",
+  "cal.filter": "絞り込み",
+  "cal.birthday": "{name}の誕生日",
+  "cal.conception": "推定受胎日",
+  "cal.vaccineDue": "予防接種の予定日",
   "cal.entries_one": "{count}件",
   "cal.entries_other": "{count}件",
 
@@ -132,6 +133,8 @@ export const ja: Record<keyof typeof en, string> = {
   "day.emptySub": "おだやかな日も、成長の一部です。",
   "day.add": "この日に追加",
   "day.editEntry": "{category}の記録を編集",
+  "day.beforeBirth": "{name}が生まれる{age}前",
+  "day.vaccinesDue": "この日が予定の予防接種",
 
   "compose.new": "新しい記録",
   "compose.edit": "記録を編集",

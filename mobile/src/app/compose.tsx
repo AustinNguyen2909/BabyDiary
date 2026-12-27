@@ -22,6 +22,7 @@ import { BreathingDot, Button, Chip, Hint, Icon, Input, Label, Row, Switch } fro
 import { fmtDate, t as tr } from "@/i18n/device";
 import { todayISO } from "@/lib/age";
 import { useBaby } from "@/lib/baby-context";
+import { earliestEntryDate } from "@/lib/calendar";
 import { syncVaccineReminders } from "@/lib/reminders";
 import { canSave, formatDuration, MILESTONES, parseISO, twinsFor, unsavedFiles } from "@/lib/compose";
 import { CATEGORY_LABELS, countEntries, deleteEntry, getEntry, saveEntries, type Baby, type Category, type EntryItem, type OwnedEntry, type RemovedFiles } from "@/lib/db";
@@ -354,7 +355,8 @@ function Composer({ baby, babies, seq, saved, draft, dateParam, onDiscarded }: {
   });
 
   if (!baby) return null;
-  const inRange = iso <= todayISO() && iso >= baby.birth_date;
+  const earliest = earliestEntryDate(baby.birth_date);
+  const inRange = iso <= todayISO() && iso >= earliest;
   const valid = !busy && canSave(note, photos.length, !!voice || recording, inRange);
 
   const sessionFiles = async () => (await Promise.all(ctx.current.jobs.photos)).filter(isName);
@@ -647,7 +649,7 @@ function Composer({ baby, babies, seq, saved, draft, dateParam, onDiscarded }: {
       )}
       <Label>{tr("common.date")}</Label>
       <DateField label={tr("common.date")} testID="compose-date" value={date} maximumDate={new Date()} onChange={setDate} />
-      {!inRange && <Hint>{tr("common.dateRange", { from: fmtDate(baby.birth_date, { year: "numeric", month: "long", day: "numeric" }) })}</Hint>}
+      {!inRange && <Hint>{tr("common.dateRange", { from: fmtDate(earliest, { year: "numeric", month: "long", day: "numeric" }) })}</Hint>}
       <View style={styles.row}>
         {CATEGORIES.map((c) => (
           <Chip key={c} testID={`category-${c}`} accessibilityLabel={tr(CATEGORY_LABELS[c])} label={tr(CATEGORY_LABELS[c])} dot={catColor(t, c)} selected={category === c} onPress={() => setCategory(c)} />

@@ -1,4 +1,4 @@
-import { addMonths } from "./book.ts";
+import { addMonths } from "./date.ts";
 
 /** Look-back dates for "on this day": 1, 3, 6 months, then every year, never before birth. A date clamped to a shorter month is skipped, so one past day never repeats on consecutive days. */
 export function onThisDayDates(today: string, birth: string): { date: string; months: number }[] {

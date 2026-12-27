@@ -1,5 +1,6 @@
 import { formatAge } from "./age.ts";
 import { MILESTONES } from "./compose.ts";
+import { addDays, addMonths } from "./date.ts";
 import { monitoring } from "./events.ts";
 import type { Entry } from "./db.ts";
 import type { Lang } from "../i18n/index.ts";
@@ -9,26 +10,6 @@ const MAX_PHOTOS = 4;
 const MAX_NOTES = 3;
 const NOTE_CHARS = 280;
 const MAX_EDGE = 1000;
-
-// ---- date math ('YYYY-MM-DD', UTC so DST never shifts a day) ----
-const p2 = (n: number) => String(n).padStart(2, "0");
-const iso = (d: Date) => `${String(d.getUTCFullYear()).padStart(4, "0")}-${p2(d.getUTCMonth() + 1)}-${p2(d.getUTCDate())}`;
-const parts = (s: string) => s.split("-").map(Number) as [number, number, number];
-
-/** birth + n months; a day missing from the target month (31st, Feb 29) lands on that month's last day. */
-export function addMonths(date: string, n: number): string {
-  const [y, m, d] = parts(date);
-  const idx = y * 12 + (m - 1) + n;
-  const ty = Math.floor(idx / 12);
-  const tm = idx % 12;
-  const last = new Date(Date.UTC(ty, tm + 1, 0)).getUTCDate();
-  return iso(new Date(Date.UTC(ty, tm, Math.min(d, last))));
-}
-
-export function addDays(date: string, n: number): string {
-  const [y, m, d] = parts(date);
-  return iso(new Date(Date.UTC(y, m - 1, d + n)));
-}
 
 /** Number of life years that have started on `today` (year N starts at birth + (N-1) years). 0 before birth. */
 export function yearCount(birth: string, today: string): number {

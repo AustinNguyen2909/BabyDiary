@@ -85,6 +85,8 @@ const ICONS = {
   archive: { ios: "archivebox", android: "archive" },
   alertCircle: { ios: "exclamationmark.circle", android: "error" },
   pencil: { ios: "pencil", android: "edit" },
+  cake: { ios: "birthday.cake", android: "cake" },
+  filter: { ios: "line.3.horizontal.decrease.circle", android: "filter_list" },
 } as const;
 
 export type IconName = keyof typeof ICONS;
@@ -172,11 +174,14 @@ export function Chip({ label, selected, dot, ...rest }: PressableProps & { label
   );
 }
 
-/** Dropdown: recessed pill that opens a modal sheet with one radio row per option. */
+/**
+ * Dropdown: recessed pill that opens a modal sheet with one radio row per option.
+ * With `icon` the trigger is a round icon button, dotted while the value isn't the first option.
+ */
 export function Select<V extends string>({
-  label, value, options, onChange, testID, style,
+  label, value, options, onChange, testID, style, icon,
 }: {
-  label: string; value: V; options: { value: V; label: string }[]; onChange: (v: V) => void; testID: string; style?: StyleProp<ViewStyle>;
+  label: string; value: V; options: { value: V; label: string; dot?: ColorValue }[]; onChange: (v: V) => void; testID: string; style?: StyleProp<ViewStyle>; icon?: IconName;
 }) {
   const s = useStyles();
   const { tokens: t } = useTheme();
@@ -194,10 +199,19 @@ export function Select<V extends string>({
         onPress={() => setOpen(true)}
         onPressIn={press.onPressIn}
         onPressOut={press.onPressOut}
-        style={[s.select, style, press.style]}
+        style={[icon ? s.iconTrigger : s.select, style, press.style]}
       >
-        <Text style={s.selectText} numberOfLines={1}>{current}</Text>
-        <Chevron open={open} color={t.textMuted} />
+        {icon ? (
+          <>
+            <Icon name={icon} size={20} color={t.text} />
+            {value !== options[0]?.value && <View style={s.iconDot} />}
+          </>
+        ) : (
+          <>
+            <Text style={s.selectText} numberOfLines={1}>{current}</Text>
+            <Chevron open={open} color={t.textMuted} />
+          </>
+        )}
       </AnimatedPressable>
       <Modal transparent animationType="fade" visible={open} onRequestClose={() => setOpen(false)}>
         <Pressable accessibilityRole="button" accessibilityLabel={tr("common.close")} style={s.backdrop} onPress={() => setOpen(false)} />
@@ -217,6 +231,7 @@ export function Select<V extends string>({
                     onPress={() => (setOpen(false), onChange(o.value))}
                     style={[s.option, selected && s.optionOn]}
                   >
+                    {o.dot && <View style={[s.dot, { backgroundColor: o.dot }]} />}
                     <Text style={[s.optionText, selected && s.optionTextOn]}>{o.label}</Text>
                   </Pressable>
                 );
@@ -320,7 +335,9 @@ const useStyles = makeStyles((t) => ({
   sheetWrap: { flex: 1, justifyContent: "flex-end" },
   sheet: { backgroundColor: t.surfaceHigh, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, borderWidth: 1, borderColor: t.border, padding: 16, maxHeight: "80%" },
   sheetTitle: { ...type.cardTitle, color: t.text, paddingHorizontal: 8, paddingBottom: 8 },
-  option: { minHeight: 48, justifyContent: "center", paddingHorizontal: 16, borderRadius: radius.pill },
+  option: { minHeight: 48, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 16, borderRadius: radius.pill },
+  iconTrigger: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: t.surfaceAlt, borderWidth: 1, borderColor: t.border, alignItems: "center", justifyContent: "center" },
+  iconDot: { position: "absolute", top: 9, right: 9, width: 10, height: 10, borderRadius: 5, backgroundColor: t.onPrimarySoft },
   optionOn: { backgroundColor: t.primarySoft },
   optionText: { ...type.body, color: t.text },
   optionTextOn: { ...type.bodyMedium, color: t.text }, // primary on primarySoft is too faint in the light themes

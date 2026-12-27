@@ -106,15 +106,16 @@ export const zhHans: Record<keyof typeof en, string> = {
   "home.monthDayYears_other": "今天{name}满{count}岁了",
   "home.monthDayPhoto": "拍下这个月的照片",
 
-  "cal.eyebrow": "每月回忆",
-  "cal.prev": "上个月",
-  "cal.next": "下个月",
   "cal.filterAll": "全部",
   "cal.filterMilestone": "里程碑",
   "cal.filterVaccine": "疫苗",
   "cal.filterHealth": "健康",
   "cal.filterDiary": "日记",
   "cal.filterPhotos": "有照片",
+  "cal.filter": "筛选",
+  "cal.birthday": "{name}的生日",
+  "cal.conception": "预计受孕日",
+  "cal.vaccineDue": "应接种疫苗",
   "cal.entries_one": "{count}条记录",
   "cal.entries_other": "{count}条记录",
 
@@ -132,6 +133,8 @@ export const zhHans: Record<keyof typeof en, string> = {
   "day.emptySub": "平静的日子也是成长的一部分。",
   "day.add": "添加到这一天",
   "day.editEntry": "编辑{category}记录",
+  "day.beforeBirth": "{name}出生前{age}",
+  "day.vaccinesDue": "当天应接种的疫苗",
 
   "compose.new": "新记录",
   "compose.edit": "编辑记录",

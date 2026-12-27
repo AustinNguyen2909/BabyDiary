@@ -105,15 +105,16 @@ export const en = {
   "home.monthDayYears_other": "{name} is {count} years today",
   "home.monthDayPhoto": "Take this month's photo",
 
-  "cal.eyebrow": "Monthly memory grid",
-  "cal.prev": "Previous month",
-  "cal.next": "Next month",
   "cal.filterAll": "All",
   "cal.filterMilestone": "Milestones",
   "cal.filterVaccine": "Vaccines",
   "cal.filterHealth": "Health",
   "cal.filterDiary": "Diary",
   "cal.filterPhotos": "With photos",
+  "cal.filter": "Filter",
+  "cal.birthday": "{name}'s birthday",
+  "cal.conception": "Estimated conception",
+  "cal.vaccineDue": "Vaccine due",
   "cal.entries_one": "{count} entry",
   "cal.entries_other": "{count} entries",
 
@@ -131,6 +132,8 @@ export const en = {
   "day.emptySub": "Quiet days are part of growing too.",
   "day.add": "Add to this day",
   "day.editEntry": "Edit {category} entry",
+  "day.beforeBirth": "{age} before {name} was born",
+  "day.vaccinesDue": "Vaccines due on this day",
 
   "compose.new": "New entry",
   "compose.edit": "Edit entry",

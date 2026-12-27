@@ -23,8 +23,9 @@ test("parseISO rejects bad dates", () => {
   for (const b of ["2026-02-31", "nope", "2026-3-5", "", undefined]) assert.equal(parseISO(b), null);
 });
 
-test("twinsFor skips the own baby and babies not yet born", () => {
+test("twinsFor offers a twin from 10 months before its birth, not earlier", () => {
   const bs = [{ id: "a", birth_date: "2026-01-01" }, { id: "b", birth_date: "2026-01-01" }, { id: "c", birth_date: "2026-03-01" }];
-  assert.deepEqual(twinsFor(bs, "a", "2026-02-01").map((b) => b.id), ["b"]);
-  assert.deepEqual(twinsFor(bs, "a", "2026-03-01").map((b) => b.id), ["b", "c"]);
+  assert.deepEqual(twinsFor(bs, "a", "2025-02-28").map((b) => b.id), []);
+  assert.deepEqual(twinsFor(bs, "a", "2025-03-01").map((b) => b.id), ["b"]);
+  assert.deepEqual(twinsFor(bs, "a", "2025-05-01").map((b) => b.id), ["b", "c"]);
 });

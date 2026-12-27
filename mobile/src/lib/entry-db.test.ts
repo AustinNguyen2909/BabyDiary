@@ -181,6 +181,20 @@ test("monthSummary filters by category and by has-photo", async () => {
   assert.deepEqual(await dates(undefined), ["2026-03-05", "2026-03-06"]);
 });
 
+test("monthSummary over several months keeps photo and count per day, with a filter", async () => {
+  const db = await open();
+  const add = (id: string, date: string, category: "diary" | "milestone", photos: string[]) =>
+    saveEntry(db, B, { ...base, id, date, category, photos }, photos.map((f) => `p-${f}`));
+  await add("a", "2025-06-10", "milestone", ["before.jpg"]); // before birth
+  await add("b", "2025-06-10", "diary", []);
+  await add("c", "2026-02-01", "diary", ["feb.jpg"]);
+  await add("d", "2026-03-05", "milestone", []);
+  const rows = async (f?: Parameters<typeof monthSummary>[4]) =>
+    (await monthSummary(db, B, "2025-03-01", "2026-04-31", f)).map((r) => [r.date, r.count, r.photo]);
+  assert.deepEqual(await rows(), [["2025-06-10", 2, "before.jpg"], ["2026-02-01", 1, "feb.jpg"], ["2026-03-05", 1, null]]);
+  assert.deepEqual(await rows("milestone"), [["2025-06-10", 1, "before.jpg"], ["2026-03-05", 1, null]]);
+});
+
 test("monthSummary lists distinct categories in fixed order, respecting the filter", async () => {
   const db = await open();
   await saveEntry(db, B, { ...base, id: "a", date: "2026-03-05", category: "health", photos: [] }, []);

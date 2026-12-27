@@ -205,19 +205,19 @@ All components below exist in BabyDiary today and must conform to these exact st
   - Content (`padding: 16`, `gap: 14`): 2-line `16px` note, recessed interactive Voice Note pill (`minHeight: 44`, mic icon in `primary` + `"Voice note · 0:18"`), and full-width `primarySoft` `"+ Add today's note"` pill button.
 
 ### 5.4 Calendar & Day Detail Components (`src/app/(tabs)/calendar.tsx`, `src/app/day/[date].tsx`)
-- **Month Switcher Header:** Left-aligned eyebrow (`MONTHLY MEMORY GRID`) + `Month YYYY` (`20px` Bold tabular-nums) with right-aligned `44×44` circular `<` / `>` `surfaceAlt` buttons (`opacity: 0.3` when disabled).
-- **Horizontal Filter Chip Bar:** Scrollable row (`gap: 8`), `minHeight: 42` (`borderRadius: 9999`). Idle: `surfaceAlt` + `1px` `border` + `text`. Selected: `primary` fill + `onPrimary` SemiBold text.
-- **Monthly Calendar Grid:**
-  - Wrapped in a `surface` card (`borderRadius: 22`, `1px` `border`, `padding: 14`).
-  - Weekday row (`Mon`–`Sun`): `12px` SemiBold `textMuted`, centered.
-  - Day cells (`height: 44`, `borderRadius: 12`, tabular-nums `14px`):
-    - **Today:** Solid `primary` fill + `onPrimary` Bold day number + optional `6px` `onPrimary` dot.
-    - **Photo day:** Full-bleed rounded photo thumbnail with centered day number pill (`rgba(23, 21, 36, 0.55)`, `#ECE7F5`).
-    - **Non-photo entry day:** `6px` category-colored dot(s) (`catDiary`, `catMilestone`, `catVaccine`, `catHealth`) below day number.
-    - **Disabled / out-of-range day:** `textMuted` at `opacity: 0.30–0.35`.
-    - **Empty day:** Clean open space — zero dashes, zero warning indicators.
-  - Subtle bottom legend footer (`borderTop: 1px border`): 4 compact category dot labels (`Diary · Milestone · Vaccine · Health`).
+- **Calendar** (tab): one endless vertical list, one block per month, from 10 months before the birth month to next month; opens on the current month. Weekday names (`12px` SemiBold `textMuted`) stay fixed under the header. No arrows, chips or legend.
+  - Month block: title `20px` Bold tabular-nums in a `44pt × font scale` row, then 4–6 rows of square cells (`(width − 40) / 7`). Heights are computed (`lib/calendar.ts`), so keep them explicit.
+  - Header right: filter (`Select` with the filter icon), search, star.
+  - Day cells (`borderRadius: 12`, tabular-nums `14px`):
+    - **Today:** solid `primary` fill + `onPrimary` Bold day number.
+    - **Photo day:** full-bleed photo thumbnail with a centered day number pill (`scrim`, `onScrim`).
+    - **Non-photo entry day:** `6px` category-colored dot(s) below the day number.
+    - **Birthday** (birth date and yearly): large cake icon (`onPrimarySoft`) instead of the photo, small day number, entry dots.
+    - **Estimated conception:** small heart badge, top left. **Vaccine due** (today to end of next month): `syringe` badge in `catVaccine`, top right. Badges sit on a `surface` circle; every marker is also in the cell's accessibility label.
+    - **Disabled day** (before the earliest entry date, or in the future without a vaccine due): number and dots at `opacity: 0.30`; markers stay full.
+    - **Empty day:** clean open space, no dashes or warnings.
 - **Day Detail Header:** `‹ Back` button, Date (`22px` Bold), Historical age subtitle (`"Maya was 6 weeks, 2 days old"` in `textMuted`).
+  - Before birth the subtitle reads `"3 weeks before Maya was born"`. The conception day adds `"Estimated conception"` (heart icon); a day with vaccines due lists their names (syringe icon). A future day has no add button and no empty state.
 - **Memory Entry Card:**
   - `surface` card (`borderRadius: 22`, `1px` `border`, `padding: 16`, `gap: 14`).
   - Top row: Category + milestone pill badge (tinted at 16% of category color + `8px` dot) + right-aligned tabular time/date.
@@ -235,7 +235,7 @@ All components below exist in BabyDiary today and must conform to these exact st
 - **Date Field (`DateField`):**
   - Android: Tappable `surfaceAlt` pill (`minHeight: 48`, `borderRadius: 9999`, `1px` `border`, calendar icon in `primary` + tabular date).
   - iOS: Native `DateTimePicker` with `themeVariant={colorScheme}` so dark/light picker chrome always matches the active theme.
-- **Select (`Select`, Country, Language):** `surfaceAlt` pill (`minHeight: 48`, `borderRadius: 9999`, `1px` `border`) with the selected label + `textMuted` chevron. Opens a fade modal over a `scrim` backdrop with a bottom sheet (`surfaceHigh`, `radius.xl` top corners, title + one `minHeight: 48` radio row per option; selected row `primarySoft` fill + `text` SemiBold text). Country and Language are Selects, not chip groups. Country has a `textMuted` caption note under its label (why it is asked: vaccine schedule); it defaults from the language. Language options show each name in its own language and switch the app live.
+- **Select (`Select`, Country, Language):** `surfaceAlt` pill (`minHeight: 48`, `borderRadius: 9999`, `1px` `border`) with the selected label + `textMuted` chevron. Opens a fade modal over a `scrim` backdrop with a bottom sheet (`surfaceHigh`, `radius.xl` top corners, title + one `minHeight: 48` radio row per option, with an optional `8px` colour dot; selected row `primarySoft` fill + `text` SemiBold text). Country and Language are Selects, not chip groups. With `icon` the trigger is a `48×48` round icon button, with a `10px` `onPrimarySoft` dot while the value is not the first option (Calendar filter). Country has a `textMuted` caption note under its label (why it is asked: vaccine schedule); it defaults from the language. Language options show each name in its own language and switch the app live.
 - **Selectable Chip Groups (Categories, Milestone Presets):**
   - Wrapping flex row (`gap: 8`), `minHeight: 42–44`, `paddingHorizontal: 16`, `borderRadius: 9999`.
   - Idle: `surfaceAlt` + `1px` `border` + `text` (category chips include an `8px` category dot). Selected: `primary` + `onPrimary` SemiBold.

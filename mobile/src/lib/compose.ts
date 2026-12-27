@@ -1,4 +1,5 @@
 import type { TKey } from "../i18n/index.ts";
+import { earliestEntryDate } from "./calendar.ts";
 
 /** Stored value (English, also the testID slug) and its display key. */
 export const MILESTONES: { tag: string; key: TKey }[] = [
@@ -32,5 +33,5 @@ export const parseISO = (iso: string | undefined) => {
   return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d ? dt : null;
 };
 
-/** Babies an entry dated `iso` can also be saved for: not its own, and born by then. */
-export const twinsFor = <B extends { id: string; birth_date: string }>(babies: B[], ownId: string, iso: string) => babies.filter((b) => b.id !== ownId && iso >= b.birth_date);
+/** Babies an entry dated `iso` can also be saved for: not its own, and `iso` is within its earliest entry date. */
+export const twinsFor = <B extends { id: string; birth_date: string }>(babies: B[], ownId: string, iso: string) => babies.filter((b) => b.id !== ownId && iso >= earliestEntryDate(b.birth_date));

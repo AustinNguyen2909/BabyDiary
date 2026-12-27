@@ -106,15 +106,16 @@ export const es: Record<keyof typeof en, string> = {
   "home.monthDayYears_other": "{name} cumple {count} años hoy",
   "home.monthDayPhoto": "Hacer la foto de este mes",
 
-  "cal.eyebrow": "Recuerdos del mes",
-  "cal.prev": "Mes anterior",
-  "cal.next": "Mes siguiente",
   "cal.filterAll": "Todo",
   "cal.filterMilestone": "Hitos",
   "cal.filterVaccine": "Vacunas",
   "cal.filterHealth": "Salud",
   "cal.filterDiary": "Diario",
   "cal.filterPhotos": "Con fotos",
+  "cal.filter": "Filtrar",
+  "cal.birthday": "Cumpleaños de {name}",
+  "cal.conception": "Concepción estimada",
+  "cal.vaccineDue": "Vacuna prevista",
   "cal.entries_one": "{count} entrada",
   "cal.entries_other": "{count} entradas",
 
@@ -132,6 +133,8 @@ export const es: Record<keyof typeof en, string> = {
   "day.emptySub": "Los días tranquilos también son parte de crecer.",
   "day.add": "Añadir a este día",
   "day.editEntry": "Editar entrada de {category}",
+  "day.beforeBirth": "{age} antes de que naciera {name}",
+  "day.vaccinesDue": "Vacunas previstas para este día",
 
   "compose.new": "Nueva entrada",
   "compose.edit": "Editar entrada",

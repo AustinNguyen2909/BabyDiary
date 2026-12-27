@@ -30,5 +30,5 @@ appId: com.app.colly.babyjournal
     id: tab-calendar
 - extendedWaitUntil: # the tab mounts on first visit; an instant assert flaked
     visible:
-      id: cal-month-title
+      id: cal-month-.*
     timeout: 10000

@@ -106,15 +106,16 @@ export const vi: Record<keyof typeof en, string> = {
   "home.monthDayYears_other": "Hôm nay {name} tròn {count} tuổi",
   "home.monthDayPhoto": "Chụp ảnh của tháng này",
 
-  "cal.eyebrow": "Kỷ niệm theo tháng",
-  "cal.prev": "Tháng trước",
-  "cal.next": "Tháng sau",
   "cal.filterAll": "Tất cả",
   "cal.filterMilestone": "Cột mốc",
   "cal.filterVaccine": "Vắc-xin",
   "cal.filterHealth": "Sức khỏe",
   "cal.filterDiary": "Nhật ký",
   "cal.filterPhotos": "Có ảnh",
+  "cal.filter": "Lọc",
+  "cal.birthday": "Sinh nhật của {name}",
+  "cal.conception": "Ngày thụ thai ước tính",
+  "cal.vaccineDue": "Đến lịch tiêm",
   "cal.entries_one": "{count} mục",
   "cal.entries_other": "{count} mục",
 
@@ -132,6 +133,8 @@ export const vi: Record<keyof typeof en, string> = {
   "day.emptySub": "Những ngày yên ả cũng là một phần của việc lớn lên.",
   "day.add": "Thêm vào ngày này",
   "day.editEntry": "Sửa mục {category}",
+  "day.beforeBirth": "{age} trước khi {name} chào đời",
+  "day.vaccinesDue": "Vắc-xin đến lịch vào ngày này",
 
   "compose.new": "Mục mới",
   "compose.edit": "Sửa mục",

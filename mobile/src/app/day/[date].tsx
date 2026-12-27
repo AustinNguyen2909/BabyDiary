@@ -12,11 +12,13 @@ import { fmtDate, lang, t as tr } from "@/i18n/device";
 import { ageOn, formatAge, todayISO } from "@/lib/age";
 import { audioUri } from "@/lib/audio";
 import { useBaby } from "@/lib/baby-context";
+import { conceptionDate, vaccineDays } from "@/lib/calendar";
 import { formatDuration, MILESTONES } from "@/lib/compose";
-import { CATEGORY_LABELS as LABELS, dayEntries, type Entry } from "@/lib/db";
+import { CATEGORY_LABELS as LABELS, dayEntries, getDoneVaccineIds, type Entry } from "@/lib/db";
 import { countHealthDay } from "@/lib/health";
 import { photoUri } from "@/lib/photos";
 import { isShareable } from "@/lib/share-card";
+import { scheduleFor } from "@/lib/vaccines";
 import { cardShadow, catColor, makeStyles, radius, tint, type, useTheme, FONT } from "@/theme";
 
 export default function DayDetail() {
@@ -26,6 +28,7 @@ export default function DayDetail() {
   const { bottom } = useSafeAreaInsets();
   const [entries, setEntries] = useState<Entry[]>([]);
   const [healthCount, setHealthCount] = useState(0);
+  const [doneIds, setDoneIds] = useState<Set<string> | null>(null);
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [loaded, setLoaded] = useState<string | null>(null); // file the player holds
   const player = useAudioPlayer(null);
@@ -42,6 +45,9 @@ export default function DayDetail() {
       .catch(() => {}); // an empty list beats an error prompt
     countHealthDay(db, babyId, date)
       .then((n) => !cancelled && setHealthCount(n))
+      .catch(() => {});
+    getDoneVaccineIds(db, babyId)
+      .then((ids) => !cancelled && setDoneIds(ids))
       .catch(() => {});
     return () => {
       cancelled = true;
@@ -64,7 +70,10 @@ export default function DayDetail() {
     if (player.duration > 0 && player.currentTime >= player.duration - 0.05) await player.seekTo(0);
     player.play();
   };
-  const canAdd = date <= todayISO();
+  const today = todayISO();
+  const canAdd = date <= today;
+  const schedule = scheduleFor(baby.country, lang);
+  const due = (schedule && doneIds && vaccineDays(baby.birth_date, schedule.items, doneIds, today).get(date)) || [];
   const add = canAdd && (
     <Button testID="day-add" variant="soft" icon="plus" label={tr("day.add")} accessibilityLabel={tr("day.add")} onPress={() => router.push({ pathname: "/compose", params: { date } })} />
   );
@@ -78,9 +87,30 @@ export default function DayDetail() {
         keyExtractor={(e) => e.id}
         ListHeaderComponent={
           <View style={styles.header}>
-            <Text testID="day-age" style={styles.muted}>
-              {date >= baby.birth_date ? tr("age.wasOld", { name: baby.name, age: formatAge(ageOn(baby.birth_date, date), lang) }) : ""}
-            </Text>
+            {canAdd && ( // no "was 4 weeks old" for a day still to come
+              <Text testID="day-age" style={styles.muted}>
+                {date >= baby.birth_date
+                  ? tr("age.wasOld", { name: baby.name, age: formatAge(ageOn(baby.birth_date, date), lang) })
+                  : tr("day.beforeBirth", { name: baby.name, age: formatAge(ageOn(date, baby.birth_date), lang) })}
+              </Text>
+            )}
+            {date === conceptionDate(baby.birth_date, baby.due_date) && (
+              <View style={styles.markLine}>
+                <Icon name="heart" size={18} color={t.textMuted} />
+                <Text testID="day-conception" style={styles.muted}>{tr("cal.conception")}</Text>
+              </View>
+            )}
+            {due.length > 0 && (
+              <View testID="day-vaccines" style={styles.markLine}>
+                <Icon name="syringe" size={18} color={t.catVaccine} />
+                <View style={styles.markText}>
+                  <Text style={styles.muted}>{tr("day.vaccinesDue")}</Text>
+                  {due.map((i) => (
+                    <Text key={i.id} style={styles.body}>{i.name}</Text>
+                  ))}
+                </View>
+              </View>
+            )}
             {healthCount > 0 && (
               <Pressable testID="day-health" accessibilityRole="button" onPress={() => router.dismissTo({ pathname: "/health", params: { date } })} style={styles.healthLine}>
                 <Icon name="health" size={18} color={t.textMuted} />
@@ -90,6 +120,7 @@ export default function DayDetail() {
           </View>
         }
         ListEmptyComponent={
+          !canAdd ? undefined : // "nothing saved" is odd for a day still to come
           <View style={[styles.card, styles.empty]}>
             <View style={styles.moon}>
               <Icon name="moon" size={20} color={t.onSecondarySoft} />
@@ -154,6 +185,8 @@ const useStyles = makeStyles((t) => ({
   header: { gap: 4, marginBottom: 4 },
   muted: { ...type.body, color: t.textMuted },
   healthLine: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 48 },
+  markLine: { flexDirection: "row", alignItems: "flex-start", gap: 8, paddingVertical: 4 },
+  markText: { flex: 1 },
   center: { textAlign: "center" },
   card: { backgroundColor: t.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: t.border, padding: 16, gap: 14, ...cardShadow(t) },
   entry: { gap: 14 },

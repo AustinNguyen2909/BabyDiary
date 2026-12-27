@@ -6,7 +6,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { SQLiteProvider, useSQLiteContext, type SQLiteDatabase } from "expo-sqlite";
 import Storage from "expo-sqlite/kv-store";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Alert, AppState, LogBox, Text, View } from "react-native";
+import { Alert, AppState, LogBox, Platform, Text, View } from "react-native";
 
 import { AppLock } from "@/components/AppLock";
 import { ConsentPrompt } from "@/components/ConsentPrompt";
@@ -14,7 +14,7 @@ import { UpdateRequired } from "@/components/UpdateRequired";
 import { t as tr, useLang } from "@/i18n/device";
 import { applyThemeOverride, getThemeOverride } from "@/lib/theme-override";
 import { BabyContext } from "@/lib/baby-context";
-import { useTheme, FONT } from "@/theme";
+import { darkTheme, useTheme, FONT } from "@/theme";
 import { flush as flushFeedback } from "@/lib/feedback-device";
 import { syncVaccineReminders, tappedBabyId } from "@/lib/reminders";
 import { Baby, DB_NAME, getBabies, initDb } from "@/lib/db";
@@ -98,9 +98,11 @@ function Gate() {
   }, [route]);
 
   // Root view behind screens/modals: avoids a white flash during transitions in Dusk.
+  // iOS 18 and older show it above the composer sheet and force white status bar text there, so it is dark while the sheet is open.
+  const behind = Platform.OS === "ios" && route === "compose" ? darkTheme.bg : t.bg;
   useEffect(() => {
-    SystemUI.setBackgroundColorAsync(t.bg).catch(() => {});
-  }, [t.bg]);
+    SystemUI.setBackgroundColorAsync(behind).catch(() => {});
+  }, [behind]);
 
   const activate = (id: string) => {
     setActiveId(id);
@@ -216,7 +218,8 @@ function Gate() {
       {/* key: remount on language change, since React Compiler caches translated text */}
       {/* TalkBack must not reach the screen behind the consent prompt or update screen (accessibilityViewIsModal is iOS-only). */}
       <View style={{ flex: 1 }} importantForAccessibility={blocked || (baby && consent === "undecided") ? "no-hide-descendants" : "auto"}>
-      <Stack key={lang} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg } }} screenLayout={({ children }) => <HideWhenCovered>{children}</HideWhenCovered>}>
+      {/* statusBarStyle: on iOS the screens own the status bar and ignore <StatusBar>; unset, it can follow the phone's theme, not the app's. */}
+      <Stack key={lang} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg }, statusBarStyle: isDark ? "light" : "dark" }} screenLayout={({ children }) => <HideWhenCovered>{children}</HideWhenCovered>}>
         <Stack.Protected guard={!baby}>
           <Stack.Screen name="onboarding" />
         </Stack.Protected>

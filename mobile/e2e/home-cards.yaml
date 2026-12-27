@@ -19,8 +19,8 @@ appId: com.app.colly.babyjournal
 - assertVisible: Adjusting to the Outside World
 - scrollUntilVisible:
     element:
-      id: phase-toggle
-    centerElement: true
+      id: phase-toggle # not centred: on a small screen that pushes it under the header
+- waitForAnimationToEnd
 - tapOn:
     id: phase-toggle
 - assertVisible: ".*Short sleepy stretches.*"

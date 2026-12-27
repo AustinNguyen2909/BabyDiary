@@ -57,6 +57,8 @@ appId: com.app.colly.babyjournal
 - scrollUntilVisible: { element: { id: summary-vaccines } }
 # the period chips (items from today are in every period)
 - scrollUntilVisible: { element: { id: summary-7 }, direction: UP }
+- swipe: { start: "50%,40%", end: "50%,90%" } # to the very top: the chips can stop under the fixed header
+- waitForAnimationToEnd
 - tapOn: { id: summary-7 }
 - assertVisible: ".*Cough.*"
 - tapOn: { id: summary-90 }

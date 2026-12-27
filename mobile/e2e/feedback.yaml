@@ -2,60 +2,66 @@ appId: com.app.colly.babyjournal
 ---
 # Sends offline so nothing reaches the production API: airplane mode before Send, app data cleared before going back online.
 # Android only (setAirplaneMode). Toggling airplane mode can break the emulator's DNS until it is relaunched with -dns-server.
-- launchApp:
-    clearState: true
-- extendedWaitUntil:
-    visible:
-      id: name-input
-    timeout: 90000 # dev build: first JS load from Metro can take ~40s on the emulator
-- tapOn:
-    id: name-input
-- inputText: Kai
-- hideKeyboard
-- tapOn: { id: country-select }
-- tapOn: { id: country-select-US }
-- tapOn:
-    id: continue-button
-- tapOn: { id: reminders-skip, optional: true }
-- tapOn: { id: consent-no, optional: true }
-- extendedWaitUntil:
-    visible:
-      id: home-header
-    timeout: 10000
-- tapOn:
-    id: tab-settings
-- scrollUntilVisible:
-    element:
-      id: settings-report-problem
-    centerElement: true
-    direction: DOWN
-- tapOn:
-    id: settings-report-problem
-- extendedWaitUntil:
-    visible:
-      id: feedback-title
-    timeout: 10000
-- assertVisible: { id: feedback-send } # fixed footer: no scrolling needed
-- tapOn:
-    id: feedback-title
-- inputText: Test report
-- tapOn:
-    id: feedback-body
-- inputText: Something went wrong
-- hideKeyboard
-- setAirplaneMode: enabled
-- tapOn:
-    id: feedback-send
-- extendedWaitUntil:
-    visible:
-      id: feedback-result
-    timeout: 20000
-- assertVisible: "Saved. It will send when you're online."
-- scrollUntilVisible:
-    element:
-      id: feedback-reports
-    direction: DOWN
-- assertVisible: "Waiting to send"
-- stopApp
-- clearState
-- setAirplaneMode: disabled
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - launchApp:
+          clearState: true
+      - extendedWaitUntil:
+          visible:
+            id: name-input
+          timeout: 90000 # dev build: first JS load from Metro can take ~40s on the emulator
+      - tapOn:
+          id: name-input
+      - inputText: Kai
+      - hideKeyboard
+      - tapOn: { id: country-select }
+      - tapOn: { id: country-select-US }
+      - tapOn:
+          id: continue-button
+      - tapOn: { id: reminders-skip, optional: true }
+      - tapOn: { id: consent-no, optional: true }
+      - extendedWaitUntil:
+          visible:
+            id: home-header
+          timeout: 10000
+      - tapOn:
+          id: tab-settings
+      - scrollUntilVisible:
+          element:
+            id: settings-report-problem
+          centerElement: true
+          direction: DOWN
+      - tapOn:
+          id: settings-report-problem
+      - extendedWaitUntil:
+          visible:
+            id: feedback-title
+          timeout: 10000
+      - assertVisible: { id: feedback-send } # fixed footer: no scrolling needed
+      - tapOn:
+          id: feedback-title
+      - inputText: Test report
+      - tapOn:
+          id: feedback-body
+      - inputText: Something went wrong
+      - hideKeyboard
+      - setAirplaneMode: enabled
+      - tapOn:
+          id: feedback-send
+      - extendedWaitUntil:
+          visible:
+            id: feedback-result
+          timeout: 20000
+      - assertVisible: "Saved. It will send when you're online."
+      - scrollUntilVisible:
+          element:
+            id: feedback-reports
+          direction: DOWN
+      - swipe: { start: "50%,80%", end: "50%,30%" } # only its top edge shows behind the footer; a flick from the centre starts on the email field and does not scroll
+      - waitForAnimationToEnd
+      - assertVisible: "Waiting to send"
+      - stopApp
+      - clearState
+      - setAirplaneMode: disabled

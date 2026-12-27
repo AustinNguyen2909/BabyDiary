@@ -165,22 +165,21 @@ Test notes: an iOS simulator app is a Mac process: `kill -SEGV <pid>` from the M
 | U4 Pop-up forms, consent pop-up, tap outside to close | ✅ Android emulator / ⏳ iOS, TalkBack, VoiceOver | `065b2a9` | `PopupCard`; pop-ups stay open while saving, deleting, exporting or restoring |
 | U5 Baby menu, Edit baby screen | ✅ Android emulator / ⏳ iOS, TalkBack, VoiceOver, Appium | `d02c28d` | `BabyMenu`, `BabyForm`, `edit-baby`; editing or deleting another baby keeps the active one. A v2 restore keeps the baby ids, so the active baby also stays active after a restore if the backup has it. New strings need native-speaker review |
 | U6 Four tabs, floating bar, new Settings | ✅ Android emulator / ⏳ iOS, TalkBack, VoiceOver, Appium | `4257dcf` | `TabBar` + `useTabBarSpace`, `TabHeader`; Settings applies at once, country and leap windows for every baby. `dismissTo("/")` from another tab lands on Home. Open: a reminder tapped while the restore question is open may leave the question over Home; new strings need native-speaker review |
-| U7 Pink theme + appearance previews | ✅ Android emulator / ⏳ iOS (also the open status bar bug), TalkBack, VoiceOver | `b94e814` | `ThemePicker`, `theme-choice.ts`; `onPrimarySoft` fixes soft-button contrast in Light and Pink; `theme.test.ts` checks contrast. For U11: `AGENTS.md` and `../docs/workflow.md` still name only Dusk and Dawn |
+| U7 Pink theme + appearance previews | ✅ Android emulator / ⏳ iOS (also the open status bar bug), TalkBack, VoiceOver | `b94e814` | `ThemePicker`, `theme-choice.ts`; `onPrimarySoft` fixes soft-button contrast in Light and Pink; `theme.test.ts` checks contrast |
 | U8 Scrolling calendar, entries before birth, markers | ✅ Android emulator / ⏳ iOS, TalkBack, VoiceOver | `f99277d` | One `FlatList` item per month with computed heights; `lib/date.ts` holds the date math. A logged vaccine entry can be moved before birth (allowed on purpose: pregnancy vaccines). New strings need native-speaker review |
 | U9 Add menu | ✅ Android emulator / ⏳ iOS, 3-button navigation, TalkBack, VoiceOver, Reduce Motion | `26b2211` | `AddMenu` draws the + over a measured slot in the bar; levels and positions in `lib/add-menu.ts`. The Appium suite was edited but not run |
-| U10 Bigger splash icon | ✅ Android emulator, iOS simulator / ⏳ real phones | `704afdc` | iOS 360 (3x), Android 180 (1.5x: the largest size the system's 192 dp circle doesn't crop, whole notebook visible; the owner can still ask for a closer crop) |
-| U11 Documents, full run on both platforms | ⬜ | | |
+| U10 Bigger splash icon | ✅ Android emulator, iOS simulator / ⏳ real phones | `704afdc`, `2125833` | 360 (3x) on both; Android's 192 dp circle crops the notebook's edges, the whole baby stays visible (owner's choice) |
+| U11 Documents, full run on both platforms | 🔄 emulator + simulator done / ⏳ real phones, Appium, TalkBack, VoiceOver, 3-button navigation, Reduce Motion, native-speaker review | `35dc517`, `2125833` | Also: memory book with entries from before birth. Five flows fixed for the small iPhone (tests, not the app). Open: iOS status bar text is white on the light composer (seen on the iPhone SE simulator) |
 
-**Next: U11** (documents, full run on both platforms, real phones).
+**Next: rest of U11** (real phones, Appium, accessibility checks).
 
 To resume on Android:
 - Emulator: `~/Library/Android/sdk/emulator/emulator -avd Mobile_Pixel_9_Pro_API_35 -memory 4096 -no-snapshot -no-boot-anim`. Its default 12 GB starves a 16 GB Mac: launches stall for over 60 s and flows fail at `name-input`.
 - Metro, from `mobile/`: `EXPO_PUBLIC_E2E=1 npx expo start --port 8081`, then `adb reverse tcp:8081 tcp:8081`. The debug build is installed; U5 to U9 need no native rebuild, U10 does.
-- Run lint, tsc and unit tests before the flows, not alongside. Don't edit `src/` while Maestro runs. Pass several flows to one `maestro test`.
+- Run lint, tsc and unit tests before the flows, not alongside. Don't edit `src/` while Maestro runs. Pass several flows to one `maestro test`. If `feedback` stops halfway, airplane mode stays on and every later launch fails: clear the app data first, then `adb shell cmd connectivity airplane-mode disable`.
+- iOS: small screen first (iPhone SE 3), `MAESTRO_DRIVER_STARTUP_TIMEOUT=400000`, Android emulator off (memory).
 
-Open questions for the owner (neither blocks U9; the splash question is needed for U10):
-- Entries from before birth in the memory book? Default: left out.
-- Android splash icon: about 1.5x with the whole notebook (default), or crop closer to the baby so it looks bigger? iOS gets the full 3x.
+Owner decisions (2026-12-27): the memory book includes entries from before birth; the Android splash icon is 3x like iOS, cropped by the system circle; `scripts/review.sh` uses Gemini Helium High.
 
 ## Log
 - 2026-12-12 — Workflow set up (Planner Opus / Worker Sonnet / Reviewer agy Neon).

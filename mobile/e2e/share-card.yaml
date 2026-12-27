@@ -34,6 +34,8 @@ appId: com.app.colly.babyjournal
 - assertVisible: { id: share-card, text: ".*Kai.*" }
 - tapOn: { id: share-name }
 - assertNotVisible: { id: share-card, text: ".*Kai.*" }
+- scrollUntilVisible: { element: { id: share-age }, centerElement: true } # small screens: it starts behind the fixed footer
+- waitForAnimationToEnd
 - tapOn: { id: share-age }
 - tapOn: { id: share-go }
 - waitForAnimationToEnd

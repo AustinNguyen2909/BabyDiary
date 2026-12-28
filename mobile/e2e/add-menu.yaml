@@ -46,6 +46,7 @@ appId: com.app.colly.babyjournal
 - tapOn: { id: add-health }
 - tapOn: { id: add-growth }
 - extendedWaitUntil: { visible: { id: growth-cancel }, timeout: 10000 }
+- scroll # small phones: the card scrolls, Cancel is half under its edge
 - tapOn: { id: growth-cancel }
 - extendedWaitUntil: { visible: { id: home-header }, timeout: 10000 }
 # 4: Temperature

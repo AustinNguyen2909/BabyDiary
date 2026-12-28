@@ -174,13 +174,12 @@ Test notes: an iOS simulator app is a Mac process: `kill -SEGV <pid>` from the M
 | R2-B Baby menu chevron, header buttons, inputs, pop-ups, Health, Search | ✅ S22, iPhone 17 simulator / ⏳ real iPhone, pinch with real fingers | | F2, F6 to F11, F14, F16 |
 | R2-C Composer layout, photo viewer | ✅ S22, iPhone 17 simulator / ⏳ real iPhone, pinch with real fingers | | F3 to F5, F13 |
 
-**Continue here (2026-12-28).** Round 2 (`abb8a3b`) and F17 to F19 (reminders pop-up, Android splash, Foods gap) are committed, not pushed. On the emulator, after the splash change: `onboarding`, `consent`, `foods`, `reminders` and the app lock test pass. A reminder tapped while the restore question is open lands on Home, the question is gone.
+**Continue here (2026-12-28).** Round 2 (`abb8a3b`) and F17 to F19 (reminders pop-up, Android splash, Foods gap) are committed, not pushed. On the emulator, after the splash change: `onboarding`, `consent`, `foods`, `reminders` and the app lock test pass. Every iOS flow passes on the iPhone SE simulator (`VALIDATION.md`, last row), and the edited `add-menu` passes on the Android emulator too. A reminder tapped while the restore question is open lands on Home, the question is gone.
 
 Left, in order:
-1. Full Maestro run on the iPhone SE simulator (not the iPhone 17: the flows erase its data).
-2. Owner: pinch a photo and lift one finger first (the photo must not jump), real iPhone, TalkBack / VoiceOver, native-speaker text review.
-3. Owner to decide: `AGENTS.md` and `mobile/AGENTS.md` still say three themes (Dark, Light and Pink); now dark / light with orange, pink or green.
-4. Owner to decide: `expo-doctor` lists 8 packages with newer patch versions (`expo`, `expo-router`, `expo-splash-screen` and others). Updating needs a rebuild and a new check on both platforms.
+1. Owner: pinch a photo and lift one finger first (the photo must not jump), real iPhone, TalkBack / VoiceOver, native-speaker text review.
+2. Owner to decide: `AGENTS.md` and `mobile/AGENTS.md` still say three themes (Dark, Light and Pink); now dark / light with orange, pink or green.
+3. Owner to decide: `expo-doctor` lists 8 packages with newer patch versions (`expo`, `expo-router`, `expo-splash-screen` and others). Updating needs a rebuild and a new check on both platforms.
 
 Known and left: in light mode the status bar icons turn white for about 0.3 s during the Android splash. `scripts/review.sh` has no Gemini quota until about 2027-01-03, so F17 to F19 are not reviewed.
 
@@ -188,7 +187,7 @@ To resume on Android:
 - Emulator: `~/Library/Android/sdk/emulator/emulator -avd Mobile_Pixel_9_Pro_API_35 -memory 4096 -no-snapshot -no-boot-anim`. Its default 12 GB starves a 16 GB Mac: launches stall for over 60 s and flows fail at `name-input`.
 - Metro, from `mobile/`: `EXPO_PUBLIC_E2E=1 npx expo start --port 8081`, then `adb reverse tcp:8081 tcp:8081`. The debug build is installed; U5 to U9 need no native rebuild, U10 does.
 - Run lint, tsc and unit tests before the flows, not alongside. Don't edit `src/` while Maestro runs. Pass several flows to one `maestro test`. If `feedback` stops halfway, airplane mode stays on and every later launch fails: clear the app data first, then `adb shell cmd connectivity airplane-mode disable`.
-- iOS: small screen first (iPhone SE 3), `MAESTRO_DRIVER_STARTUP_TIMEOUT=400000`, Android emulator off (memory).
+- iOS: Metro needs `EXPO_PUBLIC_E2E=1` here too, or LogBox toasts swallow taps on the tab bar. Keep only one simulator open. iPhone SE 3 first (never the iPhone 17: the flows erase its data), `MAESTRO_DRIVER_STARTUP_TIMEOUT=400000`, Android emulator off (memory).
 
 Owner decisions (2026-12-27): the memory book includes entries from before birth; the Android splash icon is as large as on iOS from the start, no animation; `scripts/review.sh` uses Gemini Helium High.
 

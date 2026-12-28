@@ -123,7 +123,7 @@ function Health({ babyId }: { babyId: string }) {
           active === "growth" ? <GrowthTab babyId={babyId} /> : active === "log" ? undefined : (
             <View style={styles.foods}>
               <Text accessibilityRole="header" style={styles.day}>{tr("food.title")}</Text>
-              <View style={styles.split}>
+              <View style={[styles.split, styles.aboveCards]}>
                 <Button testID="food-add" variant="soft" icon="plus" label={tr("food.add")} accessibilityLabel={tr("food.add")} onPress={() => router.push("/food-entry")} style={[styles.add, styles.part]} />
                 <Chip testID="food-filter-reaction" label={tr("food.reaction")} selected={onlyReaction} onPress={() => setOnlyReaction((v) => !v)} style={styles.part} />
               </View>
@@ -190,6 +190,7 @@ const useStyles = makeStyles((t) => ({
   adds: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   add: { minHeight: 48, paddingHorizontal: 14 },
   split: { flexDirection: "row", gap: 8 },
+  aboveCards: { marginBottom: 16 },
   part: { flex: 1, paddingHorizontal: 8 },
   kind: { minHeight: 48, paddingHorizontal: 12, flexBasis: "45%", flexGrow: 1 }, // two per row
   day: { ...type.section, color: t.text, marginTop: 16, marginBottom: 8 },

@@ -168,13 +168,21 @@ Test notes: an iOS simulator app is a Mac process: `kill -SEGV <pid>` from the M
 | U7 Pink theme + appearance previews | ✅ Android emulator / ⏳ iOS, TalkBack, VoiceOver | `b94e814` | `ThemePicker`, `theme-choice.ts`; `onPrimarySoft` fixes soft-button contrast in Light and Pink; `theme.test.ts` checks contrast |
 | U8 Scrolling calendar, entries before birth, markers | ✅ Android emulator / ⏳ iOS, TalkBack, VoiceOver | `f99277d` | One `FlatList` item per month with computed heights; `lib/date.ts` holds the date math. A logged vaccine entry can be moved before birth (allowed on purpose: pregnancy vaccines). New strings need native-speaker review |
 | U9 Add menu | ✅ Android emulator / ⏳ iOS, 3-button navigation, TalkBack, VoiceOver, Reduce Motion | `26b2211` | `AddMenu` draws the + over a measured slot in the bar; levels and positions in `lib/add-menu.ts`. The Appium suite was edited but not run |
-| U10 Bigger splash icon | ✅ Android emulator, iOS simulator / ⏳ real phones | `704afdc`, `2125833` | 360 (3x) on both; Android's 192 dp circle crops the notebook's edges, the whole baby stays visible (owner's choice) |
+| U10 Bigger splash icon | ✅ Android emulator, iOS simulator / ⏳ real phones | `704afdc`, `2125833` | iOS 360 (3x); Android 360 too since 2026-12-28: the system's own splash (cut to a 192 dp circle) is blank and the window background shows the picture (`plugins/withAndroidFullSplash.js`) |
 | U11 Documents, full run on both platforms | 🔄 emulator + simulator done, Appium on the S22 5/6 / ⏳ iPhone, app lock test (needs a phone without a screen lock, or the emulator), TalkBack, VoiceOver, 3-button navigation, Reduce Motion, native-speaker review | `35dc517`, `2125833` | Also: memory book with entries from before birth. Five flows fixed for the small iPhone (tests, not the app). iOS status bar fixed: the root `Stack` sets `statusBarStyle` (iOS ignores `<StatusBar>` while a screen shows), and the background behind the composer sheet is dark on iOS (iOS 18 forces white text there). Known and left: white text on the light lock cover when the app locks over the composer (iOS 18) |
 | R2-A Theme mode + colour, themed vaccine banner, Report / Suggestion | ✅ S22, iPhone 17 simulator / ⏳ real iPhone, pinch with real fingers | | Plan §7: F1, F12, F15 |
 | R2-B Baby menu chevron, header buttons, inputs, pop-ups, Health, Search | ✅ S22, iPhone 17 simulator / ⏳ real iPhone, pinch with real fingers | | F2, F6 to F11, F14, F16 |
 | R2-C Composer layout, photo viewer | ✅ S22, iPhone 17 simulator / ⏳ real iPhone, pinch with real fingers | | F3 to F5, F13 |
 
-**Next: the rest of U11** (full Maestro run after round 2, iPhone, accessibility checks). App lock passes on the emulator; a reminder tapped while the restore question is open lands on Home, the question is gone.
+**Continue here (2026-12-28).** Round 2 (`abb8a3b`) and F17 to F19 (reminders pop-up, Android splash, Foods gap) are committed, not pushed. On the emulator, after the splash change: `onboarding`, `consent`, `foods`, `reminders` and the app lock test pass. A reminder tapped while the restore question is open lands on Home, the question is gone.
+
+Left, in order:
+1. Full Maestro run on the iPhone SE simulator (not the iPhone 17: the flows erase its data).
+2. Owner: pinch a photo and lift one finger first (the photo must not jump), real iPhone, TalkBack / VoiceOver, native-speaker text review.
+3. Owner to decide: `AGENTS.md` and `mobile/AGENTS.md` still say three themes (Dark, Light and Pink); now dark / light with orange, pink or green.
+4. Owner to decide: `expo-doctor` lists 8 packages with newer patch versions (`expo`, `expo-router`, `expo-splash-screen` and others). Updating needs a rebuild and a new check on both platforms.
+
+Known and left: in light mode the status bar icons turn white for about 0.3 s during the Android splash. `scripts/review.sh` has no Gemini quota until about 2027-01-03, so F17 to F19 are not reviewed.
 
 To resume on Android:
 - Emulator: `~/Library/Android/sdk/emulator/emulator -avd Mobile_Pixel_9_Pro_API_35 -memory 4096 -no-snapshot -no-boot-anim`. Its default 12 GB starves a 16 GB Mac: launches stall for over 60 s and flows fail at `name-input`.
@@ -182,7 +190,7 @@ To resume on Android:
 - Run lint, tsc and unit tests before the flows, not alongside. Don't edit `src/` while Maestro runs. Pass several flows to one `maestro test`. If `feedback` stops halfway, airplane mode stays on and every later launch fails: clear the app data first, then `adb shell cmd connectivity airplane-mode disable`.
 - iOS: small screen first (iPhone SE 3), `MAESTRO_DRIVER_STARTUP_TIMEOUT=400000`, Android emulator off (memory).
 
-Owner decisions (2026-12-27): the memory book includes entries from before birth; the Android splash icon is 3x like iOS, cropped by the system circle; `scripts/review.sh` uses Gemini Helium High.
+Owner decisions (2026-12-27): the memory book includes entries from before birth; the Android splash icon is as large as on iOS from the start, no animation; `scripts/review.sh` uses Gemini Helium High.
 
 ## Log
 - 2026-12-12 — Workflow set up (Planner Opus / Worker Sonnet / Reviewer agy Neon).

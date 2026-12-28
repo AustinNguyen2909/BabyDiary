@@ -6,7 +6,9 @@ import * as SplashScreen from "expo-splash-screen";
 import { SQLiteProvider, useSQLiteContext, type SQLiteDatabase } from "expo-sqlite";
 import Storage from "expo-sqlite/kv-store";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Alert, AppState, LogBox, Text, View } from "react-native";
+import { Alert, AppState, LogBox, Platform, Text, View } from "react-native";
+import Animated, { useAnimatedStyle, useSharedValue, withDelay, withTiming } from "react-native-reanimated";
+import { scheduleOnRN } from "react-native-worklets";
 
 import { AppLock } from "@/components/AppLock";
 import { ConsentPrompt } from "@/components/ConsentPrompt";
@@ -84,6 +86,9 @@ function Gate() {
   const hasBabies = babies.length > 0;
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [revealed, setRevealed] = useState(Platform.OS !== "android");
+  const reveal = useSharedValue(revealed ? 1 : 0);
+  const revealStyle = useAnimatedStyle(() => ({ opacity: reveal.value }));
   const [consent, setConsentState] = useState(getConsent);
   const [config, setConfig] = useState(storedConfig); // stored, so a known block also holds offline
   const [configChecked, setConfigChecked] = useState(false);
@@ -98,9 +103,10 @@ function Gate() {
   }, [route]);
 
   // Root view behind screens/modals: avoids a white flash during transitions in Dusk.
+  // Not before the app shows: on Android this view holds the splash picture until then (plugins/withAndroidFullSplash).
   useEffect(() => {
-    SystemUI.setBackgroundColorAsync(t.bg).catch(() => {});
-  }, [t.bg]);
+    if (revealed) SystemUI.setBackgroundColorAsync(t.bg).catch(() => {});
+  }, [t.bg, revealed]);
 
   const activate = (id: string) => {
     setActiveId(id);
@@ -195,8 +201,11 @@ function Gate() {
   }, [db, loaded]);
 
   useEffect(() => {
-    if (loaded) SplashScreen.hideAsync();
-  }, [loaded]);
+    if (!loaded) return;
+    SplashScreen.hideAsync();
+    // Android: the picture behind stays a little longer, while Home's cards and icons load unseen
+    if (Platform.OS === "android") reveal.set(withDelay(500, withTiming(1, { duration: 200 }, () => scheduleOnRN(setRevealed, true))));
+  }, [loaded, reveal]);
 
   if (!loaded) return null;
   const statusBar = <StatusBar style={isDark ? "light" : "dark"} />;
@@ -212,6 +221,7 @@ function Gate() {
     );
   return (
     <BabyContext.Provider value={{ baby, babies, setBaby, setBabies }}>
+      <Animated.View style={[{ flex: 1 }, revealStyle]}>
       {statusBar}
       {/* key: remount on language change, since React Compiler caches translated text */}
       {/* TalkBack must not reach the screen behind the consent prompt or update screen (accessibilityViewIsModal is iOS-only). */}
@@ -252,6 +262,7 @@ function Gate() {
       {/* Over the Stack, not instead of it: an open entry keeps its draft. */}
       {blocked && config && <UpdateRequired message={updateMessage(config, lang)} canExport={hasBabies} />}
       {baby && <ReminderTapOpensBaby babies={babies} onOpen={activate} />}
+      </Animated.View>
     </BabyContext.Provider>
   );
 }

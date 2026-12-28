@@ -106,7 +106,7 @@ export default function Onboarding() {
       <View style={[styles.screen, styles.center, { paddingTop: top + 24 }]}>
         <View style={styles.modal}>
           <View style={styles.tile}>
-            <Icon name="bell" size={22} color={t.onSecondarySoft} />
+            <Icon name="bell" size={66} color={t.onSecondarySoft} />
           </View>
           <Text style={styles.modalTitle}>{tr("onb.remindTitle")}</Text>
           <Text style={styles.muted}>{tr("onb.remindBody")}</Text>
@@ -188,9 +188,9 @@ const useStyles = makeStyles((t) => ({
   center: { justifyContent: "center", paddingHorizontal: 20 },
   content: { paddingHorizontal: 20, paddingBottom: 40, gap: 12 },
   title: { ...type.display, color: t.text, marginBottom: 8 },
-  muted: { ...type.body, color: t.textMuted },
+  muted: { ...type.body, color: t.textMuted, textAlign: "center" },
   cta: { marginTop: 12 },
   modal: { backgroundColor: t.surfaceHigh, borderRadius: radius.xl, borderWidth: 1, borderColor: t.border, padding: 20, gap: 10 },
-  tile: { width: 44, height: 44, borderRadius: radius.md, backgroundColor: t.secondarySoft, alignItems: "center", justifyContent: "center", marginBottom: 4 },
-  modalTitle: { ...type.title, color: t.text },
+  tile: { width: 132, height: 132, borderRadius: radius.xl, backgroundColor: t.secondarySoft, alignSelf: "center", alignItems: "center", justifyContent: "center", marginBottom: 4 },
+  modalTitle: { ...type.title, color: t.text, textAlign: "center" },
 }));

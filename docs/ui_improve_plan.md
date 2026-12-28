@@ -256,7 +256,7 @@ Cake icon on the birth date and on each yearly birthday up to next month. A 29 F
 
 - The icon opens at `imageWidth: 120` in `app.json`. Target: 3 times bigger, 360.
 - **iOS:** 360 pt fits every supported iPhone (375 pt and wider), almost edge to edge.
-- **Android:** the system draws the opening icon and cuts it to a circle of about 192 dp. At 360 the notebook would be cropped, so only the middle shows: the whole baby, without the notebook's edges. The owner chose this over a smaller, uncropped notebook (2026-12-27).
+- **Android:** the system cuts its opening icon to a circle of 192 dp, so 360 showed only the baby and 180 was the largest uncropped size. Since 2026-12-28 the app shows the picture itself at 360: see F18 in §7.
 - It's a native change: run prebuild and rebuild both apps. Check cold start in light and dark on both platforms.
 
 ## 4. Shared code changes
@@ -444,6 +444,9 @@ Done before the rest of U11's tests. Where an item here differs from §2 to §6,
 | **F14** | Edit icon | Pen in a square: `square.and.pencil` / `edit_square` |
 | **F15** | Appearance: dark/light toggle + primary colour | Left: toggle, colour dropdown under it. Right: one live preview. Colours: orange, pink, light green, each in dark and light (6 token sets). Until the first toggle the mode follows the phone |
 | **F16** | Crash report question: Yes is the primary button | `ConsentPrompt`: Yes `primary`, "Not now" stays `ghost`. Nothing is shared until Yes is pressed |
+| **F17** | Reminders pop-up in onboarding: bell centred, 3 times larger; title and text centred | Tile 44 → 132, icon 22 → 66 |
+| **F18** | Splash on Android as large as on iOS, from the start, no animation | The system cuts its own icon to a circle, so that part is blank (background colour only) and ends at the first frame; the window background then shows the picture at 360 until the app is ready. `plugins/withAndroidFullSplash.js` |
+| **F19** | Foods: gap between the two buttons and the first card | 16 |
 
 **Stored theme (F15):** one value, `<dark|light|auto>-<orange|pink|green>`. Old values are read as: `dark` → dark-orange, `light` → light-orange, `pink` → light-pink. No migration.
 

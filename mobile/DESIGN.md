@@ -296,7 +296,7 @@ All components below exist in BabyDiary today and must conform to these exact st
 - **Elevated Modal & Onboarding Cards (pop-ups, `onboarding.tsx` step 2):**
   - Container: `surfaceHigh`, `borderRadius: 28`, `1px` `border`, `padding: 20`.
   - `Log Vaccine`: Eyebrow `LOG IMMUNIZATION` (`alert`), title, vaccine names, `surfaceAlt` date row, side-by-side `Cancel` (outlined ghost) and `Save record` (`primary`) pills.
-  - `Reminders Permission`: `44×44` `secondarySoft` bell icon tile, title (`"Remind me before vaccines?"`), calm body copy, full-width `primary` `"Yes, remind me"` + quiet `"Not now"` below.
+  - `Reminders Permission`: centred `132×132` `secondarySoft` tile (`radius.xl`) with a `66px` bell, centred title (`"Remind me before vaccines?"`) and calm body copy, full-width `primary` `"Yes, remind me"` + quiet `"Not now"` below.
 
 ---
 

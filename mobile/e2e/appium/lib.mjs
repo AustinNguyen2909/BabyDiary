@@ -57,22 +57,23 @@ export async function tapId(d, id, timeout) {
 
 // Displayed, and its center above what would take the tap instead: the floating tab bar (its raised + is the highest point)
 // on the four tabs, else the system navigation bar (bottom ~7%, a tap there presses Home).
-async function tappable(d, el, id) {
+async function tappable(d, el) {
   if (!(await el.isDisplayed().catch(() => false))) return false;
   const [{ y, height }, win] = await Promise.all([el.getLocation().then(async (l) => ({ ...l, ...(await el.getSize()) })), d.getWindowSize()]);
   const add = await byId(d, "tab-add");
-  const overBar = !id.startsWith("tab-") && (await add.isDisplayed().catch(() => false));
+  const overBar = await add.isDisplayed().catch(() => false);
   return y + height / 2 < (overBar ? (await add.getLocation()).y : win.height * 0.93);
 }
 
 /** Scrolls the first scrollable view (either way) until the testID is on screen. */
 export async function scrollToId(d, id, timeout = 15_000) {
+  if (id.startsWith("tab-")) return waitId(d, id, timeout); // the bar floats: scrolling never moves it, and its centre can sit below the 93% line
   const el = await byId(d, id);
-  if (await tappable(d, el, id)) return el;
+  if (await tappable(d, el)) return el;
   for (const dir of ["down", "up"]) {
     for (let i = 0; i < 8; i++) {
       await d.execute("mobile: scrollGesture", { left: 100, top: 400, width: 800, height: 1200, direction: dir, percent: 0.7 }).catch(() => {});
-      if (await tappable(d, el, id)) return el;
+      if (await tappable(d, el)) return el;
     }
   }
   return waitId(d, id, timeout);
@@ -199,6 +200,7 @@ export async function enterPin(d, pin) {
     await sleep(1_000);
     if (i > 0) adb("shell", "input", "keyevent", ...Array(8).fill("67")); // Delete: drop a half-typed PIN from the try that missed
     adb("shell", "input", "text", pin);
+    if (!prompt()) return; // an earlier, slow try got through meanwhile: Enter would press a button in the app
     adb("shell", "input", "keyevent", "66"); // Enter
     // A starved emulator takes ~3 s per key, so give each try long enough to finish before typing again.
     if (await d.waitUntil(async () => !prompt(), { timeout: 20_000, interval: 500 }).catch(() => false)) return;

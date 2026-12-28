@@ -17,12 +17,15 @@ appId: com.app.colly.babyjournal
 - extendedWaitUntil: { visible: { id: health-tab-foods }, timeout: 10000 }
 - tapOn: { id: health-tab-foods }
 - extendedWaitUntil: { visible: { id: food-empty }, timeout: 10000 }
-# tapping outside the form closes it and saves nothing
+# tapping outside the form keeps it open with its text; Cancel closes it and saves nothing
 - tapOn: { id: food-add }
 - extendedWaitUntil: { visible: { id: food-name }, timeout: 10000 }
 - tapOn: { id: food-name }
 - inputText: Kiwi
 - tapOn: { point: "2%,50%" } # the scrim beside the card, on any phone size
+- waitForAnimationToEnd
+- assertVisible: { id: food-name, text: "Kiwi" }
+- tapOn: { id: food-cancel }
 - extendedWaitUntil: { visible: { id: food-empty }, timeout: 10000 }
 - assertNotVisible: { id: food-name }
 - assertNotVisible: ".*Kiwi.*"

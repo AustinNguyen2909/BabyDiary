@@ -267,7 +267,7 @@ All components below exist in BabyDiary today and must conform to these exact st
 - **Date Field (`DateField`):**
   - Android: Tappable `surfaceAlt` pill (`minHeight: 48`, `borderRadius: 9999`, `1px` `border`, calendar icon in `primary` + tabular date).
   - iOS: Native `DateTimePicker` with `themeVariant={colorScheme}` so dark/light picker chrome always matches the active theme.
-- **Select (`Select`, Country, Language):** `surfaceAlt` pill (`minHeight: 48`, `borderRadius: 9999`, `1px` `border`) with the selected label + `textMuted` chevron. Opens a fade modal over a `scrim` backdrop with a bottom sheet (`surfaceHigh`, `radius.xl` top corners, title + one `minHeight: 48` radio row per option, with an optional `8px` colour dot; selected row `primarySoft` fill + `text` SemiBold text). Country and Language are Selects, not chip groups. With `icon` the trigger is an `IconButton`, with an `8px` `onPrimarySoft` dot while the value is not the first option (Calendar filter). Country has a `textMuted` caption note under its label (why it is asked: vaccine schedule); it defaults from the language. Language options show each name in its own language and switch the app live.
+- **Select (`Select`, Country, Language):** `surfaceAlt` pill (`minHeight: 48`, `borderRadius: 9999`, `1px` `border`) with the selected option's dot (if it has one), its label + `textMuted` chevron. Opens a fade modal over a `scrim` backdrop with a bottom sheet (`surfaceHigh`, `radius.xl` top corners, title + one `minHeight: 48` radio row per option, with an optional `8px` colour dot; selected row `primarySoft` fill + `text` SemiBold text). Country and Language are Selects, not chip groups. With `icon` the trigger is an `IconButton`, with an `8px` `onPrimarySoft` dot while the value is not the first option (Calendar filter). Country has a `textMuted` caption note under its label (why it is asked: vaccine schedule); it defaults from the language. Language options show each name in its own language and switch the app live.
 - **Selectable Chip Groups (Categories, Milestone Presets):**
   - Wrapping flex row (`gap: 8`), `minHeight: 42–44`, `paddingHorizontal: 16`, `borderRadius: 9999`. Composer categories: two per row, equal halves. Health tabs and measures: equal widths across the row.
   - Idle: `surfaceAlt` + `1px` `border` + `text` (category chips include an `8px` category dot). Selected: `primary` + `onPrimary` SemiBold.
@@ -296,7 +296,7 @@ All components below exist in BabyDiary today and must conform to these exact st
 - **Elevated Modal & Onboarding Cards (pop-ups, `onboarding.tsx` step 2):**
   - Container: `surfaceHigh`, `borderRadius: 28`, `1px` `border`, `padding: 20`.
   - `Log Vaccine`: Eyebrow `LOG IMMUNIZATION` (`alert`), title, vaccine names, `surfaceAlt` date row, side-by-side `Cancel` (outlined ghost) and `Save record` (`primary`) pills.
-  - `Reminders Permission`: centred `132×132` `secondarySoft` tile (`radius.xl`) with a `66px` bell, centred title (`"Remind me before vaccines?"`) and calm body copy, full-width `primary` `"Yes, remind me"` + quiet `"Not now"` below.
+  - `Reminders Permission`: centred `132×132` `secondarySoft` tile (`radius.xl`) with a `44px` bell, centred title (`"Remind me before vaccines?"`) and calm body copy, full-width `primary` `"Yes, remind me"` + quiet `"Not now"` below.
 
 ---
 

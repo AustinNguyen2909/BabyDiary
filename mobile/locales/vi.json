@@ -1,6 +1,6 @@
 {
   "ios": {
-    "NSPhotoLibraryUsageDescription": "Colly dùng ảnh của bạn để thêm vào nhật ký. Colly không tải ảnh lên.",
+    "NSPhotoLibraryUsageDescription": "Colly dùng ảnh của bạn để thêm vào nhật ký hoặc đính kèm ảnh chụp màn hình khi góp ý. Ảnh trong nhật ký không bao giờ được tải lên.",
     "NSMicrophoneUsageDescription": "Colly dùng micro để bạn ghi âm lời nhắn. Colly không tải bản ghi lên.",
     "NSFaceIDUsageDescription": "Colly dùng Face ID để mở khóa nhật ký khi bạn bật khóa ứng dụng."
   }

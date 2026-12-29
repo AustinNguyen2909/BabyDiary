@@ -221,7 +221,8 @@ function Gate() {
     );
   return (
     <BabyContext.Provider value={{ baby, babies, setBaby, setBabies }}>
-      <Animated.View style={[{ flex: 1 }, revealStyle]}>
+      {/* Android still sends taps to views at opacity 0: a tap on the splash picture would answer the consent prompt. */}
+      <Animated.View style={[{ flex: 1 }, revealStyle]} pointerEvents={revealed ? "auto" : "none"}>
       {statusBar}
       {/* key: remount on language change, since React Compiler caches translated text */}
       {/* TalkBack must not reach the screen behind the consent prompt or update screen (accessibilityViewIsModal is iOS-only). */}

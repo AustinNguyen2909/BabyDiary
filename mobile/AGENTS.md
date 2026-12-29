@@ -42,7 +42,7 @@ Docs: https://docs.expo.dev/eas/index.md
 
 ## Design System
 
-All UI work MUST follow `DESIGN.md` ("Dusk & Lullaby": Dark, Light and Pink themes) and match the interactive visual reference at `../docs/babydiary_dusk_lullaby_design_system_ui_component_kit.html`. Never hardcode hex colors in screens/components, support Dusk (Dark), Dawn (Light) and Pink via semantic theme tokens, and preserve all existing `testID` and accessibility props.
+All UI work MUST follow `DESIGN.md` ("Dusk & Lullaby": dark and light modes, each in orange, pink or light green) and match the interactive visual reference at `../docs/babydiary_dusk_lullaby_design_system_ui_component_kit.html`. Never hardcode hex colors in screens/components, support all six token sets (Dusk and Dawn, each in the three colours) via semantic theme tokens, and preserve all existing `testID` and accessibility props.
 
 ## Localization
 

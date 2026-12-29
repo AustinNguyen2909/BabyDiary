@@ -444,8 +444,8 @@ Done before the rest of U11's tests. Where an item here differs from §2 to §6,
 | **F14** | Edit icon | Pen in a square: `square.and.pencil` / `edit_square` |
 | **F15** | Appearance: dark/light toggle + primary colour | Left: toggle, colour dropdown under it. Right: one live preview. Colours: orange, pink, light green, each in dark and light (6 token sets). Until the first toggle the mode follows the phone |
 | **F16** | Crash report question: Yes is the primary button | `ConsentPrompt`: Yes `primary`, "Not now" stays `ghost`. Nothing is shared until Yes is pressed |
-| **F17** | Reminders pop-up in onboarding: bell centred, 3 times larger; title and text centred | Tile 44 → 132, icon 22 → 66 |
-| **F18** | Splash on Android as large as on iOS, from the start, no animation | The system cuts its own icon to a circle, so that part is blank (background colour only) and ends at the first frame; the window background then shows the picture at 360 until the app is ready. `plugins/withAndroidFullSplash.js` |
+| **F17** | Reminders pop-up in onboarding: bell centred, larger; title and text centred | Tile 44 → 132, icon 22 → 44 (owner, 2026-12-29) |
+| **F18** | Splash on Android as large as on iOS, from the start, no animation | The system cuts its own icon to a circle, so that part is blank (background colour only) and ends at the first frame; the window background then shows the picture at 360 until the app is ready. Android 7 to 11: the picture still fades in over 0.4 s. `plugins/withAndroidFullSplash.js` |
 | **F19** | Foods: gap between the two buttons and the first card | 16 |
 
 **Stored theme (F15):** one value, `<dark|light|auto>-<orange|pink|green>`. Old values are read as: `dark` → dark-orange, `light` → light-orange, `pink` → light-pink. No migration.

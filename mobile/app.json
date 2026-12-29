@@ -79,7 +79,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Colly uses your photos so you can add them to diary entries. Colly doesn't upload them.",
+          "photosPermission": "Colly uses your photos so you can add them to diary entries or attach a screenshot to feedback. Diary photos are never uploaded.",
           "cameraPermission": false
         }
       ],

@@ -1,6 +1,7 @@
 // Android 12+ cuts its own splash icon to a 192 dp circle, so it can never be as large as on iOS.
 // The system splash is therefore blank (app.json: android.image) and ends at the app's first frame; from there the window
 // background shows the full-size picture until React covers it. src/app/_layout.tsx then sets the plain background colour.
+// shortcut: on Android 7 to 11 the androidx splash view still fades out over 0.4 s, remove it from the decor view if that ever matters.
 const fs = require('fs');
 const path = require('path');
 const { withDangerousMod, withMainActivity } = require('expo/config-plugins');

@@ -50,7 +50,9 @@ appId: com.app.colly.babyjournal
     commands: [ hideKeyboard ]
 - assertNotVisible: "Please check this number"
 - scrollUntilVisible: { element: { id: health-save } }
-- swipe: { start: "50%,60%", end: "50%,20%" } # iOS: with the keyboard open the button can sit under it
+- runFlow: # iOS: with the keyboard open the button can sit under it. Not on Android: the swipe starts on the text box and reopens the keyboard
+    when: { platform: iOS }
+    commands: [ { swipe: { start: "50%,60%", end: "50%,20%" } } ]
 - waitForAnimationToEnd
 - tapOn: { id: health-save }
 - extendedWaitUntil: { visible: ".*38\\.5.*", timeout: 10000 }
@@ -66,7 +68,9 @@ appId: com.app.colly.babyjournal
     when: { platform: Android }
     commands: [ hideKeyboard ]
 - scrollUntilVisible: { element: { id: health-save } }
-- swipe: { start: "50%,60%", end: "50%,20%" } # iOS: with the keyboard open the button can sit under it
+- runFlow: # iOS: with the keyboard open the button can sit under it. Not on Android: the swipe starts on the text box and reopens the keyboard
+    when: { platform: iOS }
+    commands: [ { swipe: { start: "50%,60%", end: "50%,20%" } } ]
 - waitForAnimationToEnd
 - tapOn: { id: health-save }
 - extendedWaitUntil: { visible: ".*Cough.*", timeout: 10000 }
@@ -81,7 +85,9 @@ appId: com.app.colly.babyjournal
     when: { platform: Android }
     commands: [ hideKeyboard ]
 - scrollUntilVisible: { element: { id: health-save } }
-- swipe: { start: "50%,60%", end: "50%,20%" } # iOS: with the keyboard open the button can sit under it
+- runFlow: # iOS: with the keyboard open the button can sit under it. Not on Android: the swipe starts on the text box and reopens the keyboard
+    when: { platform: iOS }
+    commands: [ { swipe: { start: "50%,60%", end: "50%,20%" } } ]
 - waitForAnimationToEnd
 - tapOn: { id: health-save }
 - extendedWaitUntil: { visible: ".*Vitamin D drops.*", timeout: 10000 }
@@ -96,7 +102,9 @@ appId: com.app.colly.babyjournal
     when: { platform: Android }
     commands: [ hideKeyboard ]
 - scrollUntilVisible: { element: { id: health-save } }
-- swipe: { start: "50%,60%", end: "50%,20%" } # iOS: with the keyboard open the button can sit under it
+- runFlow: # iOS: with the keyboard open the button can sit under it. Not on Android: the swipe starts on the text box and reopens the keyboard
+    when: { platform: iOS }
+    commands: [ { swipe: { start: "50%,60%", end: "50%,20%" } } ]
 - waitForAnimationToEnd
 - tapOn: { id: health-save }
 - extendedWaitUntil: { visible: ".*All fine.*", timeout: 10000 }

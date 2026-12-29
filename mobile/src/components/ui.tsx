@@ -208,7 +208,8 @@ export function Select<V extends string>({
   const { bottom } = useSafeAreaInsets();
   const [open, setOpen] = useState(false);
   const press = usePressFeedback();
-  const current = options.find((o) => o.value === value)?.label ?? "";
+  const picked = options.find((o) => o.value === value);
+  const current = picked?.label ?? "";
   return (
     <>
       {icon ? (
@@ -227,6 +228,7 @@ export function Select<V extends string>({
           onPressOut={press.onPressOut}
           style={[s.select, style, press.style]}
         >
+          {picked?.dot && <View style={[s.dot, { backgroundColor: picked.dot }]} />}
           <Text style={s.selectText} numberOfLines={1}>{current}</Text>
           <Chevron open={open} color={t.textMuted} />
         </AnimatedPressable>
@@ -373,7 +375,7 @@ const useStyles = makeStyles((t) => ({
   footer: { paddingHorizontal: 20, paddingTop: 12, gap: 8, backgroundColor: t.bg, borderTopWidth: 1, borderTopColor: t.border },
   section: { marginTop: 12, padding: 16, gap: 8, backgroundColor: t.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: t.border, ...cardShadow(t) },
   select: { minHeight: 48, alignSelf: "flex-start", maxWidth: "100%", flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 16, borderRadius: radius.pill, backgroundColor: t.surfaceAlt, borderWidth: 1, borderColor: t.border },
-  selectText: { ...type.body, color: t.text, flexShrink: 1 },
+  selectText: { ...type.body, color: t.text, flexShrink: 1, flexGrow: 1 },
   backdrop: { ...StyleSheet.absoluteFill, backgroundColor: t.scrim },
   sheetWrap: { flex: 1, justifyContent: "flex-end" },
   sheet: { backgroundColor: t.surfaceHigh, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, borderWidth: 1, borderColor: t.border, padding: 16, maxHeight: "80%" },

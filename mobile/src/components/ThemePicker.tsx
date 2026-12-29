@@ -66,7 +66,7 @@ const useStyles = makeStyles((t) => ({
   column: { flex: 1, gap: 12 },
   toggle: { minHeight: 48, flexDirection: "row", alignItems: "center", gap: 8 },
   toggleLabel: { ...type.bodyMedium, color: t.text, flex: 1 },
-  select: { alignSelf: "stretch", justifyContent: "space-between" },
+  select: { alignSelf: "stretch" },
   canvas: { padding: 10, borderRadius: radius.md, borderWidth: 1, borderColor: t.borderStrong, backgroundColor: t.bg, justifyContent: "center" },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   title: { width: "50%", height: 8, backgroundColor: t.text },

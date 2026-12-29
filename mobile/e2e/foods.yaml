@@ -40,7 +40,9 @@ appId: com.app.colly.babyjournal
     when: { platform: Android }
     commands: [ hideKeyboard ]
 - scrollUntilVisible: { element: { id: food-save } }
-- swipe: { start: "50%,60%", end: "50%,20%" } # iOS: with the keyboard open the button can sit under it
+- runFlow: # iOS: with the keyboard open the button can sit under it. Not on Android: the swipe starts on the text box and reopens the keyboard
+    when: { platform: iOS }
+    commands: [ { swipe: { start: "50%,60%", end: "50%,20%" } } ]
 - waitForAnimationToEnd
 - tapOn: { id: food-save }
 - extendedWaitUntil: { visible: ".*Pear.*", timeout: 10000 }
@@ -50,6 +52,9 @@ appId: com.app.colly.babyjournal
 - tapOn: { id: food-name }
 - inputText: Egg
 - tapOn: { id: food-reaction }
+- runFlow: # smaller phones: the note sits under the open keyboard
+    when: { platform: Android }
+    commands: [ hideKeyboard ]
 - tapOn: { id: food-note }
 - inputText: Rash
 - runFlow: # dismiss the keyboard: hideKeyboard fails on iOS number pads; tapping the label opens the date picker on Android
@@ -59,7 +64,9 @@ appId: com.app.colly.babyjournal
     when: { platform: Android }
     commands: [ hideKeyboard ]
 - scrollUntilVisible: { element: { id: food-save } }
-- swipe: { start: "50%,60%", end: "50%,20%" } # iOS: with the keyboard open the button can sit under it
+- runFlow: # iOS: with the keyboard open the button can sit under it. Not on Android: the swipe starts on the text box and reopens the keyboard
+    when: { platform: iOS }
+    commands: [ { swipe: { start: "50%,60%", end: "50%,20%" } } ]
 - waitForAnimationToEnd
 - tapOn: { id: food-save }
 - extendedWaitUntil: { visible: ".*Egg.*", timeout: 10000 }

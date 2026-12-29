@@ -9,6 +9,7 @@ Plan: `../docs/prerelease_plan.md` §3 and step R6. Checks: `VALIDATION.md`. Des
 | R6.3 Bugs and private feature request lists, duplicate merge | ✅ local | e84f1e5, dcf1684 | Review: 1 major rejected (claimed TS7053; typecheck passes), 3 minors fixed by Planner (open bugs first under the 500-row limit, index on `duplicate_of` = backend migration 0003, visible active sort link) |
 | R6.4 Reply by email | ✅ local | 5c7e14d | Resend HTTP API, preview before send, address read from D1, idempotency key (also the note id). Review round 1: 1 major fixed by Planner (a failed note save after a sent email no longer says "not sent"). Real send not tested: needs R1 (Resend account, `support@<domain>` with SPF/DKIM/DMARC) |
 | R6.5 Health links and config editor | ✅ local | 5c7e14d | Config rows contract in `../backend/DESIGN.md` §5; `GET /v1/config` (R3.4) must read it. `FIREBASE_PROJECT` var set in R1 |
+| R6.6 Delete a report (code typed to confirm) | ✅ local | | The privacy policy promises deletion on request. Row, notes and screenshot go; duplicates return to the inbox as new. `npm test` 32/32 and typecheck pass (2026-12-29); diff read by the Planner, `scripts/review.sh` not run (Gemini quota) |
 
 ## Log
 - 2026-12-19 — Draft created.

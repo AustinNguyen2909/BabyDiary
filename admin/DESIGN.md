@@ -15,7 +15,7 @@ Triage problem reports and feature requests, reply to users by email, edit remot
 | Screen | Contents |
 |---|---|
 | Inbox | New and untriaged reports, newest first. Columns: code, kind (problem / feature), title, app version, OS, language, age. Filters: kind, status, version, language, has email. Search on title and body |
-| Report | Title, body, steps, screenshot (opens full size), device info, status and priority selectors, internal notes, email thread (sent replies and the user's address, shown masked until clicked), "Reply by email" composer, "Mark duplicate of…" |
+| Report | Title, body, steps, screenshot (opens full size), device info, status and priority selectors, internal notes, email thread (sent replies and the user's address, shown masked until clicked), "Reply by email" composer, "Mark duplicate of…", "Delete report" (type the code to confirm; removes the row, notes and screenshot, its duplicates return to the inbox) |
 | Bugs | Problems grouped by status (new → triaged → planned → in progress → fixed in version / won't do / duplicate), sortable by priority and count |
 | Feature requests | Private list; duplicates merged, sorted by how many users asked |
 | Health | Links to Crashlytics, Performance, Analytics, Play vitals, App Store Connect; shows nothing copied from them |

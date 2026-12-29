@@ -328,3 +328,28 @@ describe("screenshot", () => {
     expect((await get(`/r/${r.code}/screenshot`)).status).toBe(404);
   });
 });
+
+describe("delete", () => {
+  it("needs the code typed, then removes the report, notes and screenshot, and frees its duplicates", async () => {
+    const r = await seed({ email: "a@b.co" });
+    const id = `id${n}`;
+    const key = `screenshots/${id}/x.png`;
+    await env.SCREENSHOTS.put(key, new Uint8Array([1]), { httpMetadata: { contentType: "image/png" } });
+    await env.DB.prepare("UPDATE report SET screenshot_key = ? WHERE id = ?").bind(key, id).run();
+    await post(`/r/${r.code}/notes`, { text: "note" });
+    const dup = await seed();
+    await post(`/r/${dup.code}/duplicate`, { of: r.code! });
+
+    expect((await post(`/r/${r.code}/delete`, { confirm: dup.code! })).status).toBe(400);
+    expect((await get(`/r/${r.code}`)).status).toBe(200);
+    expect(await env.SCREENSHOTS.head(key)).not.toBeNull();
+
+    const res = await post(`/r/${r.code}/delete`, { confirm: ` ${r.code!.toLowerCase()} ` });
+    expect([res.status, res.headers.get("location")]).toEqual([303, "/"]);
+    expect((await get(`/r/${r.code}`)).status).toBe(404);
+    expect(await env.SCREENSHOTS.head(key)).toBeNull();
+    expect((await env.DB.prepare("SELECT COUNT(*) AS c FROM report_note WHERE report_id = ?").bind(id).first<{ c: number }>())!.c).toBe(0);
+    expect(await env.DB.prepare("SELECT status, duplicate_of FROM report WHERE code = ?").bind(dup.code).first()).toEqual({ status: "new", duplicate_of: null });
+    expect((await post(`/r/${r.code}/delete`, { confirm: r.code! })).status).toBe(404);
+  });
+});

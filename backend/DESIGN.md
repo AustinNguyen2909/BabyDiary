@@ -41,7 +41,7 @@ Migrations in `migrations/`, applied with `wrangler d1 migrations apply`.
 - Web form: a `POST /v1/reports` with an `Origin` header must send `X-Turnstile-Token`, checked with Turnstile siteverify (secret `TURNSTILE_SECRET`); failure → `403 turnstile_failed`. App (no `Origin`): no token at first; App Attest / Play Integrity if spam appears.
 - CORS: origins in var `ALLOWED_ORIGINS` (comma-separated) may call `/v1/reports` and `/v1/reports/:id/screenshot` from a browser. Preflight answers `POST, PUT` and headers `content-type, x-install-id, x-turnstile-token`; any other `Origin` gets `403 forbidden`; responses expose `Retry-After`. Requests without `Origin` (the app) are not affected.
 - Order for `POST /v1/reports`: CORS, validate body, Turnstile (browser only), rate count, insert.
-- Retention: an email address is deleted 90 days after its report is closed; reports with no activity for 2 years are deleted with their screenshots. Logged in the privacy policy.
+- Retention: reports are deleted by hand in the admin portal ("Delete report"). Automatic deletion (email address 90 days after a report is closed, reports after 2 years without activity) is **planned, not built**, and the privacy policy does not promise it.
 - Secrets as Wrangler secrets (Worker) or `admin/.dev.vars` (local portal); never in the repo.
 
 ## 7. Email

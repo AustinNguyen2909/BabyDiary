@@ -145,6 +145,10 @@ ${r.email ? replyForm(r.code!, env) : ""}
 ${notes.length ? html`<ul>${notes.map((n) => html`<li><span class="caption">${DIRECTIONS[n.direction]} · ${formatDate(n.created_at, tz)}</span><pre class="text">${n.text}</pre></li>`)}</ul>` : html`<p>No notes yet.</p>`}
 <form class="panel" method="post" action="/r/${r.code}/notes">
   <label>Add note<textarea name="text" required maxlength="5000"></textarea></label><p><button type="submit">Add note</button></p>
+</form>
+<form class="row panel" method="post" action="/r/${r.code}/delete">
+  <label>Delete for good, with its notes, email address and screenshot. Type ${r.code} to confirm<input name="confirm" required maxlength="20" autocomplete="off"></label>
+  <button class="danger" type="submit">Delete report</button>
 </form>`;
   return page(layout(r.code!, body));
 }
@@ -202,6 +206,22 @@ export async function markDuplicate(code: string, request: Request, env: Env): P
     ),
   ]);
   return back(code);
+}
+
+/** Removes everything we hold about a report. Its duplicates are other people's reports: they go back to the inbox. */
+export async function deleteReport(code: string, request: Request, env: Env): Promise<Response> {
+  const confirm = field(await form(request), "confirm").trim().toUpperCase();
+  const r = await env.DB.prepare("SELECT id, screenshot_key FROM report WHERE code = ?").bind(code).first<{ id: string; screenshot_key: string | null }>();
+  if (!r) return notFound();
+  if (confirm !== code) throw bad(`type ${code} to delete this report`);
+  // Picture first: if the rows then fail to delete, the report is still listed and can be deleted again.
+  if (r.screenshot_key) await env.SCREENSHOTS.delete(r.screenshot_key);
+  await env.DB.batch([
+    env.DB.prepare("UPDATE report SET status = 'new', duplicate_of = NULL, updated_at = ? WHERE duplicate_of = ?").bind(new Date().toISOString(), r.id),
+    env.DB.prepare("DELETE FROM report_note WHERE report_id = ?").bind(r.id),
+    env.DB.prepare("DELETE FROM report WHERE id = ?").bind(r.id),
+  ]);
+  return new Response(null, { status: 303, headers: { Location: "/" } });
 }
 
 export async function addNote(code: string, request: Request, env: Env): Promise<Response> {

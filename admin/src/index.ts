@@ -1,7 +1,7 @@
 import { configPage, configPreview, configSave, healthPage } from "./config";
 import { previewReply, sendReply } from "./email";
 import { bugs, features } from "./lists";
-import { addNote, markDuplicate, BadRequest, badRequest, inbox, notFound, reportPage, screenshot, updateStatus } from "./reports";
+import { addNote, deleteReport, markDuplicate, BadRequest, badRequest, inbox, notFound, reportPage, screenshot, updateStatus } from "./reports";
 
 const HOSTS = ["127.0.0.1:8788", "localhost:8788"];
 const CSP = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'";
@@ -10,7 +10,7 @@ const forbidden = () => new Response("Forbidden", { status: 403 });
 
 async function route(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
-  const m = url.pathname.match(/^\/r\/([A-Za-z0-9-]+)(?:\/(status|notes|duplicate|screenshot|reply\/preview|reply\/send))?$/);
+  const m = url.pathname.match(/^\/r\/([A-Za-z0-9-]+)(?:\/(status|notes|duplicate|delete|screenshot|reply\/preview|reply\/send))?$/);
   if (request.method === "GET" || request.method === "HEAD") {
     if (url.pathname === "/") return inbox(url, env);
     if (url.pathname === "/bugs") return bugs(url, env);
@@ -24,7 +24,7 @@ async function route(request: Request, env: Env): Promise<Response> {
   } else if (request.method === "POST" && url.pathname === "/config/save") {
     return configSave(request, env);
   } else if (request.method === "POST" && m?.[2]) {
-    const act = { status: updateStatus, notes: addNote, duplicate: markDuplicate, "reply/preview": previewReply, "reply/send": sendReply }[m[2]];
+    const act = { status: updateStatus, notes: addNote, duplicate: markDuplicate, delete: deleteReport, "reply/preview": previewReply, "reply/send": sendReply }[m[2]];
     if (!act) return notFound();
     return (await act(m[1], request, env)) ?? notFound();
   }

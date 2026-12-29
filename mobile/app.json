@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Colly: Baby Journal",
+    "name": "Baby Journal",
     "slug": "colly",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -79,14 +79,14 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Colly uses your photos so you can add them to diary entries or attach a screenshot to feedback. Diary photos are never uploaded.",
+          "photosPermission": "Baby Journal uses your photos so you can add them to diary entries or attach a screenshot to feedback. Diary photos are never uploaded.",
           "cameraPermission": false
         }
       ],
       [
         "expo-audio",
         {
-          "microphonePermission": "Colly uses the microphone so you can record voice notes. Colly doesn't upload them.",
+          "microphonePermission": "Baby Journal uses the microphone so you can record voice notes. Baby Journal doesn't upload them.",
           "enableBackgroundRecording": false,
           "enableBackgroundPlayback": false
         }
@@ -133,7 +133,7 @@
       [
         "expo-local-authentication",
         {
-          "faceIDPermission": "Colly uses Face ID to unlock your diary when the app lock is on."
+          "faceIDPermission": "Baby Journal uses Face ID to unlock your diary when the app lock is on."
         }
       ],
       "expo-sharing",

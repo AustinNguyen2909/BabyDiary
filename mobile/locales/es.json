@@ -1,7 +1,7 @@
 {
   "ios": {
-    "NSPhotoLibraryUsageDescription": "Colly usa tus fotos para que las añadas a las entradas del diario o adjuntes una captura a tus comentarios. Las fotos del diario nunca se suben.",
-    "NSMicrophoneUsageDescription": "Colly usa el micrófono para que grabes notas de voz. Colly no las sube.",
-    "NSFaceIDUsageDescription": "Colly usa Face ID para desbloquear tu diario cuando el bloqueo de la app está activado."
+    "NSPhotoLibraryUsageDescription": "Baby Journal usa tus fotos para que las añadas a las entradas del diario o adjuntes una captura a tus comentarios. Las fotos del diario nunca se suben.",
+    "NSMicrophoneUsageDescription": "Baby Journal usa el micrófono para que grabes notas de voz. Baby Journal no las sube.",
+    "NSFaceIDUsageDescription": "Baby Journal usa Face ID para desbloquear tu diario cuando el bloqueo de la app está activado."
   }
 }

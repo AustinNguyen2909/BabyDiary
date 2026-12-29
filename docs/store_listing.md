@@ -9,6 +9,7 @@ Wording rules: the health features "record what you enter". No medical claims, n
 | Field | Text | Limit |
 |---|---|---|
 | App name | Colly: Baby Journal | 30 |
+| Name on the phone | Baby Journal (home screen, permission prompts, inside the app). "Colly" is only used on the stores | |
 | iOS subtitle | A private baby diary (20) | 30 |
 | Play short description | A private baby diary for photos, milestones, vaccines and health notes. (71) | 80 |
 
@@ -60,9 +61,9 @@ Your diary is kept on your phone, and Colly never sends it anywhere. There is no
 
 | Permission | Why | Text shown |
 |---|---|---|
-| Photos | add photos to diary entries | "Colly uses your photos so you can add them to diary entries or attach a screenshot to feedback. Diary photos are never uploaded." |
-| Microphone | record voice notes | "Colly uses the microphone so you can record voice notes. Colly doesn't upload them." |
-| Face ID (iOS) | app lock | "Colly uses Face ID to unlock your diary when the app lock is on." |
+| Photos | add photos to diary entries | "Baby Journal uses your photos so you can add them to diary entries or attach a screenshot to feedback. Diary photos are never uploaded." |
+| Microphone | record voice notes | "Baby Journal uses the microphone so you can record voice notes. Baby Journal doesn't upload them." |
+| Face ID (iOS) | app lock | "Baby Journal uses Face ID to unlock your diary when the app lock is on." |
 | Notifications | optional vaccine reminders | asked in the app, only if you say yes |
 
 ## App Privacy (Apple) and Data safety (Google Play)

@@ -1,7 +1,7 @@
 {
   "ios": {
     "NSPhotoLibraryUsageDescription": "日記に写真を追加したり、ご意見にスクリーンショットを添付したりするために、写真へのアクセスを使用します。日記の写真がアップロードされることはありません。",
-    "NSMicrophoneUsageDescription": "ボイスメモを録音するために、マイクを使用します。Collyがアップロードすることはありません。",
-    "NSFaceIDUsageDescription": "アプリのロックがオンのとき、CollyはFace IDで日記のロックを解除します。"
+    "NSMicrophoneUsageDescription": "ボイスメモを録音するために、マイクを使用します。Baby Journalがアップロードすることはありません。",
+    "NSFaceIDUsageDescription": "アプリのロックがオンのとき、Baby JournalはFace IDで日記のロックを解除します。"
   }
 }

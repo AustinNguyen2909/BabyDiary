@@ -1,7 +1,7 @@
 {
   "ios": {
-    "NSPhotoLibraryUsageDescription": "Colly uses your photos so you can add them to diary entries or attach a screenshot to feedback. Diary photos are never uploaded.",
-    "NSMicrophoneUsageDescription": "Colly uses the microphone so you can record voice notes. Colly doesn't upload them.",
-    "NSFaceIDUsageDescription": "Colly uses Face ID to unlock your diary when the app lock is on."
+    "NSPhotoLibraryUsageDescription": "Baby Journal uses your photos so you can add them to diary entries or attach a screenshot to feedback. Diary photos are never uploaded.",
+    "NSMicrophoneUsageDescription": "Baby Journal uses the microphone so you can record voice notes. Baby Journal doesn't upload them.",
+    "NSFaceIDUsageDescription": "Baby Journal uses Face ID to unlock your diary when the app lock is on."
   }
 }

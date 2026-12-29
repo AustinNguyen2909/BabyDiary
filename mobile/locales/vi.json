@@ -1,7 +1,7 @@
 {
   "ios": {
-    "NSPhotoLibraryUsageDescription": "Colly dùng ảnh của bạn để thêm vào nhật ký hoặc đính kèm ảnh chụp màn hình khi góp ý. Ảnh trong nhật ký không bao giờ được tải lên.",
-    "NSMicrophoneUsageDescription": "Colly dùng micro để bạn ghi âm lời nhắn. Colly không tải bản ghi lên.",
-    "NSFaceIDUsageDescription": "Colly dùng Face ID để mở khóa nhật ký khi bạn bật khóa ứng dụng."
+    "NSPhotoLibraryUsageDescription": "Baby Journal dùng ảnh của bạn để thêm vào nhật ký hoặc đính kèm ảnh chụp màn hình khi góp ý. Ảnh trong nhật ký không bao giờ được tải lên.",
+    "NSMicrophoneUsageDescription": "Baby Journal dùng micro để bạn ghi âm lời nhắn. Baby Journal không tải bản ghi lên.",
+    "NSFaceIDUsageDescription": "Baby Journal dùng Face ID để mở khóa nhật ký khi bạn bật khóa ứng dụng."
   }
 }

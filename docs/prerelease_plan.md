@@ -1,6 +1,8 @@
 # BabyDiary: Pre-release Plan (feedback, monitoring, admin, website)
 
-Status: **agreed 2026-12-19** (decisions at the end; domain and accounts still open). Updated 2026-12-21: admin portal runs locally (no domain), gaps and weekly schedule in §6. Runs after Phase 2 testing (M6) and before Phase 3 (`docs/phase3_plan.md`). Nothing here is built yet.
+Status: **agreed 2026-12-19** (decisions at the end; domain and accounts still open). Updated 2026-12-21: admin portal runs locally (no domain), gaps and weekly schedule in §6. Runs after Phase 2 testing (M6) and before Phase 3 (`docs/phase3_plan.md`).
+
+**Status 2026-12-29:** done: R1 except the Apple Developer account, R2 (page live; updated privacy, terms and support texts written, not deployed), R3, R4, R5, R7 except What's new. R6 is built; the real reply email is untested. Open: R8 (big diary), R9 (privacy answers and translations drafted; screenshots, native and legal review left), the R0 hand checks, the iOS run of the UI work, the Play closed test, the App Store link in `mobile/src/components/UpdateRequired.tsx`. Details: `mobile/PROGRESS.md`.
 
 Goal: before we charge anyone, we must (1) hear from users, (2) see crashes and slow screens before users do, (3) have one place to watch both, and (4) have a website that brings people in and gives the stores the support and privacy URLs they require.
 

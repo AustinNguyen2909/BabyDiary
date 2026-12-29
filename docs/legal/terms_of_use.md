@@ -1,57 +1,58 @@
-# Colly Terms of Use
+> **Published copy.** The live page is `https://ttl-apps.com/apps/colly/terms`, from `content/apps/colly/terms.mdx` in the portfolio repo (Hello-World). Change both files together: the text below the line is the same. Not legal advice.
 
-> **Draft for review, 2026-12-20. Not legal advice.** Have it checked by a lawyer before publishing. Fill in every `[TODO]`. The app is free with no in-app purchases today. If Phase 3 premium ships, add a subscription section (price, renewal, cancellation through the App Store / Google Play, refunds by the store).
->
-> Apple's standard licence (EULA) applies on iOS unless we publish our own; these terms add to it. Translate into vi, es, ja, ko and zh-Hans.
+---
 
-**Last updated:** [TODO date]
+# Terms of Use — Colly
 
-These terms are an agreement between you and [TODO: developer or company name] ("we", "us") about your use of the Colly app. By using Colly you agree to them. If you don't agree, please don't use the app.
+_Last updated: 2026-12-29_
 
-## 1. What Colly is
+By downloading or using **Colly**, developed by Loc Nguyen ("we", "us"), you agree to these terms.
 
-Colly is a personal journal for recording your baby's moments, milestones, health notes, foods, growth and vaccines. It stores what you enter on your own phone and shows it back to you.
+## License
 
-## 2. Not medical advice
+You receive a personal, non-transferable license to use the app. On iOS, Apple's [standard EULA](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) also applies.
 
-Colly doesn't diagnose, rate, compare or advise, and it isn't a medical device. Vaccine schedules, reminders, development notes and the doctor summary are general information that may not match your baby's needs or your country's latest guidance. Always follow your doctor, nurse or local health service. **In an emergency, call your local emergency number.**
+## Not medical advice
 
-Vaccine reminders depend on your phone's notification settings, date and time, and may not arrive. Don't rely on them as your only reminder.
+Colly records what you enter and shows it back to you. It doesn't diagnose, rate or advise, and it isn't a medical device. Vaccine schedules, reminders, development notes and the doctor summary are general information that may not match your baby's needs or your country's latest guidance. Always follow your doctor, nurse or local health service. **In an emergency, call your local emergency number.**
 
-## 3. Your content and backups
+Reminders depend on your phone's settings and may not arrive. Don't rely on them as your only reminder.
 
-What you enter in Colly (text, photos, voice notes and all other information) is yours. We don't receive it and we claim no rights to it.
+## Your content and backups
 
-Because your diary is stored only on your phone, **you're responsible for keeping a backup.** If your phone is lost, broken or reset, or you delete the app, we can't recover your diary. Use **Export** regularly and keep the file somewhere safe. Your phone's own backup may also include the app's data, depending on your settings.
+What you enter in your diary is yours. We don't receive it and claim no rights to it.
 
-If you share an export file, PDF, image or doctor summary, you decide who receives it.
+Your diary is stored only on your phone, so **you are responsible for keeping a backup**. If your phone is lost or reset, or you delete the app, we can't recover your diary. Use Export regularly and keep the file somewhere safe. When you share an export, PDF, image or doctor summary, you decide who receives it.
 
-## 4. Feedback
+## Feedback
 
-If you send us a report or suggestion, you allow us to use it to improve Colly, without any obligation to you. Please don't include other people's personal information, or your baby's details, in feedback.
+If you send us a report or suggestion, we may use it to improve Colly without owing you anything. Please leave out other people's personal information and your baby's details, and don't use the form for spam or abuse.
 
-## 5. Acceptable use
+## Updates
 
-Don't copy, modify, reverse engineer or resell the app except where the law allows it. Don't misuse the feedback form (spam, abuse, attempts to break our systems), and don't use Colly in a way that breaks the law.
+We may update Colly. Sometimes an old version stops working until you install the update, for example to fix a serious problem. You can still export your diary from the update screen.
 
-## 6. The app as it is
+## Purchases and subscriptions
 
-We work hard to keep Colly reliable, but we provide it "as is" and "as available", without warranties of any kind, to the extent the law allows. We don't promise that it will be error-free, always available, or suitable for a particular purpose.
+Colly is free, with no in-app purchases or subscriptions.
 
-## 7. Limitation of liability
+## Disclaimer
 
-To the extent the law allows, we aren't liable for indirect or consequential losses, or for loss of data, including diary content lost because of a device problem, a deleted app or a missing backup. Nothing in these terms limits liability that can't be limited by law, or your statutory rights as a consumer.
+The app is provided "as is", without warranties of any kind, to the extent the law allows. To the same extent, we are not liable for indirect losses or for lost data, including a diary lost because of a device problem, a deleted app or a missing backup. Nothing in these terms limits your statutory rights as a consumer, or liability that the law doesn't allow us to limit.
 
-## 8. Changes and ending
+## Changes
 
-We may update Colly and these terms. If a change is important, we'll tell you in the app or on our website before it applies. You can stop using Colly at any time by deleting it (export your diary first if you want to keep it).
+We may update these terms. Changes are posted on this page with a new date. You can stop using Colly at any time by deleting it. Export your diary first if you want to keep it.
 
-## 9. Law
+## Contact
 
-These terms are governed by the laws of [TODO: country], without depriving you of the protection of the consumer laws of the country where you live.
+[locnguyen3039@gmail.com](mailto:locnguyen3039@gmail.com)
 
-## 10. Contact
+---
 
-[TODO: developer or company name]
-[TODO: address]
-Email: [TODO: support@babydiary.app]
+## Owner notes (not published)
+
+Still open:
+- **Lawyer check**, including whether to name a governing law and country (not on the page).
+- If Phase 3 premium ships, add price, renewal, cancellation and refunds.
+- Translations into vi, es, ja, ko and zh-Hans.

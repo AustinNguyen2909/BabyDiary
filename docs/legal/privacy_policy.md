@@ -1,151 +1,124 @@
-# Colly Privacy Policy
-
-> **Draft for review, 2026-12-20. Not legal advice.** Have it checked by a lawyer before publishing, especially for the EU/UK (GDPR), California (CCPA/CPRA), and Vietnam (the Personal Data Protection Law, in force from 1 January 2026, and its decrees).
->
-> Fill in every `[TODO]`. Sections marked **(pre-release features)** describe the feedback form, optional diagnostics and the update check from `docs/prerelease_plan.md`. If the app ships before those, delete those sections and the store answer stays "Data not collected". If they ship, the store labels change too (see the end of this file).
->
-> Translate into vi, es, ja, ko and zh-Hans with the same meaning; the English version is the reference.
-
-**Last updated:** [TODO date]
-
-Colly is a baby journal app made by [TODO: developer or company name] ("we", "us"). This policy explains what happens to your information when you use Colly on iPhone or Android.
-
-## The short version
-
-- **Your diary stays on your phone.** Entries, photos, voice notes, your baby's name and birth date, health notes, foods, growth and vaccines are stored only on your device. We never receive them.
-- **No account, no ads, no tracking.** You don't sign up. We don't use an advertising ID, we don't track you across apps or websites, and we don't sell or share your information.
-- **Anything you send us is your choice.** We only receive information when you send a feedback report, or if you turn on "Help improve Colly". Both are optional, and neither ever includes your diary.
-
-## 1. What stays on your phone
-
-Everything you put into Colly is saved in the app's own storage on your device:
-
-- diary entries, photos and voice notes
-- your baby's name, birth date and country
-- health notes, temperatures, medicines, doctor visits, foods and reactions, growth measurements and vaccine records
-- your settings (language, theme, reminders, app lock)
-
-We have no copy and no way to see, recover or delete it. If you delete the app, this data is deleted from the device.
-
-**Phone backups.** Your phone's own backup (iCloud Backup on iPhone, Google backup on Android) may include the app's data, depending on your phone settings. That backup is handled by Apple or Google under your account with them, not by us.
-
-**Export files.** When you tap Export, Colly creates a backup file on your phone and opens your phone's share sheet. Where that file goes (Files, Google Drive, email, another phone) is up to you. The same applies to PDF memory books, share images and the doctor summary.
-
-## 2. Permissions the app asks for
-
-| Permission | Used for | Notes |
-|---|---|---|
-| Photos | Adding photos to entries | Only the photos you pick. Copies are kept inside the app. Never uploaded |
-| Microphone | Recording voice notes | Only while you record. Never uploaded |
-| Notifications | Optional vaccine reminders | Scheduled on your phone. No push service is used |
-| Face ID / fingerprint / device passcode | Optional app lock | Checked by your phone's operating system. The app only learns "unlocked" or "not unlocked" and never sees your face, fingerprint or passcode |
-
-You can turn any of these off in your phone's settings. The rest of the app keeps working.
-
-## 3. Information we receive
-
-### 3.1 Feedback reports (pre-release features)
-
-When you use **Report a problem** or **Suggest a feature** and tap **Send**, we receive:
-
-- the title, description and steps you type
-- a screenshot, only if you pick one
-- your email address, only if you enter one, so we can reply
-- if the "Attach device info" switch is on (you see a preview before sending): app version and build, operating system and version, device model, app language and theme, and the **number** of babies and entries (counts only, never their content)
-- a random ID created by the app for rate limiting, which is not linked to your name, phone number or any other account
-
-Please don't type your baby's details or health information into the form. We don't need them to fix a problem.
-
-**Why:** to understand and fix problems, consider your suggestions, and reply if you asked us to.
-**Legal basis (GDPR):** our legitimate interest in supporting and improving the app, and your request when you ask for a reply.
-
-### 3.2 "Help improve Colly" diagnostics (pre-release features, off unless you turn them on)
-
-Colly asks once whether you want to share crash reports and anonymous usage. The answer starts as **no**. You can change it any time in **Settings**.
-
-If you turn it on, the app sends to Google Firebase (Crashlytics, Performance Monitoring and Analytics):
-
-- **crash reports:** technical details of the error, the app screen or step it happened on, device model, operating system, app version, and free memory and disk space
-- **performance data:** app start time and screen loading times
-- **usage events:** which features are used, for example "entry saved (with photo: yes)", "export finished (size range)", "restore finished (success: yes/no)", "language changed (vi)". Events never include text you typed, names, dates of birth, photos, voice notes or health values.
-- a random app-instance ID created by Firebase, plus general location at country level derived from your IP address by Google
-
-Google Signals and advertising IDs are turned off. We don't use this data for advertising or to identify you.
-
-**If you leave it off:** nothing is sent. If the app crashes, the report stays on your phone, and the next time you open the app we ask whether you'd like to send that one report. If you say no, it's deleted.
-
-**Legal basis (GDPR):** your consent, which you can withdraw in Settings at any time.
-
-### 3.3 Update check (pre-release features)
-
-When the app opens, it asks our server whether a newer version is required or whether there is an announcement. This request contains the app version and platform. Like any internet request, our server provider sees your IP address. We don't store it with the request.
-
-**Legal basis (GDPR):** our legitimate interest in keeping the app working and secure.
-
-## 4. Who processes it for us
-
-| Provider | What for | Where |
-|---|---|---|
-| Cloudflare, Inc. (Workers, D1, R2) | Receiving and storing feedback reports and screenshots; the update check | Global network; storage location [TODO: check the D1/R2 region] |
-| Google LLC (Firebase Crashlytics, Performance Monitoring, Analytics) | Optional diagnostics, only if you turn them on | United States and other countries |
-| [TODO: email provider] | Sending replies to feedback, only if you gave your email | [TODO] |
-| Apple and Google (App Store, Google Play) | App downloads and store statistics, under their own policies | — |
-
-These providers process data on our behalf under their data processing terms. Where data leaves the EU/UK, they rely on Standard Contractual Clauses or the EU-US Data Privacy Framework. [TODO: confirm for each provider]
-
-We don't sell your personal information and we don't share it for advertising.
-
-## 5. How long we keep it
-
-- **Feedback reports and screenshots:** until the report is closed, then deleted within [TODO, proposal: 12 months]. Your email address is deleted together with the report.
-- **Crash reports:** kept by Firebase Crashlytics for 90 days.
-- **Analytics events:** kept for [TODO: the retention set in Google Analytics, proposal: 2 months, the shortest option].
-- **Update check:** not stored.
-
-## 6. Children
-
-Colly is made for parents and caregivers, not for children to use, and it isn't directed at children. Information about your baby stays on your phone and is never sent to us. If you think a child has sent us a feedback report, contact us and we'll delete it.
-
-## 7. Your choices and rights
-
-- **Diary data:** you're in full control on your phone. Delete an entry, delete a baby's diary (tap the baby's name, then the pencil, then Delete [name]'s diary), or delete the app.
-- **Diagnostics:** turn "Help improve Colly" off in Settings at any time.
-- **Feedback:** you can ask us to see, correct or delete a report you sent. Give us the reference code shown after sending (for example BD-7K2Q), or the email address you used.
-
-Depending on where you live (for example the EU, UK, California or Vietnam), you may have the right to access, correct, delete or move your personal data, to object to or restrict its use, to withdraw consent, and to complain to your data protection authority. Write to [TODO: privacy email] and we'll reply within 30 days. Because we don't have accounts, we can only find data you sent us if you tell us the reference code or email address.
-
-## 8. Security
-
-Your diary is protected by your phone's own security (device encryption and your screen lock), and optionally by Colly's app lock. Feedback and diagnostics are sent over encrypted connections (HTTPS). Only the developer can open the feedback admin portal, and it's protected by sign-in.
-
-## 9. Changes to this policy
-
-If we change what the app sends or receives, we'll update this page and the date above, and for important changes we'll tell you in the app before the change applies.
-
-## 10. Contact
-
-[TODO: developer or company name]
-[TODO: postal address, required for EU/UK users and by some app stores]
-Email: [TODO: privacy@babydiary.app]
-Website: [TODO: https://babydiary.app/privacy]
+> **Published copy.** The live page is `https://ttl-apps.com/apps/colly/privacy`, from `content/apps/colly/privacy.mdx` in the portfolio repo (Hello-World). Change both files together: the text below the line is the same. Not legal advice.
 
 ---
 
-## Notes for the owner (not part of the published page)
+# Privacy Policy — Colly
 
-**Store answers once the pre-release features ship** (they replace "Data not collected" in `docs/store_listing.md`):
+_Last updated: 2026-12-29_
 
-- **Apple App Privacy:**
-  - Diagnostics: Crash Data and Performance Data.
-  - Usage Data: Product Interaction.
-  - Contact Info: Email Address, only from feedback.
-  - User Content: Customer Support, the feedback text and screenshot.
-  - Identifiers: Device ID, the random install ID.
-  - All of these "not linked to you", "not used for tracking". Check whether "linked" applies to email in feedback; most apps answer "linked" for it.
-- **Google Play Data safety:**
-  - Collected: crash logs, diagnostics, app interactions, email address (optional), other user-generated content (feedback), device or other IDs.
-  - Shared with third parties: none (processors don't count as sharing).
-  - Encrypted in transit: yes. The user can request deletion: yes.
-  - Optional: yes for everything except the update check.
-- **Vietnam:** the PDPL needs a check on whether sending feedback or diagnostics abroad (Cloudflare, Google) requires a cross-border transfer impact assessment. Ask a local lawyer.
-- **Remove these sections if they don't ship:** 3.1, 3.2, 3.3, the providers table and the retention lines. The short version then says: "We never receive any information from the app."
+This policy explains how **Colly** ("the app"), developed by Loc Nguyen ("we", "us"), handles your information on iPhone and Android.
+
+## The short version
+
+- **Your diary stays on your phone.** Entries, photos, voice notes, your baby's name and birth date, health notes, foods, growth and vaccine records are never sent to us.
+- **No account, no ads, no tracking.** We don't use an advertising ID, follow you across apps or websites, or sell your information.
+- **Crash and usage reports are off unless you turn them on.** Feedback is sent only when you tap Send.
+
+## What stays on your phone
+
+Everything you enter is stored in the app's own storage on your device: diary entries, photos, voice notes, your baby's name, birth date and country, health notes, foods, growth, vaccine records and settings. We have no copy, so we can't see, recover or delete it.
+
+- **Phone backups:** your phone's own backup (iCloud or Google) may include the app's data, depending on your settings. Apple or Google handles it under your account with them.
+- **Files you export or share:** export files, PDF memory books, share images and doctor summaries go only where you choose to send them.
+
+## Permissions
+
+- **Photos:** to add the photos you pick to entries, or a screenshot to feedback.
+- **Microphone:** to record voice notes, only while you record.
+- **Notifications:** for optional vaccine reminders, scheduled on your phone.
+- **Face ID, fingerprint or passcode:** for the optional app lock. Your phone does the check, and the app only learns whether it passed.
+
+You can turn these off in your phone's settings.
+
+## What we receive
+
+### Feedback you send
+
+When you report a problem or suggest a feature and tap Send, we receive:
+
+- the title, description and steps you type
+- a screenshot, only if you add one. Our server removes hidden details such as location from the picture
+- your email address, only if you enter it, so we can reply
+- device information, unless you switch it off: app version and build, operating system and version, device model, app language and theme, and how many babies and entries you have (the numbers only). You see exactly what is attached before you send
+- a random ID made by the app, used to limit spam
+
+To limit spam, our server also keeps a scrambled (hashed) form of your IP address with a request count. Once it is more than a day old, it is deleted when the next report arrives.
+
+Please don't write your baby's details or health information in feedback, and check that your screenshot doesn't show them.
+
+### Crash and usage reports, only if you turn them on
+
+The app asks once if you want to help improve Colly. Nothing is shared unless you choose Share, and you can change this at any time in Settings → Share crash reports and usage. When it is on, the app sends to Google Firebase:
+
+- **Crash and error reports:** technical details of the error, the screens opened before it, device model, operating system and app version, and device state such as free memory
+- **Performance data:** how long the app takes to start, connect to our server and finish tasks such as an export, and its processor and memory use
+- **Usage events:** which features are used. For example, that an entry was saved, its type (diary, milestone, vaccine or health) and whether it has a photo or voice note, that a health note or measurement was added, how many babies you have, or that an export worked. Events never include what you wrote, names, dates of birth, photos, recordings or health values
+- random IDs made by Firebase for this installation of the app, and an approximate location, such as your city, that Google works out from your IP address. The app doesn't use your phone's location
+
+**If it is off,** none of this is sent. After a crash, the report stays on your phone and the app asks whether you want to send that one report. If you say no, it is deleted. If you turn sharing on later, a report still waiting on your phone is sent.
+
+### Update check
+
+When you open the app or return to it, it asks our server whether an update is required and whether there is an announcement. It sends only whether you use iPhone or Android. As with any internet request, our hosting provider sees your IP address. We don't store it for this check.
+
+### Emails
+
+If you email us, we receive your address and message, and use them only to reply.
+
+## Why we use it
+
+We use feedback to fix problems, consider suggestions and reply to you. We use crash and usage reports to find faults and improve the app, and the update check to keep it working and secure. Where the law asks for a legal basis (for example in the EU and UK), it is your consent for crash and usage reports, and our legitimate interest in supporting, improving and securing the app for the rest. You can withdraw consent in Settings at any time.
+
+## Services we use
+
+- **Cloudflare:** hosts our server and stores feedback and screenshots. [Privacy policy](https://www.cloudflare.com/privacypolicy/)
+- **Google Firebase** (Crashlytics, Performance Monitoring and Google Analytics): crash and usage reports, only with your agreement. [Firebase privacy](https://firebase.google.com/support/privacy) and [Google privacy policy](https://policies.google.com/privacy)
+- **Resend:** sends our email replies to feedback. [Privacy policy](https://resend.com/legal/privacy-policy)
+
+These companies may process information outside your country, including in the United States. Apple and Google also provide the app stores under their own privacy policies.
+
+## How long we keep it
+
+- **Your diary:** on your phone until you delete it.
+- **Feedback, screenshots and replies:** as long as we need them to handle the report and improve the app, or until you ask us to delete them.
+- **Crash reports:** Firebase keeps them for 90 days.
+- **Performance data:** Firebase keeps it for up to 60 days.
+- **Usage events:** Google Analytics keeps event data linked to a random app ID for up to 14 months. Totals that don't identify anyone may be kept longer.
+
+After these periods, Google may take some more time to remove the data from its backups.
+
+## Your choices and rights
+
+- Delete an entry, delete a baby's diary (tap the baby's name, then the pencil), or delete the app.
+- Turn crash and usage reports off in Settings.
+- Ask us to show, correct or delete feedback you sent. Include the reference code shown after sending (for example BD-7K2Q) or the email address you used, because we have no accounts to look you up by.
+
+Depending on where you live, you may have other rights over your personal data, such as to object to its use or receive a copy, and to complain to your data protection authority. Email us to use them.
+
+## Security
+
+Feedback, crash and usage reports are sent over encrypted connections. Your diary is protected by your phone's own security. The optional app lock is a screen lock: it doesn't encrypt your diary or your export files, so keep those somewhere safe.
+
+## Children
+
+Colly is made for parents and caregivers. It is not directed at children.
+
+## Changes
+
+We may update this policy. Changes are posted on this page, and we will update it before the app starts to send or receive any new kind of information.
+
+## Contact
+
+Email [locnguyen3039@gmail.com](mailto:locnguyen3039@gmail.com) with any questions.
+
+---
+
+## Owner notes (not published)
+
+Checked against the code on 2026-12-29: `mobile/src/lib/events.ts`, `monitoring.ts`, `feedback.ts`, `remote-config.ts`, `mobile/firebase.json`, `backend/src/`. Change the policy first if any of them sends something new. Store answers: `docs/store_listing.md`. Google Analytics (owner, 2026-12-29): Google Signals off, data retention 14 months. Deletion requests: "Delete report" in the admin portal, steps in `admin/README.md`.
+
+Still open:
+- **Lawyer check**, especially GDPR (EU/UK), CCPA/CPRA (California) and Vietnam's Personal Data Protection Law, including whether sending feedback and diagnostics to Cloudflare and Google needs a cross-border transfer assessment.
+- **Postal address:** not on the page. EU/UK users and some store forms may need one.
+- **Contact address:** the page uses the Gmail address. `support@ttl-apps.com` sends replies; switch the pages to it once forwarding to an inbox is confirmed.
+- **Translations** into vi, es, ja, ko and zh-Hans. English is the reference.

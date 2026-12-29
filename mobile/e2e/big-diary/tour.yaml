@@ -1,0 +1,31 @@
+appId: com.app.colly.babyjournal
+# R8 (Android): the slow screens on the restored big diary. Run restore.yaml first.
+---
+- launchApp
+- extendedWaitUntil: { visible: "Big Maya", timeout: 30000 }
+- tapOn: { id: tab-calendar }
+- extendedWaitUntil: { visible: { id: cal-has-entry-.* }, timeout: 60000 }
+- tapOn: { id: cal-filter }
+- tapOn: { id: cal-filter-photos }
+- extendedWaitUntil: { visible: { id: cal-has-entry-.* }, timeout: 60000 }
+- tapOn: { id: cal-filter }
+- tapOn: { id: cal-filter-all }
+- tapOn: { id: open-search }
+- extendedWaitUntil: { visible: { id: search-result-.* }, timeout: 30000 }
+- tapOn: { id: search-input }
+- inputText: zebra
+- extendedWaitUntil: { visible: ".*zebra.*", timeout: 10000 }
+- hideKeyboard
+- tapOn: { id: search-back }
+- tapOn: { id: tab-home }
+# the memory book of the current life year
+- tapOn: { id: baby-switch }
+- tapOn: { id: baby-edit-0 }
+- scrollUntilVisible: { element: { id: edit-baby-book } }
+- tapOn: { id: edit-baby-book }
+- extendedWaitUntil: { visible: { id: book-year-1 }, timeout: 10000 }
+- tapOn: { id: book-year-1 }
+- extendedWaitUntil: { notVisible: { id: book-empty }, timeout: 10000 }
+- tapOn: { id: book-create }
+- extendedWaitUntil: { visible: ".*(\\.pdf|PDF).*", timeout: 180000 }
+- back

@@ -55,7 +55,7 @@ function Calendar() {
   const babyId = baby?.id;
   const birth = baby?.birth_date;
   useEffect(() => {
-    if (!babyId || !birth) return;
+    if (!focused || !babyId || !birth) return; // not on leaving: redrawing the months would hold up the screen that opens
     let cancelled = false;
     const months = monthRange(birth, today);
     const first = months[0];
@@ -119,6 +119,8 @@ function Calendar() {
         keyExtractor={(m) => dayISO(m.year, m.month, 1)}
         initialScrollIndex={months.length - 2} // the current month; next month is last
         getItemLayout={(_, index) => layouts[index]}
+        initialNumToRender={3} // about two months fit on a screen; the defaults mount years of day cells
+        windowSize={7}
         contentContainerStyle={{ paddingBottom: space }}
         renderItem={({ item }) => (
           <Month

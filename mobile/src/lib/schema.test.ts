@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
+import { monthSummary } from "./db.ts";
 import { MIGRATIONS, migrateDb } from "./schema.ts";
 
 function open() {
@@ -217,4 +218,23 @@ test("a filled v5 database keeps its data and gains an outbox with a status chec
   assert.equal(count(db, "outbox"), 0);
   db.raw.exec("INSERT INTO outbox (payload, next_attempt_at, created_at) VALUES ('{}', 0, 0)");
   assert.throws(() => db.raw.exec("INSERT INTO outbox (payload, status, next_attempt_at, created_at) VALUES ('{}', 'bogus', 0, 0)"));
+});
+
+// ---- v6 -> v7 ----
+test("a filled v6 database keeps its photos and the calendar finds them by index", async () => {
+  const db = open();
+  for (let i = 0; i < 6; i++) db.raw.exec(MIGRATIONS[i]);
+  db.raw.exec("PRAGMA user_version = 6");
+  db.raw.exec(`
+    INSERT INTO baby VALUES ('b1','Mia','2026-01-01',NULL,'US',1);
+    INSERT INTO entry (id, baby_id, date, category, created_at) VALUES ('e1','b1','2026-01-02','diary','x');
+    INSERT INTO photo VALUES ('p1','e1','a.jpg',0), ('p2','e1','b.jpg',1);`);
+  const before = all(db, "SELECT * FROM photo ORDER BY id");
+  await migrateDb(db);
+  assert.equal(version(db), MIGRATIONS.length);
+  assert.deepEqual(all(db, "SELECT * FROM photo ORDER BY id"), before);
+  let plan = "";
+  await monthSummary({ getAllAsync: async (sql: string, ...p: string[]) => { plan = db.raw.prepare(`EXPLAIN QUERY PLAN ${sql}`).all(...p).map((r) => r.detail).join("\n"); return []; } } as unknown as Parameters<typeof monthSummary>[0], "b1", "2026-01-01", "2026-12-31", "photos");
+  assert.equal(plan.match(/SEARCH p USING .*INDEX photo_entry/g)?.length, 2, plan);
+  assert.doesNotMatch(plan, /SCAN p\b/);
 });

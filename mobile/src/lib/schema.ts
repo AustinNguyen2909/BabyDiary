@@ -125,6 +125,10 @@ CREATE TABLE outbox (
   created_at INTEGER NOT NULL
 );
 `,
+  // Without it every photo lookup reads the whole table: the calendar took seconds with 3,000 photos.
+  `
+CREATE INDEX photo_entry ON photo(entry_id, position);
+`,
 ];
 
 export async function migrateDb(db: MigrationDb): Promise<void> {

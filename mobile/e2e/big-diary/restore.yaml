@@ -1,0 +1,25 @@
+appId: com.app.colly.babyjournal
+# R8 (Android): restores colly-big-diary.zip (made by make.mjs) from Downloads. Wipes the app's data. See README.md.
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil: { visible: { id: name-input }, timeout: 90000 }
+- tapOn: { id: name-input }
+- inputText: Kai
+- hideKeyboard
+- tapOn: { id: country-select }
+- tapOn: { id: country-select-US }
+- tapOn: { id: continue-button }
+- tapOn: { id: reminders-skip }
+- tapOn: { id: consent-no, optional: true }
+- extendedWaitUntil: { visible: { id: home-header }, timeout: 20000 }
+- tapOn: { id: tab-settings }
+- scrollUntilVisible: { element: { id: settings-restore }, centerElement: true, timeout: 60000 }
+- tapOn: { id: settings-restore }
+- tapOn: "colly-big-diary.zip"
+- extendedWaitUntil: { visible: { id: restore-replace }, timeout: 120000 }
+- assertVisible: ".*Big Maya.*"
+- tapOn: { id: restore-replace }
+- extendedWaitUntil: { visible: { id: restore-done }, timeout: 1200000 }
+- tapOn: { id: restore-done }
+- extendedWaitUntil: { visible: "Big Maya", timeout: 30000 }

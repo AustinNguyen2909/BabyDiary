@@ -184,7 +184,7 @@ Checked 2026-12-29: tsc, lint, unit 256/256, `expo-doctor` 20/20. **Galaxy S22 (
 
 Left, in order:
 1. Emulator run of 2026-12-29: 8 flows in a row failed at `name-input` with the launcher on screen. **Cause still unknown**; not seen on the S22 with the same build, so the emulator or the overloaded Mac is likely, not proven. If it comes back: launch the app alone and read `adb -s emulator-5554 logcat -b crash` and `ANR in` lines.
-2. R8 big-diary performance test; App Store link in `UpdateRequired.tsx`.
+2. App Store link in `UpdateRequired.tsx`. R8: ✅ Galaxy S22 (2026-12-29, log below); ⏳ iPhone 11 and an older Android, which are the phones its target names.
 3. Owner: pinch a photo and lift one finger first (the photo must not jump), real iPhone, TalkBack / VoiceOver, native-speaker text review.
 4. Reminders step scrolling with large text on a small phone was not tested.
 
@@ -258,3 +258,4 @@ Owner decisions (2026-12-27): the memory book includes entries from before birth
 5. Since 2026-12-19 the app lives in `` (run every app command there; native folders were regenerated). Before release: reinstall the dev client on both emulators if continuing development (they now have release builds installed); `npx expo run:android|ios` with `RCT_METRO_PORT=8082` for iOS.
 - 2026-12-29 — Full iOS run 23/23 on the iPhone SE simulator. Android run stopped by the owner after 15 of 27 flows, 10 failed, 8 of them at `name-input` with cause unknown. Colly screenshots retaken for the portfolio site (not committed there).
 - 2026-12-29 — S22: Maestro 27/27 after three flow fixes and Appium 5/5 with the updated packages. Lesson: on Android a swipe that starts on a focused text box reopens the keyboard; keep such swipes iOS only.
+- 2026-12-29 — R8 big-diary test on the S22 (`e2e/big-diary/`: 3 babies, 5 years, 3,320 entries, 3,000 photos). Start: Home data at 0.7 s, fully shown at 1.4 s, same before and after. Search opened from Calendar: 2,254 → 57 ms; a typed letter 30 to 50 ms. Calendar data: 0.9 to 1.5 s → 0.16 to 0.5 s. Book year 1: 3.3 s. Restore (1.4 GB): 2 min 47 s, peak 340 MB. Export: 3 min, peak 511 MB. Fixes: index on `photo(entry_id, position)` (database v7; the calendar query alone 270 → 30 ms), the Calendar no longer reloads when you leave it, and it mounts fewer months. Lesson: the query time seen by the app was mostly waiting for a JavaScript thread busy drawing months; time the same query on a quiet screen before blaming SQL.

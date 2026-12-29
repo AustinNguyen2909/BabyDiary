@@ -291,8 +291,8 @@ const useStyles = makeStyles((t) => ({
     gap: 10,
   },
   tile: {
-    width: 132,
-    height: 132,
+    width: 88,
+    height: 88,
     borderRadius: radius.xl,
     backgroundColor: t.secondarySoft,
     alignSelf: "center",

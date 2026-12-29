@@ -178,7 +178,7 @@ Test notes: an iOS simulator app is a Mac process: `kill -SEGV <pid>` from the M
 - 8 Expo packages updated (`expo` 58.1.5, `expo-router` 58.1.2, `react-native-worklets` 0.13.3 and others). `npx expo install --fix` also adds a plain `expo-sqlite` plugin to `app.json`; it does nothing without options, so it was taken out.
 - Review fixes for F17 to F19: the reminders step in onboarding scrolls; taps on the Android splash no longer reach the hidden app; Android 7 to 11 still fades the splash over 0.4 s (left).
 - Colour `Select` shows the picked colour's dot when closed. iOS photo permission text mentions the feedback screenshot.
-- Onboarding bell stays at 44 (owner, 2026-12-29); plan and `DESIGN.md` updated.
+- Onboarding bell stays at 44 in an 88 tile (owner, 2026-12-29); plan and `DESIGN.md` updated.
 
 Checked 2026-12-29: tsc, lint, unit 256/256, `expo-doctor` 20/20. **Galaxy S22 (Android 15, release build): all 27 Maestro flows pass**, no crash. In the first run 23 passed (`on-this-day` was a skip, see below) and 4 failed, none of them an app bug: `restore` had no backup file on the phone; in `health` and `doctor-summary` the swipe meant for iOS started on the focused text box and reopened the keyboard; in `foods` the note sat under the open keyboard. Flows fixed, the 4 pass on the S22 and the 3 edited ones on the iPhone SE simulator. `on-this-day` skips itself on the 29th to 31st; run without that guard, it passes. Appium 5/5 (app lock left out: the phone has its own screen lock).
 

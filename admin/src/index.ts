@@ -51,7 +51,8 @@ export default {
     }
     res = new Response(res.body, res);
     res.headers.set("Content-Security-Policy", CSP);
-    res.headers.set("Referrer-Policy", "no-referrer");
+    // Not "no-referrer": browsers then send "Origin: null" on our own form posts and the guard above refuses them.
+    res.headers.set("Referrer-Policy", "same-origin");
     return res;
   },
 } satisfies ExportedHandler<Env>;

@@ -58,7 +58,7 @@ describe("guards", () => {
   it("sets CSP and referrer policy", async () => {
     const res = await get("/");
     expect(res.headers.get("content-security-policy")).toContain("frame-ancestors 'none'");
-    expect(res.headers.get("referrer-policy")).toBe("no-referrer");
+    expect(res.headers.get("referrer-policy")).toBe("same-origin");
   });
 });
 

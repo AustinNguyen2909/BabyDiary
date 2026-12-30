@@ -1,0 +1,2780 @@
+{
+  "reviewer": "Native Vietnamese speaker",
+  "howTo": "Change only `reviewed`. Use `comment` or `notes` for questions. Keep words in {braces}, and never change `id` or `current`. Fill in `reviewedBy` and `reviewedOn` when done.",
+  "questions": [
+    "Is it correct, natural and warm for a new parent?"
+  ],
+  "reviewedBy": "",
+  "reviewedOn": "",
+  "notes": "",
+  "items": [
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.cancel",
+      "en": "Cancel",
+      "current": "Hủy",
+      "reviewed": "Hủy",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.switchHint",
+      "en": "Switch, edit or add a baby",
+      "current": "Đổi, sửa hoặc thêm bé",
+      "reviewed": "Đổi, sửa hoặc thêm bé",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#babyMenu.edit",
+      "en": "Edit {name}",
+      "current": "Sửa {name}",
+      "reviewed": "Sửa {name}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#editBaby.title",
+      "en": "Edit baby",
+      "current": "Sửa thông tin bé",
+      "reviewed": "Sửa thông tin bé",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#addBaby.title",
+      "en": "Add a baby",
+      "current": "Thêm bé",
+      "reviewed": "Thêm bé",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.forBaby",
+      "en": "For {name}",
+      "current": "Cho {name}",
+      "reviewed": "Cho {name}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.alsoFor",
+      "en": "Also save for {name}",
+      "current": "Lưu cả cho {name}",
+      "reviewed": "Lưu cả cho {name}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.save",
+      "en": "Save",
+      "current": "Lưu",
+      "reviewed": "Lưu",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.back",
+      "en": "Back",
+      "current": "Quay lại",
+      "reviewed": "Quay lại",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.clear",
+      "en": "Clear",
+      "current": "Xóa nội dung",
+      "reviewed": "Xóa nội dung",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.loading",
+      "en": "Loading",
+      "current": "Đang tải",
+      "reviewed": "Đang tải",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.delete",
+      "en": "Delete",
+      "current": "Xóa",
+      "reviewed": "Xóa",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.play",
+      "en": "Play",
+      "current": "Phát",
+      "reviewed": "Phát",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.pause",
+      "en": "Pause",
+      "current": "Tạm dừng",
+      "reviewed": "Tạm dừng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.date",
+      "en": "Date",
+      "current": "Ngày",
+      "reviewed": "Ngày",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.note",
+      "en": "Note",
+      "current": "Ghi chú",
+      "reviewed": "Ghi chú",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.babyName",
+      "en": "Baby's name",
+      "current": "Tên của bé",
+      "reviewed": "Tên của bé",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.namePlaceholder",
+      "en": "What do you call your baby?",
+      "current": "Ở nhà bạn gọi bé là gì?",
+      "reviewed": "Ở nhà bạn gọi bé là gì?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.notePlaceholder",
+      "en": "Anything you want to remember",
+      "current": "Điều bạn muốn ghi nhớ",
+      "reviewed": "Điều bạn muốn ghi nhớ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.example",
+      "en": "e.g. {value}",
+      "current": "VD: {value}",
+      "reviewed": "VD: {value}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.birthDate",
+      "en": "Birth date",
+      "current": "Ngày sinh",
+      "reviewed": "Ngày sinh",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.dueDate",
+      "en": "Due date",
+      "current": "Ngày dự sinh",
+      "reviewed": "Ngày dự sinh",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.addDueDate",
+      "en": "Add due date",
+      "current": "Thêm ngày dự sinh",
+      "reviewed": "Thêm ngày dự sinh",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.country",
+      "en": "Country",
+      "current": "Quốc gia",
+      "reviewed": "Quốc gia",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#country.US",
+      "en": "United States",
+      "current": "Hoa Kỳ",
+      "reviewed": "Hoa Kỳ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#country.GB",
+      "en": "United Kingdom",
+      "current": "Vương quốc Anh",
+      "reviewed": "Vương quốc Anh",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#country.VN",
+      "en": "Vietnam",
+      "current": "Việt Nam",
+      "reviewed": "Việt Nam",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#country.AU",
+      "en": "Australia",
+      "current": "Úc",
+      "reviewed": "Úc",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.language",
+      "en": "Language",
+      "current": "Ngôn ngữ",
+      "reviewed": "Ngôn ngữ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.countryWhy",
+      "en": "Used to pick your baby's vaccine schedule and reminders.",
+      "current": "Dùng để chọn lịch tiêm chủng và nhắc nhở cho bé.",
+      "reviewed": "Dùng để chọn lịch tiêm chủng và nhắc nhở cho bé.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.close",
+      "en": "Close",
+      "current": "Đóng",
+      "reviewed": "Đóng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.other",
+      "en": "Other",
+      "current": "Khác",
+      "reviewed": "Khác",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.leaps",
+      "en": "Show developmental leap windows",
+      "current": "Hiển thị các giai đoạn phát triển nhảy vọt",
+      "reviewed": "Hiển thị các giai đoạn phát triển nhảy vọt",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.nameRequired",
+      "en": "Please enter a name",
+      "current": "Vui lòng nhập tên",
+      "reviewed": "Vui lòng nhập tên",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.saveFailed",
+      "en": "Couldn't save. Please try again.",
+      "current": "Chưa lưu được. Bạn thử lại nhé.",
+      "reviewed": "Chưa lưu được. Bạn thử lại nhé.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.dateRange",
+      "en": "Choose a date between {from} and today.",
+      "current": "Hãy chọn ngày từ {from} đến hôm nay.",
+      "reviewed": "Hãy chọn ngày từ {from} đến hôm nay.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#common.voiceNote",
+      "en": "voice note",
+      "current": "ghi âm",
+      "reviewed": "ghi âm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#voice.play",
+      "en": "Play voice note",
+      "current": "Phát ghi âm",
+      "reviewed": "Phát ghi âm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#voice.pause",
+      "en": "Pause voice note",
+      "current": "Tạm dừng ghi âm",
+      "reviewed": "Tạm dừng ghi âm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#voice.delete",
+      "en": "Delete voice note",
+      "current": "Xóa ghi âm",
+      "reviewed": "Xóa ghi âm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#age.week_one",
+      "en": "{count} week",
+      "current": "{count} tuần",
+      "reviewed": "{count} tuần",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#age.week_other",
+      "en": "{count} weeks",
+      "current": "{count} tuần",
+      "reviewed": "{count} tuần",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#age.day_one",
+      "en": "{count} day",
+      "current": "{count} ngày",
+      "reviewed": "{count} ngày",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#age.day_other",
+      "en": "{count} days",
+      "current": "{count} ngày",
+      "reviewed": "{count} ngày",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#age.month_one",
+      "en": "{count} month",
+      "current": "{count} tháng",
+      "reviewed": "{count} tháng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#age.month_other",
+      "en": "{count} months",
+      "current": "{count} tháng",
+      "reviewed": "{count} tháng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#age.sep",
+      "en": ", ",
+      "current": ", ",
+      "reviewed": ", ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#age.adjusted",
+      "en": "Adjusted: {age}",
+      "current": "Tuổi điều chỉnh: {age}",
+      "reviewed": "Tuổi điều chỉnh: {age}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#age.wasOld",
+      "en": "{name} was {age} old",
+      "current": "{name} được {age} tuổi",
+      "reviewed": "{name} được {age} tuổi",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#cat.diary",
+      "en": "Diary",
+      "current": "Nhật ký",
+      "reviewed": "Nhật ký",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#cat.milestone",
+      "en": "Milestone",
+      "current": "Cột mốc",
+      "reviewed": "Cột mốc",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#cat.vaccine",
+      "en": "Vaccine",
+      "current": "Vắc-xin",
+      "reviewed": "Vắc-xin",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#cat.health",
+      "en": "Health",
+      "current": "Sức khỏe",
+      "reviewed": "Sức khỏe",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#milestone.firstSmile",
+      "en": "First smile",
+      "current": "Nụ cười đầu tiên",
+      "reviewed": "Nụ cười đầu tiên",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#milestone.rolledOver",
+      "en": "Rolled over",
+      "current": "Biết lật",
+      "reviewed": "Biết lật",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#milestone.satUp",
+      "en": "Sat up",
+      "current": "Biết ngồi",
+      "reviewed": "Biết ngồi",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#milestone.firstTooth",
+      "en": "First tooth",
+      "current": "Chiếc răng đầu tiên",
+      "reviewed": "Chiếc răng đầu tiên",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#milestone.crawled",
+      "en": "Crawled",
+      "current": "Biết bò",
+      "reviewed": "Biết bò",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#milestone.firstWord",
+      "en": "First word",
+      "current": "Từ đầu tiên",
+      "reviewed": "Từ đầu tiên",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#milestone.firstSteps",
+      "en": "First steps",
+      "current": "Bước đi đầu tiên",
+      "reviewed": "Bước đi đầu tiên",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#milestone.firstSolids",
+      "en": "First solids",
+      "current": "Bữa ăn dặm đầu tiên",
+      "reviewed": "Bữa ăn dặm đầu tiên",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#tab.home",
+      "en": "Home",
+      "current": "Trang chủ",
+      "reviewed": "Trang chủ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#tab.calendar",
+      "en": "Calendar",
+      "current": "Lịch",
+      "reviewed": "Lịch",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#tab.add",
+      "en": "Add a memory",
+      "current": "Thêm kỷ niệm",
+      "reviewed": "Thêm kỷ niệm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#add.event",
+      "en": "Event",
+      "current": "Sự kiện",
+      "reviewed": "Sự kiện",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#root.openError",
+      "en": "Couldn't open your diary. Please restart the app.",
+      "current": "Không mở được nhật ký của bạn. Vui lòng khởi động lại ứng dụng.",
+      "reviewed": "Không mở được nhật ký của bạn. Vui lòng khởi động lại ứng dụng.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.settings",
+      "en": "Settings",
+      "current": "Cài đặt",
+      "reviewed": "Cài đặt",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.ageHintAdjusted",
+      "en": "Double tap to show adjusted age",
+      "current": "Nhấn đúp để xem tuổi điều chỉnh",
+      "reviewed": "Nhấn đúp để xem tuổi điều chỉnh",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.ageHintChronological",
+      "en": "Double tap to show chronological age",
+      "current": "Nhấn đúp để xem tuổi theo ngày sinh",
+      "reviewed": "Nhấn đúp để xem tuổi theo ngày sinh",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.vaccinesCatchUp",
+      "en": "Vaccines to catch up on",
+      "current": "Các mũi cần tiêm bù",
+      "reviewed": "Các mũi cần tiêm bù",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.vaccinesSoon",
+      "en": "Vaccines due soon",
+      "current": "Sắp đến lịch tiêm",
+      "reviewed": "Sắp đến lịch tiêm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.recommendedFrom",
+      "en": "Recommended from {date}",
+      "current": "Nên tiêm từ {date}",
+      "reviewed": "Nên tiêm từ {date}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.dueToday",
+      "en": "Due today",
+      "current": "Đến hạn hôm nay",
+      "reviewed": "Đến hạn hôm nay",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.dueIn_one",
+      "en": "Due in {count} day",
+      "current": "Còn {count} ngày",
+      "reviewed": "Còn {count} ngày",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.dueIn_other",
+      "en": "Due in {count} days",
+      "current": "Còn {count} ngày",
+      "reviewed": "Còn {count} ngày",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.logDone",
+      "en": "Log done",
+      "current": "Ghi đã tiêm",
+      "reviewed": "Ghi đã tiêm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.phaseEyebrow",
+      "en": "Week {week} · Developmental phase",
+      "current": "Tuần {week} · Giai đoạn phát triển",
+      "reviewed": "Tuần {week} · Giai đoạn phát triển",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.noticeHeading",
+      "en": "What you might notice",
+      "current": "Bạn có thể nhận thấy",
+      "reviewed": "Bạn có thể nhận thấy",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.supportHeading",
+      "en": "Simple ways to support",
+      "current": "Cách đồng hành đơn giản",
+      "reviewed": "Cách đồng hành đơn giản",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.hideDetails",
+      "en": "Hide details",
+      "current": "Ẩn chi tiết",
+      "reviewed": "Ẩn chi tiết",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.showDetails",
+      "en": "What you might notice · Ways to support",
+      "current": "Dấu hiệu thường gặp · Cách đồng hành",
+      "reviewed": "Dấu hiệu thường gặp · Cách đồng hành",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.focusSection",
+      "en": "What to pay attention to",
+      "current": "Điều cần lưu ý",
+      "reviewed": "Điều cần lưu ý",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.focusSafety",
+      "en": "Safety",
+      "current": "An toàn",
+      "reviewed": "An toàn",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.focusPlay",
+      "en": "Play",
+      "current": "Vui chơi",
+      "reviewed": "Vui chơi",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.focusHealth",
+      "en": "Health",
+      "current": "Sức khỏe",
+      "reviewed": "Sức khỏe",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.hideWeek",
+      "en": "Hide for this week",
+      "current": "Ẩn trong tuần này",
+      "reviewed": "Ẩn trong tuần này",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.recentMemory",
+      "en": "Recent memory",
+      "current": "Kỷ niệm gần đây",
+      "reviewed": "Kỷ niệm gần đây",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.memoryPhoto",
+      "en": "Memory photo",
+      "current": "Ảnh kỷ niệm",
+      "reviewed": "Ảnh kỷ niệm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.voiceNote",
+      "en": "Voice note · {duration}",
+      "current": "Ghi âm · {duration}",
+      "reviewed": "Ghi âm · {duration}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.addToday",
+      "en": "Add today's note",
+      "current": "Thêm ghi chú hôm nay",
+      "reviewed": "Thêm ghi chú hôm nay",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.otdTitle",
+      "en": "On this day",
+      "current": "Ngày này",
+      "reviewed": "Ngày này",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.otdMonths_one",
+      "en": "{count} month ago",
+      "current": "{count} tháng trước",
+      "reviewed": "{count} tháng trước",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.otdMonths_other",
+      "en": "{count} months ago",
+      "current": "{count} tháng trước",
+      "reviewed": "{count} tháng trước",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.otdYears_one",
+      "en": "{count} year ago",
+      "current": "{count} năm trước",
+      "reviewed": "{count} năm trước",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.otdYears_other",
+      "en": "{count} years ago",
+      "current": "{count} năm trước",
+      "reviewed": "{count} năm trước",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.monthDayMonths_one",
+      "en": "{name} is {count} month today",
+      "current": "Hôm nay {name} tròn {count} tháng",
+      "reviewed": "Hôm nay {name} tròn {count} tháng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.monthDayMonths_other",
+      "en": "{name} is {count} months today",
+      "current": "Hôm nay {name} tròn {count} tháng",
+      "reviewed": "Hôm nay {name} tròn {count} tháng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.monthDayYears_one",
+      "en": "{name} is {count} year today",
+      "current": "Hôm nay {name} tròn {count} tuổi",
+      "reviewed": "Hôm nay {name} tròn {count} tuổi",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.monthDayYears_other",
+      "en": "{name} is {count} years today",
+      "current": "Hôm nay {name} tròn {count} tuổi",
+      "reviewed": "Hôm nay {name} tròn {count} tuổi",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.monthDayPhoto",
+      "en": "Take this month's photo",
+      "current": "Chụp ảnh của tháng này",
+      "reviewed": "Chụp ảnh của tháng này",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#cal.filterAll",
+      "en": "All",
+      "current": "Tất cả",
+      "reviewed": "Tất cả",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#cal.filterMilestone",
+      "en": "Milestones",
+      "current": "Cột mốc",
+      "reviewed": "Cột mốc",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#cal.filterVaccine",
+      "en": "Vaccines",
+      "current": "Vắc-xin",
+      "reviewed": "Vắc-xin",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#cal.filterHealth",
+      "en": "Health",
+      "current": "Sức khỏe",
+      "reviewed": "Sức khỏe",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#cal.filterDiary",
+      "en": "Diary",
+      "current": "Nhật ký",
+      "reviewed": "Nhật ký",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#cal.filterPhotos",
+      "en": "With photos",
+      "current": "Có ảnh",
+      "reviewed": "Có ảnh",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#cal.filter",
+      "en": "Filter",
+      "current": "Lọc",
+      "reviewed": "Lọc",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#cal.birthday",
+      "en": "{name}'s birthday",
+      "current": "Sinh nhật của {name}",
+      "reviewed": "Sinh nhật của {name}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#cal.conception",
+      "en": "Estimated conception",
+      "current": "Ngày thụ thai ước tính",
+      "reviewed": "Ngày thụ thai ước tính",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#cal.vaccineDue",
+      "en": "Vaccine due",
+      "current": "Đến lịch tiêm",
+      "reviewed": "Đến lịch tiêm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#cal.entries_one",
+      "en": "{count} entry",
+      "current": "{count} mục",
+      "reviewed": "{count} mục",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#cal.entries_other",
+      "en": "{count} entries",
+      "current": "{count} mục",
+      "reviewed": "{count} mục",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#search.title",
+      "en": "Search",
+      "current": "Tìm kiếm",
+      "reviewed": "Tìm kiếm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#search.placeholder",
+      "en": "Search notes and milestones",
+      "current": "Tìm trong ghi chú và cột mốc",
+      "reviewed": "Tìm trong ghi chú và cột mốc",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#search.open",
+      "en": "Search",
+      "current": "Tìm kiếm",
+      "reviewed": "Tìm kiếm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#search.age",
+      "en": "Age",
+      "current": "Độ tuổi",
+      "reviewed": "Độ tuổi",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#search.anyAge",
+      "en": "Any age",
+      "current": "Mọi độ tuổi",
+      "reviewed": "Mọi độ tuổi",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#search.empty",
+      "en": "No entries match",
+      "current": "Không có mục nào phù hợp",
+      "reviewed": "Không có mục nào phù hợp",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#firsts.title",
+      "en": "Firsts",
+      "current": "Lần đầu tiên",
+      "reviewed": "Lần đầu tiên",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#firsts.open",
+      "en": "Firsts",
+      "current": "Lần đầu tiên",
+      "reviewed": "Lần đầu tiên",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#firsts.empty",
+      "en": "Milestones you log will appear here, oldest first.",
+      "current": "Những cột mốc bạn ghi lại sẽ xuất hiện ở đây, theo thứ tự thời gian.",
+      "reviewed": "Những cột mốc bạn ghi lại sẽ xuất hiện ở đây, theo thứ tự thời gian.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#day.empty",
+      "en": "Nothing saved for this day yet.",
+      "current": "Ngày này chưa có gì được lưu.",
+      "reviewed": "Ngày này chưa có gì được lưu.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#day.emptySub",
+      "en": "Quiet days are part of growing too.",
+      "current": "Những ngày yên ả cũng là một phần của việc lớn lên.",
+      "reviewed": "Những ngày yên ả cũng là một phần của việc lớn lên.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#day.add",
+      "en": "Add to this day",
+      "current": "Thêm vào ngày này",
+      "reviewed": "Thêm vào ngày này",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#day.editEntry",
+      "en": "Edit {category} entry",
+      "current": "Sửa mục {category}",
+      "reviewed": "Sửa mục {category}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#day.beforeBirth",
+      "en": "{age} before {name} was born",
+      "current": "{age} trước khi {name} chào đời",
+      "reviewed": "{age} trước khi {name} chào đời",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#day.vaccinesDue",
+      "en": "Vaccines due on this day",
+      "current": "Vắc-xin đến lịch vào ngày này",
+      "reviewed": "Vắc-xin đến lịch vào ngày này",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.new",
+      "en": "New entry",
+      "current": "Mục mới",
+      "reviewed": "Mục mới",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.edit",
+      "en": "Edit entry",
+      "current": "Sửa mục",
+      "reviewed": "Sửa mục",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.notePlaceholder",
+      "en": "What happened today?",
+      "current": "Hôm nay có chuyện gì?",
+      "reviewed": "Hôm nay có chuyện gì?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.photo",
+      "en": "Photo {n}",
+      "current": "Ảnh {n}",
+      "reviewed": "Ảnh {n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.removePhoto",
+      "en": "Remove photo {n}",
+      "current": "Xóa ảnh {n}",
+      "reviewed": "Xóa ảnh {n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.addPhotos",
+      "en": "Add photos",
+      "current": "Thêm ảnh",
+      "reviewed": "Thêm ảnh",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.recording",
+      "en": "Recording",
+      "current": "Đang ghi âm",
+      "reviewed": "Đang ghi âm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.stop",
+      "en": "Stop",
+      "current": "Dừng",
+      "reviewed": "Dừng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.stopRecording",
+      "en": "Stop recording",
+      "current": "Dừng ghi âm",
+      "reviewed": "Dừng ghi âm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.record",
+      "en": "Record a voice note",
+      "current": "Ghi âm lời nhắn",
+      "reviewed": "Ghi âm lời nhắn",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.tapToStart",
+      "en": "Tap to start",
+      "current": "Chạm để bắt đầu",
+      "reviewed": "Chạm để bắt đầu",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.voiceLimit",
+      "en": "Up to {n} min",
+      "current": "Tối đa {n} phút",
+      "reviewed": "Tối đa {n} phút",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#viewer.count",
+      "en": "{n} of {total}",
+      "current": "{n}/{total}",
+      "reviewed": "{n}/{total}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.micOff",
+      "en": "The microphone is off for Baby Journal. You can turn it on in Settings to record voice notes.",
+      "current": "Micro đang tắt đối với Baby Journal. Bạn có thể bật lại trong Cài đặt để ghi âm.",
+      "reviewed": "Micro đang tắt đối với Baby Journal. Bạn có thể bật lại trong Cài đặt để ghi âm.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.errLoad",
+      "en": "Couldn't load this entry.",
+      "current": "Không tải được mục này.",
+      "reviewed": "Không tải được mục này.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.errPhotos",
+      "en": "Couldn't open your photos. Please try again.",
+      "current": "Không mở được ảnh của bạn. Bạn thử lại nhé.",
+      "reviewed": "Không mở được ảnh của bạn. Bạn thử lại nhé.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.errRecordStart",
+      "en": "Couldn't start recording. Please try again.",
+      "current": "Chưa bắt đầu ghi âm được. Bạn thử lại nhé.",
+      "reviewed": "Chưa bắt đầu ghi âm được. Bạn thử lại nhé.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.errRecordSave",
+      "en": "Couldn't save the recording. Please try again.",
+      "current": "Chưa lưu được bản ghi âm. Bạn thử lại nhé.",
+      "reviewed": "Chưa lưu được bản ghi âm. Bạn thử lại nhé.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.errMedia",
+      "en": "That photo or voice note couldn't be added. Please try again.",
+      "current": "Chưa thêm được ảnh hoặc bản ghi âm. Bạn thử lại nhé.",
+      "reviewed": "Chưa thêm được ảnh hoặc bản ghi âm. Bạn thử lại nhé.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.errDelete",
+      "en": "Couldn't delete. Please try again.",
+      "current": "Chưa xóa được. Bạn thử lại nhé.",
+      "reviewed": "Chưa xóa được. Bạn thử lại nhé.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.savedTitle",
+      "en": "Saved",
+      "current": "Đã lưu",
+      "reviewed": "Đã lưu",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.partialPhotos_one",
+      "en": "One photo couldn't be added.",
+      "current": "Chưa thêm được 1 ảnh.",
+      "reviewed": "Chưa thêm được 1 ảnh.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.partialPhotos_other",
+      "en": "{count} photos couldn't be added.",
+      "current": "Chưa thêm được {count} ảnh.",
+      "reviewed": "Chưa thêm được {count} ảnh.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.partialVoice",
+      "en": "The voice note couldn't be added.",
+      "current": "Chưa thêm được bản ghi âm.",
+      "reviewed": "Chưa thêm được bản ghi âm.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.partialBoth_one",
+      "en": "One photo and the voice note couldn't be added.",
+      "current": "Chưa thêm được 1 ảnh và bản ghi âm.",
+      "reviewed": "Chưa thêm được 1 ảnh và bản ghi âm.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.partialBoth_other",
+      "en": "{count} photos and the voice note couldn't be added.",
+      "current": "Chưa thêm được {count} ảnh và bản ghi âm.",
+      "reviewed": "Chưa thêm được {count} ảnh và bản ghi âm.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.deleteEntry",
+      "en": "Delete entry",
+      "current": "Xóa mục này",
+      "reviewed": "Xóa mục này",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.deleteTitle",
+      "en": "Delete this entry?",
+      "current": "Xóa mục này?",
+      "reviewed": "Xóa mục này?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#compose.deleteBody",
+      "en": "The note, photos and voice note will be removed from this device.",
+      "current": "Ghi chú, ảnh và bản ghi âm sẽ bị xóa khỏi thiết bị này.",
+      "reviewed": "Ghi chú, ảnh và bản ghi âm sẽ bị xóa khỏi thiết bị này.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#draft.restored",
+      "en": "Draft restored",
+      "current": "Đã khôi phục bản nháp",
+      "reviewed": "Đã khôi phục bản nháp",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#draft.discard",
+      "en": "Discard",
+      "current": "Bỏ",
+      "reviewed": "Bỏ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#draft.choiceTitle",
+      "en": "You have an unfinished entry",
+      "current": "Bạn có một mục chưa hoàn thành",
+      "reviewed": "Bạn có một mục chưa hoàn thành",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#draft.choiceBody",
+      "en": "From {date}. Continue it, or discard it to open this one.",
+      "current": "Từ {date}. Hãy tiếp tục mục đó, hoặc bỏ đi để mở mục này.",
+      "reviewed": "Từ {date}. Hãy tiếp tục mục đó, hoặc bỏ đi để mở mục này.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#draft.continue",
+      "en": "Continue draft",
+      "current": "Tiếp tục bản nháp",
+      "reviewed": "Tiếp tục bản nháp",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#draft.drop",
+      "en": "Discard draft",
+      "current": "Bỏ bản nháp",
+      "reviewed": "Bỏ bản nháp",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#vaccine.eyebrow",
+      "en": "Log immunization",
+      "current": "Ghi lại mũi tiêm",
+      "reviewed": "Ghi lại mũi tiêm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#vaccine.title",
+      "en": "Log vaccines done",
+      "current": "Ghi các mũi đã tiêm",
+      "reviewed": "Ghi các mũi đã tiêm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#vaccine.dateGiven",
+      "en": "Date given",
+      "current": "Ngày tiêm",
+      "reviewed": "Ngày tiêm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#vaccine.note",
+      "en": "Note (optional)",
+      "current": "Ghi chú (không bắt buộc)",
+      "reviewed": "Ghi chú (không bắt buộc)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#vaccine.save",
+      "en": "Save record",
+      "current": "Lưu lại",
+      "reviewed": "Lưu lại",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#backup.title",
+      "en": "Keep a copy of your diary",
+      "current": "Giữ một bản sao nhật ký",
+      "reviewed": "Giữ một bản sao nhật ký",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#backup.bodyExported",
+      "en": "{n} new entries since your last export on {date}. Save a fresh copy somewhere safe.",
+      "current": "Có {n} mục mới kể từ lần xuất gần nhất {date}. Hãy lưu một bản sao mới ở nơi an toàn.",
+      "reviewed": "Có {n} mục mới kể từ lần xuất gần nhất {date}. Hãy lưu một bản sao mới ở nơi an toàn.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#backup.bodyNever",
+      "en": "You have {n} entries. Save a copy somewhere safe, in case this phone is lost.",
+      "current": "Bạn có {n} mục. Hãy lưu một bản sao ở nơi an toàn, phòng khi mất điện thoại này.",
+      "reviewed": "Bạn có {n} mục. Hãy lưu một bản sao ở nơi an toàn, phòng khi mất điện thoại này.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#onb.welcome",
+      "en": "Welcome",
+      "current": "Chào mừng",
+      "reviewed": "Chào mừng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#onb.continue",
+      "en": "Continue",
+      "current": "Tiếp tục",
+      "reviewed": "Tiếp tục",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#onb.remindTitle",
+      "en": "Remind me before vaccines?",
+      "current": "Nhắc bạn trước lịch tiêm?",
+      "reviewed": "Nhắc bạn trước lịch tiêm?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#onb.remindBody",
+      "en": "We'll send a gentle note a week before and the day before. Reminders are set on this phone and nothing is sent to us.",
+      "current": "Chúng tôi sẽ nhắc nhẹ nhàng trước một tuần và trước một ngày. Lời nhắc được đặt trên điện thoại này và không có gì được gửi cho chúng tôi.",
+      "reviewed": "Chúng tôi sẽ nhắc nhẹ nhàng trước một tuần và trước một ngày. Lời nhắc được đặt trên điện thoại này và không có gì được gửi cho chúng tôi.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#onb.remindYes",
+      "en": "Yes, remind me",
+      "current": "Có, hãy nhắc tôi",
+      "reviewed": "Có, hãy nhắc tôi",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#onb.notNow",
+      "en": "Not now",
+      "current": "Để sau",
+      "reviewed": "Để sau",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.allBabies",
+      "en": "For all babies",
+      "current": "Cho tất cả các bé",
+      "reviewed": "Cho tất cả các bé",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.yourData",
+      "en": "Your data",
+      "current": "Dữ liệu của bạn",
+      "reviewed": "Dữ liệu của bạn",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.exportShort",
+      "en": "Export",
+      "current": "Xuất",
+      "reviewed": "Xuất",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.importShort",
+      "en": "Import",
+      "current": "Nhập",
+      "reviewed": "Nhập",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.reminders",
+      "en": "Vaccine reminders",
+      "current": "Nhắc lịch tiêm",
+      "reviewed": "Nhắc lịch tiêm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.remindersHelper",
+      "en": "A gentle note a week before and the day before.",
+      "current": "Nhắc nhẹ trước một tuần và trước một ngày.",
+      "reviewed": "Nhắc nhẹ trước một tuần và trước một ngày.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.notifOff",
+      "en": "Notifications are off in your phone's system settings.",
+      "current": "Thông báo đang tắt trong phần cài đặt hệ thống của điện thoại.",
+      "reviewed": "Thông báo đang tắt trong phần cài đặt hệ thống của điện thoại.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.bookTitle",
+      "en": "Memory book",
+      "current": "Sách kỷ niệm",
+      "reviewed": "Sách kỷ niệm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.bookHelper",
+      "en": "A keepsake PDF of one year, a page per month, to share or print.",
+      "current": "Một tệp PDF lưu niệm cho một năm, mỗi tháng một trang, để chia sẻ hoặc in.",
+      "reviewed": "Một tệp PDF lưu niệm cho một năm, mỗi tháng một trang, để chia sẻ hoặc in.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.bookButton",
+      "en": "Create memory book",
+      "current": "Tạo sách kỷ niệm",
+      "reviewed": "Tạo sách kỷ niệm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#book.title",
+      "en": "Memory book",
+      "current": "Sách kỷ niệm",
+      "reviewed": "Sách kỷ niệm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#book.year",
+      "en": "Year {n}",
+      "current": "Năm {n}",
+      "reviewed": "Năm {n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#book.create",
+      "en": "Create",
+      "current": "Tạo",
+      "reviewed": "Tạo",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#book.busy",
+      "en": "Preparing month {n} of {total}",
+      "current": "Đang chuẩn bị tháng {n}/{total}",
+      "reviewed": "Đang chuẩn bị tháng {n}/{total}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#book.empty",
+      "en": "Nothing to put in a book for this year yet.",
+      "current": "Năm này chưa có gì để đưa vào sách.",
+      "reviewed": "Năm này chưa có gì để đưa vào sách.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#book.error",
+      "en": "Couldn't create the book right now. Please try again.",
+      "current": "Chưa thể tạo sách lúc này. Vui lòng thử lại.",
+      "reviewed": "Chưa thể tạo sách lúc này. Vui lòng thử lại.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#book.born",
+      "en": "Born {date}",
+      "current": "Sinh ngày {date}",
+      "reviewed": "Sinh ngày {date}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#book.firstMonth",
+      "en": "First month",
+      "current": "Tháng đầu tiên",
+      "reviewed": "Tháng đầu tiên",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#book.beforeBirth",
+      "en": "Before birth",
+      "current": "Trước khi chào đời",
+      "reviewed": "Trước khi chào đời",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#book.dialog",
+      "en": "Save your memory book",
+      "current": "Lưu sách kỷ niệm",
+      "reviewed": "Lưu sách kỷ niệm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#book.voice_one",
+      "en": "{count} voice note recorded",
+      "current": "Đã ghi {count} ghi âm",
+      "reviewed": "Đã ghi {count} ghi âm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#book.voice_other",
+      "en": "{count} voice notes recorded",
+      "current": "Đã ghi {count} ghi âm",
+      "reviewed": "Đã ghi {count} ghi âm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.stays",
+      "en": "Your diary is kept on this phone. Baby Journal has no account and never sends it anywhere. Your phone's own backup may include it.",
+      "current": "Nhật ký của bạn được lưu trên điện thoại này. Baby Journal không có tài khoản và không gửi nhật ký đi đâu cả. Bản sao lưu của chính điện thoại có thể bao gồm nhật ký.",
+      "reviewed": "Nhật ký của bạn được lưu trên điện thoại này. Baby Journal không có tài khoản và không gửi nhật ký đi đâu cả. Bản sao lưu của chính điện thoại có thể bao gồm nhật ký.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#lock.setting",
+      "en": "App lock",
+      "current": "Khóa ứng dụng",
+      "reviewed": "Khóa ứng dụng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#lock.limit",
+      "en": "This is a screen lock only. It does not encrypt your diary or exported backups.",
+      "current": "Đây chỉ là khóa màn hình. Nó không mã hóa nhật ký hay các bản sao lưu đã xuất.",
+      "reviewed": "Đây chỉ là khóa màn hình. Nó không mã hóa nhật ký hay các bản sao lưu đã xuất.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#consent.title",
+      "en": "Help improve Baby Journal?",
+      "current": "Giúp cải thiện Baby Journal?",
+      "reviewed": "Giúp cải thiện Baby Journal?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#consent.body",
+      "en": "Sends crash reports and anonymous usage. Never your diary, photos or your baby's details.",
+      "current": "Gửi báo cáo lỗi và dữ liệu sử dụng ẩn danh. Không bao giờ gửi nhật ký, ảnh hay thông tin của bé.",
+      "reviewed": "Gửi báo cáo lỗi và dữ liệu sử dụng ẩn danh. Không bao giờ gửi nhật ký, ảnh hay thông tin của bé.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#consent.yes",
+      "en": "Share",
+      "current": "Chia sẻ",
+      "reviewed": "Chia sẻ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#consent.no",
+      "en": "Not now",
+      "current": "Để sau",
+      "reviewed": "Để sau",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#crash.title",
+      "en": "Baby Journal closed unexpectedly",
+      "current": "Baby Journal đã đóng đột ngột",
+      "reviewed": "Baby Journal đã đóng đột ngột",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#crash.sendBody",
+      "en": "Send the crash report? It never includes your diary, photos or your baby's details.",
+      "current": "Gửi báo cáo lỗi? Báo cáo không bao giờ gồm nhật ký, ảnh hay thông tin của bé.",
+      "reviewed": "Gửi báo cáo lỗi? Báo cáo không bao giờ gồm nhật ký, ảnh hay thông tin của bé.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#crash.send",
+      "en": "Send",
+      "current": "Gửi",
+      "reviewed": "Gửi",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#crash.dontSend",
+      "en": "Don't send",
+      "current": "Không gửi",
+      "reviewed": "Không gửi",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#crash.tell",
+      "en": "Tell us what happened",
+      "current": "Cho chúng tôi biết chuyện gì đã xảy ra",
+      "reviewed": "Cho chúng tôi biết chuyện gì đã xảy ra",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#crash.sentBody",
+      "en": "A crash report was sent. Tell us what happened?",
+      "current": "Đã gửi báo cáo lỗi. Bạn cho chúng tôi biết chuyện gì đã xảy ra nhé?",
+      "reviewed": "Đã gửi báo cáo lỗi. Bạn cho chúng tôi biết chuyện gì đã xảy ra nhé?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#crash.notNow",
+      "en": "Not now",
+      "current": "Để sau",
+      "reviewed": "Để sau",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.diagnostics",
+      "en": "Share crash reports and usage",
+      "current": "Chia sẻ báo cáo lỗi và dữ liệu sử dụng",
+      "reviewed": "Chia sẻ báo cáo lỗi và dữ liệu sử dụng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.diagnosticsHelper",
+      "en": "Crash reports and anonymous usage only. Never your diary, photos or your baby's details. You can change this any time.",
+      "current": "Chỉ gồm báo cáo lỗi và dữ liệu sử dụng ẩn danh. Không bao giờ gửi nhật ký, ảnh hay thông tin của bé. Bạn có thể đổi bất cứ lúc nào.",
+      "reviewed": "Chỉ gồm báo cáo lỗi và dữ liệu sử dụng ẩn danh. Không bao giờ gửi nhật ký, ảnh hay thông tin của bé. Bạn có thể đổi bất cứ lúc nào.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#lock.noPasscode",
+      "en": "Set a passcode on this phone first, then you can turn on the app lock.",
+      "current": "Hãy đặt mật mã cho điện thoại trước, rồi bạn có thể bật khóa ứng dụng.",
+      "reviewed": "Hãy đặt mật mã cho điện thoại trước, rồi bạn có thể bật khóa ứng dụng.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#lock.prompt",
+      "en": "Unlock your diary",
+      "current": "Mở khóa nhật ký",
+      "reviewed": "Mở khóa nhật ký",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#lock.title",
+      "en": "Baby Journal is locked",
+      "current": "Baby Journal đã khóa",
+      "reviewed": "Baby Journal đã khóa",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#lock.line",
+      "en": "Your diary is private. Unlock to continue.",
+      "current": "Nhật ký của bạn là riêng tư. Hãy mở khóa để tiếp tục.",
+      "reviewed": "Nhật ký của bạn là riêng tư. Hãy mở khóa để tiếp tục.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#lock.unlock",
+      "en": "Unlock",
+      "current": "Mở khóa",
+      "reviewed": "Mở khóa",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.deleteBaby",
+      "en": "Delete {name}'s diary",
+      "current": "Xóa nhật ký của {name}",
+      "reviewed": "Xóa nhật ký của {name}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#deleteBaby.title",
+      "en": "Delete {name}'s diary?",
+      "current": "Xóa nhật ký của {name}?",
+      "reviewed": "Xóa nhật ký của {name}?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#deleteBaby.body_one",
+      "en": "This removes {count} entry with its photos and voice notes from this phone. It can't be undone.",
+      "current": "Thao tác này xóa {count} mục cùng ảnh và ghi âm khỏi điện thoại này. Không thể hoàn tác.",
+      "reviewed": "Thao tác này xóa {count} mục cùng ảnh và ghi âm khỏi điện thoại này. Không thể hoàn tác.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#deleteBaby.body_other",
+      "en": "This removes {count} entries with their photos and voice notes from this phone. It can't be undone.",
+      "current": "Thao tác này xóa {count} mục cùng ảnh và ghi âm khỏi điện thoại này. Không thể hoàn tác.",
+      "reviewed": "Thao tác này xóa {count} mục cùng ảnh và ghi âm khỏi điện thoại này. Không thể hoàn tác.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#deleteBaby.typeLabel",
+      "en": "Type {name} to confirm",
+      "current": "Nhập {name} để xác nhận",
+      "reviewed": "Nhập {name} để xác nhận",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#deleteBaby.namePlaceholder",
+      "en": "The baby's name",
+      "current": "Tên của bé",
+      "reviewed": "Tên của bé",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#deleteBaby.error",
+      "en": "Couldn't delete. Nothing was changed, so you can try again.",
+      "current": "Không xóa được. Chưa có gì thay đổi, bạn có thể thử lại.",
+      "reviewed": "Không xóa được. Chưa có gì thay đổi, bạn có thể thử lại.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.exportHelper",
+      "en": "A single ZIP with your entries, photos and voice notes, to keep somewhere safe.",
+      "current": "Một tệp ZIP gồm nhật ký, ảnh và ghi âm của bạn để cất giữ an toàn.",
+      "reviewed": "Một tệp ZIP gồm nhật ký, ảnh và ghi âm của bạn để cất giữ an toàn.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.exportButton",
+      "en": "Export my data",
+      "current": "Xuất dữ liệu của tôi",
+      "reviewed": "Xuất dữ liệu của tôi",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.exportBusy",
+      "en": "Preparing your export…",
+      "current": "Đang chuẩn bị tệp xuất…",
+      "reviewed": "Đang chuẩn bị tệp xuất…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.exportProgress",
+      "en": "Preparing {n} of {total}…",
+      "current": "Đang chuẩn bị {n}/{total}…",
+      "reviewed": "Đang chuẩn bị {n}/{total}…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.exportError",
+      "en": "Couldn't export right now. Please try again.",
+      "current": "Chưa xuất được lúc này. Vui lòng thử lại.",
+      "reviewed": "Chưa xuất được lúc này. Vui lòng thử lại.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.exportNoSpace",
+      "en": "Not enough free space to make the export. Free up some space and try again.",
+      "current": "Không đủ dung lượng trống để tạo tệp xuất. Hãy giải phóng bộ nhớ rồi thử lại.",
+      "reviewed": "Không đủ dung lượng trống để tạo tệp xuất. Hãy giải phóng bộ nhớ rồi thử lại.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.exportDialog",
+      "en": "Save your baby diary",
+      "current": "Lưu nhật ký của bé",
+      "reviewed": "Lưu nhật ký của bé",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.restoreHelper",
+      "en": "Bring back a diary from an export ZIP made by Baby Journal.",
+      "current": "Khôi phục nhật ký từ tệp ZIP do Baby Journal xuất ra.",
+      "reviewed": "Khôi phục nhật ký từ tệp ZIP do Baby Journal xuất ra.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.button",
+      "en": "Restore from a backup",
+      "current": "Khôi phục từ bản sao lưu",
+      "reviewed": "Khôi phục từ bản sao lưu",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.busy",
+      "en": "Checking the backup…",
+      "current": "Đang kiểm tra bản sao lưu…",
+      "reviewed": "Đang kiểm tra bản sao lưu…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.confirmTitle",
+      "en": "Replace this diary?",
+      "current": "Thay thế nhật ký này?",
+      "reviewed": "Thay thế nhật ký này?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.inBackup",
+      "en": "In the backup",
+      "current": "Trong bản sao lưu",
+      "reviewed": "Trong bản sao lưu",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.onPhone",
+      "en": "On this phone now",
+      "current": "Trên điện thoại hiện tại",
+      "reviewed": "Trên điện thoại hiện tại",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.baby",
+      "en": "Baby: {name}",
+      "current": "Bé: {name}",
+      "reviewed": "Bé: {name}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.exported",
+      "en": "Exported on {date}",
+      "current": "Xuất vào {date}",
+      "reviewed": "Xuất vào {date}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.entries",
+      "en": "Entries: {n}",
+      "current": "Mục nhật ký: {n}",
+      "reviewed": "Mục nhật ký: {n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.photos",
+      "en": "Photos: {n}",
+      "current": "Ảnh: {n}",
+      "reviewed": "Ảnh: {n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.voice",
+      "en": "Voice notes: {n}",
+      "current": "Ghi âm: {n}",
+      "reviewed": "Ghi âm: {n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.warning",
+      "en": "Restoring replaces everything on this phone with the backup. It can't be undone.",
+      "current": "Khôi phục sẽ thay thế mọi thứ trên điện thoại này bằng bản sao lưu. Không thể hoàn tác.",
+      "reviewed": "Khôi phục sẽ thay thế mọi thứ trên điện thoại này bằng bản sao lưu. Không thể hoàn tác.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.exportFirst",
+      "en": "Export first",
+      "current": "Xuất dữ liệu trước",
+      "reviewed": "Xuất dữ liệu trước",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.replace",
+      "en": "Replace",
+      "current": "Thay thế",
+      "reviewed": "Thay thế",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.restoringTitle",
+      "en": "Restoring your diary",
+      "current": "Đang khôi phục nhật ký",
+      "reviewed": "Đang khôi phục nhật ký",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.restoring",
+      "en": "Restoring…",
+      "current": "Đang khôi phục…",
+      "reviewed": "Đang khôi phục…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.progress",
+      "en": "Restoring {n} of {total}…",
+      "current": "Đang khôi phục {n}/{total}…",
+      "reviewed": "Đang khôi phục {n}/{total}…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.keepOpen",
+      "en": "Keep the app open until this finishes.",
+      "current": "Hãy giữ ứng dụng mở cho đến khi xong.",
+      "reviewed": "Hãy giữ ứng dụng mở cho đến khi xong.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.doneTitle",
+      "en": "Backup restored",
+      "current": "Đã khôi phục bản sao lưu",
+      "reviewed": "Đã khôi phục bản sao lưu",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.done",
+      "en": "Done",
+      "current": "Xong",
+      "reviewed": "Xong",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.missingCount",
+      "en": "Files missing from the backup: {n}",
+      "current": "Số tệp thiếu trong bản sao lưu: {n}",
+      "reviewed": "Số tệp thiếu trong bản sao lưu: {n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.missingDays",
+      "en": "Missing on these days: {days}",
+      "current": "Thiếu vào: {days}",
+      "reviewed": "Thiếu vào: {days}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.missingDaysMore",
+      "en": "Missing on these days: {days}, and more",
+      "current": "Thiếu vào: {days} và một số ngày khác",
+      "reviewed": "Thiếu vào: {days} và một số ngày khác",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.err.notBackup",
+      "en": "This file is not a complete Baby Journal backup. It may be another kind of file, or a download that did not finish. Nothing on this phone was changed.",
+      "current": "Tệp này không phải bản sao lưu Baby Journal đầy đủ. Có thể đây là loại tệp khác, hoặc tệp tải về chưa xong. Không có gì trên điện thoại này bị thay đổi.",
+      "reviewed": "Tệp này không phải bản sao lưu Baby Journal đầy đủ. Có thể đây là loại tệp khác, hoặc tệp tải về chưa xong. Không có gì trên điện thoại này bị thay đổi.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.err.damaged",
+      "en": "This backup looks damaged and can't be read. Nothing on this phone was changed.",
+      "current": "Bản sao lưu này có vẻ bị hỏng và không đọc được. Không có gì trên điện thoại này bị thay đổi.",
+      "reviewed": "Bản sao lưu này có vẻ bị hỏng và không đọc được. Không có gì trên điện thoại này bị thay đổi.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.err.newer",
+      "en": "This backup was made by a newer version of Baby Journal. Update the app first. Nothing on this phone was changed.",
+      "current": "Bản sao lưu này được tạo bởi phiên bản Baby Journal mới hơn. Hãy cập nhật ứng dụng trước. Không có gì trên điện thoại này bị thay đổi.",
+      "reviewed": "Bản sao lưu này được tạo bởi phiên bản Baby Journal mới hơn. Hãy cập nhật ứng dụng trước. Không có gì trên điện thoại này bị thay đổi.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.err.noSpace",
+      "en": "Not enough free space to restore this backup. Free up some space and try again. Nothing on this phone was changed.",
+      "current": "Không đủ dung lượng trống để khôi phục bản sao lưu này. Hãy giải phóng bộ nhớ rồi thử lại. Không có gì trên điện thoại này bị thay đổi.",
+      "reviewed": "Không đủ dung lượng trống để khôi phục bản sao lưu này. Hãy giải phóng bộ nhớ rồi thử lại. Không có gì trên điện thoại này bị thay đổi.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#restore.err.other",
+      "en": "Couldn't restore this backup. Nothing on this phone was changed. Please try again.",
+      "current": "Không thể khôi phục bản sao lưu này. Không có gì trên điện thoại này bị thay đổi. Vui lòng thử lại.",
+      "reviewed": "Không thể khôi phục bản sao lưu này. Không có gì trên điện thoại này bị thay đổi. Vui lòng thử lại.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.appearance",
+      "en": "Appearance",
+      "current": "Giao diện",
+      "reviewed": "Giao diện",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.darkMode",
+      "en": "Dark mode",
+      "current": "Chế độ tối",
+      "reviewed": "Chế độ tối",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.primaryColour",
+      "en": "Primary color",
+      "current": "Màu chủ đạo",
+      "reviewed": "Màu chủ đạo",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.colour.orange",
+      "en": "Orange",
+      "current": "Cam",
+      "reviewed": "Cam",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.colour.pink",
+      "en": "Pink",
+      "current": "Hồng",
+      "reviewed": "Hồng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#settings.colour.green",
+      "en": "Green",
+      "current": "Xanh lá",
+      "reviewed": "Xanh lá",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#reminder.channel",
+      "en": "Vaccine reminders",
+      "current": "Nhắc lịch tiêm",
+      "reviewed": "Nhắc lịch tiêm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#reminder.title",
+      "en": "Vaccines coming up",
+      "current": "Sắp đến lịch tiêm",
+      "reviewed": "Sắp đến lịch tiêm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#reminder.bodyWeek",
+      "en": "{name}'s vaccines are coming up next week: {names}",
+      "current": "Tuần sau bé {name} đến lịch tiêm: {names}",
+      "reviewed": "Tuần sau bé {name} đến lịch tiêm: {names}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#reminder.bodyDay",
+      "en": "{name}'s vaccines are tomorrow: {names}",
+      "current": "Ngày mai bé {name} đến lịch tiêm: {names}",
+      "reviewed": "Ngày mai bé {name} đến lịch tiêm: {names}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#share.title",
+      "en": "Share memory",
+      "current": "Chia sẻ kỷ niệm",
+      "reviewed": "Chia sẻ kỷ niệm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#share.open",
+      "en": "Share this memory",
+      "current": "Chia sẻ kỷ niệm này",
+      "reviewed": "Chia sẻ kỷ niệm này",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#share.name",
+      "en": "Show name",
+      "current": "Hiện tên",
+      "reviewed": "Hiện tên",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#share.age",
+      "en": "Show age",
+      "current": "Hiện tuổi",
+      "reviewed": "Hiện tuổi",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#share.go",
+      "en": "Share",
+      "current": "Chia sẻ",
+      "reviewed": "Chia sẻ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#share.error",
+      "en": "Couldn't share this memory. Please try again.",
+      "current": "Chưa chia sẻ được kỷ niệm này. Bạn thử lại nhé.",
+      "reviewed": "Chưa chia sẻ được kỷ niệm này. Bạn thử lại nhé.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#share.mark",
+      "en": "Baby Journal",
+      "current": "Baby Journal",
+      "reviewed": "Baby Journal",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#home.health",
+      "en": "Health",
+      "current": "Sức khỏe",
+      "reviewed": "Sức khỏe",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.title",
+      "en": "Health",
+      "current": "Sức khỏe",
+      "reviewed": "Sức khỏe",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.empty",
+      "en": "Temperatures, symptoms, medicines and doctor visits you note will appear here.",
+      "current": "Nhiệt độ, triệu chứng, thuốc và lần đi khám bạn ghi lại sẽ hiện ở đây.",
+      "reviewed": "Nhiệt độ, triệu chứng, thuốc và lần đi khám bạn ghi lại sẽ hiện ở đây.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.temperature",
+      "en": "Temperature",
+      "current": "Nhiệt độ",
+      "reviewed": "Nhiệt độ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.symptom",
+      "en": "Symptom",
+      "current": "Triệu chứng",
+      "reviewed": "Triệu chứng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.medicine",
+      "en": "Medicine",
+      "current": "Thuốc",
+      "reviewed": "Thuốc",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.visit",
+      "en": "Doctor visit",
+      "current": "Đi khám bác sĩ",
+      "reviewed": "Đi khám bác sĩ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.tempValue",
+      "en": "{value} °C",
+      "current": "{value} °C",
+      "reviewed": "{value} °C",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.tempLabel",
+      "en": "Temperature (°C)",
+      "current": "Nhiệt độ (°C)",
+      "reviewed": "Nhiệt độ (°C)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.tempPlaceholder",
+      "en": "e.g. 37.5",
+      "current": "vd. 37,5",
+      "reviewed": "vd. 37,5",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.checkNumber",
+      "en": "Please check this number",
+      "current": "Vui lòng kiểm tra lại số này",
+      "reviewed": "Vui lòng kiểm tra lại số này",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.symptomPlaceholder",
+      "en": "What did you notice?",
+      "current": "Bạn nhận thấy điều gì?",
+      "reviewed": "Bạn nhận thấy điều gì?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.medicinePlaceholder",
+      "en": "Medicine, written as you like",
+      "current": "Tên thuốc, viết theo ý bạn",
+      "reviewed": "Tên thuốc, viết theo ý bạn",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.visitPlaceholder",
+      "en": "What the doctor said",
+      "current": "Bác sĩ đã nói gì",
+      "reviewed": "Bác sĩ đã nói gì",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.note",
+      "en": "Note (optional)",
+      "current": "Ghi chú (không bắt buộc)",
+      "reviewed": "Ghi chú (không bắt buộc)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.date",
+      "en": "Date",
+      "current": "Ngày",
+      "reviewed": "Ngày",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.time",
+      "en": "Time",
+      "current": "Giờ",
+      "reviewed": "Giờ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.deleteTitle",
+      "en": "Delete this note?",
+      "current": "Xóa ghi chú này?",
+      "reviewed": "Xóa ghi chú này?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.deleteBody",
+      "en": "This can't be undone.",
+      "current": "Không thể hoàn tác.",
+      "reviewed": "Không thể hoàn tác.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.dayCount_one",
+      "en": "{count} health note",
+      "current": "{count} ghi chú sức khỏe",
+      "reviewed": "{count} ghi chú sức khỏe",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.dayCount_other",
+      "en": "{count} health notes",
+      "current": "{count} ghi chú sức khỏe",
+      "reviewed": "{count} ghi chú sức khỏe",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.eyebrow",
+      "en": "Health log",
+      "current": "Nhật ký sức khỏe",
+      "reviewed": "Nhật ký sức khỏe",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.add",
+      "en": "Add a health note",
+      "current": "Thêm ghi chú sức khỏe",
+      "reviewed": "Thêm ghi chú sức khỏe",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.allDays",
+      "en": "All days",
+      "current": "Tất cả các ngày",
+      "reviewed": "Tất cả các ngày",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#food.title",
+      "en": "First foods",
+      "current": "Món ăn đầu tiên",
+      "reviewed": "Món ăn đầu tiên",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#food.add",
+      "en": "Add a food",
+      "current": "Thêm món ăn",
+      "reviewed": "Thêm món ăn",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#food.edit",
+      "en": "Edit food",
+      "current": "Sửa món ăn",
+      "reviewed": "Sửa món ăn",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#food.name",
+      "en": "Food",
+      "current": "Món ăn",
+      "reviewed": "Món ăn",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#food.namePlaceholder",
+      "en": "e.g. Mashed carrot",
+      "current": "VD: Cà rốt nghiền",
+      "reviewed": "VD: Cà rốt nghiền",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#food.date",
+      "en": "Date first tried",
+      "current": "Ngày thử lần đầu",
+      "reviewed": "Ngày thử lần đầu",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#food.reaction",
+      "en": "Had a reaction",
+      "current": "Có phản ứng",
+      "reviewed": "Có phản ứng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#food.note",
+      "en": "Note (optional)",
+      "current": "Ghi chú (không bắt buộc)",
+      "reviewed": "Ghi chú (không bắt buộc)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#food.empty",
+      "en": "Foods your baby tries will appear here, oldest first.",
+      "current": "Các món bé thử sẽ hiện ở đây, cũ nhất trước.",
+      "reviewed": "Các món bé thử sẽ hiện ở đây, cũ nhất trước.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#food.emptyReaction",
+      "en": "No foods marked as had a reaction.",
+      "current": "Chưa có món nào đánh dấu có phản ứng.",
+      "reviewed": "Chưa có món nào đánh dấu có phản ứng.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#food.deleteTitle",
+      "en": "Delete this food?",
+      "current": "Xóa món ăn này?",
+      "reviewed": "Xóa món ăn này?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#food.deleteBody",
+      "en": "This can't be undone.",
+      "current": "Không thể hoàn tác.",
+      "reviewed": "Không thể hoàn tác.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.tab.log",
+      "en": "Log",
+      "current": "Nhật ký",
+      "reviewed": "Nhật ký",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.tab.foods",
+      "en": "Foods",
+      "current": "Món ăn",
+      "reviewed": "Món ăn",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#health.tab.growth",
+      "en": "Growth",
+      "current": "Tăng trưởng",
+      "reviewed": "Tăng trưởng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#growth.title",
+      "en": "Growth",
+      "current": "Tăng trưởng",
+      "reviewed": "Tăng trưởng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#growth.add",
+      "en": "Add a measurement",
+      "current": "Thêm số đo",
+      "reviewed": "Thêm số đo",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#growth.edit",
+      "en": "Edit measurement",
+      "current": "Sửa số đo",
+      "reviewed": "Sửa số đo",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#growth.empty",
+      "en": "Weight, length and head size you measure will appear here.",
+      "current": "Cân nặng, chiều dài và vòng đầu bạn đo sẽ hiện ở đây.",
+      "reviewed": "Cân nặng, chiều dài và vòng đầu bạn đo sẽ hiện ở đây.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#growth.metric",
+      "en": "kg / cm",
+      "current": "kg / cm",
+      "reviewed": "kg / cm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#growth.imperial",
+      "en": "lb / in",
+      "current": "lb / in",
+      "reviewed": "lb / in",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#growth.weight",
+      "en": "Weight",
+      "current": "Cân nặng",
+      "reviewed": "Cân nặng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#growth.length",
+      "en": "Length",
+      "current": "Chiều dài",
+      "reviewed": "Chiều dài",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#growth.head",
+      "en": "Head",
+      "current": "Vòng đầu",
+      "reviewed": "Vòng đầu",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#growth.date",
+      "en": "Date measured",
+      "current": "Ngày đo",
+      "reviewed": "Ngày đo",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#growth.note",
+      "en": "Note (optional)",
+      "current": "Ghi chú (không bắt buộc)",
+      "reviewed": "Ghi chú (không bắt buộc)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#growth.chartEmpty",
+      "en": "Nothing measured yet.",
+      "current": "Chưa có số đo nào.",
+      "reviewed": "Chưa có số đo nào.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#growth.chartLabel",
+      "en": "Chart of {measure} over time",
+      "current": "Biểu đồ {measure} theo thời gian",
+      "reviewed": "Biểu đồ {measure} theo thời gian",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#growth.deleteTitle",
+      "en": "Delete this measurement?",
+      "current": "Xóa số đo này?",
+      "reviewed": "Xóa số đo này?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#growth.deleteBody",
+      "en": "This can't be undone.",
+      "current": "Không thể hoàn tác.",
+      "reviewed": "Không thể hoàn tác.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#growth.typoTitle",
+      "en": "Is this right?",
+      "current": "Số này đúng chưa?",
+      "reviewed": "Số này đúng chưa?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#growth.typoBody",
+      "en": "{value} looks unusual. You can keep it or change it.",
+      "current": "{value} có vẻ khác thường. Bạn có thể giữ hoặc sửa lại.",
+      "reviewed": "{value} có vẻ khác thường. Bạn có thể giữ hoặc sửa lại.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#growth.keep",
+      "en": "Keep it",
+      "current": "Giữ nguyên",
+      "reviewed": "Giữ nguyên",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#growth.change",
+      "en": "Change",
+      "current": "Sửa",
+      "reviewed": "Sửa",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#growth.unit.kg",
+      "en": "kg",
+      "current": "kg",
+      "reviewed": "kg",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#growth.unit.lb",
+      "en": "lb",
+      "current": "lb",
+      "reviewed": "lb",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#growth.unit.cm",
+      "en": "cm",
+      "current": "cm",
+      "reviewed": "cm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#growth.unit.in",
+      "en": "in",
+      "current": "inch",
+      "reviewed": "inch",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#summary.open",
+      "en": "Show the doctor",
+      "current": "Cho bác sĩ xem",
+      "reviewed": "Cho bác sĩ xem",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#summary.loadError",
+      "en": "Couldn't load the summary. Please try again.",
+      "current": "Không thể tải bản tóm tắt. Vui lòng thử lại.",
+      "reviewed": "Không thể tải bản tóm tắt. Vui lòng thử lại.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#summary.nothing",
+      "en": "Nothing recorded",
+      "current": "Chưa ghi gì",
+      "reviewed": "Chưa ghi gì",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#summary.days_one",
+      "en": "{count} day",
+      "current": "{count} ngày",
+      "reviewed": "{count} ngày",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#summary.days_other",
+      "en": "{count} days",
+      "current": "{count} ngày",
+      "reviewed": "{count} ngày",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#summary.range",
+      "en": "{from} to {to}",
+      "current": "{from} đến {to}",
+      "reviewed": "{from} đến {to}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#summary.foods",
+      "en": "Foods with a reaction",
+      "current": "Món ăn có phản ứng",
+      "reviewed": "Món ăn có phản ứng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#summary.vaccines",
+      "en": "Vaccines given",
+      "current": "Vắc-xin đã tiêm",
+      "reviewed": "Vắc-xin đã tiêm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#help.title",
+      "en": "Help & feedback",
+      "current": "Trợ giúp & góp ý",
+      "reviewed": "Trợ giúp & góp ý",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#help.helper",
+      "en": "Tell us what's wrong or what you'd love. We read every message.",
+      "current": "Hãy cho chúng tôi biết điều gì chưa ổn hoặc điều bạn mong muốn. Chúng tôi đọc mọi tin nhắn.",
+      "reviewed": "Hãy cho chúng tôi biết điều gì chưa ổn hoặc điều bạn mong muốn. Chúng tôi đọc mọi tin nhắn.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#help.problem",
+      "en": "Report a problem",
+      "current": "Báo lỗi",
+      "reviewed": "Báo lỗi",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#help.feature",
+      "en": "Suggest a feature",
+      "current": "Đề xuất tính năng",
+      "reviewed": "Đề xuất tính năng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#help.problemShort",
+      "en": "Report",
+      "current": "Báo lỗi",
+      "reviewed": "Báo lỗi",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#help.featureShort",
+      "en": "Suggestion",
+      "current": "Góp ý",
+      "reviewed": "Góp ý",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.problemTitle",
+      "en": "Report a problem",
+      "current": "Báo lỗi",
+      "reviewed": "Báo lỗi",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.featureTitle",
+      "en": "Suggest a feature",
+      "current": "Đề xuất tính năng",
+      "reviewed": "Đề xuất tính năng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.titleLabel",
+      "en": "Title",
+      "current": "Tiêu đề",
+      "reviewed": "Tiêu đề",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.titlePlaceholderProblem",
+      "en": "A few words about the problem",
+      "current": "Vài từ tóm tắt vấn đề",
+      "reviewed": "Vài từ tóm tắt vấn đề",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.titlePlaceholderFeature",
+      "en": "A few words about your idea",
+      "current": "Vài từ tóm tắt ý tưởng của bạn",
+      "reviewed": "Vài từ tóm tắt ý tưởng của bạn",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.whatHappened",
+      "en": "What happened",
+      "current": "Chuyện gì đã xảy ra",
+      "reviewed": "Chuyện gì đã xảy ra",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.whatWanted",
+      "en": "What you'd like",
+      "current": "Điều bạn mong muốn",
+      "reviewed": "Điều bạn mong muốn",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.bodyPlaceholderProblem",
+      "en": "What did you do, and what went wrong?",
+      "current": "Bạn đã làm gì và lỗi xảy ra thế nào?",
+      "reviewed": "Bạn đã làm gì và lỗi xảy ra thế nào?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.bodyPlaceholderFeature",
+      "en": "What would you like Baby Journal to do?",
+      "current": "Bạn muốn Baby Journal làm được gì?",
+      "reviewed": "Bạn muốn Baby Journal làm được gì?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.steps",
+      "en": "Steps or how often (optional)",
+      "current": "Các bước hoặc tần suất (không bắt buộc)",
+      "reviewed": "Các bước hoặc tần suất (không bắt buộc)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.stepsPlaceholder",
+      "en": "e.g. Every time I open the calendar",
+      "current": "VD: Lần nào mở lịch cũng bị",
+      "reviewed": "VD: Lần nào mở lịch cũng bị",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.screenshot",
+      "en": "Screenshot (optional)",
+      "current": "Ảnh chụp màn hình (không bắt buộc)",
+      "reviewed": "Ảnh chụp màn hình (không bắt buộc)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.addScreenshot",
+      "en": "Add a screenshot",
+      "current": "Thêm ảnh chụp màn hình",
+      "reviewed": "Thêm ảnh chụp màn hình",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.removeScreenshot",
+      "en": "Remove screenshot",
+      "current": "Xóa ảnh chụp màn hình",
+      "reviewed": "Xóa ảnh chụp màn hình",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.screenshotError",
+      "en": "Couldn't use that picture. Try another one.",
+      "current": "Không dùng được ảnh này. Hãy thử ảnh khác.",
+      "reviewed": "Không dùng được ảnh này. Hãy thử ảnh khác.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.email",
+      "en": "Email for a reply (optional)",
+      "current": "Email để nhận phản hồi (không bắt buộc)",
+      "reviewed": "Email để nhận phản hồi (không bắt buộc)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.emailPlaceholder",
+      "en": "you@example.com",
+      "current": "ban@example.com",
+      "reviewed": "ban@example.com",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.emailHint",
+      "en": "Without an email we can't reply to you.",
+      "current": "Nếu không có email, chúng tôi không thể trả lời bạn.",
+      "reviewed": "Nếu không có email, chúng tôi không thể trả lời bạn.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.emailError",
+      "en": "That email doesn't look right.",
+      "current": "Email này có vẻ chưa đúng.",
+      "reviewed": "Email này có vẻ chưa đúng.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.device",
+      "en": "Attach device info",
+      "current": "Đính kèm thông tin thiết bị",
+      "reviewed": "Đính kèm thông tin thiết bị",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.deviceHelper",
+      "en": "Helps us find the problem. Never your diary, names, photos or dates. This is exactly what is sent:",
+      "current": "Giúp chúng tôi tìm ra lỗi. Không bao giờ gồm nhật ký, tên, ảnh hay ngày tháng của bạn. Đây chính xác là những gì được gửi:",
+      "reviewed": "Giúp chúng tôi tìm ra lỗi. Không bao giờ gồm nhật ký, tên, ảnh hay ngày tháng của bạn. Đây chính xác là những gì được gửi:",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.send",
+      "en": "Send",
+      "current": "Gửi",
+      "reviewed": "Gửi",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.count",
+      "en": "{n}/{max}",
+      "current": "{n}/{max}",
+      "reviewed": "{n}/{max}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.titleError",
+      "en": "Add a title (up to {max} characters).",
+      "current": "Hãy nhập tiêu đề (tối đa {max} ký tự).",
+      "reviewed": "Hãy nhập tiêu đề (tối đa {max} ký tự).",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.bodyError",
+      "en": "Write a message (up to {max} characters).",
+      "current": "Hãy viết nội dung (tối đa {max} ký tự).",
+      "reviewed": "Hãy viết nội dung (tối đa {max} ký tự).",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.sent",
+      "en": "Sent. Your reference code is {code}",
+      "current": "Đã gửi. Mã tham chiếu của bạn là {code}",
+      "reviewed": "Đã gửi. Mã tham chiếu của bạn là {code}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.saved",
+      "en": "Saved. It will send when you're online.",
+      "current": "Đã lưu. Sẽ được gửi khi bạn có mạng.",
+      "reviewed": "Đã lưu. Sẽ được gửi khi bạn có mạng.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.reports",
+      "en": "Your reports",
+      "current": "Báo cáo của bạn",
+      "reviewed": "Báo cáo của bạn",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.waiting",
+      "en": "Waiting to send",
+      "current": "Đang chờ gửi",
+      "reviewed": "Đang chờ gửi",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.failed",
+      "en": "Couldn't send",
+      "current": "Không gửi được",
+      "reviewed": "Không gửi được",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#feedback.stepsError",
+      "en": "Steps are too long (up to {max} characters).",
+      "current": "Phần các bước quá dài (tối đa {max} ký tự).",
+      "reviewed": "Phần các bước quá dài (tối đa {max} ký tự).",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#update.title",
+      "en": "Update needed",
+      "current": "Cần cập nhật",
+      "reviewed": "Cần cập nhật",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#update.body",
+      "en": "This version of Baby Journal no longer works. Please update to keep going.",
+      "current": "Phiên bản Baby Journal này không còn dùng được. Hãy cập nhật để tiếp tục.",
+      "reviewed": "Phiên bản Baby Journal này không còn dùng được. Hãy cập nhật để tiếp tục.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#update.safe",
+      "en": "Your diary is safe on this phone.",
+      "current": "Nhật ký của bạn vẫn an toàn trên điện thoại này.",
+      "reviewed": "Nhật ký của bạn vẫn an toàn trên điện thoại này.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#update.button",
+      "en": "Update",
+      "current": "Cập nhật",
+      "reviewed": "Cập nhật",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#update.storeError",
+      "en": "Couldn't open the store. Search for Colly there.",
+      "current": "Không mở được cửa hàng. Hãy tìm Colly trong đó.",
+      "reviewed": "Không mở được cửa hàng. Hãy tìm Colly trong đó.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#announcement.title",
+      "en": "News from Baby Journal",
+      "current": "Tin từ Baby Journal",
+      "reviewed": "Tin từ Baby Journal",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/vi.ts#announcement.dismiss",
+      "en": "Got it",
+      "current": "Đã hiểu",
+      "reviewed": "Đã hiểu",
+      "comment": ""
+    },
+    {
+      "id": "mobile/locales/vi.json#ios/NSPhotoLibraryUsageDescription",
+      "context": "iPhone permission question",
+      "en": "Baby Journal uses your photos so you can add them to diary entries or attach a screenshot to feedback. Diary photos are never uploaded.",
+      "current": "Baby Journal dùng ảnh của bạn để thêm vào nhật ký hoặc đính kèm ảnh chụp màn hình khi góp ý. Ảnh trong nhật ký không bao giờ được tải lên.",
+      "reviewed": "Baby Journal dùng ảnh của bạn để thêm vào nhật ký hoặc đính kèm ảnh chụp màn hình khi góp ý. Ảnh trong nhật ký không bao giờ được tải lên.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/locales/vi.json#ios/NSMicrophoneUsageDescription",
+      "context": "iPhone permission question",
+      "en": "Baby Journal uses the microphone so you can record voice notes. Baby Journal doesn't upload them.",
+      "current": "Baby Journal dùng micro để bạn ghi âm lời nhắn. Baby Journal không tải bản ghi lên.",
+      "reviewed": "Baby Journal dùng micro để bạn ghi âm lời nhắn. Baby Journal không tải bản ghi lên.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/locales/vi.json#ios/NSFaceIDUsageDescription",
+      "context": "iPhone permission question",
+      "en": "Baby Journal uses Face ID to unlock your diary when the app lock is on.",
+      "current": "Baby Journal dùng Face ID để mở khóa nhật ký khi bạn bật khóa ứng dụng.",
+      "reviewed": "Baby Journal dùng Face ID để mở khóa nhật ký khi bạn bật khóa ứng dụng.",
+      "comment": ""
+    }
+  ]
+}

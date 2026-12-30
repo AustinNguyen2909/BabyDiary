@@ -1,0 +1,1749 @@
+{
+  "reviewer": "Native Simplified Chinese speaker with a medical background",
+  "howTo": "Change only `reviewed`. Use `comment` or `notes` for questions. Keep words in {braces}, and never change `id` or `current`. Fill in `reviewedBy` and `reviewedOn` when done.",
+  "questions": [
+    "Is the health meaning the same as in English?",
+    "Are these the vaccine names that parents know?"
+  ],
+  "reviewedBy": "",
+  "reviewedOn": "",
+  "notes": "",
+  "items": [
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#0/phase/title",
+      "context": "Weeks 0 to 3: phase title",
+      "en": "Adjusting to the Outside World",
+      "current": "适应外面的世界",
+      "reviewed": "适应外面的世界",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#0/phase/summary",
+      "context": "Weeks 0 to 3: phase summary",
+      "en": "Many babies spend these first weeks getting used to warmth, feeding rhythms, and the sound and scent of familiar voices.",
+      "current": "许多宝宝在最初的几周里，慢慢适应温暖的环境、喂养的节奏，以及熟悉的声音和气味。",
+      "reviewed": "许多宝宝在最初的几周里，慢慢适应温暖的环境、喂养的节奏，以及熟悉的声音和气味。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#0/phase/notice/0",
+      "context": "Weeks 0 to 3: what you might notice",
+      "en": "Short sleepy stretches mixed with brief alert moments",
+      "current": "短暂的小睡与片刻的清醒交替出现",
+      "reviewed": "短暂的小睡与片刻的清醒交替出现",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#0/phase/notice/1",
+      "context": "Weeks 0 to 3: what you might notice",
+      "en": "Turning toward your voice or scent",
+      "current": "会转向你的声音或气味",
+      "reviewed": "会转向你的声音或气味",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#0/phase/notice/2",
+      "context": "Weeks 0 to 3: what you might notice",
+      "en": "Feeding often, day and night",
+      "current": "白天黑夜都要频繁吃奶",
+      "reviewed": "白天黑夜都要频繁吃奶",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#0/phase/support/0",
+      "context": "Weeks 0 to 3: ways to support",
+      "en": "Hold your baby skin-to-skin for calm and warmth",
+      "current": "让宝宝与你肌肤相贴，带来安心与温暖",
+      "reviewed": "让宝宝与你肌肤相贴，带来安心与温暖",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#0/phase/support/1",
+      "context": "Weeks 0 to 3: ways to support",
+      "en": "Talk or sing softly during feeds",
+      "current": "喂奶时轻声说话或哼唱",
+      "reviewed": "喂奶时轻声说话或哼唱",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#0/phase/support/2",
+      "context": "Weeks 0 to 3: ways to support",
+      "en": "Rest whenever your baby rests",
+      "current": "宝宝休息时，你也抓紧休息",
+      "reviewed": "宝宝休息时，你也抓紧休息",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#0/focusCards/0/title",
+      "context": "Weeks 0 to 3: safety_care card, title",
+      "en": "Safe Sleep Setup",
+      "current": "布置安全的睡眠环境",
+      "reviewed": "布置安全的睡眠环境",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#0/focusCards/0/preview",
+      "context": "Weeks 0 to 3: safety_care card, preview",
+      "en": "Place your baby on their back on a firm, flat, empty sleep surface for every sleep.",
+      "current": "每次睡觉都让宝宝仰卧在坚实、平坦、空无一物的睡眠面上。",
+      "reviewed": "每次睡觉都让宝宝仰卧在坚实、平坦、空无一物的睡眠面上。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#0/focusCards/0/detail",
+      "context": "Weeks 0 to 3: safety_care card, detail",
+      "en": "Keep loose blankets, pillows, and soft toys out of the sleep space. Care for the umbilical area and newborn skin as your clinic advises.",
+      "current": "不要在睡眠区域放松散的毯子、枕头和毛绒玩具。脐带部位和新生儿皮肤的护理，请按医生的建议进行。",
+      "reviewed": "不要在睡眠区域放松散的毯子、枕头和毛绒玩具。脐带部位和新生儿皮肤的护理，请按医生的建议进行。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#0/focusCards/1/title",
+      "context": "Weeks 0 to 3: play_connection card, title",
+      "en": "Skin-to-Skin and Soft Talking",
+      "current": "肌肤相亲与轻声细语",
+      "reviewed": "肌肤相亲与轻声细语",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#0/focusCards/1/preview",
+      "context": "Weeks 0 to 3: play_connection card, preview",
+      "en": "Cuddle skin-to-skin and talk slowly about 8–10 inches from your baby's face.",
+      "current": "与宝宝肌肤相贴，并在离宝宝脸约8–10英寸（约20–25厘米）处慢慢说话。",
+      "reviewed": "与宝宝肌肤相贴，并在离宝宝脸约8–10英寸（约20–25厘米）处慢慢说话。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#0/focusCards/1/detail",
+      "context": "Weeks 0 to 3: play_connection card, detail",
+      "en": "Your voice and closeness are all you need. Many babies love watching a face while hearing familiar words.",
+      "current": "你的声音和陪伴就是宝宝所需要的一切。许多宝宝喜欢一边看着脸庞，一边听熟悉的话语。",
+      "reviewed": "你的声音和陪伴就是宝宝所需要的一切。许多宝宝喜欢一边看着脸庞，一边听熟悉的话语。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#0/focusCards/2/title",
+      "context": "Weeks 0 to 3: health_routine card, title",
+      "en": "Diapers and Newborn Checkup",
+      "current": "尿布与新生儿检查",
+      "reviewed": "尿布与新生儿检查",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#0/focusCards/2/preview",
+      "context": "Weeks 0 to 3: health_routine card, preview",
+      "en": "Wet and dirty diapers and weight regain are often reviewed at the newborn checkup.",
+      "current": "新生儿检查时，通常会了解宝宝的尿湿和排便尿布情况，以及体重恢复情况。",
+      "reviewed": "新生儿检查时，通常会了解宝宝的尿湿和排便尿布情况，以及体重恢复情况。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#0/focusCards/2/detail",
+      "context": "Weeks 0 to 3: health_routine card, detail",
+      "en": "Jot down feeding or diaper questions in your diary so they are handy at the clinic.",
+      "current": "把喂养或尿布方面的疑问记在日记里，去诊所时就能随手查看。",
+      "reviewed": "把喂养或尿布方面的疑问记在日记里，去诊所时就能随手查看。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#1/phase/title",
+      "context": "Weeks 4 to 5: phase title",
+      "en": "First Sensory Awakening",
+      "current": "最初的感官觉醒",
+      "reviewed": "最初的感官觉醒",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#1/phase/summary",
+      "context": "Weeks 4 to 5: phase summary",
+      "en": "Many babies now have longer alert windows and look at faces more closely. Early tears can show up too, and that is common.",
+      "current": "许多宝宝现在清醒的时间变长了，也会更仔细地看人脸。早早出现的哭闹也很常见，不必担心。",
+      "reviewed": "许多宝宝现在清醒的时间变长了，也会更仔细地看人脸。早早出现的哭闹也很常见，不必担心。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#1/phase/notice/0",
+      "context": "Weeks 4 to 5: what you might notice",
+      "en": "Longer awake and alert stretches",
+      "current": "清醒、警觉的时间变长",
+      "reviewed": "清醒、警觉的时间变长",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#1/phase/notice/1",
+      "context": "Weeks 4 to 5: what you might notice",
+      "en": "Close attention to faces and voices",
+      "current": "格外专注地看脸、听声音",
+      "reviewed": "格外专注地看脸、听声音",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#1/phase/notice/2",
+      "context": "Weeks 4 to 5: what you might notice",
+      "en": "More crying in the early evening",
+      "current": "傍晚前后哭闹增多",
+      "reviewed": "傍晚前后哭闹增多",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#1/phase/support/0",
+      "context": "Weeks 4 to 5: ways to support",
+      "en": "Hold and sway gently during fussy moments",
+      "current": "宝宝烦躁时，轻轻抱着摇一摇",
+      "reviewed": "宝宝烦躁时，轻轻抱着摇一摇",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#1/phase/support/1",
+      "context": "Weeks 4 to 5: ways to support",
+      "en": "Dim the lights and quiet the room to wind down",
+      "current": "调暗灯光、让房间安静下来，帮助宝宝放松入睡",
+      "reviewed": "调暗灯光、让房间安静下来，帮助宝宝放松入睡",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#1/phase/support/2",
+      "context": "Weeks 4 to 5: ways to support",
+      "en": "Make eye contact during calm alert times",
+      "current": "在宝宝平静清醒的时候与他对视",
+      "reviewed": "在宝宝平静清醒的时候与他对视",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#1/focusCards/0/title",
+      "context": "Weeks 4 to 5: safety_care card, title",
+      "en": "Check Car Seat Harness Fit",
+      "current": "检查安全座椅安全带是否合身",
+      "reviewed": "检查安全座椅安全带是否合身",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#1/focusCards/0/preview",
+      "context": "Weeks 4 to 5: safety_care card, preview",
+      "en": "Re-check the car seat harness height and snugness. Keep straps flat with no slack.",
+      "current": "重新检查安全座椅安全带的高度和松紧，带子要平整、不松垮。",
+      "reviewed": "重新检查安全座椅安全带的高度和松紧，带子要平整、不松垮。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#1/focusCards/0/detail",
+      "context": "Weeks 4 to 5: safety_care card, detail",
+      "en": "As newborn curl relaxes, the fit changes. Your car seat manual shows the correct harness position for your model.",
+      "current": "随着新生儿蜷缩的姿势舒展开来，合身程度也会变化。安全座椅说明书会告诉你适合你这款座椅的安全带位置。",
+      "reviewed": "随着新生儿蜷缩的姿势舒展开来，合身程度也会变化。安全座椅说明书会告诉你适合你这款座椅的安全带位置。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#1/focusCards/1/title",
+      "context": "Weeks 4 to 5: play_connection card, title",
+      "en": "Chest Tummy Time",
+      "current": "趴在胸口的俯卧时间",
+      "reviewed": "趴在胸口的俯卧时间",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#1/focusCards/1/preview",
+      "context": "Weeks 4 to 5: play_connection card, preview",
+      "en": "Try gentle tummy time on your chest, and show high-contrast black and white cards.",
+      "current": "试试让宝宝轻轻趴在你胸口，并给宝宝看高对比度的黑白卡片。",
+      "reviewed": "试试让宝宝轻轻趴在你胸口，并给宝宝看高对比度的黑白卡片。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#1/focusCards/1/detail",
+      "context": "Weeks 4 to 5: play_connection card, detail",
+      "en": "Lie back and let your baby rest on you. Hand-drawn black and white shapes on paper work well.",
+      "current": "你向后靠躺，让宝宝趴在你身上休息。手绘的黑白图形纸片就很好用。",
+      "reviewed": "你向后靠躺，让宝宝趴在你身上休息。手绘的黑白图形纸片就很好用。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#1/focusCards/2/title",
+      "context": "Weeks 4 to 5: health_routine card, title",
+      "en": "One-Month Checkup Prep",
+      "current": "为满月体检做准备",
+      "reviewed": "为满月体检做准备",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#1/focusCards/2/preview",
+      "context": "Weeks 4 to 5: health_routine card, preview",
+      "en": "A one-month checkup is common. It can help to note hunger and tired cues you spot.",
+      "current": "一个月时做一次检查很常见。记下你发现的饥饿和困倦信号会有帮助。",
+      "reviewed": "一个月时做一次检查很常见。记下你发现的饥饿和困倦信号会有帮助。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#1/focusCards/2/detail",
+      "context": "Weeks 4 to 5: health_routine card, detail",
+      "en": "Many babies show early hunger by rooting or sucking on hands. Write down questions to share with your clinic.",
+      "current": "许多宝宝会通过寻乳（转头张嘴找）或吮吸小手来表示早期饥饿。把想问的问题写下来，带去诊所。",
+      "reviewed": "许多宝宝会通过寻乳（转头张嘴找）或吮吸小手来表示早期饥饿。把想问的问题写下来，带去诊所。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#2/phase/title",
+      "context": "Weeks 6 to 9: phase title",
+      "en": "Social Smiles and Patterns",
+      "current": "社交微笑与作息规律",
+      "reviewed": "社交微笑与作息规律",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#2/phase/summary",
+      "context": "Weeks 6 to 9: phase summary",
+      "en": "You might notice real social smiles, cooing, and eyes following you across the room. Every baby has their own timing.",
+      "current": "你可能会注意到宝宝出现真正的社交性微笑、咿呀发声，眼睛也会追随着你在房间里移动。每个宝宝都有自己的节奏。",
+      "reviewed": "你可能会注意到宝宝出现真正的社交性微笑、咿呀发声，眼睛也会追随着你在房间里移动。每个宝宝都有自己的节奏。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#2/phase/notice/0",
+      "context": "Weeks 6 to 9: what you might notice",
+      "en": "Smiling back at your face",
+      "current": "看着你的脸回以微笑",
+      "reviewed": "看着你的脸回以微笑",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#2/phase/notice/1",
+      "context": "Weeks 6 to 9: what you might notice",
+      "en": "Cooing and making vowel sounds",
+      "current": "咿呀发出元音",
+      "reviewed": "咿呀发出元音",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#2/phase/notice/2",
+      "context": "Weeks 6 to 9: what you might notice",
+      "en": "Following a moving object with their eyes",
+      "current": "眼睛追随移动的物体",
+      "reviewed": "眼睛追随移动的物体",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#2/phase/support/0",
+      "context": "Weeks 6 to 9: ways to support",
+      "en": "Pause after cooing so your baby can answer",
+      "current": "宝宝咿呀之后停一停，给他回应的机会",
+      "reviewed": "宝宝咿呀之后停一停，给他回应的机会",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#2/phase/support/1",
+      "context": "Weeks 6 to 9: ways to support",
+      "en": "Move a soft cloth slowly side to side",
+      "current": "拿一块柔软的布慢慢左右移动",
+      "reviewed": "拿一块柔软的布慢慢左右移动",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#2/phase/support/2",
+      "context": "Weeks 6 to 9: ways to support",
+      "en": "Offer calm, quiet time if things feel busy",
+      "current": "如果周围显得忙乱，就给宝宝一段安静平和的时光",
+      "reviewed": "如果周围显得忙乱，就给宝宝一段安静平和的时光",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#2/focusCards/0/title",
+      "context": "Weeks 6 to 9: safety_care card, title",
+      "en": "Never Leave Baby on Heights",
+      "current": "绝不让宝宝独自待在高处",
+      "reviewed": "绝不让宝宝独自待在高处",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#2/focusCards/0/preview",
+      "context": "Weeks 6 to 9: safety_care card, preview",
+      "en": "Never leave your baby alone on a bed, sofa, or changing table. Keep a hand on baby.",
+      "current": "绝不要让宝宝独自留在床、沙发或换尿布台上。始终用一只手扶着宝宝。",
+      "reviewed": "绝不要让宝宝独自留在床、沙发或换尿布台上。始终用一只手扶着宝宝。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#2/focusCards/0/detail",
+      "context": "Weeks 6 to 9: safety_care card, detail",
+      "en": "Babies can wriggle or roll suddenly. Keep one hand on your baby, or change diapers on the floor. Gather supplies first.",
+      "current": "宝宝可能突然扭动或翻身。请始终用一只手扶着宝宝，或者在地板上换尿布。先把用品准备齐全。",
+      "reviewed": "宝宝可能突然扭动或翻身。请始终用一只手扶着宝宝，或者在地板上换尿布。先把用品准备齐全。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#2/focusCards/1/title",
+      "context": "Weeks 6 to 9: play_connection card, title",
+      "en": "Serve and Return Cooing",
+      "current": "你来我往的咿呀对话",
+      "reviewed": "你来我往的咿呀对话",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#2/focusCards/1/preview",
+      "context": "Weeks 6 to 9: play_connection card, preview",
+      "en": "Copy your baby's coos and wait. Many babies enjoy this back-and-forth game.",
+      "current": "模仿宝宝的咿呀声，然后等一等。许多宝宝很喜欢这种一来一往的游戏。",
+      "reviewed": "模仿宝宝的咿呀声，然后等一等。许多宝宝很喜欢这种一来一往的游戏。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#2/focusCards/1/detail",
+      "context": "Weeks 6 to 9: play_connection card, detail",
+      "en": "Smile, pause, and let your baby respond. Slowly moving a household item like a wooden spoon can also hold attention.",
+      "current": "微笑、停顿，让宝宝来回应。慢慢移动木勺之类的家居用品，也能吸引宝宝的注意。",
+      "reviewed": "微笑、停顿，让宝宝来回应。慢慢移动木勺之类的家居用品，也能吸引宝宝的注意。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#2/focusCards/2/title",
+      "context": "Weeks 6 to 9: health_routine card, title",
+      "en": "Two-Month Vaccine Window",
+      "current": "两个月疫苗接种期",
+      "reviewed": "两个月疫苗接种期",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#2/focusCards/2/preview",
+      "context": "Weeks 6 to 9: health_routine card, preview",
+      "en": "Many regions offer routine two-month immunizations around now, per your local schedule.",
+      "current": "许多地区会在这个时期前后提供两个月的常规免疫接种，具体以当地接种程序为准。",
+      "reviewed": "许多地区会在这个时期前后提供两个月的常规免疫接种，具体以当地接种程序为准。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#2/focusCards/2/detail",
+      "context": "Weeks 6 to 9: health_routine card, detail",
+      "en": "Ask your clinic what to expect afterward. Extra snuggles and feeds often help with post-vaccine fussiness.",
+      "current": "向诊所了解接种后会出现什么情况。多抱一抱、多喂几次奶，往往能缓解接种后的烦躁。",
+      "reviewed": "向诊所了解接种后会出现什么情况。多抱一抱、多喂几次奶，往往能缓解接种后的烦躁。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#3/phase/title",
+      "context": "Weeks 10 to 13: phase title",
+      "en": "Smooth Movements and Curiosity",
+      "current": "动作更流畅，好奇心更强",
+      "reviewed": "动作更流畅，好奇心更强",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#3/phase/summary",
+      "context": "Weeks 10 to 13: phase summary",
+      "en": "Many babies discover their hands, bat at things, and hold their heads up more steadily around now.",
+      "current": "许多宝宝现在开始发现自己的双手、伸手拍打东西，头也能抬得更稳。",
+      "reviewed": "许多宝宝现在开始发现自己的双手、伸手拍打东西，头也能抬得更稳。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#3/phase/notice/0",
+      "context": "Weeks 10 to 13: what you might notice",
+      "en": "Looking at and playing with their own hands",
+      "current": "看着自己的小手、玩自己的小手",
+      "reviewed": "看着自己的小手、玩自己的小手",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#3/phase/notice/1",
+      "context": "Weeks 10 to 13: what you might notice",
+      "en": "Swatting at things that dangle nearby",
+      "current": "挥拍附近悬挂的东西",
+      "reviewed": "挥拍附近悬挂的东西",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#3/phase/notice/2",
+      "context": "Weeks 10 to 13: what you might notice",
+      "en": "Holding the head steadier during tummy time",
+      "current": "俯卧时头抬得更稳",
+      "reviewed": "俯卧时头抬得更稳",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#3/phase/support/0",
+      "context": "Weeks 10 to 13: ways to support",
+      "en": "Lie beside your baby for side-lying play",
+      "current": "躺在宝宝身旁，陪他侧卧玩耍",
+      "reviewed": "躺在宝宝身旁，陪他侧卧玩耍",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#3/phase/support/1",
+      "context": "Weeks 10 to 13: ways to support",
+      "en": "Place a light, clean cloth in an open hand",
+      "current": "把一块轻薄干净的布放进宝宝张开的手里",
+      "reviewed": "把一块轻薄干净的布放进宝宝张开的手里",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#3/phase/support/2",
+      "context": "Weeks 10 to 13: ways to support",
+      "en": "Narrate what you are doing during the day",
+      "current": "白天做事时，把你在做的事说给宝宝听",
+      "reviewed": "白天做事时，把你在做的事说给宝宝听",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#3/focusCards/0/title",
+      "context": "Weeks 10 to 13: safety_care card, title",
+      "en": "Rolling Might Be Near",
+      "current": "宝宝可能快要会翻身了",
+      "reviewed": "宝宝可能快要会翻身了",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#3/focusCards/0/preview",
+      "context": "Weeks 10 to 13: safety_care card, preview",
+      "en": "Watch for signs of rolling. Switch to an arms-free sleep sack or stop swaddling once rolling starts.",
+      "current": "留意翻身的迹象。一旦开始翻身，就改用不束缚双臂的睡袋，或不再包裹襁褓。",
+      "reviewed": "留意翻身的迹象。一旦开始翻身，就改用不束缚双臂的睡袋，或不再包裹襁褓。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#3/focusCards/0/detail",
+      "context": "Weeks 10 to 13: safety_care card, detail",
+      "en": "Signs include rocking to the side or pushing up. Never swaddle a baby who is trying to roll. Keep the sleep space clear.",
+      "current": "迹象包括向一侧摇晃或用手撑起身体。宝宝正在尝试翻身时，绝不要再包裹襁褓。保持睡眠区域清空。",
+      "reviewed": "迹象包括向一侧摇晃或用手撑起身体。宝宝正在尝试翻身时，绝不要再包裹襁褓。保持睡眠区域清空。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#3/focusCards/1/title",
+      "context": "Weeks 10 to 13: play_connection card, title",
+      "en": "Side-Lying Play",
+      "current": "侧卧玩耍",
+      "reviewed": "侧卧玩耍",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#3/focusCards/1/preview",
+      "context": "Weeks 10 to 13: play_connection card, preview",
+      "en": "Lie your baby on their side and offer a safe, light object to look at or hold.",
+      "current": "让宝宝侧卧，给他一个安全、轻巧的东西看一看或握一握。",
+      "reviewed": "让宝宝侧卧，给他一个安全、轻巧的东西看一看或握一握。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#3/focusCards/1/detail",
+      "context": "Weeks 10 to 13: play_connection card, detail",
+      "en": "A rolled sock or clean cloth works well. Stay close and follow your baby's interest.",
+      "current": "卷起的袜子或干净的布就很合适。陪在宝宝身边，跟着宝宝的兴趣走。",
+      "reviewed": "卷起的袜子或干净的布就很合适。陪在宝宝身边，跟着宝宝的兴趣走。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#3/focusCards/2/title",
+      "context": "Weeks 10 to 13: health_routine card, title",
+      "en": "A Simple Bedtime Wind-Down",
+      "current": "简单的睡前放松",
+      "reviewed": "简单的睡前放松",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#3/focusCards/2/preview",
+      "context": "Weeks 10 to 13: health_routine card, preview",
+      "en": "A short, repeatable bedtime routine of about 10 minutes can feel soothing.",
+      "current": "大约10分钟、简短又可重复的睡前仪式会让宝宝感到安心。",
+      "reviewed": "大约10分钟、简短又可重复的睡前仪式会让宝宝感到安心。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#3/focusCards/2/detail",
+      "context": "Weeks 10 to 13: health_routine card, detail",
+      "en": "Try dim lights, a song, and a cuddle in the same order each night. Routines grow at the pace that suits you.",
+      "current": "可以调暗灯光、唱一首歌、抱一抱，每晚按同样的顺序来。仪式按你们合适的节奏慢慢养成。",
+      "reviewed": "可以调暗灯光、唱一首歌、抱一抱，每晚按同样的顺序来。仪式按你们合适的节奏慢慢养成。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#4/phase/title",
+      "context": "Weeks 14 to 19: phase title",
+      "en": "Cause, Effect and Rolling",
+      "current": "因果、翻身与探索",
+      "reviewed": "因果、翻身与探索",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#4/phase/summary",
+      "context": "Weeks 14 to 19: phase summary",
+      "en": "You might notice reaching, big laughs, and early rolling. Many babies try these out at different times.",
+      "current": "你可能会发现宝宝开始伸手够东西、放声大笑，并且早早学会翻身。许多宝宝会在不同的时间尝试这些。",
+      "reviewed": "你可能会发现宝宝开始伸手够东西、放声大笑，并且早早学会翻身。许多宝宝会在不同的时间尝试这些。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#4/phase/notice/0",
+      "context": "Weeks 14 to 19: what you might notice",
+      "en": "Reaching for things on purpose",
+      "current": "有意识地伸手去够东西",
+      "reviewed": "有意识地伸手去够东西",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#4/phase/notice/1",
+      "context": "Weeks 14 to 19: what you might notice",
+      "en": "Laughing out loud at funny faces",
+      "current": "被滑稽的表情逗得放声大笑",
+      "reviewed": "被滑稽的表情逗得放声大笑",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#4/phase/notice/2",
+      "context": "Weeks 14 to 19: what you might notice",
+      "en": "Rolling or pushing up during floor time",
+      "current": "在地板玩耍时翻身或撑起身体",
+      "reviewed": "在地板玩耍时翻身或撑起身体",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#4/phase/support/0",
+      "context": "Weeks 14 to 19: ways to support",
+      "en": "Give plenty of floor time on a safe blanket",
+      "current": "在安全的毯子上多留些地板玩耍时间",
+      "reviewed": "在安全的毯子上多留些地板玩耍时间",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#4/phase/support/1",
+      "context": "Weeks 14 to 19: ways to support",
+      "en": "Make silly sounds and see if baby copies",
+      "current": "发出各种有趣的声音，看看宝宝会不会模仿",
+      "reviewed": "发出各种有趣的声音，看看宝宝会不会模仿",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#4/phase/support/2",
+      "context": "Weeks 14 to 19: ways to support",
+      "en": "Keep calm routines when sleep shifts",
+      "current": "睡眠变化时，保持平静的作息习惯",
+      "reviewed": "睡眠变化时，保持平静的作息习惯",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#4/focusCards/0/title",
+      "context": "Weeks 14 to 19: safety_care card, title",
+      "en": "Stop Swaddling When Rolling Starts",
+      "current": "开始翻身就不要再包襁褓",
+      "reviewed": "开始翻身就不要再包襁褓",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#4/focusCards/0/preview",
+      "context": "Weeks 14 to 19: safety_care card, preview",
+      "en": "Stop swaddling at the first signs of rolling. Use an arms-free sleep sack and lower the crib mattress.",
+      "current": "一出现翻身的最初迹象就停止包襁褓。改用不束缚双臂的睡袋，并降低婴儿床床垫。",
+      "reviewed": "一出现翻身的最初迹象就停止包襁褓。改用不束缚双臂的睡袋，并降低婴儿床床垫。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#4/focusCards/0/detail",
+      "context": "Weeks 14 to 19: safety_care card, detail",
+      "en": "Always place baby on their back to sleep. Lower the crib mattress as baby sits up or pushes up, and keep the crib clear.",
+      "current": "一定要让宝宝仰卧睡觉。宝宝能坐起或撑起身体时，要降低婴儿床床垫，并保持婴儿床内空无一物。",
+      "reviewed": "一定要让宝宝仰卧睡觉。宝宝能坐起或撑起身体时，要降低婴儿床床垫，并保持婴儿床内空无一物。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#4/focusCards/1/title",
+      "context": "Weeks 14 to 19: play_connection card, title",
+      "en": "Mirror and Song Play",
+      "current": "镜子与儿歌游戏",
+      "reviewed": "镜子与儿歌游戏",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#4/focusCards/1/preview",
+      "context": "Weeks 14 to 19: play_connection card, preview",
+      "en": "Hold a safe mirror at tummy time and sing songs. Crinkly household fabric is fun to touch.",
+      "current": "俯卧时拿一面安全的镜子给宝宝看，并唱儿歌。家中会沙沙响的布料摸起来很有趣。",
+      "reviewed": "俯卧时拿一面安全的镜子给宝宝看，并唱儿歌。家中会沙沙响的布料摸起来很有趣。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#4/focusCards/1/detail",
+      "context": "Weeks 14 to 19: play_connection card, detail",
+      "en": "Babies often enjoy their own reflection. A clean, crinkly cloth gives something new to feel.",
+      "current": "宝宝通常喜欢看自己的影像。一块干净、会沙沙响的布能带来新鲜的触感。",
+      "reviewed": "宝宝通常喜欢看自己的影像。一块干净、会沙沙响的布能带来新鲜的触感。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#4/focusCards/2/title",
+      "context": "Weeks 14 to 19: health_routine card, title",
+      "en": "Four-Month Window and Sleep Changes",
+      "current": "四个月接种期与睡眠变化",
+      "reviewed": "四个月接种期与睡眠变化",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#4/focusCards/2/preview",
+      "context": "Weeks 14 to 19: health_routine card, preview",
+      "en": "Many regions schedule four-month vaccines around now. Sleep can shift for a while too.",
+      "current": "许多地区会在这个时期前后安排四个月的疫苗接种。睡眠也可能会变化一阵子。",
+      "reviewed": "许多地区会在这个时期前后安排四个月的疫苗接种。睡眠也可能会变化一阵子。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#4/focusCards/2/detail",
+      "context": "Weeks 14 to 19: health_routine card, detail",
+      "en": "Temporary sleep changes are common at this age. Mention any worries at a routine visit.",
+      "current": "这个年龄出现暂时的睡眠变化很常见。如有任何担心，可在常规就诊时向医生提出。",
+      "reviewed": "这个年龄出现暂时的睡眠变化很常见。如有任何担心，可在常规就诊时向医生提出。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#5/phase/title",
+      "context": "Weeks 20 to 26: phase title",
+      "en": "Exploring Distances and Sitting",
+      "current": "探索远近与学坐",
+      "reviewed": "探索远近与学坐",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#5/phase/summary",
+      "context": "Weeks 20 to 26: phase summary",
+      "en": "Many babies begin to sit with support, pass toys between hands, and babble with new sounds around now.",
+      "current": "许多宝宝现在开始靠着支撑坐、把玩具在两手间传递，并发出新的咿呀声。",
+      "reviewed": "许多宝宝现在开始靠着支撑坐、把玩具在两手间传递，并发出新的咿呀声。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#5/phase/notice/0",
+      "context": "Weeks 20 to 26: what you might notice",
+      "en": "Sitting with help from cushions or your lap",
+      "current": "靠垫子或坐在你腿上，在支撑下坐着",
+      "reviewed": "靠垫子或坐在你腿上，在支撑下坐着",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#5/phase/notice/1",
+      "context": "Weeks 20 to 26: what you might notice",
+      "en": "Passing items from one hand to the other",
+      "current": "把东西从一只手传到另一只手",
+      "reviewed": "把东西从一只手传到另一只手",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#5/phase/notice/2",
+      "context": "Weeks 20 to 26: what you might notice",
+      "en": "Babbling with sounds like ba and da",
+      "current": "咿呀发出“ba”“da”之类的声音",
+      "reviewed": "咿呀发出“ba”“da”之类的声音",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#5/phase/support/0",
+      "context": "Weeks 20 to 26: ways to support",
+      "en": "Sit your baby on your lap for supported play",
+      "current": "让宝宝坐在你腿上，有支撑地玩耍",
+      "reviewed": "让宝宝坐在你腿上，有支撑地玩耍",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#5/phase/support/1",
+      "context": "Weeks 20 to 26: ways to support",
+      "en": "Play peek-a-boo with a cloth",
+      "current": "用一块布玩躲猫猫",
+      "reviewed": "用一块布玩躲猫猫",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#5/phase/support/2",
+      "context": "Weeks 20 to 26: ways to support",
+      "en": "Repeat the sounds your baby makes",
+      "current": "重复宝宝发出的声音",
+      "reviewed": "重复宝宝发出的声音",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#5/focusCards/0/title",
+      "context": "Weeks 20 to 26: safety_care card, title",
+      "en": "Early Baby-Proofing Sweep",
+      "current": "初步的居家安全排查",
+      "reviewed": "初步的居家安全排查",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#5/focusCards/0/preview",
+      "context": "Weeks 20 to 26: safety_care card, preview",
+      "en": "Sweep the floor for cords and small objects, and always buckle the high-chair straps.",
+      "current": "检查地面上的电线和小物件，并且每次都要扣好餐椅的所有安全带。",
+      "reviewed": "检查地面上的电线和小物件，并且每次都要扣好餐椅的所有安全带。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#5/focusCards/0/detail",
+      "context": "Weeks 20 to 26: safety_care card, detail",
+      "en": "Keep cords, coins, and small items out of reach. Crawl around at baby height to spot hazards. Use every high-chair strap.",
+      "current": "把电线、硬币和小物品放在够不到的地方。趴在地上，以宝宝的高度看看有哪些隐患。每条餐椅安全带都要扣好。",
+      "reviewed": "把电线、硬币和小物品放在够不到的地方。趴在地上，以宝宝的高度看看有哪些隐患。每条餐椅安全带都要扣好。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#5/focusCards/1/title",
+      "context": "Weeks 20 to 26: play_connection card, title",
+      "en": "Supported Sitting and Peek-a-Boo",
+      "current": "扶坐与躲猫猫",
+      "reviewed": "扶坐与躲猫猫",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#5/focusCards/1/preview",
+      "context": "Weeks 20 to 26: play_connection card, preview",
+      "en": "Try supported sitting play and peek-a-boo. Both can build early understanding that things still exist.",
+      "current": "试试有支撑的坐姿游戏和躲猫猫。两者都有助于宝宝初步理解东西即使看不见也依然存在。",
+      "reviewed": "试试有支撑的坐姿游戏和躲猫猫。两者都有助于宝宝初步理解东西即使看不见也依然存在。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#5/focusCards/1/detail",
+      "context": "Weeks 20 to 26: play_connection card, detail",
+      "en": "Hide your face behind a cloth, then reveal it with a smile. Many babies giggle at the surprise.",
+      "current": "用布遮住你的脸，再微笑着露出来。许多宝宝会被这个惊喜逗得咯咯笑。",
+      "reviewed": "用布遮住你的脸，再微笑着露出来。许多宝宝会被这个惊喜逗得咯咯笑。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#5/focusCards/2/title",
+      "context": "Weeks 20 to 26: health_routine card, title",
+      "en": "Six-Month Vaccines and Solids",
+      "current": "六个月疫苗与辅食",
+      "reviewed": "六个月疫苗与辅食",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#5/focusCards/2/preview",
+      "context": "Weeks 20 to 26: health_routine card, preview",
+      "en": "Many regions offer six-month vaccines, and some babies show signs of readiness for solid foods.",
+      "current": "许多地区会提供六个月的疫苗接种，有些宝宝也会表现出可以添加辅食的迹象。",
+      "reviewed": "许多地区会提供六个月的疫苗接种，有些宝宝也会表现出可以添加辅食的迹象。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#5/focusCards/2/detail",
+      "context": "Weeks 20 to 26: health_routine card, detail",
+      "en": "Signs may include sitting with support and interest in food. Your pediatrician can help you choose the timing.",
+      "current": "迹象可能包括能在支撑下坐稳，以及对食物感兴趣。儿科医生可以帮你选择合适的时间。",
+      "reviewed": "迹象可能包括能在支撑下坐稳，以及对食物感兴趣。儿科医生可以帮你选择合适的时间。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#6/phase/title",
+      "context": "Weeks 27 to 36: phase title",
+      "en": "Movement and Separation Awareness",
+      "current": "活动与分离意识",
+      "reviewed": "活动与分离意识",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#6/phase/summary",
+      "context": "Weeks 27 to 36: phase summary",
+      "en": "Many babies scoot, crawl, and practice a pincer grasp now. It is common to notice shyness with new faces.",
+      "current": "许多宝宝现在会匍匐挪动、爬行，并练习用拇指和食指捏取东西。对陌生面孔感到害羞也很常见。",
+      "reviewed": "许多宝宝现在会匍匐挪动、爬行，并练习用拇指和食指捏取东西。对陌生面孔感到害羞也很常见。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#6/phase/notice/0",
+      "context": "Weeks 27 to 36: what you might notice",
+      "en": "Scooting, crawling, or rocking on hands and knees",
+      "current": "匍匐挪动、爬行，或用手和膝盖前后摇晃",
+      "reviewed": "匍匐挪动、爬行，或用手和膝盖前后摇晃",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#6/phase/notice/1",
+      "context": "Weeks 27 to 36: what you might notice",
+      "en": "Picking up small bits with finger and thumb",
+      "current": "用拇指和食指捏起小块东西",
+      "reviewed": "用拇指和食指捏起小块东西",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#6/phase/notice/2",
+      "context": "Weeks 27 to 36: what you might notice",
+      "en": "Fussing around people they do not know",
+      "current": "在不认识的人身边会烦躁哭闹",
+      "reviewed": "在不认识的人身边会烦躁哭闹",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#6/phase/support/0",
+      "context": "Weeks 27 to 36: ways to support",
+      "en": "Say goodbye calmly and clearly each time",
+      "current": "每次告别都平静而清楚地说再见",
+      "reviewed": "每次告别都平静而清楚地说再见",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#6/phase/support/1",
+      "context": "Weeks 27 to 36: ways to support",
+      "en": "Name everyday objects as you handle them",
+      "current": "拿起日常物品时说出它们的名字",
+      "reviewed": "拿起日常物品时说出它们的名字",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#6/phase/support/2",
+      "context": "Weeks 27 to 36: ways to support",
+      "en": "Give safe floor space to move",
+      "current": "提供安全的地面空间让宝宝活动",
+      "reviewed": "提供安全的地面空间让宝宝活动",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#6/focusCards/0/title",
+      "context": "Weeks 27 to 36: safety_care card, title",
+      "en": "Time for Bigger Baby-Proofing",
+      "current": "是时候做更全面的安全防护了",
+      "reviewed": "是时候做更全面的安全防护了",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#6/focusCards/0/preview",
+      "context": "Weeks 27 to 36: safety_care card, preview",
+      "en": "Add outlet covers, cabinet locks, and stair gates. Anchor tall furniture to the wall.",
+      "current": "安装插座保护盖、柜门锁和楼梯护栏。把高大的家具固定在墙上。",
+      "reviewed": "安装插座保护盖、柜门锁和楼梯护栏。把高大的家具固定在墙上。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#6/focusCards/0/detail",
+      "context": "Weeks 27 to 36: safety_care card, detail",
+      "en": "Mobile babies reach more places each week. Crawl around at baby height to spot new hazards, and keep stairs gated.",
+      "current": "会动的宝宝每周能够到的地方越来越多。请趴在地上以宝宝的高度查找新的隐患，并始终用护栏挡住楼梯。",
+      "reviewed": "会动的宝宝每周能够到的地方越来越多。请趴在地上以宝宝的高度查找新的隐患，并始终用护栏挡住楼梯。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#6/focusCards/1/title",
+      "context": "Weeks 27 to 36: play_connection card, title",
+      "en": "Container Play",
+      "current": "容器游戏",
+      "reviewed": "容器游戏",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#6/focusCards/1/preview",
+      "context": "Weeks 27 to 36: play_connection card, preview",
+      "en": "Put blocks or soft items in and out of cups, bowls, or boxes you already have at home.",
+      "current": "把积木或柔软的物品放进、拿出家里现成的杯子、碗或盒子。",
+      "reviewed": "把积木或柔软的物品放进、拿出家里现成的杯子、碗或盒子。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#6/focusCards/1/detail",
+      "context": "Weeks 27 to 36: play_connection card, detail",
+      "en": "Name each item as you go. Babies often love filling and emptying again and again.",
+      "current": "边玩边说出每样东西的名字。宝宝往往很喜欢一遍又一遍地装满、倒空。",
+      "reviewed": "边玩边说出每样东西的名字。宝宝往往很喜欢一遍又一遍地装满、倒空。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#6/focusCards/2/title",
+      "context": "Weeks 27 to 36: health_routine card, title",
+      "en": "New Textures and Allergens",
+      "current": "新的食物质地与常见过敏原",
+      "reviewed": "新的食物质地与常见过敏原",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#6/focusCards/2/preview",
+      "context": "Weeks 27 to 36: health_routine card, preview",
+      "en": "Many babies try varied textures and common allergens at this stage, guided by their pediatrician.",
+      "current": "在儿科医生的指导下，许多宝宝在这个阶段会尝试不同质地的食物和常见的过敏原。",
+      "reviewed": "在儿科医生的指导下，许多宝宝在这个阶段会尝试不同质地的食物和常见的过敏原。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#6/focusCards/2/detail",
+      "context": "Weeks 27 to 36: health_routine card, detail",
+      "en": "Talk with your pediatrician about what suits your baby. Jot down new foods and any questions in your diary.",
+      "current": "和儿科医生聊聊什么适合你的宝宝。把新尝试的食物和任何疑问记在日记里。",
+      "reviewed": "和儿科医生聊聊什么适合你的宝宝。把新尝试的食物和任何疑问记在日记里。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#7/phase/title",
+      "context": "Weeks 37 to 46: phase title",
+      "en": "Pulling Up and Pointing",
+      "current": "扶站与指物",
+      "reviewed": "扶站与指物",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#7/phase/summary",
+      "context": "Weeks 37 to 46: phase summary",
+      "en": "Many babies pull to stand, cruise along furniture, point, and understand a few simple words around now.",
+      "current": "许多宝宝现在会扶着东西站起来、沿着家具横向挪步、用手指物，并听懂几个简单的词。",
+      "reviewed": "许多宝宝现在会扶着东西站起来、沿着家具横向挪步、用手指物，并听懂几个简单的词。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#7/phase/notice/0",
+      "context": "Weeks 37 to 46: what you might notice",
+      "en": "Pulling up on sturdy furniture",
+      "current": "扶着结实的家具站起来",
+      "reviewed": "扶着结实的家具站起来",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#7/phase/notice/1",
+      "context": "Weeks 37 to 46: what you might notice",
+      "en": "Pointing at things they find interesting",
+      "current": "指着感兴趣的东西",
+      "reviewed": "指着感兴趣的东西",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#7/phase/notice/2",
+      "context": "Weeks 37 to 46: what you might notice",
+      "en": "Responding to simple words like no or bye",
+      "current": "对“不”“再见”之类的简单词语有反应",
+      "reviewed": "对“不”“再见”之类的简单词语有反应",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#7/phase/support/0",
+      "context": "Weeks 37 to 46: ways to support",
+      "en": "Say the name of what your baby points at",
+      "current": "宝宝指着什么，就说出那样东西的名字",
+      "reviewed": "宝宝指着什么，就说出那样东西的名字",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#7/phase/support/1",
+      "context": "Weeks 37 to 46: ways to support",
+      "en": "Clap and wave together",
+      "current": "一起拍手、挥手",
+      "reviewed": "一起拍手、挥手",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#7/phase/support/2",
+      "context": "Weeks 37 to 46: ways to support",
+      "en": "Let baby cruise along a safe sofa",
+      "current": "让宝宝扶着安全的沙发横向挪步",
+      "reviewed": "让宝宝扶着安全的沙发横向挪步",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#7/focusCards/0/title",
+      "context": "Weeks 37 to 46: safety_care card, title",
+      "en": "Lower the Crib Mattress",
+      "current": "降低婴儿床床垫",
+      "reviewed": "降低婴儿床床垫",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#7/focusCards/0/preview",
+      "context": "Weeks 37 to 46: safety_care card, preview",
+      "en": "Once your baby pulls to stand, lower the crib mattress to its lowest setting.",
+      "current": "宝宝一旦能扶着站起来，就把婴儿床床垫调到最低位置。",
+      "reviewed": "宝宝一旦能扶着站起来，就把婴儿床床垫调到最低位置。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#7/focusCards/0/detail",
+      "context": "Weeks 37 to 46: safety_care card, detail",
+      "en": "Keep hot drinks and cords away from table edges. Standing babies can reach higher than you expect.",
+      "current": "热饮和电线要远离桌边。站起来的宝宝能够到的地方比你想象的更高。",
+      "reviewed": "热饮和电线要远离桌边。站起来的宝宝能够到的地方比你想象的更高。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#7/focusCards/1/title",
+      "context": "Weeks 37 to 46: play_connection card, title",
+      "en": "Point-and-Name Books",
+      "current": "指一指，说一说的图画书",
+      "reviewed": "指一指，说一说的图画书",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#7/focusCards/1/preview",
+      "context": "Weeks 37 to 46: play_connection card, preview",
+      "en": "Share picture books and name what your baby points to. Clapping and waving games are fun too.",
+      "current": "一起看图画书，并说出宝宝所指的东西的名字。拍手和挥手的游戏也很有趣。",
+      "reviewed": "一起看图画书，并说出宝宝所指的东西的名字。拍手和挥手的游戏也很有趣。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#7/focusCards/1/detail",
+      "context": "Weeks 37 to 46: play_connection card, detail",
+      "en": "Short, repeated words work best. Follow your baby's lead on which page to linger on.",
+      "current": "简短、重复的词语效果最好。翻到哪一页多停留，就跟着宝宝的兴趣来。",
+      "reviewed": "简短、重复的词语效果最好。翻到哪一页多停留，就跟着宝宝的兴趣来。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#7/focusCards/2/title",
+      "context": "Weeks 37 to 46: health_routine card, title",
+      "en": "Toward Two Daytime Naps",
+      "current": "向一天两次白天小睡过渡",
+      "reviewed": "向一天两次白天小睡过渡",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#7/focusCards/2/preview",
+      "context": "Weeks 37 to 46: health_routine card, preview",
+      "en": "Many babies shift toward two predictable daytime naps. Practicing sips from a cup can start now.",
+      "current": "许多宝宝会逐渐过渡到每天两次规律的白天小睡。现在可以开始练习用杯子喝水了。",
+      "reviewed": "许多宝宝会逐渐过渡到每天两次规律的白天小睡。现在可以开始练习用杯子喝水了。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#7/focusCards/2/detail",
+      "context": "Weeks 37 to 46: health_routine card, detail",
+      "en": "Naps settle at different times for each baby. Offer small sips of water from an open cup with help.",
+      "current": "每个宝宝稳定下来的时间不同。在你的帮助下，让宝宝用敞口杯小口喝水。",
+      "reviewed": "每个宝宝稳定下来的时间不同。在你的帮助下，让宝宝用敞口杯小口喝水。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#8/phase/title",
+      "context": "Weeks 47 to 52: phase title",
+      "en": "First Steps and First Words",
+      "current": "迈出第一步，说出第一个词",
+      "reviewed": "迈出第一步，说出第一个词",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#8/phase/summary",
+      "context": "Weeks 47 to 52: phase summary",
+      "en": "Many babies stand for a moment, try early words or gestures, and show big curiosity about the world.",
+      "current": "许多宝宝现在能短暂站立、尝试说出最初的词语或做手势，并对周围的世界充满好奇。",
+      "reviewed": "许多宝宝现在能短暂站立、尝试说出最初的词语或做手势，并对周围的世界充满好奇。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#8/phase/notice/0",
+      "context": "Weeks 47 to 52: what you might notice",
+      "en": "Standing alone for a few moments",
+      "current": "独自站立片刻",
+      "reviewed": "独自站立片刻",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#8/phase/notice/1",
+      "context": "Weeks 47 to 52: what you might notice",
+      "en": "Waving, pointing, or saying a first word",
+      "current": "挥手、指物，或说出第一个词",
+      "reviewed": "挥手、指物，或说出第一个词",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#8/phase/notice/2",
+      "context": "Weeks 47 to 52: what you might notice",
+      "en": "Exploring everything with hands and mouth",
+      "current": "用手和嘴探索一切",
+      "reviewed": "用手和嘴探索一切",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#8/phase/support/0",
+      "context": "Weeks 47 to 52: ways to support",
+      "en": "Celebrate each try with a cheer",
+      "current": "每一次尝试都为宝宝欢呼庆祝",
+      "reviewed": "每一次尝试都为宝宝欢呼庆祝",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#8/phase/support/1",
+      "context": "Weeks 47 to 52: ways to support",
+      "en": "Name body parts during bath time",
+      "current": "洗澡时说出身体各部位的名称",
+      "reviewed": "洗澡时说出身体各部位的名称",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#8/phase/support/2",
+      "context": "Weeks 47 to 52: ways to support",
+      "en": "Offer simple stacking games on the floor",
+      "current": "在地板上玩简单的叠叠乐游戏",
+      "reviewed": "在地板上玩简单的叠叠乐游戏",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#8/focusCards/0/title",
+      "context": "Weeks 47 to 52: safety_care card, title",
+      "en": "Choking Hazards and Car Seat",
+      "current": "噎呛风险与安全座椅",
+      "reviewed": "噎呛风险与安全座椅",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#8/focusCards/0/preview",
+      "context": "Weeks 47 to 52: safety_care card, preview",
+      "en": "Cut finger foods small and soft, stay with baby while eating, and re-check car seat limits.",
+      "current": "手指食物要切得小而软，宝宝进食时要守在身边，并重新检查安全座椅的使用限制。",
+      "reviewed": "手指食物要切得小而软，宝宝进食时要守在身边，并重新检查安全座椅的使用限制。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#8/focusCards/0/detail",
+      "context": "Weeks 47 to 52: safety_care card, detail",
+      "en": "Avoid whole nuts, whole grapes, and hard chunks. The car seat label lists height and weight limits; move up only when your baby outgrows them.",
+      "current": "避免整颗坚果、整颗葡萄和硬块食物。安全座椅标签上写有身高和体重限制；只有宝宝超出限制时才换更大的座椅。",
+      "reviewed": "避免整颗坚果、整颗葡萄和硬块食物。安全座椅标签上写有身高和体重限制；只有宝宝超出限制时才换更大的座椅。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#8/focusCards/1/title",
+      "context": "Weeks 47 to 52: play_connection card, title",
+      "en": "Stacking and Body-Part Names",
+      "current": "叠叠乐与认识身体部位",
+      "reviewed": "叠叠乐与认识身体部位",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#8/focusCards/1/preview",
+      "context": "Weeks 47 to 52: play_connection card, preview",
+      "en": "Try stacking cups or boxes, and name body parts at bath time. Hold hands for practice steps.",
+      "current": "试试叠杯子或盒子，洗澡时说出身体各部位的名称。牵着宝宝的手练习迈步。",
+      "reviewed": "试试叠杯子或盒子，洗澡时说出身体各部位的名称。牵着宝宝的手练习迈步。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#8/focusCards/1/detail",
+      "context": "Weeks 47 to 52: play_connection card, detail",
+      "en": "Small steps count. Name a nose, toes, and tummy and let your baby touch each one. Hold both hands for gentle practice steps.",
+      "current": "每一小步都值得肯定。说出鼻子、脚趾和肚子，让宝宝逐一摸一摸。牵住宝宝的双手，轻轻练习迈步。",
+      "reviewed": "每一小步都值得肯定。说出鼻子、脚趾和肚子，让宝宝逐一摸一摸。牵住宝宝的双手，轻轻练习迈步。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#8/focusCards/2/title",
+      "context": "Weeks 47 to 52: health_routine card, title",
+      "en": "Twelve-Month Checkup",
+      "current": "十二个月体检",
+      "reviewed": "十二个月体检",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#8/focusCards/2/preview",
+      "context": "Weeks 47 to 52: health_routine card, preview",
+      "en": "A twelve-month checkup and vaccines are common. Some families also review the move from bottles.",
+      "current": "十二个月时做体检并接种疫苗很常见。有些家庭也会在这时讨论如何告别奶瓶。",
+      "reviewed": "十二个月时做体检并接种疫苗很常见。有些家庭也会在这时讨论如何告别奶瓶。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/weeks.json#8/focusCards/2/detail",
+      "context": "Weeks 47 to 52: health_routine card, detail",
+      "en": "Ask your doctor about changes from formula or bottles. Write down questions about sleep, food, and new skills.",
+      "current": "向医生咨询配方奶或奶瓶方面的变化。把关于睡眠、饮食和新技能的问题写下来。",
+      "reviewed": "向医生咨询配方奶或奶瓶方面的变化。把关于睡眠、饮食和新技能的问题写下来。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#au-hepb-1",
+      "context": "vaccine name",
+      "en": "Hepatitis B (birth dose)",
+      "current": "乙肝（出生剂）",
+      "reviewed": "乙肝（出生剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#au-6in1-1",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 1)",
+      "current": "六合一（第1剂）",
+      "reviewed": "六合一（第1剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#au-pcv-1",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 1)",
+      "current": "肺炎球菌（第1剂）",
+      "reviewed": "肺炎球菌（第1剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#au-rv-1",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 1)",
+      "current": "轮状病毒（第1剂）",
+      "reviewed": "轮状病毒（第1剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#au-6in1-2",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 2)",
+      "current": "六合一（第2剂）",
+      "reviewed": "六合一（第2剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#au-pcv-2",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 2)",
+      "current": "肺炎球菌（第2剂）",
+      "reviewed": "肺炎球菌（第2剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#au-rv-2",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 2)",
+      "current": "轮状病毒（第2剂）",
+      "reviewed": "轮状病毒（第2剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#au-6in1-3",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 3)",
+      "current": "六合一（第3剂）",
+      "reviewed": "六合一（第3剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#au-pcv-3",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 3)",
+      "current": "肺炎球菌（第3剂）",
+      "reviewed": "肺炎球菌（第3剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#au-menacwy-1",
+      "context": "vaccine name",
+      "en": "Meningococcal ACWY (dose 1)",
+      "current": "脑膜炎球菌 ACWY（第1剂）",
+      "reviewed": "脑膜炎球菌 ACWY（第1剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#au-mmr-1",
+      "context": "vaccine name",
+      "en": "MMR (dose 1)",
+      "current": "MMR（麻腮风）（第1剂）",
+      "reviewed": "MMR（麻腮风）（第1剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#au-hib-4",
+      "context": "vaccine name",
+      "en": "Hib (booster)",
+      "current": "Hib（加强针）",
+      "reviewed": "Hib（加强针）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#au-dtap-4",
+      "context": "vaccine name",
+      "en": "DTaP (dose 4)",
+      "current": "DTaP（第4剂）",
+      "reviewed": "DTaP（第4剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#au-mmrv-2",
+      "context": "vaccine name",
+      "en": "MMRV (dose 2)",
+      "current": "MMRV（麻腮风水痘）（第2剂）",
+      "reviewed": "MMRV（麻腮风水痘）（第2剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#uk-6in1-1",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 1)",
+      "current": "六合一（第1剂）",
+      "reviewed": "六合一（第1剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#uk-menb-1",
+      "context": "vaccine name",
+      "en": "Meningitis B (dose 1)",
+      "current": "B 型脑膜炎（第1剂）",
+      "reviewed": "B 型脑膜炎（第1剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#uk-rv-1",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 1)",
+      "current": "轮状病毒（第1剂）",
+      "reviewed": "轮状病毒（第1剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#uk-6in1-2",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 2)",
+      "current": "六合一（第2剂）",
+      "reviewed": "六合一（第2剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#uk-menb-2",
+      "context": "vaccine name",
+      "en": "Meningitis B (dose 2)",
+      "current": "B 型脑膜炎（第2剂）",
+      "reviewed": "B 型脑膜炎（第2剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#uk-rv-2",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 2)",
+      "current": "轮状病毒（第2剂）",
+      "reviewed": "轮状病毒（第2剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#uk-6in1-3",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 3)",
+      "current": "六合一（第3剂）",
+      "reviewed": "六合一（第3剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#uk-pcv-1",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 1)",
+      "current": "肺炎球菌（第1剂）",
+      "reviewed": "肺炎球菌（第1剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#uk-menb-3",
+      "context": "vaccine name",
+      "en": "Meningitis B (dose 3)",
+      "current": "B 型脑膜炎（第3剂）",
+      "reviewed": "B 型脑膜炎（第3剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#uk-mmr-1",
+      "context": "vaccine name",
+      "en": "MMR (dose 1)",
+      "current": "MMR（麻腮风）（第1剂）",
+      "reviewed": "MMR（麻腮风）（第1剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#uk-pcv-2",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 2)",
+      "current": "肺炎球菌（第2剂）",
+      "reviewed": "肺炎球菌（第2剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#us-hepb-1",
+      "context": "vaccine name",
+      "en": "Hepatitis B (dose 1)",
+      "current": "乙肝（第1剂）",
+      "reviewed": "乙肝（第1剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#us-hepb-2",
+      "context": "vaccine name",
+      "en": "Hepatitis B (dose 2)",
+      "current": "乙肝（第2剂）",
+      "reviewed": "乙肝（第2剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#us-rv-1",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 1)",
+      "current": "轮状病毒（第1剂）",
+      "reviewed": "轮状病毒（第1剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#us-dtap-1",
+      "context": "vaccine name",
+      "en": "DTaP (dose 1)",
+      "current": "DTaP（第1剂）",
+      "reviewed": "DTaP（第1剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#us-hib-1",
+      "context": "vaccine name",
+      "en": "Hib (dose 1)",
+      "current": "Hib（第1剂）",
+      "reviewed": "Hib（第1剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#us-pcv-1",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 1)",
+      "current": "肺炎球菌（第1剂）",
+      "reviewed": "肺炎球菌（第1剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#us-ipv-1",
+      "context": "vaccine name",
+      "en": "Polio (dose 1)",
+      "current": "脊髓灰质炎（第1剂）",
+      "reviewed": "脊髓灰质炎（第1剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#us-rv-2",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 2)",
+      "current": "轮状病毒（第2剂）",
+      "reviewed": "轮状病毒（第2剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#us-dtap-2",
+      "context": "vaccine name",
+      "en": "DTaP (dose 2)",
+      "current": "DTaP（第2剂）",
+      "reviewed": "DTaP（第2剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#us-hib-2",
+      "context": "vaccine name",
+      "en": "Hib (dose 2)",
+      "current": "Hib（第2剂）",
+      "reviewed": "Hib（第2剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#us-pcv-2",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 2)",
+      "current": "肺炎球菌（第2剂）",
+      "reviewed": "肺炎球菌（第2剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#us-ipv-2",
+      "context": "vaccine name",
+      "en": "Polio (dose 2)",
+      "current": "脊髓灰质炎（第2剂）",
+      "reviewed": "脊髓灰质炎（第2剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#us-hepb-3",
+      "context": "vaccine name",
+      "en": "Hepatitis B (dose 3)",
+      "current": "乙肝（第3剂）",
+      "reviewed": "乙肝（第3剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#us-dtap-3",
+      "context": "vaccine name",
+      "en": "DTaP (dose 3)",
+      "current": "DTaP（第3剂）",
+      "reviewed": "DTaP（第3剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#us-pcv-3",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 3)",
+      "current": "肺炎球菌（第3剂）",
+      "reviewed": "肺炎球菌（第3剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#us-ipv-3",
+      "context": "vaccine name",
+      "en": "Polio (dose 3)",
+      "current": "脊髓灰质炎（第3剂）",
+      "reviewed": "脊髓灰质炎（第3剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#us-hib-3",
+      "context": "vaccine name",
+      "en": "Hib (booster)",
+      "current": "Hib（加强针）",
+      "reviewed": "Hib（加强针）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#us-pcv-4",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 4)",
+      "current": "肺炎球菌（第4剂）",
+      "reviewed": "肺炎球菌（第4剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#us-mmr-1",
+      "context": "vaccine name",
+      "en": "MMR (dose 1)",
+      "current": "MMR（麻腮风）（第1剂）",
+      "reviewed": "MMR（麻腮风）（第1剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#us-var-1",
+      "context": "vaccine name",
+      "en": "Chickenpox (dose 1)",
+      "current": "水痘（第1剂）",
+      "reviewed": "水痘（第1剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#us-hepa-1",
+      "context": "vaccine name",
+      "en": "Hepatitis A (dose 1)",
+      "current": "甲肝（第1剂）",
+      "reviewed": "甲肝（第1剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#us-dtap-4",
+      "context": "vaccine name",
+      "en": "DTaP (dose 4)",
+      "current": "DTaP（第4剂）",
+      "reviewed": "DTaP（第4剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#us-hepa-2",
+      "context": "vaccine name",
+      "en": "Hepatitis A (dose 2)",
+      "current": "甲肝（第2剂）",
+      "reviewed": "甲肝（第2剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#vn-bcg",
+      "context": "vaccine name",
+      "en": "BCG (tuberculosis)",
+      "current": "BCG（卡介苗，结核病）",
+      "reviewed": "BCG（卡介苗，结核病）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#vn-hepb-1",
+      "context": "vaccine name",
+      "en": "Hepatitis B (birth dose)",
+      "current": "乙肝（出生剂）",
+      "reviewed": "乙肝（出生剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#vn-5in1-1",
+      "context": "vaccine name",
+      "en": "5-in-1 DTP-HepB-Hib (dose 1)",
+      "current": "五合一 DTP-HepB-Hib（第1剂）",
+      "reviewed": "五合一 DTP-HepB-Hib（第1剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#vn-opv-1",
+      "context": "vaccine name",
+      "en": "Oral polio (dose 1)",
+      "current": "口服脊髓灰质炎（OPV）（第1剂）",
+      "reviewed": "口服脊髓灰质炎（OPV）（第1剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#vn-5in1-2",
+      "context": "vaccine name",
+      "en": "5-in-1 DTP-HepB-Hib (dose 2)",
+      "current": "五合一 DTP-HepB-Hib（第2剂）",
+      "reviewed": "五合一 DTP-HepB-Hib（第2剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#vn-opv-2",
+      "context": "vaccine name",
+      "en": "Oral polio (dose 2)",
+      "current": "口服脊髓灰质炎（OPV）（第2剂）",
+      "reviewed": "口服脊髓灰质炎（OPV）（第2剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#vn-5in1-3",
+      "context": "vaccine name",
+      "en": "5-in-1 DTP-HepB-Hib (dose 3)",
+      "current": "五合一 DTP-HepB-Hib（第3剂）",
+      "reviewed": "五合一 DTP-HepB-Hib（第3剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#vn-opv-3",
+      "context": "vaccine name",
+      "en": "Oral polio (dose 3)",
+      "current": "口服脊髓灰质炎（OPV）（第3剂）",
+      "reviewed": "口服脊髓灰质炎（OPV）（第3剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#vn-ipv-1",
+      "context": "vaccine name",
+      "en": "Injected polio (dose 1)",
+      "current": "注射脊髓灰质炎（IPV）（第1剂）",
+      "reviewed": "注射脊髓灰质炎（IPV）（第1剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#vn-ipv-2",
+      "context": "vaccine name",
+      "en": "Injected polio (dose 2)",
+      "current": "注射脊髓灰质炎（IPV）（第2剂）",
+      "reviewed": "注射脊髓灰质炎（IPV）（第2剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#vn-measles-1",
+      "context": "vaccine name",
+      "en": "Measles (dose 1)",
+      "current": "麻疹（第1剂）",
+      "reviewed": "麻疹（第1剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#vn-je-1",
+      "context": "vaccine name",
+      "en": "Japanese encephalitis (dose 1)",
+      "current": "乙脑（第1剂）",
+      "reviewed": "乙脑（第1剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#vn-je-2",
+      "context": "vaccine name",
+      "en": "Japanese encephalitis (dose 2)",
+      "current": "乙脑（第2剂）",
+      "reviewed": "乙脑（第2剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#vn-dtp-4",
+      "context": "vaccine name",
+      "en": "DTP (dose 4)",
+      "current": "DTP（第4剂）",
+      "reviewed": "DTP（第4剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#vn-mr-2",
+      "context": "vaccine name",
+      "en": "Measles-rubella (dose 2)",
+      "current": "麻风（MR）（第2剂）",
+      "reviewed": "麻风（MR）（第2剂）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/zh-Hans/vaccines.json#vn-je-3",
+      "context": "vaccine name",
+      "en": "Japanese encephalitis (dose 3)",
+      "current": "乙脑（第3剂）",
+      "reviewed": "乙脑（第3剂）",
+      "comment": ""
+    }
+  ]
+}

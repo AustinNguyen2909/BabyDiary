@@ -115,7 +115,7 @@ Email [locnguyen3039@gmail.com](mailto:locnguyen3039@gmail.com) with any questio
 
 ## Owner notes (not published)
 
-Checked against the code on 2026-12-29: `mobile/src/lib/events.ts`, `monitoring.ts`, `feedback.ts`, `remote-config.ts`, `mobile/firebase.json`, `backend/src/`. Change the policy first if any of them sends something new. Store answers: `docs/store_listing.md`. Google Analytics (owner, 2026-12-29): Google Signals off, data retention 14 months. Deletion requests: "Delete report" in the admin portal, steps in `admin/README.md`.
+Checked against the code on 2026-12-29: `mobile/src/lib/events.ts`, `monitoring.ts`, `feedback.ts`, `remote-config.ts`, `mobile/firebase.json`, `backend/src/`. Change the policy first if any of them sends something new. Store answers: `content/store/store_listing.md`. Google Analytics (owner, 2026-12-29): Google Signals off, data retention 14 months. Deletion requests: "Delete report" in the admin portal, steps in `admin/README.md`.
 
 Still open:
 - **Lawyer check**, especially GDPR (EU/UK), CCPA/CPRA (California) and Vietnam's Personal Data Protection Law, including whether sending feedback and diagnostics to Cloudflare and Google needs a cross-border transfer assessment.

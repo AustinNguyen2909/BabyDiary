@@ -1,0 +1,2780 @@
+{
+  "reviewer": "Native Japanese speaker",
+  "howTo": "Change only `reviewed`. Use `comment` or `notes` for questions. Keep words in {braces}, and never change `id` or `current`. Fill in `reviewedBy` and `reviewedOn` when done.",
+  "questions": [
+    "Is it correct, natural and warm for a new parent?"
+  ],
+  "reviewedBy": "",
+  "reviewedOn": "",
+  "notes": "",
+  "items": [
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.cancel",
+      "en": "Cancel",
+      "current": "キャンセル",
+      "reviewed": "キャンセル",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.switchHint",
+      "en": "Switch, edit or add a baby",
+      "current": "赤ちゃんの切り替え・編集・追加",
+      "reviewed": "赤ちゃんの切り替え・編集・追加",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#babyMenu.edit",
+      "en": "Edit {name}",
+      "current": "{name}を編集",
+      "reviewed": "{name}を編集",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#editBaby.title",
+      "en": "Edit baby",
+      "current": "赤ちゃんを編集",
+      "reviewed": "赤ちゃんを編集",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#addBaby.title",
+      "en": "Add a baby",
+      "current": "赤ちゃんを追加",
+      "reviewed": "赤ちゃんを追加",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.forBaby",
+      "en": "For {name}",
+      "current": "{name}の記録",
+      "reviewed": "{name}の記録",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.alsoFor",
+      "en": "Also save for {name}",
+      "current": "{name}にも保存",
+      "reviewed": "{name}にも保存",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.save",
+      "en": "Save",
+      "current": "保存",
+      "reviewed": "保存",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.back",
+      "en": "Back",
+      "current": "戻る",
+      "reviewed": "戻る",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.clear",
+      "en": "Clear",
+      "current": "入力を消去",
+      "reviewed": "入力を消去",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.loading",
+      "en": "Loading",
+      "current": "読み込み中",
+      "reviewed": "読み込み中",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.delete",
+      "en": "Delete",
+      "current": "削除",
+      "reviewed": "削除",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.play",
+      "en": "Play",
+      "current": "再生",
+      "reviewed": "再生",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.pause",
+      "en": "Pause",
+      "current": "一時停止",
+      "reviewed": "一時停止",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.date",
+      "en": "Date",
+      "current": "日付",
+      "reviewed": "日付",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.note",
+      "en": "Note",
+      "current": "メモ",
+      "reviewed": "メモ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.babyName",
+      "en": "Baby's name",
+      "current": "赤ちゃんの名前",
+      "reviewed": "赤ちゃんの名前",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.namePlaceholder",
+      "en": "What do you call your baby?",
+      "current": "赤ちゃんを何と呼んでいますか？",
+      "reviewed": "赤ちゃんを何と呼んでいますか？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.notePlaceholder",
+      "en": "Anything you want to remember",
+      "current": "覚えておきたいことを自由に",
+      "reviewed": "覚えておきたいことを自由に",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.example",
+      "en": "e.g. {value}",
+      "current": "例：{value}",
+      "reviewed": "例：{value}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.birthDate",
+      "en": "Birth date",
+      "current": "生年月日",
+      "reviewed": "生年月日",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.dueDate",
+      "en": "Due date",
+      "current": "出産予定日",
+      "reviewed": "出産予定日",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.addDueDate",
+      "en": "Add due date",
+      "current": "出産予定日を追加",
+      "reviewed": "出産予定日を追加",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.country",
+      "en": "Country",
+      "current": "国",
+      "reviewed": "国",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#country.US",
+      "en": "United States",
+      "current": "アメリカ",
+      "reviewed": "アメリカ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#country.GB",
+      "en": "United Kingdom",
+      "current": "イギリス",
+      "reviewed": "イギリス",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#country.VN",
+      "en": "Vietnam",
+      "current": "ベトナム",
+      "reviewed": "ベトナム",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#country.AU",
+      "en": "Australia",
+      "current": "オーストラリア",
+      "reviewed": "オーストラリア",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.language",
+      "en": "Language",
+      "current": "言語",
+      "reviewed": "言語",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.countryWhy",
+      "en": "Used to pick your baby's vaccine schedule and reminders.",
+      "current": "赤ちゃんの予防接種スケジュールとリマインダーを決めるために使います。",
+      "reviewed": "赤ちゃんの予防接種スケジュールとリマインダーを決めるために使います。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.close",
+      "en": "Close",
+      "current": "閉じる",
+      "reviewed": "閉じる",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.other",
+      "en": "Other",
+      "current": "その他",
+      "reviewed": "その他",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.leaps",
+      "en": "Show developmental leap windows",
+      "current": "発達の節目の時期を表示",
+      "reviewed": "発達の節目の時期を表示",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.nameRequired",
+      "en": "Please enter a name",
+      "current": "名前を入力してください",
+      "reviewed": "名前を入力してください",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.saveFailed",
+      "en": "Couldn't save. Please try again.",
+      "current": "保存できませんでした。もう一度お試しください。",
+      "reviewed": "保存できませんでした。もう一度お試しください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.dateRange",
+      "en": "Choose a date between {from} and today.",
+      "current": "{from}から今日までの日付を選んでください。",
+      "reviewed": "{from}から今日までの日付を選んでください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#common.voiceNote",
+      "en": "voice note",
+      "current": "ボイスメモ",
+      "reviewed": "ボイスメモ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#voice.play",
+      "en": "Play voice note",
+      "current": "ボイスメモを再生",
+      "reviewed": "ボイスメモを再生",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#voice.pause",
+      "en": "Pause voice note",
+      "current": "ボイスメモを一時停止",
+      "reviewed": "ボイスメモを一時停止",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#voice.delete",
+      "en": "Delete voice note",
+      "current": "ボイスメモを削除",
+      "reviewed": "ボイスメモを削除",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#age.week_one",
+      "en": "{count} week",
+      "current": "{count}週間",
+      "reviewed": "{count}週間",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#age.week_other",
+      "en": "{count} weeks",
+      "current": "{count}週間",
+      "reviewed": "{count}週間",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#age.day_one",
+      "en": "{count} day",
+      "current": "{count}日",
+      "reviewed": "{count}日",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#age.day_other",
+      "en": "{count} days",
+      "current": "{count}日",
+      "reviewed": "{count}日",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#age.month_one",
+      "en": "{count} month",
+      "current": "{count}か月",
+      "reviewed": "{count}か月",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#age.month_other",
+      "en": "{count} months",
+      "current": "{count}か月",
+      "reviewed": "{count}か月",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#age.sep",
+      "en": ", ",
+      "current": "",
+      "reviewed": "",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#age.adjusted",
+      "en": "Adjusted: {age}",
+      "current": "修正月齢：{age}",
+      "reviewed": "修正月齢：{age}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#age.wasOld",
+      "en": "{name} was {age} old",
+      "current": "{name}は生後{age}でした",
+      "reviewed": "{name}は生後{age}でした",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#cat.diary",
+      "en": "Diary",
+      "current": "日記",
+      "reviewed": "日記",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#cat.milestone",
+      "en": "Milestone",
+      "current": "できたこと",
+      "reviewed": "できたこと",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#cat.vaccine",
+      "en": "Vaccine",
+      "current": "予防接種",
+      "reviewed": "予防接種",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#cat.health",
+      "en": "Health",
+      "current": "健康",
+      "reviewed": "健康",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#milestone.firstSmile",
+      "en": "First smile",
+      "current": "初めての笑顔",
+      "reviewed": "初めての笑顔",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#milestone.rolledOver",
+      "en": "Rolled over",
+      "current": "寝返り",
+      "reviewed": "寝返り",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#milestone.satUp",
+      "en": "Sat up",
+      "current": "お座り",
+      "reviewed": "お座り",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#milestone.firstTooth",
+      "en": "First tooth",
+      "current": "初めての歯",
+      "reviewed": "初めての歯",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#milestone.crawled",
+      "en": "Crawled",
+      "current": "ハイハイ",
+      "reviewed": "ハイハイ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#milestone.firstWord",
+      "en": "First word",
+      "current": "初めての言葉",
+      "reviewed": "初めての言葉",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#milestone.firstSteps",
+      "en": "First steps",
+      "current": "初めての一歩",
+      "reviewed": "初めての一歩",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#milestone.firstSolids",
+      "en": "First solids",
+      "current": "離乳食デビュー",
+      "reviewed": "離乳食デビュー",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#tab.home",
+      "en": "Home",
+      "current": "ホーム",
+      "reviewed": "ホーム",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#tab.calendar",
+      "en": "Calendar",
+      "current": "カレンダー",
+      "reviewed": "カレンダー",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#tab.add",
+      "en": "Add a memory",
+      "current": "思い出を追加",
+      "reviewed": "思い出を追加",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#add.event",
+      "en": "Event",
+      "current": "できごと",
+      "reviewed": "できごと",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#root.openError",
+      "en": "Couldn't open your diary. Please restart the app.",
+      "current": "日記を開けませんでした。アプリを再起動してください。",
+      "reviewed": "日記を開けませんでした。アプリを再起動してください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.settings",
+      "en": "Settings",
+      "current": "設定",
+      "reviewed": "設定",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.ageHintAdjusted",
+      "en": "Double tap to show adjusted age",
+      "current": "ダブルタップで修正月齢を表示",
+      "reviewed": "ダブルタップで修正月齢を表示",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.ageHintChronological",
+      "en": "Double tap to show chronological age",
+      "current": "ダブルタップで実際の月齢を表示",
+      "reviewed": "ダブルタップで実際の月齢を表示",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.vaccinesCatchUp",
+      "en": "Vaccines to catch up on",
+      "current": "まだ受けていない予防接種",
+      "reviewed": "まだ受けていない予防接種",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.vaccinesSoon",
+      "en": "Vaccines due soon",
+      "current": "もうすぐ予防接種",
+      "reviewed": "もうすぐ予防接種",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.recommendedFrom",
+      "en": "Recommended from {date}",
+      "current": "{date}から接種できます",
+      "reviewed": "{date}から接種できます",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.dueToday",
+      "en": "Due today",
+      "current": "今日が接種日です",
+      "reviewed": "今日が接種日です",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.dueIn_one",
+      "en": "Due in {count} day",
+      "current": "あと{count}日",
+      "reviewed": "あと{count}日",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.dueIn_other",
+      "en": "Due in {count} days",
+      "current": "あと{count}日",
+      "reviewed": "あと{count}日",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.logDone",
+      "en": "Log done",
+      "current": "記録する",
+      "reviewed": "記録する",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.phaseEyebrow",
+      "en": "Week {week} · Developmental phase",
+      "current": "{week}週目 · 発達の時期",
+      "reviewed": "{week}週目 · 発達の時期",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.noticeHeading",
+      "en": "What you might notice",
+      "current": "こんな様子が見られるかも",
+      "reviewed": "こんな様子が見られるかも",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.supportHeading",
+      "en": "Simple ways to support",
+      "current": "簡単なサポートのしかた",
+      "reviewed": "簡単なサポートのしかた",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.hideDetails",
+      "en": "Hide details",
+      "current": "詳細を閉じる",
+      "reviewed": "詳細を閉じる",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.showDetails",
+      "en": "What you might notice · Ways to support",
+      "current": "見られる様子 · サポートのしかた",
+      "reviewed": "見られる様子 · サポートのしかた",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.focusSection",
+      "en": "What to pay attention to",
+      "current": "気をつけたいこと",
+      "reviewed": "気をつけたいこと",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.focusSafety",
+      "en": "Safety",
+      "current": "安全",
+      "reviewed": "安全",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.focusPlay",
+      "en": "Play",
+      "current": "あそび",
+      "reviewed": "あそび",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.focusHealth",
+      "en": "Health",
+      "current": "健康",
+      "reviewed": "健康",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.hideWeek",
+      "en": "Hide for this week",
+      "current": "今週は表示しない",
+      "reviewed": "今週は表示しない",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.recentMemory",
+      "en": "Recent memory",
+      "current": "最近の思い出",
+      "reviewed": "最近の思い出",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.memoryPhoto",
+      "en": "Memory photo",
+      "current": "思い出の写真",
+      "reviewed": "思い出の写真",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.voiceNote",
+      "en": "Voice note · {duration}",
+      "current": "ボイスメモ · {duration}",
+      "reviewed": "ボイスメモ · {duration}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.addToday",
+      "en": "Add today's note",
+      "current": "今日のメモを追加",
+      "reviewed": "今日のメモを追加",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.otdTitle",
+      "en": "On this day",
+      "current": "この日の思い出",
+      "reviewed": "この日の思い出",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.otdMonths_one",
+      "en": "{count} month ago",
+      "current": "{count}か月前",
+      "reviewed": "{count}か月前",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.otdMonths_other",
+      "en": "{count} months ago",
+      "current": "{count}か月前",
+      "reviewed": "{count}か月前",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.otdYears_one",
+      "en": "{count} year ago",
+      "current": "{count}年前",
+      "reviewed": "{count}年前",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.otdYears_other",
+      "en": "{count} years ago",
+      "current": "{count}年前",
+      "reviewed": "{count}年前",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.monthDayMonths_one",
+      "en": "{name} is {count} month today",
+      "current": "今日で{name}は生後{count}か月",
+      "reviewed": "今日で{name}は生後{count}か月",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.monthDayMonths_other",
+      "en": "{name} is {count} months today",
+      "current": "今日で{name}は生後{count}か月",
+      "reviewed": "今日で{name}は生後{count}か月",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.monthDayYears_one",
+      "en": "{name} is {count} year today",
+      "current": "今日で{name}は{count}歳",
+      "reviewed": "今日で{name}は{count}歳",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.monthDayYears_other",
+      "en": "{name} is {count} years today",
+      "current": "今日で{name}は{count}歳",
+      "reviewed": "今日で{name}は{count}歳",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.monthDayPhoto",
+      "en": "Take this month's photo",
+      "current": "今月の写真を撮る",
+      "reviewed": "今月の写真を撮る",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#cal.filterAll",
+      "en": "All",
+      "current": "すべて",
+      "reviewed": "すべて",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#cal.filterMilestone",
+      "en": "Milestones",
+      "current": "できたこと",
+      "reviewed": "できたこと",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#cal.filterVaccine",
+      "en": "Vaccines",
+      "current": "予防接種",
+      "reviewed": "予防接種",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#cal.filterHealth",
+      "en": "Health",
+      "current": "健康",
+      "reviewed": "健康",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#cal.filterDiary",
+      "en": "Diary",
+      "current": "日記",
+      "reviewed": "日記",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#cal.filterPhotos",
+      "en": "With photos",
+      "current": "写真あり",
+      "reviewed": "写真あり",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#cal.filter",
+      "en": "Filter",
+      "current": "絞り込み",
+      "reviewed": "絞り込み",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#cal.birthday",
+      "en": "{name}'s birthday",
+      "current": "{name}の誕生日",
+      "reviewed": "{name}の誕生日",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#cal.conception",
+      "en": "Estimated conception",
+      "current": "推定受胎日",
+      "reviewed": "推定受胎日",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#cal.vaccineDue",
+      "en": "Vaccine due",
+      "current": "予防接種の予定日",
+      "reviewed": "予防接種の予定日",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#cal.entries_one",
+      "en": "{count} entry",
+      "current": "{count}件",
+      "reviewed": "{count}件",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#cal.entries_other",
+      "en": "{count} entries",
+      "current": "{count}件",
+      "reviewed": "{count}件",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#search.title",
+      "en": "Search",
+      "current": "検索",
+      "reviewed": "検索",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#search.placeholder",
+      "en": "Search notes and milestones",
+      "current": "メモとできたことを検索",
+      "reviewed": "メモとできたことを検索",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#search.open",
+      "en": "Search",
+      "current": "検索",
+      "reviewed": "検索",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#search.age",
+      "en": "Age",
+      "current": "月齢",
+      "reviewed": "月齢",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#search.anyAge",
+      "en": "Any age",
+      "current": "すべての月齢",
+      "reviewed": "すべての月齢",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#search.empty",
+      "en": "No entries match",
+      "current": "一致する記録はありません",
+      "reviewed": "一致する記録はありません",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#firsts.title",
+      "en": "Firsts",
+      "current": "できたこと",
+      "reviewed": "できたこと",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#firsts.open",
+      "en": "Firsts",
+      "current": "できたこと",
+      "reviewed": "できたこと",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#firsts.empty",
+      "en": "Milestones you log will appear here, oldest first.",
+      "current": "記録したできたことがここに並びます。",
+      "reviewed": "記録したできたことがここに並びます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#day.empty",
+      "en": "Nothing saved for this day yet.",
+      "current": "この日の記録はまだありません。",
+      "reviewed": "この日の記録はまだありません。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#day.emptySub",
+      "en": "Quiet days are part of growing too.",
+      "current": "おだやかな日も、成長の一部です。",
+      "reviewed": "おだやかな日も、成長の一部です。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#day.add",
+      "en": "Add to this day",
+      "current": "この日に追加",
+      "reviewed": "この日に追加",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#day.editEntry",
+      "en": "Edit {category} entry",
+      "current": "{category}の記録を編集",
+      "reviewed": "{category}の記録を編集",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#day.beforeBirth",
+      "en": "{age} before {name} was born",
+      "current": "{name}が生まれる{age}前",
+      "reviewed": "{name}が生まれる{age}前",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#day.vaccinesDue",
+      "en": "Vaccines due on this day",
+      "current": "この日が予定の予防接種",
+      "reviewed": "この日が予定の予防接種",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.new",
+      "en": "New entry",
+      "current": "新しい記録",
+      "reviewed": "新しい記録",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.edit",
+      "en": "Edit entry",
+      "current": "記録を編集",
+      "reviewed": "記録を編集",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.notePlaceholder",
+      "en": "What happened today?",
+      "current": "今日はどんな一日でしたか？",
+      "reviewed": "今日はどんな一日でしたか？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.photo",
+      "en": "Photo {n}",
+      "current": "写真{n}",
+      "reviewed": "写真{n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.removePhoto",
+      "en": "Remove photo {n}",
+      "current": "写真{n}を削除",
+      "reviewed": "写真{n}を削除",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.addPhotos",
+      "en": "Add photos",
+      "current": "写真を追加",
+      "reviewed": "写真を追加",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.recording",
+      "en": "Recording",
+      "current": "録音中",
+      "reviewed": "録音中",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.stop",
+      "en": "Stop",
+      "current": "停止",
+      "reviewed": "停止",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.stopRecording",
+      "en": "Stop recording",
+      "current": "録音を停止",
+      "reviewed": "録音を停止",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.record",
+      "en": "Record a voice note",
+      "current": "ボイスメモを録音",
+      "reviewed": "ボイスメモを録音",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.tapToStart",
+      "en": "Tap to start",
+      "current": "タップして開始",
+      "reviewed": "タップして開始",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.voiceLimit",
+      "en": "Up to {n} min",
+      "current": "最長{n}分",
+      "reviewed": "最長{n}分",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#viewer.count",
+      "en": "{n} of {total}",
+      "current": "{n} / {total}",
+      "reviewed": "{n} / {total}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.micOff",
+      "en": "The microphone is off for Baby Journal. You can turn it on in Settings to record voice notes.",
+      "current": "Baby Journalのマイクがオフになっています。ボイスメモを録音するには、設定でオンにしてください。",
+      "reviewed": "Baby Journalのマイクがオフになっています。ボイスメモを録音するには、設定でオンにしてください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.errLoad",
+      "en": "Couldn't load this entry.",
+      "current": "この記録を読み込めませんでした。",
+      "reviewed": "この記録を読み込めませんでした。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.errPhotos",
+      "en": "Couldn't open your photos. Please try again.",
+      "current": "写真を開けませんでした。もう一度お試しください。",
+      "reviewed": "写真を開けませんでした。もう一度お試しください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.errRecordStart",
+      "en": "Couldn't start recording. Please try again.",
+      "current": "録音を始められませんでした。もう一度お試しください。",
+      "reviewed": "録音を始められませんでした。もう一度お試しください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.errRecordSave",
+      "en": "Couldn't save the recording. Please try again.",
+      "current": "録音を保存できませんでした。もう一度お試しください。",
+      "reviewed": "録音を保存できませんでした。もう一度お試しください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.errMedia",
+      "en": "That photo or voice note couldn't be added. Please try again.",
+      "current": "写真またはボイスメモを追加できませんでした。もう一度お試しください。",
+      "reviewed": "写真またはボイスメモを追加できませんでした。もう一度お試しください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.errDelete",
+      "en": "Couldn't delete. Please try again.",
+      "current": "削除できませんでした。もう一度お試しください。",
+      "reviewed": "削除できませんでした。もう一度お試しください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.savedTitle",
+      "en": "Saved",
+      "current": "保存しました",
+      "reviewed": "保存しました",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.partialPhotos_one",
+      "en": "One photo couldn't be added.",
+      "current": "写真1枚を追加できませんでした。",
+      "reviewed": "写真1枚を追加できませんでした。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.partialPhotos_other",
+      "en": "{count} photos couldn't be added.",
+      "current": "写真{count}枚を追加できませんでした。",
+      "reviewed": "写真{count}枚を追加できませんでした。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.partialVoice",
+      "en": "The voice note couldn't be added.",
+      "current": "ボイスメモを追加できませんでした。",
+      "reviewed": "ボイスメモを追加できませんでした。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.partialBoth_one",
+      "en": "One photo and the voice note couldn't be added.",
+      "current": "写真1枚とボイスメモを追加できませんでした。",
+      "reviewed": "写真1枚とボイスメモを追加できませんでした。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.partialBoth_other",
+      "en": "{count} photos and the voice note couldn't be added.",
+      "current": "写真{count}枚とボイスメモを追加できませんでした。",
+      "reviewed": "写真{count}枚とボイスメモを追加できませんでした。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.deleteEntry",
+      "en": "Delete entry",
+      "current": "記録を削除",
+      "reviewed": "記録を削除",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.deleteTitle",
+      "en": "Delete this entry?",
+      "current": "この記録を削除しますか？",
+      "reviewed": "この記録を削除しますか？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#compose.deleteBody",
+      "en": "The note, photos and voice note will be removed from this device.",
+      "current": "メモ、写真、ボイスメモがこの端末から削除されます。",
+      "reviewed": "メモ、写真、ボイスメモがこの端末から削除されます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#draft.restored",
+      "en": "Draft restored",
+      "current": "下書きを復元しました",
+      "reviewed": "下書きを復元しました",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#draft.discard",
+      "en": "Discard",
+      "current": "破棄",
+      "reviewed": "破棄",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#draft.choiceTitle",
+      "en": "You have an unfinished entry",
+      "current": "書きかけの記録があります",
+      "reviewed": "書きかけの記録があります",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#draft.choiceBody",
+      "en": "From {date}. Continue it, or discard it to open this one.",
+      "current": "{date}の記録です。続けるか、破棄してこの記録を開いてください。",
+      "reviewed": "{date}の記録です。続けるか、破棄してこの記録を開いてください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#draft.continue",
+      "en": "Continue draft",
+      "current": "下書きを続ける",
+      "reviewed": "下書きを続ける",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#draft.drop",
+      "en": "Discard draft",
+      "current": "下書きを破棄",
+      "reviewed": "下書きを破棄",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#vaccine.eyebrow",
+      "en": "Log immunization",
+      "current": "予防接種の記録",
+      "reviewed": "予防接種の記録",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#vaccine.title",
+      "en": "Log vaccines done",
+      "current": "接種済みを記録",
+      "reviewed": "接種済みを記録",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#vaccine.dateGiven",
+      "en": "Date given",
+      "current": "接種日",
+      "reviewed": "接種日",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#vaccine.note",
+      "en": "Note (optional)",
+      "current": "メモ（任意）",
+      "reviewed": "メモ（任意）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#vaccine.save",
+      "en": "Save record",
+      "current": "記録を保存",
+      "reviewed": "記録を保存",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#backup.title",
+      "en": "Keep a copy of your diary",
+      "current": "日記のコピーを保存しましょう",
+      "reviewed": "日記のコピーを保存しましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#backup.bodyExported",
+      "en": "{n} new entries since your last export on {date}. Save a fresh copy somewhere safe.",
+      "current": "{date}の前回のエクスポート以降、{n}件の新しい記録があります。新しいコピーを安全な場所に保存してください。",
+      "reviewed": "{date}の前回のエクスポート以降、{n}件の新しい記録があります。新しいコピーを安全な場所に保存してください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#backup.bodyNever",
+      "en": "You have {n} entries. Save a copy somewhere safe, in case this phone is lost.",
+      "current": "記録が{n}件あります。このスマートフォンをなくした場合に備えて、安全な場所にコピーを保存してください。",
+      "reviewed": "記録が{n}件あります。このスマートフォンをなくした場合に備えて、安全な場所にコピーを保存してください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#onb.welcome",
+      "en": "Welcome",
+      "current": "ようこそ",
+      "reviewed": "ようこそ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#onb.continue",
+      "en": "Continue",
+      "current": "次へ",
+      "reviewed": "次へ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#onb.remindTitle",
+      "en": "Remind me before vaccines?",
+      "current": "予防接種の前にお知らせしますか？",
+      "reviewed": "予防接種の前にお知らせしますか？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#onb.remindBody",
+      "en": "We'll send a gentle note a week before and the day before. Reminders are set on this phone and nothing is sent to us.",
+      "current": "1週間前と前日に、やさしくお知らせします。お知らせはこのスマートフォンで設定され、私たちには何も送信されません。",
+      "reviewed": "1週間前と前日に、やさしくお知らせします。お知らせはこのスマートフォンで設定され、私たちには何も送信されません。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#onb.remindYes",
+      "en": "Yes, remind me",
+      "current": "お知らせする",
+      "reviewed": "お知らせする",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#onb.notNow",
+      "en": "Not now",
+      "current": "今はしない",
+      "reviewed": "今はしない",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.allBabies",
+      "en": "For all babies",
+      "current": "すべての赤ちゃん共通",
+      "reviewed": "すべての赤ちゃん共通",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.yourData",
+      "en": "Your data",
+      "current": "あなたのデータ",
+      "reviewed": "あなたのデータ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.exportShort",
+      "en": "Export",
+      "current": "書き出し",
+      "reviewed": "書き出し",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.importShort",
+      "en": "Import",
+      "current": "読み込み",
+      "reviewed": "読み込み",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.reminders",
+      "en": "Vaccine reminders",
+      "current": "予防接種のお知らせ",
+      "reviewed": "予防接種のお知らせ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.remindersHelper",
+      "en": "A gentle note a week before and the day before.",
+      "current": "1週間前と前日にやさしくお知らせします。",
+      "reviewed": "1週間前と前日にやさしくお知らせします。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.notifOff",
+      "en": "Notifications are off in your phone's system settings.",
+      "current": "スマートフォンの設定で通知がオフになっています。",
+      "reviewed": "スマートフォンの設定で通知がオフになっています。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.bookTitle",
+      "en": "Memory book",
+      "current": "思い出の本",
+      "reviewed": "思い出の本",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.bookHelper",
+      "en": "A keepsake PDF of one year, a page per month, to share or print.",
+      "current": "1年分の思い出をPDFにまとめます。1か月につき1ページ。共有や印刷ができます。",
+      "reviewed": "1年分の思い出をPDFにまとめます。1か月につき1ページ。共有や印刷ができます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.bookButton",
+      "en": "Create memory book",
+      "current": "思い出の本を作る",
+      "reviewed": "思い出の本を作る",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#book.title",
+      "en": "Memory book",
+      "current": "思い出の本",
+      "reviewed": "思い出の本",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#book.year",
+      "en": "Year {n}",
+      "current": "{n}年目",
+      "reviewed": "{n}年目",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#book.create",
+      "en": "Create",
+      "current": "作成",
+      "reviewed": "作成",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#book.busy",
+      "en": "Preparing month {n} of {total}",
+      "current": "{total}か月中{n}か月目を準備中",
+      "reviewed": "{total}か月中{n}か月目を準備中",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#book.empty",
+      "en": "Nothing to put in a book for this year yet.",
+      "current": "この年にはまだ本に載せる記録がありません。",
+      "reviewed": "この年にはまだ本に載せる記録がありません。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#book.error",
+      "en": "Couldn't create the book right now. Please try again.",
+      "current": "今は本を作成できませんでした。もう一度お試しください。",
+      "reviewed": "今は本を作成できませんでした。もう一度お試しください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#book.born",
+      "en": "Born {date}",
+      "current": "{date}生まれ",
+      "reviewed": "{date}生まれ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#book.firstMonth",
+      "en": "First month",
+      "current": "最初の1か月",
+      "reviewed": "最初の1か月",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#book.beforeBirth",
+      "en": "Before birth",
+      "current": "生まれる前",
+      "reviewed": "生まれる前",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#book.dialog",
+      "en": "Save your memory book",
+      "current": "思い出の本を保存",
+      "reviewed": "思い出の本を保存",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#book.voice_one",
+      "en": "{count} voice note recorded",
+      "current": "音声メモ{count}件",
+      "reviewed": "音声メモ{count}件",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#book.voice_other",
+      "en": "{count} voice notes recorded",
+      "current": "音声メモ{count}件",
+      "reviewed": "音声メモ{count}件",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.stays",
+      "en": "Your diary is kept on this phone. Baby Journal has no account and never sends it anywhere. Your phone's own backup may include it.",
+      "current": "日記はこのスマートフォンに保存されます。Baby Journalにアカウントはなく、日記をどこにも送信しません。スマートフォン自体のバックアップに含まれることがあります。",
+      "reviewed": "日記はこのスマートフォンに保存されます。Baby Journalにアカウントはなく、日記をどこにも送信しません。スマートフォン自体のバックアップに含まれることがあります。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#lock.setting",
+      "en": "App lock",
+      "current": "アプリロック",
+      "reviewed": "アプリロック",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#lock.limit",
+      "en": "This is a screen lock only. It does not encrypt your diary or exported backups.",
+      "current": "画面ロックのみです。日記や書き出したバックアップは暗号化されません。",
+      "reviewed": "画面ロックのみです。日記や書き出したバックアップは暗号化されません。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#consent.title",
+      "en": "Help improve Baby Journal?",
+      "current": "Baby Journalの改善にご協力いただけますか？",
+      "reviewed": "Baby Journalの改善にご協力いただけますか？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#consent.body",
+      "en": "Sends crash reports and anonymous usage. Never your diary, photos or your baby's details.",
+      "current": "クラッシュレポートと匿名の利用状況を送信します。日記、写真、赤ちゃんの情報は送信しません。",
+      "reviewed": "クラッシュレポートと匿名の利用状況を送信します。日記、写真、赤ちゃんの情報は送信しません。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#consent.yes",
+      "en": "Share",
+      "current": "共有する",
+      "reviewed": "共有する",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#consent.no",
+      "en": "Not now",
+      "current": "今はしない",
+      "reviewed": "今はしない",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#crash.title",
+      "en": "Baby Journal closed unexpectedly",
+      "current": "Baby Journalが予期せず終了しました",
+      "reviewed": "Baby Journalが予期せず終了しました",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#crash.sendBody",
+      "en": "Send the crash report? It never includes your diary, photos or your baby's details.",
+      "current": "クラッシュレポートを送信しますか？日記、写真、赤ちゃんの情報は一切含まれません。",
+      "reviewed": "クラッシュレポートを送信しますか？日記、写真、赤ちゃんの情報は一切含まれません。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#crash.send",
+      "en": "Send",
+      "current": "送信する",
+      "reviewed": "送信する",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#crash.dontSend",
+      "en": "Don't send",
+      "current": "送信しない",
+      "reviewed": "送信しない",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#crash.tell",
+      "en": "Tell us what happened",
+      "current": "何が起きたか伝える",
+      "reviewed": "何が起きたか伝える",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#crash.sentBody",
+      "en": "A crash report was sent. Tell us what happened?",
+      "current": "クラッシュレポートを送信しました。何が起きたか教えていただけますか？",
+      "reviewed": "クラッシュレポートを送信しました。何が起きたか教えていただけますか？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#crash.notNow",
+      "en": "Not now",
+      "current": "今はしない",
+      "reviewed": "今はしない",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.diagnostics",
+      "en": "Share crash reports and usage",
+      "current": "クラッシュレポートと利用状況を共有",
+      "reviewed": "クラッシュレポートと利用状況を共有",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.diagnosticsHelper",
+      "en": "Crash reports and anonymous usage only. Never your diary, photos or your baby's details. You can change this any time.",
+      "current": "クラッシュレポートと匿名の利用状況のみです。日記、写真、赤ちゃんの情報は送信しません。いつでも変更できます。",
+      "reviewed": "クラッシュレポートと匿名の利用状況のみです。日記、写真、赤ちゃんの情報は送信しません。いつでも変更できます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#lock.noPasscode",
+      "en": "Set a passcode on this phone first, then you can turn on the app lock.",
+      "current": "先にこのスマートフォンにパスコードを設定すると、アプリロックを使えます。",
+      "reviewed": "先にこのスマートフォンにパスコードを設定すると、アプリロックを使えます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#lock.prompt",
+      "en": "Unlock your diary",
+      "current": "日記のロックを解除",
+      "reviewed": "日記のロックを解除",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#lock.title",
+      "en": "Baby Journal is locked",
+      "current": "Baby Journalはロック中です",
+      "reviewed": "Baby Journalはロック中です",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#lock.line",
+      "en": "Your diary is private. Unlock to continue.",
+      "current": "日記は非公開です。ロックを解除して続けてください。",
+      "reviewed": "日記は非公開です。ロックを解除して続けてください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#lock.unlock",
+      "en": "Unlock",
+      "current": "ロック解除",
+      "reviewed": "ロック解除",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.deleteBaby",
+      "en": "Delete {name}'s diary",
+      "current": "{name}の日記を削除",
+      "reviewed": "{name}の日記を削除",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#deleteBaby.title",
+      "en": "Delete {name}'s diary?",
+      "current": "{name}の日記を削除しますか？",
+      "reviewed": "{name}の日記を削除しますか？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#deleteBaby.body_one",
+      "en": "This removes {count} entry with its photos and voice notes from this phone. It can't be undone.",
+      "current": "このスマートフォンから、{count}件の記録と写真、ボイスメモを削除します。元に戻すことはできません。",
+      "reviewed": "このスマートフォンから、{count}件の記録と写真、ボイスメモを削除します。元に戻すことはできません。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#deleteBaby.body_other",
+      "en": "This removes {count} entries with their photos and voice notes from this phone. It can't be undone.",
+      "current": "このスマートフォンから、{count}件の記録と写真、ボイスメモを削除します。元に戻すことはできません。",
+      "reviewed": "このスマートフォンから、{count}件の記録と写真、ボイスメモを削除します。元に戻すことはできません。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#deleteBaby.typeLabel",
+      "en": "Type {name} to confirm",
+      "current": "確認のため「{name}」と入力してください",
+      "reviewed": "確認のため「{name}」と入力してください",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#deleteBaby.namePlaceholder",
+      "en": "The baby's name",
+      "current": "赤ちゃんの名前",
+      "reviewed": "赤ちゃんの名前",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#deleteBaby.error",
+      "en": "Couldn't delete. Nothing was changed, so you can try again.",
+      "current": "削除できませんでした。何も変更されていないので、もう一度お試しください。",
+      "reviewed": "削除できませんでした。何も変更されていないので、もう一度お試しください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.exportHelper",
+      "en": "A single ZIP with your entries, photos and voice notes, to keep somewhere safe.",
+      "current": "記録、写真、音声メモを1つのZIPにまとめて、安全な場所に保管できます。",
+      "reviewed": "記録、写真、音声メモを1つのZIPにまとめて、安全な場所に保管できます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.exportButton",
+      "en": "Export my data",
+      "current": "データを書き出す",
+      "reviewed": "データを書き出す",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.exportBusy",
+      "en": "Preparing your export…",
+      "current": "書き出しを準備しています…",
+      "reviewed": "書き出しを準備しています…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.exportProgress",
+      "en": "Preparing {n} of {total}…",
+      "current": "{total}件中{n}件を準備しています…",
+      "reviewed": "{total}件中{n}件を準備しています…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.exportError",
+      "en": "Couldn't export right now. Please try again.",
+      "current": "いま書き出せませんでした。もう一度お試しください。",
+      "reviewed": "いま書き出せませんでした。もう一度お試しください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.exportNoSpace",
+      "en": "Not enough free space to make the export. Free up some space and try again.",
+      "current": "書き出しに必要な空き容量がありません。空き容量を増やして、もう一度お試しください。",
+      "reviewed": "書き出しに必要な空き容量がありません。空き容量を増やして、もう一度お試しください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.exportDialog",
+      "en": "Save your baby diary",
+      "current": "赤ちゃんの日記を保存",
+      "reviewed": "赤ちゃんの日記を保存",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.restoreHelper",
+      "en": "Bring back a diary from an export ZIP made by Baby Journal.",
+      "current": "Baby Journalで書き出したZIPから日記を復元します。",
+      "reviewed": "Baby Journalで書き出したZIPから日記を復元します。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.button",
+      "en": "Restore from a backup",
+      "current": "バックアップから復元",
+      "reviewed": "バックアップから復元",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.busy",
+      "en": "Checking the backup…",
+      "current": "バックアップを確認しています…",
+      "reviewed": "バックアップを確認しています…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.confirmTitle",
+      "en": "Replace this diary?",
+      "current": "この日記を置き換えますか？",
+      "reviewed": "この日記を置き換えますか？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.inBackup",
+      "en": "In the backup",
+      "current": "バックアップの内容",
+      "reviewed": "バックアップの内容",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.onPhone",
+      "en": "On this phone now",
+      "current": "現在このスマートフォンにある内容",
+      "reviewed": "現在このスマートフォンにある内容",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.baby",
+      "en": "Baby: {name}",
+      "current": "赤ちゃん：{name}",
+      "reviewed": "赤ちゃん：{name}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.exported",
+      "en": "Exported on {date}",
+      "current": "書き出し日：{date}",
+      "reviewed": "書き出し日：{date}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.entries",
+      "en": "Entries: {n}",
+      "current": "記録：{n}",
+      "reviewed": "記録：{n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.photos",
+      "en": "Photos: {n}",
+      "current": "写真：{n}",
+      "reviewed": "写真：{n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.voice",
+      "en": "Voice notes: {n}",
+      "current": "音声メモ：{n}",
+      "reviewed": "音声メモ：{n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.warning",
+      "en": "Restoring replaces everything on this phone with the backup. It can't be undone.",
+      "current": "復元すると、このスマートフォンの内容はすべてバックアップに置き換わります。元に戻せません。",
+      "reviewed": "復元すると、このスマートフォンの内容はすべてバックアップに置き換わります。元に戻せません。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.exportFirst",
+      "en": "Export first",
+      "current": "先に書き出す",
+      "reviewed": "先に書き出す",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.replace",
+      "en": "Replace",
+      "current": "置き換える",
+      "reviewed": "置き換える",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.restoringTitle",
+      "en": "Restoring your diary",
+      "current": "日記を復元しています",
+      "reviewed": "日記を復元しています",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.restoring",
+      "en": "Restoring…",
+      "current": "復元しています…",
+      "reviewed": "復元しています…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.progress",
+      "en": "Restoring {n} of {total}…",
+      "current": "{total}件中{n}件を復元しています…",
+      "reviewed": "{total}件中{n}件を復元しています…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.keepOpen",
+      "en": "Keep the app open until this finishes.",
+      "current": "完了するまでアプリを開いたままにしてください。",
+      "reviewed": "完了するまでアプリを開いたままにしてください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.doneTitle",
+      "en": "Backup restored",
+      "current": "バックアップを復元しました",
+      "reviewed": "バックアップを復元しました",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.done",
+      "en": "Done",
+      "current": "完了",
+      "reviewed": "完了",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.missingCount",
+      "en": "Files missing from the backup: {n}",
+      "current": "バックアップにないファイル：{n}",
+      "reviewed": "バックアップにないファイル：{n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.missingDays",
+      "en": "Missing on these days: {days}",
+      "current": "ファイルがない日：{days}",
+      "reviewed": "ファイルがない日：{days}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.missingDaysMore",
+      "en": "Missing on these days: {days}, and more",
+      "current": "ファイルがない日：{days}ほか",
+      "reviewed": "ファイルがない日：{days}ほか",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.err.notBackup",
+      "en": "This file is not a complete Baby Journal backup. It may be another kind of file, or a download that did not finish. Nothing on this phone was changed.",
+      "current": "このファイルは完全なBaby Journalのバックアップではありません。別の種類のファイルか、ダウンロードが完了していない可能性があります。このスマートフォンの内容は変更されていません。",
+      "reviewed": "このファイルは完全なBaby Journalのバックアップではありません。別の種類のファイルか、ダウンロードが完了していない可能性があります。このスマートフォンの内容は変更されていません。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.err.damaged",
+      "en": "This backup looks damaged and can't be read. Nothing on this phone was changed.",
+      "current": "このバックアップは破損しているようで、読み込めません。このスマートフォンの内容は変更されていません。",
+      "reviewed": "このバックアップは破損しているようで、読み込めません。このスマートフォンの内容は変更されていません。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.err.newer",
+      "en": "This backup was made by a newer version of Baby Journal. Update the app first. Nothing on this phone was changed.",
+      "current": "このバックアップは新しいバージョンのBaby Journalで作成されました。先にアプリを更新してください。このスマートフォンの内容は変更されていません。",
+      "reviewed": "このバックアップは新しいバージョンのBaby Journalで作成されました。先にアプリを更新してください。このスマートフォンの内容は変更されていません。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.err.noSpace",
+      "en": "Not enough free space to restore this backup. Free up some space and try again. Nothing on this phone was changed.",
+      "current": "このバックアップを復元するための空き容量がありません。空き容量を増やして、もう一度お試しください。このスマートフォンの内容は変更されていません。",
+      "reviewed": "このバックアップを復元するための空き容量がありません。空き容量を増やして、もう一度お試しください。このスマートフォンの内容は変更されていません。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#restore.err.other",
+      "en": "Couldn't restore this backup. Nothing on this phone was changed. Please try again.",
+      "current": "このバックアップを復元できませんでした。このスマートフォンの内容は変更されていません。もう一度お試しください。",
+      "reviewed": "このバックアップを復元できませんでした。このスマートフォンの内容は変更されていません。もう一度お試しください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.appearance",
+      "en": "Appearance",
+      "current": "外観",
+      "reviewed": "外観",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.darkMode",
+      "en": "Dark mode",
+      "current": "ダークモード",
+      "reviewed": "ダークモード",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.primaryColour",
+      "en": "Primary color",
+      "current": "メインカラー",
+      "reviewed": "メインカラー",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.colour.orange",
+      "en": "Orange",
+      "current": "オレンジ",
+      "reviewed": "オレンジ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.colour.pink",
+      "en": "Pink",
+      "current": "ピンク",
+      "reviewed": "ピンク",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#settings.colour.green",
+      "en": "Green",
+      "current": "グリーン",
+      "reviewed": "グリーン",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#reminder.channel",
+      "en": "Vaccine reminders",
+      "current": "予防接種のお知らせ",
+      "reviewed": "予防接種のお知らせ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#reminder.title",
+      "en": "Vaccines coming up",
+      "current": "もうすぐ予防接種です",
+      "reviewed": "もうすぐ予防接種です",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#reminder.bodyWeek",
+      "en": "{name}'s vaccines are coming up next week: {names}",
+      "current": "{name}の予防接種が来週です：{names}",
+      "reviewed": "{name}の予防接種が来週です：{names}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#reminder.bodyDay",
+      "en": "{name}'s vaccines are tomorrow: {names}",
+      "current": "{name}の予防接種は明日です：{names}",
+      "reviewed": "{name}の予防接種は明日です：{names}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#share.title",
+      "en": "Share memory",
+      "current": "思い出をシェア",
+      "reviewed": "思い出をシェア",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#share.open",
+      "en": "Share this memory",
+      "current": "この思い出をシェア",
+      "reviewed": "この思い出をシェア",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#share.name",
+      "en": "Show name",
+      "current": "名前を表示",
+      "reviewed": "名前を表示",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#share.age",
+      "en": "Show age",
+      "current": "月齢を表示",
+      "reviewed": "月齢を表示",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#share.go",
+      "en": "Share",
+      "current": "シェア",
+      "reviewed": "シェア",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#share.error",
+      "en": "Couldn't share this memory. Please try again.",
+      "current": "この思い出をシェアできませんでした。もう一度お試しください。",
+      "reviewed": "この思い出をシェアできませんでした。もう一度お試しください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#share.mark",
+      "en": "Baby Journal",
+      "current": "Baby Journal",
+      "reviewed": "Baby Journal",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#home.health",
+      "en": "Health",
+      "current": "健康",
+      "reviewed": "健康",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.title",
+      "en": "Health",
+      "current": "健康",
+      "reviewed": "健康",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.empty",
+      "en": "Temperatures, symptoms, medicines and doctor visits you note will appear here.",
+      "current": "記録した体温、症状、薬、受診がここに表示されます。",
+      "reviewed": "記録した体温、症状、薬、受診がここに表示されます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.temperature",
+      "en": "Temperature",
+      "current": "体温",
+      "reviewed": "体温",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.symptom",
+      "en": "Symptom",
+      "current": "症状",
+      "reviewed": "症状",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.medicine",
+      "en": "Medicine",
+      "current": "薬",
+      "reviewed": "薬",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.visit",
+      "en": "Doctor visit",
+      "current": "受診",
+      "reviewed": "受診",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.tempValue",
+      "en": "{value} °C",
+      "current": "{value} °C",
+      "reviewed": "{value} °C",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.tempLabel",
+      "en": "Temperature (°C)",
+      "current": "体温（°C）",
+      "reviewed": "体温（°C）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.tempPlaceholder",
+      "en": "e.g. 37.5",
+      "current": "例：37.5",
+      "reviewed": "例：37.5",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.checkNumber",
+      "en": "Please check this number",
+      "current": "この数字をご確認ください",
+      "reviewed": "この数字をご確認ください",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.symptomPlaceholder",
+      "en": "What did you notice?",
+      "current": "気づいたことは？",
+      "reviewed": "気づいたことは？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.medicinePlaceholder",
+      "en": "Medicine, written as you like",
+      "current": "薬の名前（自由に入力）",
+      "reviewed": "薬の名前（自由に入力）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.visitPlaceholder",
+      "en": "What the doctor said",
+      "current": "先生に言われたこと",
+      "reviewed": "先生に言われたこと",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.note",
+      "en": "Note (optional)",
+      "current": "メモ（任意）",
+      "reviewed": "メモ（任意）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.date",
+      "en": "Date",
+      "current": "日付",
+      "reviewed": "日付",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.time",
+      "en": "Time",
+      "current": "時刻",
+      "reviewed": "時刻",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.deleteTitle",
+      "en": "Delete this note?",
+      "current": "このメモを削除しますか？",
+      "reviewed": "このメモを削除しますか？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.deleteBody",
+      "en": "This can't be undone.",
+      "current": "元に戻せません。",
+      "reviewed": "元に戻せません。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.dayCount_one",
+      "en": "{count} health note",
+      "current": "健康メモ {count}件",
+      "reviewed": "健康メモ {count}件",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.dayCount_other",
+      "en": "{count} health notes",
+      "current": "健康メモ {count}件",
+      "reviewed": "健康メモ {count}件",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.eyebrow",
+      "en": "Health log",
+      "current": "健康の記録",
+      "reviewed": "健康の記録",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.add",
+      "en": "Add a health note",
+      "current": "健康メモを追加",
+      "reviewed": "健康メモを追加",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.allDays",
+      "en": "All days",
+      "current": "すべての日",
+      "reviewed": "すべての日",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#food.title",
+      "en": "First foods",
+      "current": "はじめての食べ物",
+      "reviewed": "はじめての食べ物",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#food.add",
+      "en": "Add a food",
+      "current": "食べ物を追加",
+      "reviewed": "食べ物を追加",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#food.edit",
+      "en": "Edit food",
+      "current": "食べ物を編集",
+      "reviewed": "食べ物を編集",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#food.name",
+      "en": "Food",
+      "current": "食べ物",
+      "reviewed": "食べ物",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#food.namePlaceholder",
+      "en": "e.g. Mashed carrot",
+      "current": "例：にんじんペースト",
+      "reviewed": "例：にんじんペースト",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#food.date",
+      "en": "Date first tried",
+      "current": "はじめて食べた日",
+      "reviewed": "はじめて食べた日",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#food.reaction",
+      "en": "Had a reaction",
+      "current": "反応があった",
+      "reviewed": "反応があった",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#food.note",
+      "en": "Note (optional)",
+      "current": "メモ（任意）",
+      "reviewed": "メモ（任意）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#food.empty",
+      "en": "Foods your baby tries will appear here, oldest first.",
+      "current": "赤ちゃんが試した食べ物が古い順にここに表示されます。",
+      "reviewed": "赤ちゃんが試した食べ物が古い順にここに表示されます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#food.emptyReaction",
+      "en": "No foods marked as had a reaction.",
+      "current": "反応があった食べ物はありません。",
+      "reviewed": "反応があった食べ物はありません。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#food.deleteTitle",
+      "en": "Delete this food?",
+      "current": "この食べ物を削除しますか？",
+      "reviewed": "この食べ物を削除しますか？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#food.deleteBody",
+      "en": "This can't be undone.",
+      "current": "元に戻せません。",
+      "reviewed": "元に戻せません。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.tab.log",
+      "en": "Log",
+      "current": "記録",
+      "reviewed": "記録",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.tab.foods",
+      "en": "Foods",
+      "current": "食べ物",
+      "reviewed": "食べ物",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#health.tab.growth",
+      "en": "Growth",
+      "current": "成長",
+      "reviewed": "成長",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#growth.title",
+      "en": "Growth",
+      "current": "成長",
+      "reviewed": "成長",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#growth.add",
+      "en": "Add a measurement",
+      "current": "測定を追加",
+      "reviewed": "測定を追加",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#growth.edit",
+      "en": "Edit measurement",
+      "current": "測定を編集",
+      "reviewed": "測定を編集",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#growth.empty",
+      "en": "Weight, length and head size you measure will appear here.",
+      "current": "測った体重・身長・頭囲がここに表示されます。",
+      "reviewed": "測った体重・身長・頭囲がここに表示されます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#growth.metric",
+      "en": "kg / cm",
+      "current": "kg / cm",
+      "reviewed": "kg / cm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#growth.imperial",
+      "en": "lb / in",
+      "current": "lb / インチ",
+      "reviewed": "lb / インチ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#growth.weight",
+      "en": "Weight",
+      "current": "体重",
+      "reviewed": "体重",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#growth.length",
+      "en": "Length",
+      "current": "身長",
+      "reviewed": "身長",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#growth.head",
+      "en": "Head",
+      "current": "頭囲",
+      "reviewed": "頭囲",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#growth.date",
+      "en": "Date measured",
+      "current": "測定日",
+      "reviewed": "測定日",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#growth.note",
+      "en": "Note (optional)",
+      "current": "メモ（任意）",
+      "reviewed": "メモ（任意）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#growth.chartEmpty",
+      "en": "Nothing measured yet.",
+      "current": "まだ測定がありません。",
+      "reviewed": "まだ測定がありません。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#growth.chartLabel",
+      "en": "Chart of {measure} over time",
+      "current": "{measure}の推移グラフ",
+      "reviewed": "{measure}の推移グラフ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#growth.deleteTitle",
+      "en": "Delete this measurement?",
+      "current": "この測定を削除しますか？",
+      "reviewed": "この測定を削除しますか？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#growth.deleteBody",
+      "en": "This can't be undone.",
+      "current": "元に戻せません。",
+      "reviewed": "元に戻せません。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#growth.typoTitle",
+      "en": "Is this right?",
+      "current": "この数字で合っていますか？",
+      "reviewed": "この数字で合っていますか？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#growth.typoBody",
+      "en": "{value} looks unusual. You can keep it or change it.",
+      "current": "{value} は珍しい値です。そのままにするか、変更できます。",
+      "reviewed": "{value} は珍しい値です。そのままにするか、変更できます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#growth.keep",
+      "en": "Keep it",
+      "current": "そのまま保存",
+      "reviewed": "そのまま保存",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#growth.change",
+      "en": "Change",
+      "current": "変更する",
+      "reviewed": "変更する",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#growth.unit.kg",
+      "en": "kg",
+      "current": "kg",
+      "reviewed": "kg",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#growth.unit.lb",
+      "en": "lb",
+      "current": "lb",
+      "reviewed": "lb",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#growth.unit.cm",
+      "en": "cm",
+      "current": "cm",
+      "reviewed": "cm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#growth.unit.in",
+      "en": "in",
+      "current": "インチ",
+      "reviewed": "インチ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#summary.open",
+      "en": "Show the doctor",
+      "current": "医師に見せる",
+      "reviewed": "医師に見せる",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#summary.loadError",
+      "en": "Couldn't load the summary. Please try again.",
+      "current": "概要を読み込めませんでした。もう一度お試しください。",
+      "reviewed": "概要を読み込めませんでした。もう一度お試しください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#summary.nothing",
+      "en": "Nothing recorded",
+      "current": "記録なし",
+      "reviewed": "記録なし",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#summary.days_one",
+      "en": "{count} day",
+      "current": "{count}日",
+      "reviewed": "{count}日",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#summary.days_other",
+      "en": "{count} days",
+      "current": "{count}日",
+      "reviewed": "{count}日",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#summary.range",
+      "en": "{from} to {to}",
+      "current": "{from}〜{to}",
+      "reviewed": "{from}〜{to}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#summary.foods",
+      "en": "Foods with a reaction",
+      "current": "反応があった食べ物",
+      "reviewed": "反応があった食べ物",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#summary.vaccines",
+      "en": "Vaccines given",
+      "current": "接種したワクチン",
+      "reviewed": "接種したワクチン",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#help.title",
+      "en": "Help & feedback",
+      "current": "ヘルプとご意見",
+      "reviewed": "ヘルプとご意見",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#help.helper",
+      "en": "Tell us what's wrong or what you'd love. We read every message.",
+      "current": "困っていることや、ほしい機能を教えてください。すべてのメッセージに目を通します。",
+      "reviewed": "困っていることや、ほしい機能を教えてください。すべてのメッセージに目を通します。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#help.problem",
+      "en": "Report a problem",
+      "current": "問題を報告",
+      "reviewed": "問題を報告",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#help.feature",
+      "en": "Suggest a feature",
+      "current": "機能を提案",
+      "reviewed": "機能を提案",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#help.problemShort",
+      "en": "Report",
+      "current": "報告",
+      "reviewed": "報告",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#help.featureShort",
+      "en": "Suggestion",
+      "current": "提案",
+      "reviewed": "提案",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.problemTitle",
+      "en": "Report a problem",
+      "current": "問題を報告",
+      "reviewed": "問題を報告",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.featureTitle",
+      "en": "Suggest a feature",
+      "current": "機能を提案",
+      "reviewed": "機能を提案",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.titleLabel",
+      "en": "Title",
+      "current": "タイトル",
+      "reviewed": "タイトル",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.titlePlaceholderProblem",
+      "en": "A few words about the problem",
+      "current": "不具合をひとことで",
+      "reviewed": "不具合をひとことで",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.titlePlaceholderFeature",
+      "en": "A few words about your idea",
+      "current": "アイデアをひとことで",
+      "reviewed": "アイデアをひとことで",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.whatHappened",
+      "en": "What happened",
+      "current": "何が起きましたか",
+      "reviewed": "何が起きましたか",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.whatWanted",
+      "en": "What you'd like",
+      "current": "ご希望の内容",
+      "reviewed": "ご希望の内容",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.bodyPlaceholderProblem",
+      "en": "What did you do, and what went wrong?",
+      "current": "何をしたら、どんな問題が起きましたか？",
+      "reviewed": "何をしたら、どんな問題が起きましたか？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.bodyPlaceholderFeature",
+      "en": "What would you like Baby Journal to do?",
+      "current": "Baby Journal にどんなことをしてほしいですか？",
+      "reviewed": "Baby Journal にどんなことをしてほしいですか？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.steps",
+      "en": "Steps or how often (optional)",
+      "current": "手順や頻度（任意）",
+      "reviewed": "手順や頻度（任意）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.stepsPlaceholder",
+      "en": "e.g. Every time I open the calendar",
+      "current": "例：カレンダーを開くたびに",
+      "reviewed": "例：カレンダーを開くたびに",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.screenshot",
+      "en": "Screenshot (optional)",
+      "current": "スクリーンショット（任意）",
+      "reviewed": "スクリーンショット（任意）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.addScreenshot",
+      "en": "Add a screenshot",
+      "current": "スクリーンショットを追加",
+      "reviewed": "スクリーンショットを追加",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.removeScreenshot",
+      "en": "Remove screenshot",
+      "current": "スクリーンショットを削除",
+      "reviewed": "スクリーンショットを削除",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.screenshotError",
+      "en": "Couldn't use that picture. Try another one.",
+      "current": "その画像は使えませんでした。別の画像をお試しください。",
+      "reviewed": "その画像は使えませんでした。別の画像をお試しください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.email",
+      "en": "Email for a reply (optional)",
+      "current": "返信用のメールアドレス（任意）",
+      "reviewed": "返信用のメールアドレス（任意）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.emailPlaceholder",
+      "en": "you@example.com",
+      "current": "you@example.com",
+      "reviewed": "you@example.com",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.emailHint",
+      "en": "Without an email we can't reply to you.",
+      "current": "メールアドレスがないと返信できません。",
+      "reviewed": "メールアドレスがないと返信できません。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.emailError",
+      "en": "That email doesn't look right.",
+      "current": "メールアドレスが正しくないようです。",
+      "reviewed": "メールアドレスが正しくないようです。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.device",
+      "en": "Attach device info",
+      "current": "端末情報を添付",
+      "reviewed": "端末情報を添付",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.deviceHelper",
+      "en": "Helps us find the problem. Never your diary, names, photos or dates. This is exactly what is sent:",
+      "current": "問題の特定に役立ちます。日記、名前、写真、日付は含まれません。送信される内容は次のとおりです：",
+      "reviewed": "問題の特定に役立ちます。日記、名前、写真、日付は含まれません。送信される内容は次のとおりです：",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.send",
+      "en": "Send",
+      "current": "送信",
+      "reviewed": "送信",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.count",
+      "en": "{n}/{max}",
+      "current": "{n}/{max}",
+      "reviewed": "{n}/{max}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.titleError",
+      "en": "Add a title (up to {max} characters).",
+      "current": "タイトルを入力してください（{max}文字まで）。",
+      "reviewed": "タイトルを入力してください（{max}文字まで）。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.bodyError",
+      "en": "Write a message (up to {max} characters).",
+      "current": "メッセージを入力してください（{max}文字まで）。",
+      "reviewed": "メッセージを入力してください（{max}文字まで）。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.sent",
+      "en": "Sent. Your reference code is {code}",
+      "current": "送信しました。参照コードは {code} です",
+      "reviewed": "送信しました。参照コードは {code} です",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.saved",
+      "en": "Saved. It will send when you're online.",
+      "current": "保存しました。オンラインになったら送信されます。",
+      "reviewed": "保存しました。オンラインになったら送信されます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.reports",
+      "en": "Your reports",
+      "current": "あなたの報告",
+      "reviewed": "あなたの報告",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.waiting",
+      "en": "Waiting to send",
+      "current": "送信待ち",
+      "reviewed": "送信待ち",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.failed",
+      "en": "Couldn't send",
+      "current": "送信できませんでした",
+      "reviewed": "送信できませんでした",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#feedback.stepsError",
+      "en": "Steps are too long (up to {max} characters).",
+      "current": "手順が長すぎます（{max}文字まで）。",
+      "reviewed": "手順が長すぎます（{max}文字まで）。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#update.title",
+      "en": "Update needed",
+      "current": "アップデートが必要です",
+      "reviewed": "アップデートが必要です",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#update.body",
+      "en": "This version of Baby Journal no longer works. Please update to keep going.",
+      "current": "このバージョンのBaby Journalは使えなくなりました。続けるにはアップデートしてください。",
+      "reviewed": "このバージョンのBaby Journalは使えなくなりました。続けるにはアップデートしてください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#update.safe",
+      "en": "Your diary is safe on this phone.",
+      "current": "日記はこのスマートフォンに安全に保存されています。",
+      "reviewed": "日記はこのスマートフォンに安全に保存されています。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#update.button",
+      "en": "Update",
+      "current": "アップデート",
+      "reviewed": "アップデート",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#update.storeError",
+      "en": "Couldn't open the store. Search for Colly there.",
+      "current": "ストアを開けませんでした。ストアでCollyを検索してください。",
+      "reviewed": "ストアを開けませんでした。ストアでCollyを検索してください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#announcement.title",
+      "en": "News from Baby Journal",
+      "current": "Baby Journalからのお知らせ",
+      "reviewed": "Baby Journalからのお知らせ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ja.ts#announcement.dismiss",
+      "en": "Got it",
+      "current": "OK",
+      "reviewed": "OK",
+      "comment": ""
+    },
+    {
+      "id": "mobile/locales/ja.json#ios/NSPhotoLibraryUsageDescription",
+      "context": "iPhone permission question",
+      "en": "Baby Journal uses your photos so you can add them to diary entries or attach a screenshot to feedback. Diary photos are never uploaded.",
+      "current": "日記に写真を追加したり、ご意見にスクリーンショットを添付したりするために、写真へのアクセスを使用します。日記の写真がアップロードされることはありません。",
+      "reviewed": "日記に写真を追加したり、ご意見にスクリーンショットを添付したりするために、写真へのアクセスを使用します。日記の写真がアップロードされることはありません。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/locales/ja.json#ios/NSMicrophoneUsageDescription",
+      "context": "iPhone permission question",
+      "en": "Baby Journal uses the microphone so you can record voice notes. Baby Journal doesn't upload them.",
+      "current": "ボイスメモを録音するために、マイクを使用します。Baby Journalがアップロードすることはありません。",
+      "reviewed": "ボイスメモを録音するために、マイクを使用します。Baby Journalがアップロードすることはありません。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/locales/ja.json#ios/NSFaceIDUsageDescription",
+      "context": "iPhone permission question",
+      "en": "Baby Journal uses Face ID to unlock your diary when the app lock is on.",
+      "current": "アプリのロックがオンのとき、Baby JournalはFace IDで日記のロックを解除します。",
+      "reviewed": "アプリのロックがオンのとき、Baby JournalはFace IDで日記のロックを解除します。",
+      "comment": ""
+    }
+  ]
+}

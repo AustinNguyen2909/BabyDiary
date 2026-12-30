@@ -9,7 +9,7 @@ BabyDiary is a multi-platform workspace. Each part is its own project with its o
 
 Each folder has its own `DESIGN.md`, `PROGRESS.md` and `VALIDATION.md` (drafts for the parts not built yet). The root `DESIGN.md`, `PROGRESS.md` and `VALIDATION.md` are overviews that link to them and hold the rules shared by every part.
 
-Shared at the root: `docs/` (product spec, plans, store texts), the three overview files, `scripts/` (review), `.claude/` (agents).
+Shared at the root: `docs/` (product spec, plans), `content/` (legal and store texts, and review files for experts and native speakers; how it links to the app: `content/README.md`), the three overview files, `scripts/` (review), `.claude/` (agents).
 
 Paths in `docs/` plans written before 2026-12-19 (`src/…`, `e2e/…`, `app.json`) are relative to `mobile/`.
 

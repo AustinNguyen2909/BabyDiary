@@ -1,0 +1,2780 @@
+{
+  "reviewer": "Native Simplified Chinese speaker",
+  "howTo": "Change only `reviewed`. Use `comment` or `notes` for questions. Keep words in {braces}, and never change `id` or `current`. Fill in `reviewedBy` and `reviewedOn` when done.",
+  "questions": [
+    "Is it correct, natural and warm for a new parent?"
+  ],
+  "reviewedBy": "",
+  "reviewedOn": "",
+  "notes": "",
+  "items": [
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.cancel",
+      "en": "Cancel",
+      "current": "取消",
+      "reviewed": "取消",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.switchHint",
+      "en": "Switch, edit or add a baby",
+      "current": "切换、编辑或添加宝宝",
+      "reviewed": "切换、编辑或添加宝宝",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#babyMenu.edit",
+      "en": "Edit {name}",
+      "current": "编辑{name}",
+      "reviewed": "编辑{name}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#editBaby.title",
+      "en": "Edit baby",
+      "current": "编辑宝宝",
+      "reviewed": "编辑宝宝",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#addBaby.title",
+      "en": "Add a baby",
+      "current": "添加宝宝",
+      "reviewed": "添加宝宝",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.forBaby",
+      "en": "For {name}",
+      "current": "{name}的记录",
+      "reviewed": "{name}的记录",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.alsoFor",
+      "en": "Also save for {name}",
+      "current": "同时保存给{name}",
+      "reviewed": "同时保存给{name}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.save",
+      "en": "Save",
+      "current": "保存",
+      "reviewed": "保存",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.back",
+      "en": "Back",
+      "current": "返回",
+      "reviewed": "返回",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.clear",
+      "en": "Clear",
+      "current": "清除",
+      "reviewed": "清除",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.loading",
+      "en": "Loading",
+      "current": "正在加载",
+      "reviewed": "正在加载",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.delete",
+      "en": "Delete",
+      "current": "删除",
+      "reviewed": "删除",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.play",
+      "en": "Play",
+      "current": "播放",
+      "reviewed": "播放",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.pause",
+      "en": "Pause",
+      "current": "暂停",
+      "reviewed": "暂停",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.date",
+      "en": "Date",
+      "current": "日期",
+      "reviewed": "日期",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.note",
+      "en": "Note",
+      "current": "备注",
+      "reviewed": "备注",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.babyName",
+      "en": "Baby's name",
+      "current": "宝宝的名字",
+      "reviewed": "宝宝的名字",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.namePlaceholder",
+      "en": "What do you call your baby?",
+      "current": "你怎么称呼宝宝？",
+      "reviewed": "你怎么称呼宝宝？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.notePlaceholder",
+      "en": "Anything you want to remember",
+      "current": "任何想记下的事",
+      "reviewed": "任何想记下的事",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.example",
+      "en": "e.g. {value}",
+      "current": "例如：{value}",
+      "reviewed": "例如：{value}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.birthDate",
+      "en": "Birth date",
+      "current": "出生日期",
+      "reviewed": "出生日期",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.dueDate",
+      "en": "Due date",
+      "current": "预产期",
+      "reviewed": "预产期",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.addDueDate",
+      "en": "Add due date",
+      "current": "添加预产期",
+      "reviewed": "添加预产期",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.country",
+      "en": "Country",
+      "current": "国家或地区",
+      "reviewed": "国家或地区",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#country.US",
+      "en": "United States",
+      "current": "美国",
+      "reviewed": "美国",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#country.GB",
+      "en": "United Kingdom",
+      "current": "英国",
+      "reviewed": "英国",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#country.VN",
+      "en": "Vietnam",
+      "current": "越南",
+      "reviewed": "越南",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#country.AU",
+      "en": "Australia",
+      "current": "澳大利亚",
+      "reviewed": "澳大利亚",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.language",
+      "en": "Language",
+      "current": "语言",
+      "reviewed": "语言",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.countryWhy",
+      "en": "Used to pick your baby's vaccine schedule and reminders.",
+      "current": "用于确定宝宝的疫苗接种计划和提醒。",
+      "reviewed": "用于确定宝宝的疫苗接种计划和提醒。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.close",
+      "en": "Close",
+      "current": "关闭",
+      "reviewed": "关闭",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.other",
+      "en": "Other",
+      "current": "其他",
+      "reviewed": "其他",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.leaps",
+      "en": "Show developmental leap windows",
+      "current": "显示发育跃进期",
+      "reviewed": "显示发育跃进期",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.nameRequired",
+      "en": "Please enter a name",
+      "current": "请输入名字",
+      "reviewed": "请输入名字",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.saveFailed",
+      "en": "Couldn't save. Please try again.",
+      "current": "没能保存，请再试一次。",
+      "reviewed": "没能保存，请再试一次。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.dateRange",
+      "en": "Choose a date between {from} and today.",
+      "current": "请选择{from}至今天之间的日期。",
+      "reviewed": "请选择{from}至今天之间的日期。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#common.voiceNote",
+      "en": "voice note",
+      "current": "语音备忘",
+      "reviewed": "语音备忘",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#voice.play",
+      "en": "Play voice note",
+      "current": "播放语音备忘",
+      "reviewed": "播放语音备忘",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#voice.pause",
+      "en": "Pause voice note",
+      "current": "暂停语音备忘",
+      "reviewed": "暂停语音备忘",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#voice.delete",
+      "en": "Delete voice note",
+      "current": "删除语音备忘",
+      "reviewed": "删除语音备忘",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#age.week_one",
+      "en": "{count} week",
+      "current": "{count}周",
+      "reviewed": "{count}周",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#age.week_other",
+      "en": "{count} weeks",
+      "current": "{count}周",
+      "reviewed": "{count}周",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#age.day_one",
+      "en": "{count} day",
+      "current": "{count}天",
+      "reviewed": "{count}天",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#age.day_other",
+      "en": "{count} days",
+      "current": "{count}天",
+      "reviewed": "{count}天",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#age.month_one",
+      "en": "{count} month",
+      "current": "{count}个月",
+      "reviewed": "{count}个月",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#age.month_other",
+      "en": "{count} months",
+      "current": "{count}个月",
+      "reviewed": "{count}个月",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#age.sep",
+      "en": ", ",
+      "current": "",
+      "reviewed": "",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#age.adjusted",
+      "en": "Adjusted: {age}",
+      "current": "矫正月龄：{age}",
+      "reviewed": "矫正月龄：{age}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#age.wasOld",
+      "en": "{name} was {age} old",
+      "current": "{name}出生后{age}",
+      "reviewed": "{name}出生后{age}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#cat.diary",
+      "en": "Diary",
+      "current": "日记",
+      "reviewed": "日记",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#cat.milestone",
+      "en": "Milestone",
+      "current": "里程碑",
+      "reviewed": "里程碑",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#cat.vaccine",
+      "en": "Vaccine",
+      "current": "疫苗",
+      "reviewed": "疫苗",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#cat.health",
+      "en": "Health",
+      "current": "健康",
+      "reviewed": "健康",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#milestone.firstSmile",
+      "en": "First smile",
+      "current": "第一次微笑",
+      "reviewed": "第一次微笑",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#milestone.rolledOver",
+      "en": "Rolled over",
+      "current": "会翻身了",
+      "reviewed": "会翻身了",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#milestone.satUp",
+      "en": "Sat up",
+      "current": "会坐了",
+      "reviewed": "会坐了",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#milestone.firstTooth",
+      "en": "First tooth",
+      "current": "第一颗牙",
+      "reviewed": "第一颗牙",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#milestone.crawled",
+      "en": "Crawled",
+      "current": "会爬了",
+      "reviewed": "会爬了",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#milestone.firstWord",
+      "en": "First word",
+      "current": "第一句话",
+      "reviewed": "第一句话",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#milestone.firstSteps",
+      "en": "First steps",
+      "current": "第一次走路",
+      "reviewed": "第一次走路",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#milestone.firstSolids",
+      "en": "First solids",
+      "current": "第一口辅食",
+      "reviewed": "第一口辅食",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#tab.home",
+      "en": "Home",
+      "current": "首页",
+      "reviewed": "首页",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#tab.calendar",
+      "en": "Calendar",
+      "current": "日历",
+      "reviewed": "日历",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#tab.add",
+      "en": "Add a memory",
+      "current": "添加回忆",
+      "reviewed": "添加回忆",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#add.event",
+      "en": "Event",
+      "current": "事件",
+      "reviewed": "事件",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#root.openError",
+      "en": "Couldn't open your diary. Please restart the app.",
+      "current": "没能打开你的日记，请重新启动应用。",
+      "reviewed": "没能打开你的日记，请重新启动应用。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.settings",
+      "en": "Settings",
+      "current": "设置",
+      "reviewed": "设置",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.ageHintAdjusted",
+      "en": "Double tap to show adjusted age",
+      "current": "双击查看矫正月龄",
+      "reviewed": "双击查看矫正月龄",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.ageHintChronological",
+      "en": "Double tap to show chronological age",
+      "current": "双击查看实际月龄",
+      "reviewed": "双击查看实际月龄",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.vaccinesCatchUp",
+      "en": "Vaccines to catch up on",
+      "current": "需要补种的疫苗",
+      "reviewed": "需要补种的疫苗",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.vaccinesSoon",
+      "en": "Vaccines due soon",
+      "current": "疫苗接种时间快到了",
+      "reviewed": "疫苗接种时间快到了",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.recommendedFrom",
+      "en": "Recommended from {date}",
+      "current": "建议从{date}起接种",
+      "reviewed": "建议从{date}起接种",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.dueToday",
+      "en": "Due today",
+      "current": "今天接种",
+      "reviewed": "今天接种",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.dueIn_one",
+      "en": "Due in {count} day",
+      "current": "还有{count}天",
+      "reviewed": "还有{count}天",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.dueIn_other",
+      "en": "Due in {count} days",
+      "current": "还有{count}天",
+      "reviewed": "还有{count}天",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.logDone",
+      "en": "Log done",
+      "current": "记录接种",
+      "reviewed": "记录接种",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.phaseEyebrow",
+      "en": "Week {week} · Developmental phase",
+      "current": "第{week}周 · 发育阶段",
+      "reviewed": "第{week}周 · 发育阶段",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.noticeHeading",
+      "en": "What you might notice",
+      "current": "你可能会注意到",
+      "reviewed": "你可能会注意到",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.supportHeading",
+      "en": "Simple ways to support",
+      "current": "简单的陪伴方式",
+      "reviewed": "简单的陪伴方式",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.hideDetails",
+      "en": "Hide details",
+      "current": "收起详情",
+      "reviewed": "收起详情",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.showDetails",
+      "en": "What you might notice · Ways to support",
+      "current": "可能的表现 · 陪伴方式",
+      "reviewed": "可能的表现 · 陪伴方式",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.focusSection",
+      "en": "What to pay attention to",
+      "current": "值得留意的事",
+      "reviewed": "值得留意的事",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.focusSafety",
+      "en": "Safety",
+      "current": "安全",
+      "reviewed": "安全",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.focusPlay",
+      "en": "Play",
+      "current": "玩耍",
+      "reviewed": "玩耍",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.focusHealth",
+      "en": "Health",
+      "current": "健康",
+      "reviewed": "健康",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.hideWeek",
+      "en": "Hide for this week",
+      "current": "本周不再显示",
+      "reviewed": "本周不再显示",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.recentMemory",
+      "en": "Recent memory",
+      "current": "最近的回忆",
+      "reviewed": "最近的回忆",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.memoryPhoto",
+      "en": "Memory photo",
+      "current": "回忆照片",
+      "reviewed": "回忆照片",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.voiceNote",
+      "en": "Voice note · {duration}",
+      "current": "语音备忘 · {duration}",
+      "reviewed": "语音备忘 · {duration}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.addToday",
+      "en": "Add today's note",
+      "current": "添加今天的记录",
+      "reviewed": "添加今天的记录",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.otdTitle",
+      "en": "On this day",
+      "current": "往年今日",
+      "reviewed": "往年今日",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.otdMonths_one",
+      "en": "{count} month ago",
+      "current": "{count}个月前",
+      "reviewed": "{count}个月前",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.otdMonths_other",
+      "en": "{count} months ago",
+      "current": "{count}个月前",
+      "reviewed": "{count}个月前",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.otdYears_one",
+      "en": "{count} year ago",
+      "current": "{count}年前",
+      "reviewed": "{count}年前",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.otdYears_other",
+      "en": "{count} years ago",
+      "current": "{count}年前",
+      "reviewed": "{count}年前",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.monthDayMonths_one",
+      "en": "{name} is {count} month today",
+      "current": "今天{name}满{count}个月了",
+      "reviewed": "今天{name}满{count}个月了",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.monthDayMonths_other",
+      "en": "{name} is {count} months today",
+      "current": "今天{name}满{count}个月了",
+      "reviewed": "今天{name}满{count}个月了",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.monthDayYears_one",
+      "en": "{name} is {count} year today",
+      "current": "今天{name}满{count}岁了",
+      "reviewed": "今天{name}满{count}岁了",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.monthDayYears_other",
+      "en": "{name} is {count} years today",
+      "current": "今天{name}满{count}岁了",
+      "reviewed": "今天{name}满{count}岁了",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.monthDayPhoto",
+      "en": "Take this month's photo",
+      "current": "拍下这个月的照片",
+      "reviewed": "拍下这个月的照片",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#cal.filterAll",
+      "en": "All",
+      "current": "全部",
+      "reviewed": "全部",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#cal.filterMilestone",
+      "en": "Milestones",
+      "current": "里程碑",
+      "reviewed": "里程碑",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#cal.filterVaccine",
+      "en": "Vaccines",
+      "current": "疫苗",
+      "reviewed": "疫苗",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#cal.filterHealth",
+      "en": "Health",
+      "current": "健康",
+      "reviewed": "健康",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#cal.filterDiary",
+      "en": "Diary",
+      "current": "日记",
+      "reviewed": "日记",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#cal.filterPhotos",
+      "en": "With photos",
+      "current": "有照片",
+      "reviewed": "有照片",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#cal.filter",
+      "en": "Filter",
+      "current": "筛选",
+      "reviewed": "筛选",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#cal.birthday",
+      "en": "{name}'s birthday",
+      "current": "{name}的生日",
+      "reviewed": "{name}的生日",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#cal.conception",
+      "en": "Estimated conception",
+      "current": "预计受孕日",
+      "reviewed": "预计受孕日",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#cal.vaccineDue",
+      "en": "Vaccine due",
+      "current": "应接种疫苗",
+      "reviewed": "应接种疫苗",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#cal.entries_one",
+      "en": "{count} entry",
+      "current": "{count}条记录",
+      "reviewed": "{count}条记录",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#cal.entries_other",
+      "en": "{count} entries",
+      "current": "{count}条记录",
+      "reviewed": "{count}条记录",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#search.title",
+      "en": "Search",
+      "current": "搜索",
+      "reviewed": "搜索",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#search.placeholder",
+      "en": "Search notes and milestones",
+      "current": "搜索备注和里程碑",
+      "reviewed": "搜索备注和里程碑",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#search.open",
+      "en": "Search",
+      "current": "搜索",
+      "reviewed": "搜索",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#search.age",
+      "en": "Age",
+      "current": "月龄",
+      "reviewed": "月龄",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#search.anyAge",
+      "en": "Any age",
+      "current": "所有月龄",
+      "reviewed": "所有月龄",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#search.empty",
+      "en": "No entries match",
+      "current": "没有匹配的记录",
+      "reviewed": "没有匹配的记录",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#firsts.title",
+      "en": "Firsts",
+      "current": "第一次",
+      "reviewed": "第一次",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#firsts.open",
+      "en": "Firsts",
+      "current": "第一次",
+      "reviewed": "第一次",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#firsts.empty",
+      "en": "Milestones you log will appear here, oldest first.",
+      "current": "你记录的里程碑会按时间顺序出现在这里。",
+      "reviewed": "你记录的里程碑会按时间顺序出现在这里。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#day.empty",
+      "en": "Nothing saved for this day yet.",
+      "current": "这一天还没有保存任何内容。",
+      "reviewed": "这一天还没有保存任何内容。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#day.emptySub",
+      "en": "Quiet days are part of growing too.",
+      "current": "平静的日子也是成长的一部分。",
+      "reviewed": "平静的日子也是成长的一部分。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#day.add",
+      "en": "Add to this day",
+      "current": "添加到这一天",
+      "reviewed": "添加到这一天",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#day.editEntry",
+      "en": "Edit {category} entry",
+      "current": "编辑{category}记录",
+      "reviewed": "编辑{category}记录",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#day.beforeBirth",
+      "en": "{age} before {name} was born",
+      "current": "{name}出生前{age}",
+      "reviewed": "{name}出生前{age}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#day.vaccinesDue",
+      "en": "Vaccines due on this day",
+      "current": "当天应接种的疫苗",
+      "reviewed": "当天应接种的疫苗",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.new",
+      "en": "New entry",
+      "current": "新记录",
+      "reviewed": "新记录",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.edit",
+      "en": "Edit entry",
+      "current": "编辑记录",
+      "reviewed": "编辑记录",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.notePlaceholder",
+      "en": "What happened today?",
+      "current": "今天发生了什么？",
+      "reviewed": "今天发生了什么？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.photo",
+      "en": "Photo {n}",
+      "current": "照片{n}",
+      "reviewed": "照片{n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.removePhoto",
+      "en": "Remove photo {n}",
+      "current": "移除照片{n}",
+      "reviewed": "移除照片{n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.addPhotos",
+      "en": "Add photos",
+      "current": "添加照片",
+      "reviewed": "添加照片",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.recording",
+      "en": "Recording",
+      "current": "正在录音",
+      "reviewed": "正在录音",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.stop",
+      "en": "Stop",
+      "current": "停止",
+      "reviewed": "停止",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.stopRecording",
+      "en": "Stop recording",
+      "current": "停止录音",
+      "reviewed": "停止录音",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.record",
+      "en": "Record a voice note",
+      "current": "录制语音备忘",
+      "reviewed": "录制语音备忘",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.tapToStart",
+      "en": "Tap to start",
+      "current": "点按开始",
+      "reviewed": "点按开始",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.voiceLimit",
+      "en": "Up to {n} min",
+      "current": "最长 {n} 分钟",
+      "reviewed": "最长 {n} 分钟",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#viewer.count",
+      "en": "{n} of {total}",
+      "current": "{n}/{total}",
+      "reviewed": "{n}/{total}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.micOff",
+      "en": "The microphone is off for Baby Journal. You can turn it on in Settings to record voice notes.",
+      "current": "Baby Journal 的麦克风权限已关闭。你可以在设置中开启，以录制语音备忘。",
+      "reviewed": "Baby Journal 的麦克风权限已关闭。你可以在设置中开启，以录制语音备忘。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.errLoad",
+      "en": "Couldn't load this entry.",
+      "current": "没能加载这条记录。",
+      "reviewed": "没能加载这条记录。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.errPhotos",
+      "en": "Couldn't open your photos. Please try again.",
+      "current": "没能打开你的照片，请再试一次。",
+      "reviewed": "没能打开你的照片，请再试一次。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.errRecordStart",
+      "en": "Couldn't start recording. Please try again.",
+      "current": "没能开始录音，请再试一次。",
+      "reviewed": "没能开始录音，请再试一次。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.errRecordSave",
+      "en": "Couldn't save the recording. Please try again.",
+      "current": "没能保存录音，请再试一次。",
+      "reviewed": "没能保存录音，请再试一次。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.errMedia",
+      "en": "That photo or voice note couldn't be added. Please try again.",
+      "current": "没能添加照片或语音备忘，请再试一次。",
+      "reviewed": "没能添加照片或语音备忘，请再试一次。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.errDelete",
+      "en": "Couldn't delete. Please try again.",
+      "current": "没能删除，请再试一次。",
+      "reviewed": "没能删除，请再试一次。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.savedTitle",
+      "en": "Saved",
+      "current": "已保存",
+      "reviewed": "已保存",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.partialPhotos_one",
+      "en": "One photo couldn't be added.",
+      "current": "有1张照片没能添加。",
+      "reviewed": "有1张照片没能添加。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.partialPhotos_other",
+      "en": "{count} photos couldn't be added.",
+      "current": "有{count}张照片没能添加。",
+      "reviewed": "有{count}张照片没能添加。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.partialVoice",
+      "en": "The voice note couldn't be added.",
+      "current": "语音备忘没能添加。",
+      "reviewed": "语音备忘没能添加。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.partialBoth_one",
+      "en": "One photo and the voice note couldn't be added.",
+      "current": "有1张照片和语音备忘没能添加。",
+      "reviewed": "有1张照片和语音备忘没能添加。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.partialBoth_other",
+      "en": "{count} photos and the voice note couldn't be added.",
+      "current": "有{count}张照片和语音备忘没能添加。",
+      "reviewed": "有{count}张照片和语音备忘没能添加。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.deleteEntry",
+      "en": "Delete entry",
+      "current": "删除记录",
+      "reviewed": "删除记录",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.deleteTitle",
+      "en": "Delete this entry?",
+      "current": "删除这条记录？",
+      "reviewed": "删除这条记录？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#compose.deleteBody",
+      "en": "The note, photos and voice note will be removed from this device.",
+      "current": "备注、照片和语音备忘将从此设备中移除。",
+      "reviewed": "备注、照片和语音备忘将从此设备中移除。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#draft.restored",
+      "en": "Draft restored",
+      "current": "已恢复草稿",
+      "reviewed": "已恢复草稿",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#draft.discard",
+      "en": "Discard",
+      "current": "放弃",
+      "reviewed": "放弃",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#draft.choiceTitle",
+      "en": "You have an unfinished entry",
+      "current": "你有一条未完成的记录",
+      "reviewed": "你有一条未完成的记录",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#draft.choiceBody",
+      "en": "From {date}. Continue it, or discard it to open this one.",
+      "current": "来自{date}。继续编辑它，或放弃它后打开这一条。",
+      "reviewed": "来自{date}。继续编辑它，或放弃它后打开这一条。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#draft.continue",
+      "en": "Continue draft",
+      "current": "继续草稿",
+      "reviewed": "继续草稿",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#draft.drop",
+      "en": "Discard draft",
+      "current": "放弃草稿",
+      "reviewed": "放弃草稿",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#vaccine.eyebrow",
+      "en": "Log immunization",
+      "current": "记录疫苗接种",
+      "reviewed": "记录疫苗接种",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#vaccine.title",
+      "en": "Log vaccines done",
+      "current": "记录已接种的疫苗",
+      "reviewed": "记录已接种的疫苗",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#vaccine.dateGiven",
+      "en": "Date given",
+      "current": "接种日期",
+      "reviewed": "接种日期",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#vaccine.note",
+      "en": "Note (optional)",
+      "current": "备注（选填）",
+      "reviewed": "备注（选填）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#vaccine.save",
+      "en": "Save record",
+      "current": "保存记录",
+      "reviewed": "保存记录",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#backup.title",
+      "en": "Keep a copy of your diary",
+      "current": "保存一份日记副本",
+      "reviewed": "保存一份日记副本",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#backup.bodyExported",
+      "en": "{n} new entries since your last export on {date}. Save a fresh copy somewhere safe.",
+      "current": "自 {date} 上次导出以来新增了 {n} 条记录。请将最新副本保存在安全的地方。",
+      "reviewed": "自 {date} 上次导出以来新增了 {n} 条记录。请将最新副本保存在安全的地方。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#backup.bodyNever",
+      "en": "You have {n} entries. Save a copy somewhere safe, in case this phone is lost.",
+      "current": "你已有 {n} 条记录。请把副本保存在安全的地方，以防这部手机丢失。",
+      "reviewed": "你已有 {n} 条记录。请把副本保存在安全的地方，以防这部手机丢失。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#onb.welcome",
+      "en": "Welcome",
+      "current": "欢迎",
+      "reviewed": "欢迎",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#onb.continue",
+      "en": "Continue",
+      "current": "继续",
+      "reviewed": "继续",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#onb.remindTitle",
+      "en": "Remind me before vaccines?",
+      "current": "接种疫苗前提醒你吗？",
+      "reviewed": "接种疫苗前提醒你吗？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#onb.remindBody",
+      "en": "We'll send a gentle note a week before and the day before. Reminders are set on this phone and nothing is sent to us.",
+      "current": "我们会在一周前和前一天轻轻提醒你。提醒在这部手机上设置，不会向我们发送任何内容。",
+      "reviewed": "我们会在一周前和前一天轻轻提醒你。提醒在这部手机上设置，不会向我们发送任何内容。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#onb.remindYes",
+      "en": "Yes, remind me",
+      "current": "好，提醒我",
+      "reviewed": "好，提醒我",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#onb.notNow",
+      "en": "Not now",
+      "current": "暂不需要",
+      "reviewed": "暂不需要",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.allBabies",
+      "en": "For all babies",
+      "current": "适用于所有宝宝",
+      "reviewed": "适用于所有宝宝",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.yourData",
+      "en": "Your data",
+      "current": "你的数据",
+      "reviewed": "你的数据",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.exportShort",
+      "en": "Export",
+      "current": "导出",
+      "reviewed": "导出",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.importShort",
+      "en": "Import",
+      "current": "导入",
+      "reviewed": "导入",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.reminders",
+      "en": "Vaccine reminders",
+      "current": "疫苗提醒",
+      "reviewed": "疫苗提醒",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.remindersHelper",
+      "en": "A gentle note a week before and the day before.",
+      "current": "一周前和前一天各轻轻提醒一次。",
+      "reviewed": "一周前和前一天各轻轻提醒一次。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.notifOff",
+      "en": "Notifications are off in your phone's system settings.",
+      "current": "手机的系统设置中已关闭通知。",
+      "reviewed": "手机的系统设置中已关闭通知。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.bookTitle",
+      "en": "Memory book",
+      "current": "纪念册",
+      "reviewed": "纪念册",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.bookHelper",
+      "en": "A keepsake PDF of one year, a page per month, to share or print.",
+      "current": "把一年的回忆做成PDF，每月一页，可分享或打印。",
+      "reviewed": "把一年的回忆做成PDF，每月一页，可分享或打印。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.bookButton",
+      "en": "Create memory book",
+      "current": "创建纪念册",
+      "reviewed": "创建纪念册",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#book.title",
+      "en": "Memory book",
+      "current": "纪念册",
+      "reviewed": "纪念册",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#book.year",
+      "en": "Year {n}",
+      "current": "第{n}年",
+      "reviewed": "第{n}年",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#book.create",
+      "en": "Create",
+      "current": "创建",
+      "reviewed": "创建",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#book.busy",
+      "en": "Preparing month {n} of {total}",
+      "current": "正在准备第 {n} 个月，共 {total} 个月",
+      "reviewed": "正在准备第 {n} 个月，共 {total} 个月",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#book.empty",
+      "en": "Nothing to put in a book for this year yet.",
+      "current": "这一年还没有可放进纪念册的内容。",
+      "reviewed": "这一年还没有可放进纪念册的内容。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#book.error",
+      "en": "Couldn't create the book right now. Please try again.",
+      "current": "暂时无法创建纪念册，请重试。",
+      "reviewed": "暂时无法创建纪念册，请重试。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#book.born",
+      "en": "Born {date}",
+      "current": "出生于 {date}",
+      "reviewed": "出生于 {date}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#book.firstMonth",
+      "en": "First month",
+      "current": "第一个月",
+      "reviewed": "第一个月",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#book.beforeBirth",
+      "en": "Before birth",
+      "current": "出生前",
+      "reviewed": "出生前",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#book.dialog",
+      "en": "Save your memory book",
+      "current": "保存你的纪念册",
+      "reviewed": "保存你的纪念册",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#book.voice_one",
+      "en": "{count} voice note recorded",
+      "current": "录制了 {count} 条语音",
+      "reviewed": "录制了 {count} 条语音",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#book.voice_other",
+      "en": "{count} voice notes recorded",
+      "current": "录制了 {count} 条语音",
+      "reviewed": "录制了 {count} 条语音",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.stays",
+      "en": "Your diary is kept on this phone. Baby Journal has no account and never sends it anywhere. Your phone's own backup may include it.",
+      "current": "你的日记保存在这部手机上。Baby Journal 没有账号，也不会把日记发送到任何地方。手机自带的备份可能会包含它。",
+      "reviewed": "你的日记保存在这部手机上。Baby Journal 没有账号，也不会把日记发送到任何地方。手机自带的备份可能会包含它。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#lock.setting",
+      "en": "App lock",
+      "current": "应用锁",
+      "reviewed": "应用锁",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#lock.limit",
+      "en": "This is a screen lock only. It does not encrypt your diary or exported backups.",
+      "current": "这只是屏幕锁，不会加密你的日记或导出的备份。",
+      "reviewed": "这只是屏幕锁，不会加密你的日记或导出的备份。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#consent.title",
+      "en": "Help improve Baby Journal?",
+      "current": "帮助改进 Baby Journal？",
+      "reviewed": "帮助改进 Baby Journal？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#consent.body",
+      "en": "Sends crash reports and anonymous usage. Never your diary, photos or your baby's details.",
+      "current": "发送崩溃报告和匿名使用情况。绝不发送你的日记、照片或宝宝的信息。",
+      "reviewed": "发送崩溃报告和匿名使用情况。绝不发送你的日记、照片或宝宝的信息。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#consent.yes",
+      "en": "Share",
+      "current": "分享",
+      "reviewed": "分享",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#consent.no",
+      "en": "Not now",
+      "current": "暂不",
+      "reviewed": "暂不",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#crash.title",
+      "en": "Baby Journal closed unexpectedly",
+      "current": "Baby Journal 意外关闭了",
+      "reviewed": "Baby Journal 意外关闭了",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#crash.sendBody",
+      "en": "Send the crash report? It never includes your diary, photos or your baby's details.",
+      "current": "发送崩溃报告吗？报告绝不包含你的日记、照片或宝宝的信息。",
+      "reviewed": "发送崩溃报告吗？报告绝不包含你的日记、照片或宝宝的信息。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#crash.send",
+      "en": "Send",
+      "current": "发送",
+      "reviewed": "发送",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#crash.dontSend",
+      "en": "Don't send",
+      "current": "不发送",
+      "reviewed": "不发送",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#crash.tell",
+      "en": "Tell us what happened",
+      "current": "告诉我们发生了什么",
+      "reviewed": "告诉我们发生了什么",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#crash.sentBody",
+      "en": "A crash report was sent. Tell us what happened?",
+      "current": "崩溃报告已发送。要告诉我们发生了什么吗？",
+      "reviewed": "崩溃报告已发送。要告诉我们发生了什么吗？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#crash.notNow",
+      "en": "Not now",
+      "current": "暂不",
+      "reviewed": "暂不",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.diagnostics",
+      "en": "Share crash reports and usage",
+      "current": "分享崩溃报告和使用情况",
+      "reviewed": "分享崩溃报告和使用情况",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.diagnosticsHelper",
+      "en": "Crash reports and anonymous usage only. Never your diary, photos or your baby's details. You can change this any time.",
+      "current": "仅限崩溃报告和匿名使用情况。绝不发送你的日记、照片或宝宝的信息。你可以随时更改。",
+      "reviewed": "仅限崩溃报告和匿名使用情况。绝不发送你的日记、照片或宝宝的信息。你可以随时更改。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#lock.noPasscode",
+      "en": "Set a passcode on this phone first, then you can turn on the app lock.",
+      "current": "请先为这部手机设置密码，之后才能开启应用锁。",
+      "reviewed": "请先为这部手机设置密码，之后才能开启应用锁。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#lock.prompt",
+      "en": "Unlock your diary",
+      "current": "解锁你的日记",
+      "reviewed": "解锁你的日记",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#lock.title",
+      "en": "Baby Journal is locked",
+      "current": "Baby Journal 已锁定",
+      "reviewed": "Baby Journal 已锁定",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#lock.line",
+      "en": "Your diary is private. Unlock to continue.",
+      "current": "你的日记是私密的。解锁后继续。",
+      "reviewed": "你的日记是私密的。解锁后继续。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#lock.unlock",
+      "en": "Unlock",
+      "current": "解锁",
+      "reviewed": "解锁",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.deleteBaby",
+      "en": "Delete {name}'s diary",
+      "current": "删除{name}的日记",
+      "reviewed": "删除{name}的日记",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#deleteBaby.title",
+      "en": "Delete {name}'s diary?",
+      "current": "要删除{name}的日记吗？",
+      "reviewed": "要删除{name}的日记吗？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#deleteBaby.body_one",
+      "en": "This removes {count} entry with its photos and voice notes from this phone. It can't be undone.",
+      "current": "这会从这部手机上删除{count}条记录及其照片和语音备忘。此操作无法撤销。",
+      "reviewed": "这会从这部手机上删除{count}条记录及其照片和语音备忘。此操作无法撤销。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#deleteBaby.body_other",
+      "en": "This removes {count} entries with their photos and voice notes from this phone. It can't be undone.",
+      "current": "这会从这部手机上删除{count}条记录及其照片和语音备忘。此操作无法撤销。",
+      "reviewed": "这会从这部手机上删除{count}条记录及其照片和语音备忘。此操作无法撤销。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#deleteBaby.typeLabel",
+      "en": "Type {name} to confirm",
+      "current": "输入{name}以确认",
+      "reviewed": "输入{name}以确认",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#deleteBaby.namePlaceholder",
+      "en": "The baby's name",
+      "current": "宝宝的名字",
+      "reviewed": "宝宝的名字",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#deleteBaby.error",
+      "en": "Couldn't delete. Nothing was changed, so you can try again.",
+      "current": "删除失败。没有任何改动，你可以再试一次。",
+      "reviewed": "删除失败。没有任何改动，你可以再试一次。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.exportHelper",
+      "en": "A single ZIP with your entries, photos and voice notes, to keep somewhere safe.",
+      "current": "把记录、照片和语音备忘打包成一个 ZIP，方便你妥善保存。",
+      "reviewed": "把记录、照片和语音备忘打包成一个 ZIP，方便你妥善保存。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.exportButton",
+      "en": "Export my data",
+      "current": "导出我的数据",
+      "reviewed": "导出我的数据",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.exportBusy",
+      "en": "Preparing your export…",
+      "current": "正在准备导出…",
+      "reviewed": "正在准备导出…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.exportProgress",
+      "en": "Preparing {n} of {total}…",
+      "current": "正在准备 {n}/{total}…",
+      "reviewed": "正在准备 {n}/{total}…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.exportError",
+      "en": "Couldn't export right now. Please try again.",
+      "current": "暂时无法导出，请重试。",
+      "reviewed": "暂时无法导出，请重试。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.exportNoSpace",
+      "en": "Not enough free space to make the export. Free up some space and try again.",
+      "current": "可用空间不足，无法生成导出文件。请清理空间后重试。",
+      "reviewed": "可用空间不足，无法生成导出文件。请清理空间后重试。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.exportDialog",
+      "en": "Save your baby diary",
+      "current": "保存宝宝日记",
+      "reviewed": "保存宝宝日记",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.restoreHelper",
+      "en": "Bring back a diary from an export ZIP made by Baby Journal.",
+      "current": "从 Baby Journal 导出的 ZIP 文件找回日记。",
+      "reviewed": "从 Baby Journal 导出的 ZIP 文件找回日记。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.button",
+      "en": "Restore from a backup",
+      "current": "从备份恢复",
+      "reviewed": "从备份恢复",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.busy",
+      "en": "Checking the backup…",
+      "current": "正在检查备份…",
+      "reviewed": "正在检查备份…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.confirmTitle",
+      "en": "Replace this diary?",
+      "current": "要替换这本日记吗？",
+      "reviewed": "要替换这本日记吗？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.inBackup",
+      "en": "In the backup",
+      "current": "备份中的内容",
+      "reviewed": "备份中的内容",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.onPhone",
+      "en": "On this phone now",
+      "current": "这部手机上现有的内容",
+      "reviewed": "这部手机上现有的内容",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.baby",
+      "en": "Baby: {name}",
+      "current": "宝宝：{name}",
+      "reviewed": "宝宝：{name}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.exported",
+      "en": "Exported on {date}",
+      "current": "导出日期：{date}",
+      "reviewed": "导出日期：{date}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.entries",
+      "en": "Entries: {n}",
+      "current": "记录：{n}",
+      "reviewed": "记录：{n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.photos",
+      "en": "Photos: {n}",
+      "current": "照片：{n}",
+      "reviewed": "照片：{n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.voice",
+      "en": "Voice notes: {n}",
+      "current": "语音备忘：{n}",
+      "reviewed": "语音备忘：{n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.warning",
+      "en": "Restoring replaces everything on this phone with the backup. It can't be undone.",
+      "current": "恢复会用备份替换这部手机上的所有内容，且无法撤销。",
+      "reviewed": "恢复会用备份替换这部手机上的所有内容，且无法撤销。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.exportFirst",
+      "en": "Export first",
+      "current": "先导出",
+      "reviewed": "先导出",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.replace",
+      "en": "Replace",
+      "current": "替换",
+      "reviewed": "替换",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.restoringTitle",
+      "en": "Restoring your diary",
+      "current": "正在恢复日记",
+      "reviewed": "正在恢复日记",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.restoring",
+      "en": "Restoring…",
+      "current": "正在恢复…",
+      "reviewed": "正在恢复…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.progress",
+      "en": "Restoring {n} of {total}…",
+      "current": "正在恢复，第 {n} 个，共 {total} 个…",
+      "reviewed": "正在恢复，第 {n} 个，共 {total} 个…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.keepOpen",
+      "en": "Keep the app open until this finishes.",
+      "current": "完成前请保持应用打开。",
+      "reviewed": "完成前请保持应用打开。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.doneTitle",
+      "en": "Backup restored",
+      "current": "备份已恢复",
+      "reviewed": "备份已恢复",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.done",
+      "en": "Done",
+      "current": "完成",
+      "reviewed": "完成",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.missingCount",
+      "en": "Files missing from the backup: {n}",
+      "current": "备份中缺少的文件：{n}",
+      "reviewed": "备份中缺少的文件：{n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.missingDays",
+      "en": "Missing on these days: {days}",
+      "current": "缺少文件的日期：{days}",
+      "reviewed": "缺少文件的日期：{days}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.missingDaysMore",
+      "en": "Missing on these days: {days}, and more",
+      "current": "缺少文件的日期：{days} 等",
+      "reviewed": "缺少文件的日期：{days} 等",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.err.notBackup",
+      "en": "This file is not a complete Baby Journal backup. It may be another kind of file, or a download that did not finish. Nothing on this phone was changed.",
+      "current": "这个文件不是完整的 Baby Journal 备份。它可能是其他类型的文件，或是没有下载完成。这部手机上的内容没有任何改动。",
+      "reviewed": "这个文件不是完整的 Baby Journal 备份。它可能是其他类型的文件，或是没有下载完成。这部手机上的内容没有任何改动。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.err.damaged",
+      "en": "This backup looks damaged and can't be read. Nothing on this phone was changed.",
+      "current": "这个备份似乎已损坏，无法读取。这部手机上的内容没有任何改动。",
+      "reviewed": "这个备份似乎已损坏，无法读取。这部手机上的内容没有任何改动。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.err.newer",
+      "en": "This backup was made by a newer version of Baby Journal. Update the app first. Nothing on this phone was changed.",
+      "current": "这个备份由更新版本的 Baby Journal 创建。请先更新应用。这部手机上的内容没有任何改动。",
+      "reviewed": "这个备份由更新版本的 Baby Journal 创建。请先更新应用。这部手机上的内容没有任何改动。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.err.noSpace",
+      "en": "Not enough free space to restore this backup. Free up some space and try again. Nothing on this phone was changed.",
+      "current": "可用空间不足，无法恢复这个备份。请清理空间后重试。这部手机上的内容没有任何改动。",
+      "reviewed": "可用空间不足，无法恢复这个备份。请清理空间后重试。这部手机上的内容没有任何改动。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#restore.err.other",
+      "en": "Couldn't restore this backup. Nothing on this phone was changed. Please try again.",
+      "current": "无法恢复这个备份。这部手机上的内容没有任何改动。请重试。",
+      "reviewed": "无法恢复这个备份。这部手机上的内容没有任何改动。请重试。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.appearance",
+      "en": "Appearance",
+      "current": "外观",
+      "reviewed": "外观",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.darkMode",
+      "en": "Dark mode",
+      "current": "深色模式",
+      "reviewed": "深色模式",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.primaryColour",
+      "en": "Primary color",
+      "current": "主题色",
+      "reviewed": "主题色",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.colour.orange",
+      "en": "Orange",
+      "current": "橙色",
+      "reviewed": "橙色",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.colour.pink",
+      "en": "Pink",
+      "current": "粉色",
+      "reviewed": "粉色",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#settings.colour.green",
+      "en": "Green",
+      "current": "绿色",
+      "reviewed": "绿色",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#reminder.channel",
+      "en": "Vaccine reminders",
+      "current": "疫苗提醒",
+      "reviewed": "疫苗提醒",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#reminder.title",
+      "en": "Vaccines coming up",
+      "current": "疫苗接种时间快到了",
+      "reviewed": "疫苗接种时间快到了",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#reminder.bodyWeek",
+      "en": "{name}'s vaccines are coming up next week: {names}",
+      "current": "{name}的疫苗下周接种：{names}",
+      "reviewed": "{name}的疫苗下周接种：{names}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#reminder.bodyDay",
+      "en": "{name}'s vaccines are tomorrow: {names}",
+      "current": "{name}的疫苗明天接种：{names}",
+      "reviewed": "{name}的疫苗明天接种：{names}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#share.title",
+      "en": "Share memory",
+      "current": "分享回忆",
+      "reviewed": "分享回忆",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#share.open",
+      "en": "Share this memory",
+      "current": "分享这条回忆",
+      "reviewed": "分享这条回忆",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#share.name",
+      "en": "Show name",
+      "current": "显示名字",
+      "reviewed": "显示名字",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#share.age",
+      "en": "Show age",
+      "current": "显示年龄",
+      "reviewed": "显示年龄",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#share.go",
+      "en": "Share",
+      "current": "分享",
+      "reviewed": "分享",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#share.error",
+      "en": "Couldn't share this memory. Please try again.",
+      "current": "无法分享这条回忆，请重试。",
+      "reviewed": "无法分享这条回忆，请重试。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#share.mark",
+      "en": "Baby Journal",
+      "current": "Baby Journal",
+      "reviewed": "Baby Journal",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#home.health",
+      "en": "Health",
+      "current": "健康",
+      "reviewed": "健康",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.title",
+      "en": "Health",
+      "current": "健康",
+      "reviewed": "健康",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.empty",
+      "en": "Temperatures, symptoms, medicines and doctor visits you note will appear here.",
+      "current": "你记录的体温、症状、用药和就诊会显示在这里。",
+      "reviewed": "你记录的体温、症状、用药和就诊会显示在这里。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.temperature",
+      "en": "Temperature",
+      "current": "体温",
+      "reviewed": "体温",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.symptom",
+      "en": "Symptom",
+      "current": "症状",
+      "reviewed": "症状",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.medicine",
+      "en": "Medicine",
+      "current": "用药",
+      "reviewed": "用药",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.visit",
+      "en": "Doctor visit",
+      "current": "就诊",
+      "reviewed": "就诊",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.tempValue",
+      "en": "{value} °C",
+      "current": "{value} °C",
+      "reviewed": "{value} °C",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.tempLabel",
+      "en": "Temperature (°C)",
+      "current": "体温（°C）",
+      "reviewed": "体温（°C）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.tempPlaceholder",
+      "en": "e.g. 37.5",
+      "current": "例如 37.5",
+      "reviewed": "例如 37.5",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.checkNumber",
+      "en": "Please check this number",
+      "current": "请检查这个数字",
+      "reviewed": "请检查这个数字",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.symptomPlaceholder",
+      "en": "What did you notice?",
+      "current": "你注意到了什么？",
+      "reviewed": "你注意到了什么？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.medicinePlaceholder",
+      "en": "Medicine, written as you like",
+      "current": "药名，按你的习惯填写",
+      "reviewed": "药名，按你的习惯填写",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.visitPlaceholder",
+      "en": "What the doctor said",
+      "current": "医生说了什么",
+      "reviewed": "医生说了什么",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.note",
+      "en": "Note (optional)",
+      "current": "备注（可选）",
+      "reviewed": "备注（可选）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.date",
+      "en": "Date",
+      "current": "日期",
+      "reviewed": "日期",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.time",
+      "en": "Time",
+      "current": "时间",
+      "reviewed": "时间",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.deleteTitle",
+      "en": "Delete this note?",
+      "current": "删除这条记录？",
+      "reviewed": "删除这条记录？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.deleteBody",
+      "en": "This can't be undone.",
+      "current": "删除后无法恢复。",
+      "reviewed": "删除后无法恢复。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.dayCount_one",
+      "en": "{count} health note",
+      "current": "{count} 条健康记录",
+      "reviewed": "{count} 条健康记录",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.dayCount_other",
+      "en": "{count} health notes",
+      "current": "{count} 条健康记录",
+      "reviewed": "{count} 条健康记录",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.eyebrow",
+      "en": "Health log",
+      "current": "健康记录",
+      "reviewed": "健康记录",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.add",
+      "en": "Add a health note",
+      "current": "添加健康记录",
+      "reviewed": "添加健康记录",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.allDays",
+      "en": "All days",
+      "current": "所有日期",
+      "reviewed": "所有日期",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#food.title",
+      "en": "First foods",
+      "current": "第一次吃的食物",
+      "reviewed": "第一次吃的食物",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#food.add",
+      "en": "Add a food",
+      "current": "添加食物",
+      "reviewed": "添加食物",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#food.edit",
+      "en": "Edit food",
+      "current": "编辑食物",
+      "reviewed": "编辑食物",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#food.name",
+      "en": "Food",
+      "current": "食物",
+      "reviewed": "食物",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#food.namePlaceholder",
+      "en": "e.g. Mashed carrot",
+      "current": "例如：胡萝卜泥",
+      "reviewed": "例如：胡萝卜泥",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#food.date",
+      "en": "Date first tried",
+      "current": "第一次吃的日期",
+      "reviewed": "第一次吃的日期",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#food.reaction",
+      "en": "Had a reaction",
+      "current": "有反应",
+      "reviewed": "有反应",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#food.note",
+      "en": "Note (optional)",
+      "current": "备注（可选）",
+      "reviewed": "备注（可选）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#food.empty",
+      "en": "Foods your baby tries will appear here, oldest first.",
+      "current": "宝宝尝试过的食物会按时间从早到晚显示在这里。",
+      "reviewed": "宝宝尝试过的食物会按时间从早到晚显示在这里。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#food.emptyReaction",
+      "en": "No foods marked as had a reaction.",
+      "current": "没有标记为有反应的食物。",
+      "reviewed": "没有标记为有反应的食物。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#food.deleteTitle",
+      "en": "Delete this food?",
+      "current": "删除这种食物？",
+      "reviewed": "删除这种食物？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#food.deleteBody",
+      "en": "This can't be undone.",
+      "current": "删除后无法恢复。",
+      "reviewed": "删除后无法恢复。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.tab.log",
+      "en": "Log",
+      "current": "记录",
+      "reviewed": "记录",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.tab.foods",
+      "en": "Foods",
+      "current": "食物",
+      "reviewed": "食物",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#health.tab.growth",
+      "en": "Growth",
+      "current": "成长",
+      "reviewed": "成长",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#growth.title",
+      "en": "Growth",
+      "current": "成长",
+      "reviewed": "成长",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#growth.add",
+      "en": "Add a measurement",
+      "current": "添加测量",
+      "reviewed": "添加测量",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#growth.edit",
+      "en": "Edit measurement",
+      "current": "编辑测量",
+      "reviewed": "编辑测量",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#growth.empty",
+      "en": "Weight, length and head size you measure will appear here.",
+      "current": "你测量的体重、身长和头围会显示在这里。",
+      "reviewed": "你测量的体重、身长和头围会显示在这里。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#growth.metric",
+      "en": "kg / cm",
+      "current": "kg / cm",
+      "reviewed": "kg / cm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#growth.imperial",
+      "en": "lb / in",
+      "current": "lb / 英寸",
+      "reviewed": "lb / 英寸",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#growth.weight",
+      "en": "Weight",
+      "current": "体重",
+      "reviewed": "体重",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#growth.length",
+      "en": "Length",
+      "current": "身长",
+      "reviewed": "身长",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#growth.head",
+      "en": "Head",
+      "current": "头围",
+      "reviewed": "头围",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#growth.date",
+      "en": "Date measured",
+      "current": "测量日期",
+      "reviewed": "测量日期",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#growth.note",
+      "en": "Note (optional)",
+      "current": "备注（可选）",
+      "reviewed": "备注（可选）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#growth.chartEmpty",
+      "en": "Nothing measured yet.",
+      "current": "还没有测量记录。",
+      "reviewed": "还没有测量记录。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#growth.chartLabel",
+      "en": "Chart of {measure} over time",
+      "current": "{measure}随时间变化的图表",
+      "reviewed": "{measure}随时间变化的图表",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#growth.deleteTitle",
+      "en": "Delete this measurement?",
+      "current": "删除这条测量？",
+      "reviewed": "删除这条测量？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#growth.deleteBody",
+      "en": "This can't be undone.",
+      "current": "删除后无法恢复。",
+      "reviewed": "删除后无法恢复。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#growth.typoTitle",
+      "en": "Is this right?",
+      "current": "这个数字对吗？",
+      "reviewed": "这个数字对吗？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#growth.typoBody",
+      "en": "{value} looks unusual. You can keep it or change it.",
+      "current": "{value} 看起来不太常见。你可以保留或修改。",
+      "reviewed": "{value} 看起来不太常见。你可以保留或修改。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#growth.keep",
+      "en": "Keep it",
+      "current": "保留",
+      "reviewed": "保留",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#growth.change",
+      "en": "Change",
+      "current": "修改",
+      "reviewed": "修改",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#growth.unit.kg",
+      "en": "kg",
+      "current": "kg",
+      "reviewed": "kg",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#growth.unit.lb",
+      "en": "lb",
+      "current": "磅",
+      "reviewed": "磅",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#growth.unit.cm",
+      "en": "cm",
+      "current": "cm",
+      "reviewed": "cm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#growth.unit.in",
+      "en": "in",
+      "current": "英寸",
+      "reviewed": "英寸",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#summary.open",
+      "en": "Show the doctor",
+      "current": "给医生看",
+      "reviewed": "给医生看",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#summary.loadError",
+      "en": "Couldn't load the summary. Please try again.",
+      "current": "无法加载摘要，请重试。",
+      "reviewed": "无法加载摘要，请重试。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#summary.nothing",
+      "en": "Nothing recorded",
+      "current": "没有记录",
+      "reviewed": "没有记录",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#summary.days_one",
+      "en": "{count} day",
+      "current": "{count}天",
+      "reviewed": "{count}天",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#summary.days_other",
+      "en": "{count} days",
+      "current": "{count}天",
+      "reviewed": "{count}天",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#summary.range",
+      "en": "{from} to {to}",
+      "current": "{from} 至 {to}",
+      "reviewed": "{from} 至 {to}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#summary.foods",
+      "en": "Foods with a reaction",
+      "current": "有反应的食物",
+      "reviewed": "有反应的食物",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#summary.vaccines",
+      "en": "Vaccines given",
+      "current": "已接种的疫苗",
+      "reviewed": "已接种的疫苗",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#help.title",
+      "en": "Help & feedback",
+      "current": "帮助与反馈",
+      "reviewed": "帮助与反馈",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#help.helper",
+      "en": "Tell us what's wrong or what you'd love. We read every message.",
+      "current": "告诉我们哪里有问题，或你希望增加什么。每条留言我们都会阅读。",
+      "reviewed": "告诉我们哪里有问题，或你希望增加什么。每条留言我们都会阅读。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#help.problem",
+      "en": "Report a problem",
+      "current": "报告问题",
+      "reviewed": "报告问题",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#help.feature",
+      "en": "Suggest a feature",
+      "current": "建议新功能",
+      "reviewed": "建议新功能",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#help.problemShort",
+      "en": "Report",
+      "current": "报告",
+      "reviewed": "报告",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#help.featureShort",
+      "en": "Suggestion",
+      "current": "建议",
+      "reviewed": "建议",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.problemTitle",
+      "en": "Report a problem",
+      "current": "报告问题",
+      "reviewed": "报告问题",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.featureTitle",
+      "en": "Suggest a feature",
+      "current": "建议新功能",
+      "reviewed": "建议新功能",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.titleLabel",
+      "en": "Title",
+      "current": "标题",
+      "reviewed": "标题",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.titlePlaceholderProblem",
+      "en": "A few words about the problem",
+      "current": "用几个字概括问题",
+      "reviewed": "用几个字概括问题",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.titlePlaceholderFeature",
+      "en": "A few words about your idea",
+      "current": "用几个字概括你的想法",
+      "reviewed": "用几个字概括你的想法",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.whatHappened",
+      "en": "What happened",
+      "current": "发生了什么",
+      "reviewed": "发生了什么",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.whatWanted",
+      "en": "What you'd like",
+      "current": "你的期望",
+      "reviewed": "你的期望",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.bodyPlaceholderProblem",
+      "en": "What did you do, and what went wrong?",
+      "current": "你做了什么？哪里出了问题？",
+      "reviewed": "你做了什么？哪里出了问题？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.bodyPlaceholderFeature",
+      "en": "What would you like Baby Journal to do?",
+      "current": "你希望 Baby Journal 能做什么？",
+      "reviewed": "你希望 Baby Journal 能做什么？",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.steps",
+      "en": "Steps or how often (optional)",
+      "current": "步骤或出现频率（选填）",
+      "reviewed": "步骤或出现频率（选填）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.stepsPlaceholder",
+      "en": "e.g. Every time I open the calendar",
+      "current": "例如：每次打开日历时",
+      "reviewed": "例如：每次打开日历时",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.screenshot",
+      "en": "Screenshot (optional)",
+      "current": "截图（选填）",
+      "reviewed": "截图（选填）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.addScreenshot",
+      "en": "Add a screenshot",
+      "current": "添加截图",
+      "reviewed": "添加截图",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.removeScreenshot",
+      "en": "Remove screenshot",
+      "current": "移除截图",
+      "reviewed": "移除截图",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.screenshotError",
+      "en": "Couldn't use that picture. Try another one.",
+      "current": "无法使用这张图片，请换一张。",
+      "reviewed": "无法使用这张图片，请换一张。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.email",
+      "en": "Email for a reply (optional)",
+      "current": "用于回复的邮箱（选填）",
+      "reviewed": "用于回复的邮箱（选填）",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.emailPlaceholder",
+      "en": "you@example.com",
+      "current": "you@example.com",
+      "reviewed": "you@example.com",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.emailHint",
+      "en": "Without an email we can't reply to you.",
+      "current": "没有邮箱，我们无法回复你。",
+      "reviewed": "没有邮箱，我们无法回复你。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.emailError",
+      "en": "That email doesn't look right.",
+      "current": "邮箱格式似乎不正确。",
+      "reviewed": "邮箱格式似乎不正确。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.device",
+      "en": "Attach device info",
+      "current": "附上设备信息",
+      "reviewed": "附上设备信息",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.deviceHelper",
+      "en": "Helps us find the problem. Never your diary, names, photos or dates. This is exactly what is sent:",
+      "current": "有助于我们定位问题，绝不包含你的日记、姓名、照片或日期。以下就是将发送的全部内容：",
+      "reviewed": "有助于我们定位问题，绝不包含你的日记、姓名、照片或日期。以下就是将发送的全部内容：",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.send",
+      "en": "Send",
+      "current": "发送",
+      "reviewed": "发送",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.count",
+      "en": "{n}/{max}",
+      "current": "{n}/{max}",
+      "reviewed": "{n}/{max}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.titleError",
+      "en": "Add a title (up to {max} characters).",
+      "current": "请填写标题（最多 {max} 个字符）。",
+      "reviewed": "请填写标题（最多 {max} 个字符）。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.bodyError",
+      "en": "Write a message (up to {max} characters).",
+      "current": "请填写内容（最多 {max} 个字符）。",
+      "reviewed": "请填写内容（最多 {max} 个字符）。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.sent",
+      "en": "Sent. Your reference code is {code}",
+      "current": "已发送。你的参考编号是 {code}",
+      "reviewed": "已发送。你的参考编号是 {code}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.saved",
+      "en": "Saved. It will send when you're online.",
+      "current": "已保存。联网后会自动发送。",
+      "reviewed": "已保存。联网后会自动发送。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.reports",
+      "en": "Your reports",
+      "current": "你的反馈",
+      "reviewed": "你的反馈",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.waiting",
+      "en": "Waiting to send",
+      "current": "等待发送",
+      "reviewed": "等待发送",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.failed",
+      "en": "Couldn't send",
+      "current": "发送失败",
+      "reviewed": "发送失败",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#feedback.stepsError",
+      "en": "Steps are too long (up to {max} characters).",
+      "current": "步骤过长（最多 {max} 个字符）。",
+      "reviewed": "步骤过长（最多 {max} 个字符）。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#update.title",
+      "en": "Update needed",
+      "current": "需要更新",
+      "reviewed": "需要更新",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#update.body",
+      "en": "This version of Baby Journal no longer works. Please update to keep going.",
+      "current": "此版本的 Baby Journal 已无法使用。请更新后继续。",
+      "reviewed": "此版本的 Baby Journal 已无法使用。请更新后继续。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#update.safe",
+      "en": "Your diary is safe on this phone.",
+      "current": "你的日记安全地保存在这部手机上。",
+      "reviewed": "你的日记安全地保存在这部手机上。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#update.button",
+      "en": "Update",
+      "current": "更新",
+      "reviewed": "更新",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#update.storeError",
+      "en": "Couldn't open the store. Search for Colly there.",
+      "current": "无法打开应用商店。请在商店中搜索 Colly。",
+      "reviewed": "无法打开应用商店。请在商店中搜索 Colly。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#announcement.title",
+      "en": "News from Baby Journal",
+      "current": "Baby Journal 的消息",
+      "reviewed": "Baby Journal 的消息",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/zh-Hans.ts#announcement.dismiss",
+      "en": "Got it",
+      "current": "知道了",
+      "reviewed": "知道了",
+      "comment": ""
+    },
+    {
+      "id": "mobile/locales/zh-Hans.json#ios/NSPhotoLibraryUsageDescription",
+      "context": "iPhone permission question",
+      "en": "Baby Journal uses your photos so you can add them to diary entries or attach a screenshot to feedback. Diary photos are never uploaded.",
+      "current": "Baby Journal 会访问你的照片，方便你把照片添加到日记中，或在反馈中附上截图。日记照片绝不会上传。",
+      "reviewed": "Baby Journal 会访问你的照片，方便你把照片添加到日记中，或在反馈中附上截图。日记照片绝不会上传。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/locales/zh-Hans.json#ios/NSMicrophoneUsageDescription",
+      "context": "iPhone permission question",
+      "en": "Baby Journal uses the microphone so you can record voice notes. Baby Journal doesn't upload them.",
+      "current": "Baby Journal 会使用麦克风，方便你录制语音备忘。Baby Journal 不会上传。",
+      "reviewed": "Baby Journal 会使用麦克风，方便你录制语音备忘。Baby Journal 不会上传。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/locales/zh-Hans.json#ios/NSFaceIDUsageDescription",
+      "context": "iPhone permission question",
+      "en": "Baby Journal uses Face ID to unlock your diary when the app lock is on.",
+      "current": "开启应用锁后，Baby Journal 会使用面容 ID 解锁你的日记。",
+      "reviewed": "开启应用锁后，Baby Journal 会使用面容 ID 解锁你的日记。",
+      "comment": ""
+    }
+  ]
+}

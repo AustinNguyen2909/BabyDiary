@@ -8,7 +8,7 @@ Goal: before we charge anyone, we must (1) hear from users, (2) see crashes and 
 
 ## 0. The decision to make first: privacy promise
 
-Today the app promises **"no account, no server, no ads and no analytics"**, and the store forms say **"Data not collected"** (`docs/store_listing.md`). Phase 3 says "add no tracking to the app". Firebase Analytics, Crashlytics and a feedback form all send data off the phone, so that promise must change **before** they ship.
+Today the app promises **"no account, no server, no ads and no analytics"**, and the store forms say **"Data not collected"** (`content/store/store_listing.md`). Phase 3 says "add no tracking to the app". Firebase Analytics, Crashlytics and a feedback form all send data off the phone, so that promise must change **before** they ship.
 
 | Option | What users get | Store label | Recommendation |
 |---|---|---|---|
@@ -133,7 +133,7 @@ Alerts: Crashlytics email alerts for new and regressed issues (free). New report
 **Pages for launch:**
 - Home: what it is, screenshots, store badges, "private: stays on your phone" message.
 - Features: diary, voice notes, firsts, health/growth log, memory book, more than one baby.
-- **Privacy policy** and **Support** (fills the TODO in `docs/store_listing.md`; both stores require them). Support links to the same report form (web version posts to the same API; Turnstile on the web form).
+- **Privacy policy** and **Support** (fills the TODO in `content/store/store_listing.md`; both stores require them). Support links to the same report form (web version posts to the same API; Turnstile on the web form).
 - Press kit: icon, screenshots, short description.
 - iOS Smart App Banner and Android app links on every page.
 
@@ -161,7 +161,7 @@ Same workflow as Phase 2 (`docs/workflow.md`): one task at a time, worker → re
 | **R0** | Finish Phase 2 M6: Android ↔ iPhone move, hand checks on the iPhone, new iOS bundle ID | mobile | M | – | All M6 items ✅ in `mobile/PROGRESS.md` |
 | **R0.1** | Workspace layout: app moved to `mobile/`, empty `web/`, `admin/`, `backend/` | all | S | – | ✅ 2026-12-19 |
 | **R1** | Create Firebase, Cloudflare, email-sending, Apple Developer and Play Console accounts owned by the project (not a client team); pick the new iOS bundle ID | – | S | – | Accounts exist, owner has the logins; bundle ID set in `mobile/app.json` |
-| **R2** | App page on the portfolio site `ttl-apps.com/apps/colly`: short intro, store badges, privacy policy, terms, support (from `docs/legal/`). The own website moved to Phase 3 | portfolio repo | S | – | Live; URLs added to `docs/store_listing.md` |
+| **R2** | App page on the portfolio site `ttl-apps.com/apps/colly`: short intro, store badges, privacy policy, terms, support (from `content/legal/`). The own website moved to Phase 3 | portfolio repo | S | – | Live; URLs added to `content/store/store_listing.md` |
 | **R3** | Worker API + D1 + R2: reports, screenshot, config; rate limits; tests | backend | M | – (code and local tests now; deploy needs R1) | `curl` tests pass; limits enforced |
 | **R4** | Help & feedback screen, outbox; 6 languages; Maestro flow (R4.1 done 2026-12-24; the "tell us what happened" crash prompt moved to R5, it needs Crashlytics to know a crash happened) | mobile | M | R3 | A report sent offline arrives after reconnect |
 | **R5** | Firebase Crashlytics + Perf + Analytics, consent screen + Settings switch, unsent-crash prompt + "tell us what happened" (opens the R4 form), events incl. backup health (#5), dSYM/mapping upload | mobile | M | R1 | Test crash reaches the console only after consent or after "Send"; no event carries content (DebugView) |
@@ -180,7 +180,7 @@ Then public release → Phase 3 go/no-go.
 3. **Force update must be in the first public build** (R7): builds released without the config check can never be forced to update.
 4. **R1 blocks deploys, not code.** Backend and website are written and tested locally now; deploy when the accounts exist.
 5. **Translations take time**: store listing in 5 languages, screenshots in 6, native speakers for the privacy wording. Send them out in W1, not in R9.
-6. **Privacy policy changes twice**: publish the drafts in `docs/legal/` on the portfolio page with R2, update after R4 and R5 add feedback and Firebase (R9).
+6. **Privacy policy changes twice**: publish the drafts in `content/legal/` on the portfolio page with R2, update after R4 and R5 add feedback and Firebase (R9).
 7. **Phase 2 leftovers** (part of R0): ~~large export and restore (3,000 photos) on an older Android~~ (dropped 2026-12-30); ~~Face ID on the iPhone~~ (good, owner, 2026-12-30); ~~iOS upgrade test~~ (done 2026-12-19); a photo picked on the iPhone moved to Android.
 8. **Notification icon** set to the monochrome mark (`mobile/app.json`, 2026-12-21): check it on a rebuilt Android app.
 
@@ -190,7 +190,7 @@ Then public release → Phase 3 go/no-go.
 |---|---|---|---|
 | **W1** Dec 21–27 | Unblock + start code | R1 (owner): domain, accounts, iOS bundle ID; send store texts for translation. Code: R3.1 (API, reports) and R2.1 (website skeleton), locally | Logins exist; R3.1 and R2.1 committed |
 | **W2** Dec 28–Jan 3 | Backend + website | R3.2–R3.4 (screenshot, rate limits, config); R2 app page on ttl-apps.com (privacy, terms, support) | All API `curl` checks pass locally |
-| **W3** Jan 4–10 | Deploy + monitoring | Deploy API (workers.dev); privacy and support URLs into `docs/store_listing.md`. R5 Firebase with consent | Privacy and support URLs live; test crash only after consent |
+| **W3** Jan 4–10 | Deploy + monitoring | Deploy API (workers.dev); privacy and support URLs into `content/store/store_listing.md`. R5 Firebase with consent | Privacy and support URLs live; test crash only after consent |
 | **W4** Jan 11–17 | Release features | R4 feedback + outbox; R7 force update, rating, What's new. Release-candidate build → Play closed test (14 days) + TestFlight | Offline report arrives; force update tested; closed test running |
 | **W5** Jan 18–24 | Owner tools + speed | R6 local admin portal with email replies; R8 big-diary test incl. large export/restore | Reply reaches a user; start < 2 s, search < 300 ms |
 | **W6** Jan 25–31 | Store | R9 labels, Data safety, translated listings, screenshots; R0 leftovers; submit after the closed test ends (~Jan 31) | Both stores reviewing |

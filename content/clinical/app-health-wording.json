@@ -1,0 +1,666 @@
+{
+  "reviewer": "Clinician",
+  "howTo": "Change only `reviewed`. Use `comment` or `notes` for questions. Keep words in {braces}, and never change `id` or `current`. Fill in `reviewedBy` and `reviewedOn` when done.",
+  "questions": [
+    "Does any wording read as medical advice or a diagnosis? The app should only record what the parent enters."
+  ],
+  "reviewedBy": "",
+  "reviewedOn": "",
+  "notes": "",
+  "items": [
+    {
+      "id": "mobile/src/i18n/locales/en.ts#common.countryWhy",
+      "current": "Used to pick your baby's vaccine schedule and reminders.",
+      "reviewed": "Used to pick your baby's vaccine schedule and reminders.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#common.leaps",
+      "current": "Show developmental leap windows",
+      "reviewed": "Show developmental leap windows",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#milestone.firstSmile",
+      "current": "First smile",
+      "reviewed": "First smile",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#milestone.rolledOver",
+      "current": "Rolled over",
+      "reviewed": "Rolled over",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#milestone.satUp",
+      "current": "Sat up",
+      "reviewed": "Sat up",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#milestone.firstTooth",
+      "current": "First tooth",
+      "reviewed": "First tooth",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#milestone.crawled",
+      "current": "Crawled",
+      "reviewed": "Crawled",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#milestone.firstWord",
+      "current": "First word",
+      "reviewed": "First word",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#milestone.firstSteps",
+      "current": "First steps",
+      "reviewed": "First steps",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#milestone.firstSolids",
+      "current": "First solids",
+      "reviewed": "First solids",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#home.vaccinesCatchUp",
+      "current": "Vaccines to catch up on",
+      "reviewed": "Vaccines to catch up on",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#home.vaccinesSoon",
+      "current": "Vaccines due soon",
+      "reviewed": "Vaccines due soon",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#home.recommendedFrom",
+      "current": "Recommended from {date}",
+      "reviewed": "Recommended from {date}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#home.dueToday",
+      "current": "Due today",
+      "reviewed": "Due today",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#home.dueIn_one",
+      "current": "Due in {count} day",
+      "reviewed": "Due in {count} day",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#home.dueIn_other",
+      "current": "Due in {count} days",
+      "reviewed": "Due in {count} days",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#home.phaseEyebrow",
+      "current": "Week {week} · Developmental phase",
+      "reviewed": "Week {week} · Developmental phase",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#home.noticeHeading",
+      "current": "What you might notice",
+      "reviewed": "What you might notice",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#home.supportHeading",
+      "current": "Simple ways to support",
+      "reviewed": "Simple ways to support",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#home.focusSection",
+      "current": "What to pay attention to",
+      "reviewed": "What to pay attention to",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#home.focusSafety",
+      "current": "Safety",
+      "reviewed": "Safety",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#home.focusPlay",
+      "current": "Play",
+      "reviewed": "Play",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#home.focusHealth",
+      "current": "Health",
+      "reviewed": "Health",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#cal.conception",
+      "current": "Estimated conception",
+      "reviewed": "Estimated conception",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#cal.vaccineDue",
+      "current": "Vaccine due",
+      "reviewed": "Vaccine due",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#day.vaccinesDue",
+      "current": "Vaccines due on this day",
+      "reviewed": "Vaccines due on this day",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#vaccine.eyebrow",
+      "current": "Log immunization",
+      "reviewed": "Log immunization",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#vaccine.title",
+      "current": "Log vaccines done",
+      "reviewed": "Log vaccines done",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#vaccine.dateGiven",
+      "current": "Date given",
+      "reviewed": "Date given",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#vaccine.note",
+      "current": "Note (optional)",
+      "reviewed": "Note (optional)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#vaccine.save",
+      "current": "Save record",
+      "reviewed": "Save record",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#onb.remindTitle",
+      "current": "Remind me before vaccines?",
+      "reviewed": "Remind me before vaccines?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#onb.remindBody",
+      "current": "We'll send a gentle note a week before and the day before. Reminders are set on this phone and nothing is sent to us.",
+      "reviewed": "We'll send a gentle note a week before and the day before. Reminders are set on this phone and nothing is sent to us.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#onb.remindYes",
+      "current": "Yes, remind me",
+      "reviewed": "Yes, remind me",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#settings.reminders",
+      "current": "Vaccine reminders",
+      "reviewed": "Vaccine reminders",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#settings.remindersHelper",
+      "current": "A gentle note a week before and the day before.",
+      "reviewed": "A gentle note a week before and the day before.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#reminder.channel",
+      "current": "Vaccine reminders",
+      "reviewed": "Vaccine reminders",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#reminder.title",
+      "current": "Vaccines coming up",
+      "reviewed": "Vaccines coming up",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#reminder.bodyWeek",
+      "current": "{name}'s vaccines are coming up next week: {names}",
+      "reviewed": "{name}'s vaccines are coming up next week: {names}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#reminder.bodyDay",
+      "current": "{name}'s vaccines are tomorrow: {names}",
+      "reviewed": "{name}'s vaccines are tomorrow: {names}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.title",
+      "current": "Health",
+      "reviewed": "Health",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.empty",
+      "current": "Temperatures, symptoms, medicines and doctor visits you note will appear here.",
+      "reviewed": "Temperatures, symptoms, medicines and doctor visits you note will appear here.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.temperature",
+      "current": "Temperature",
+      "reviewed": "Temperature",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.symptom",
+      "current": "Symptom",
+      "reviewed": "Symptom",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.medicine",
+      "current": "Medicine",
+      "reviewed": "Medicine",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.visit",
+      "current": "Doctor visit",
+      "reviewed": "Doctor visit",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.tempValue",
+      "current": "{value} °C",
+      "reviewed": "{value} °C",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.tempLabel",
+      "current": "Temperature (°C)",
+      "reviewed": "Temperature (°C)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.tempPlaceholder",
+      "current": "e.g. 37.5",
+      "reviewed": "e.g. 37.5",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.checkNumber",
+      "current": "Please check this number",
+      "reviewed": "Please check this number",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.symptomPlaceholder",
+      "current": "What did you notice?",
+      "reviewed": "What did you notice?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.medicinePlaceholder",
+      "current": "Medicine, written as you like",
+      "reviewed": "Medicine, written as you like",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.visitPlaceholder",
+      "current": "What the doctor said",
+      "reviewed": "What the doctor said",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.note",
+      "current": "Note (optional)",
+      "reviewed": "Note (optional)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.date",
+      "current": "Date",
+      "reviewed": "Date",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.time",
+      "current": "Time",
+      "reviewed": "Time",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.deleteTitle",
+      "current": "Delete this note?",
+      "reviewed": "Delete this note?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.deleteBody",
+      "current": "This can't be undone.",
+      "reviewed": "This can't be undone.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.dayCount_one",
+      "current": "{count} health note",
+      "reviewed": "{count} health note",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.dayCount_other",
+      "current": "{count} health notes",
+      "reviewed": "{count} health notes",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.eyebrow",
+      "current": "Health log",
+      "reviewed": "Health log",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.add",
+      "current": "Add a health note",
+      "reviewed": "Add a health note",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.allDays",
+      "current": "All days",
+      "reviewed": "All days",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#food.title",
+      "current": "First foods",
+      "reviewed": "First foods",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#food.add",
+      "current": "Add a food",
+      "reviewed": "Add a food",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#food.edit",
+      "current": "Edit food",
+      "reviewed": "Edit food",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#food.name",
+      "current": "Food",
+      "reviewed": "Food",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#food.namePlaceholder",
+      "current": "e.g. Mashed carrot",
+      "reviewed": "e.g. Mashed carrot",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#food.date",
+      "current": "Date first tried",
+      "reviewed": "Date first tried",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#food.reaction",
+      "current": "Had a reaction",
+      "reviewed": "Had a reaction",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#food.note",
+      "current": "Note (optional)",
+      "reviewed": "Note (optional)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#food.empty",
+      "current": "Foods your baby tries will appear here, oldest first.",
+      "reviewed": "Foods your baby tries will appear here, oldest first.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#food.emptyReaction",
+      "current": "No foods marked as had a reaction.",
+      "reviewed": "No foods marked as had a reaction.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#food.deleteTitle",
+      "current": "Delete this food?",
+      "reviewed": "Delete this food?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#food.deleteBody",
+      "current": "This can't be undone.",
+      "reviewed": "This can't be undone.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.tab.log",
+      "current": "Log",
+      "reviewed": "Log",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.tab.foods",
+      "current": "Foods",
+      "reviewed": "Foods",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#health.tab.growth",
+      "current": "Growth",
+      "reviewed": "Growth",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#growth.title",
+      "current": "Growth",
+      "reviewed": "Growth",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#growth.add",
+      "current": "Add a measurement",
+      "reviewed": "Add a measurement",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#growth.edit",
+      "current": "Edit measurement",
+      "reviewed": "Edit measurement",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#growth.empty",
+      "current": "Weight, length and head size you measure will appear here.",
+      "reviewed": "Weight, length and head size you measure will appear here.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#growth.metric",
+      "current": "kg / cm",
+      "reviewed": "kg / cm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#growth.imperial",
+      "current": "lb / in",
+      "reviewed": "lb / in",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#growth.weight",
+      "current": "Weight",
+      "reviewed": "Weight",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#growth.length",
+      "current": "Length",
+      "reviewed": "Length",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#growth.head",
+      "current": "Head",
+      "reviewed": "Head",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#growth.date",
+      "current": "Date measured",
+      "reviewed": "Date measured",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#growth.note",
+      "current": "Note (optional)",
+      "reviewed": "Note (optional)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#growth.chartEmpty",
+      "current": "Nothing measured yet.",
+      "reviewed": "Nothing measured yet.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#growth.chartLabel",
+      "current": "Chart of {measure} over time",
+      "reviewed": "Chart of {measure} over time",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#growth.deleteTitle",
+      "current": "Delete this measurement?",
+      "reviewed": "Delete this measurement?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#growth.deleteBody",
+      "current": "This can't be undone.",
+      "reviewed": "This can't be undone.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#growth.typoTitle",
+      "current": "Is this right?",
+      "reviewed": "Is this right?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#growth.typoBody",
+      "current": "{value} looks unusual. You can keep it or change it.",
+      "reviewed": "{value} looks unusual. You can keep it or change it.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#growth.keep",
+      "current": "Keep it",
+      "reviewed": "Keep it",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#growth.change",
+      "current": "Change",
+      "reviewed": "Change",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#growth.unit.kg",
+      "current": "kg",
+      "reviewed": "kg",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#growth.unit.lb",
+      "current": "lb",
+      "reviewed": "lb",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#growth.unit.cm",
+      "current": "cm",
+      "reviewed": "cm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#growth.unit.in",
+      "current": "in",
+      "reviewed": "in",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#summary.open",
+      "current": "Show the doctor",
+      "reviewed": "Show the doctor",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#summary.loadError",
+      "current": "Couldn't load the summary. Please try again.",
+      "reviewed": "Couldn't load the summary. Please try again.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#summary.nothing",
+      "current": "Nothing recorded",
+      "reviewed": "Nothing recorded",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#summary.days_one",
+      "current": "{count} day",
+      "reviewed": "{count} day",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#summary.days_other",
+      "current": "{count} days",
+      "reviewed": "{count} days",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#summary.range",
+      "current": "{from} to {to}",
+      "reviewed": "{from} to {to}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#summary.foods",
+      "current": "Foods with a reaction",
+      "reviewed": "Foods with a reaction",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#summary.vaccines",
+      "current": "Vaccines given",
+      "reviewed": "Vaccines given",
+      "comment": ""
+    }
+  ]
+}

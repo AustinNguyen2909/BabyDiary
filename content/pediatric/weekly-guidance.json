@@ -1,0 +1,1147 @@
+{
+  "reviewer": "Pediatrician",
+  "howTo": "Change only `reviewed`. Use `comment` or `notes` for questions. Keep words in {braces}, and never change `id` or `current`. Fill in `reviewedBy` and `reviewedOn` when done.",
+  "questions": [
+    "Is every tip safe and correct for the age shown?",
+    "Is it acceptable to show developmental leap windows, and are the weeks right?"
+  ],
+  "reviewedBy": "",
+  "reviewedOn": "",
+  "notes": "",
+  "items": [
+    {
+      "id": "mobile/src/content/weeks.json#0/phase/isLeapWindow",
+      "context": "Weeks 0 to 3: shown as a developmental leap window (true or false)",
+      "current": false,
+      "reviewed": false,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#0/phase/title",
+      "context": "Weeks 0 to 3: phase title",
+      "current": "Adjusting to the Outside World",
+      "reviewed": "Adjusting to the Outside World",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#0/phase/summary",
+      "context": "Weeks 0 to 3: phase summary",
+      "current": "Many babies spend these first weeks getting used to warmth, feeding rhythms, and the sound and scent of familiar voices.",
+      "reviewed": "Many babies spend these first weeks getting used to warmth, feeding rhythms, and the sound and scent of familiar voices.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#0/phase/notice/0",
+      "context": "Weeks 0 to 3: what you might notice",
+      "current": "Short sleepy stretches mixed with brief alert moments",
+      "reviewed": "Short sleepy stretches mixed with brief alert moments",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#0/phase/notice/1",
+      "context": "Weeks 0 to 3: what you might notice",
+      "current": "Turning toward your voice or scent",
+      "reviewed": "Turning toward your voice or scent",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#0/phase/notice/2",
+      "context": "Weeks 0 to 3: what you might notice",
+      "current": "Feeding often, day and night",
+      "reviewed": "Feeding often, day and night",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#0/phase/support/0",
+      "context": "Weeks 0 to 3: ways to support",
+      "current": "Hold your baby skin-to-skin for calm and warmth",
+      "reviewed": "Hold your baby skin-to-skin for calm and warmth",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#0/phase/support/1",
+      "context": "Weeks 0 to 3: ways to support",
+      "current": "Talk or sing softly during feeds",
+      "reviewed": "Talk or sing softly during feeds",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#0/phase/support/2",
+      "context": "Weeks 0 to 3: ways to support",
+      "current": "Rest whenever your baby rests",
+      "reviewed": "Rest whenever your baby rests",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#0/focusCards/0/title",
+      "context": "Weeks 0 to 3: safety_care card, title",
+      "current": "Safe Sleep Setup",
+      "reviewed": "Safe Sleep Setup",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#0/focusCards/0/preview",
+      "context": "Weeks 0 to 3: safety_care card, preview",
+      "current": "Place your baby on their back on a firm, flat, empty sleep surface for every sleep.",
+      "reviewed": "Place your baby on their back on a firm, flat, empty sleep surface for every sleep.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#0/focusCards/0/detail",
+      "context": "Weeks 0 to 3: safety_care card, detail",
+      "current": "Keep loose blankets, pillows, and soft toys out of the sleep space. Care for the umbilical area and newborn skin as your clinic advises.",
+      "reviewed": "Keep loose blankets, pillows, and soft toys out of the sleep space. Care for the umbilical area and newborn skin as your clinic advises.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#0/focusCards/1/title",
+      "context": "Weeks 0 to 3: play_connection card, title",
+      "current": "Skin-to-Skin and Soft Talking",
+      "reviewed": "Skin-to-Skin and Soft Talking",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#0/focusCards/1/preview",
+      "context": "Weeks 0 to 3: play_connection card, preview",
+      "current": "Cuddle skin-to-skin and talk slowly about 8–10 inches from your baby's face.",
+      "reviewed": "Cuddle skin-to-skin and talk slowly about 8–10 inches from your baby's face.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#0/focusCards/1/detail",
+      "context": "Weeks 0 to 3: play_connection card, detail",
+      "current": "Your voice and closeness are all you need. Many babies love watching a face while hearing familiar words.",
+      "reviewed": "Your voice and closeness are all you need. Many babies love watching a face while hearing familiar words.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#0/focusCards/2/title",
+      "context": "Weeks 0 to 3: health_routine card, title",
+      "current": "Diapers and Newborn Checkup",
+      "reviewed": "Diapers and Newborn Checkup",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#0/focusCards/2/preview",
+      "context": "Weeks 0 to 3: health_routine card, preview",
+      "current": "Wet and dirty diapers and weight regain are often reviewed at the newborn checkup.",
+      "reviewed": "Wet and dirty diapers and weight regain are often reviewed at the newborn checkup.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#0/focusCards/2/detail",
+      "context": "Weeks 0 to 3: health_routine card, detail",
+      "current": "Jot down feeding or diaper questions in your diary so they are handy at the clinic.",
+      "reviewed": "Jot down feeding or diaper questions in your diary so they are handy at the clinic.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#1/phase/isLeapWindow",
+      "context": "Weeks 4 to 5: shown as a developmental leap window (true or false)",
+      "current": true,
+      "reviewed": true,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#1/phase/title",
+      "context": "Weeks 4 to 5: phase title",
+      "current": "First Sensory Awakening",
+      "reviewed": "First Sensory Awakening",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#1/phase/summary",
+      "context": "Weeks 4 to 5: phase summary",
+      "current": "Many babies now have longer alert windows and look at faces more closely. Early tears can show up too, and that is common.",
+      "reviewed": "Many babies now have longer alert windows and look at faces more closely. Early tears can show up too, and that is common.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#1/phase/notice/0",
+      "context": "Weeks 4 to 5: what you might notice",
+      "current": "Longer awake and alert stretches",
+      "reviewed": "Longer awake and alert stretches",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#1/phase/notice/1",
+      "context": "Weeks 4 to 5: what you might notice",
+      "current": "Close attention to faces and voices",
+      "reviewed": "Close attention to faces and voices",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#1/phase/notice/2",
+      "context": "Weeks 4 to 5: what you might notice",
+      "current": "More crying in the early evening",
+      "reviewed": "More crying in the early evening",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#1/phase/support/0",
+      "context": "Weeks 4 to 5: ways to support",
+      "current": "Hold and sway gently during fussy moments",
+      "reviewed": "Hold and sway gently during fussy moments",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#1/phase/support/1",
+      "context": "Weeks 4 to 5: ways to support",
+      "current": "Dim the lights and quiet the room to wind down",
+      "reviewed": "Dim the lights and quiet the room to wind down",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#1/phase/support/2",
+      "context": "Weeks 4 to 5: ways to support",
+      "current": "Make eye contact during calm alert times",
+      "reviewed": "Make eye contact during calm alert times",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#1/focusCards/0/title",
+      "context": "Weeks 4 to 5: safety_care card, title",
+      "current": "Check Car Seat Harness Fit",
+      "reviewed": "Check Car Seat Harness Fit",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#1/focusCards/0/preview",
+      "context": "Weeks 4 to 5: safety_care card, preview",
+      "current": "Re-check the car seat harness height and snugness. Keep straps flat with no slack.",
+      "reviewed": "Re-check the car seat harness height and snugness. Keep straps flat with no slack.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#1/focusCards/0/detail",
+      "context": "Weeks 4 to 5: safety_care card, detail",
+      "current": "As newborn curl relaxes, the fit changes. Your car seat manual shows the correct harness position for your model.",
+      "reviewed": "As newborn curl relaxes, the fit changes. Your car seat manual shows the correct harness position for your model.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#1/focusCards/1/title",
+      "context": "Weeks 4 to 5: play_connection card, title",
+      "current": "Chest Tummy Time",
+      "reviewed": "Chest Tummy Time",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#1/focusCards/1/preview",
+      "context": "Weeks 4 to 5: play_connection card, preview",
+      "current": "Try gentle tummy time on your chest, and show high-contrast black and white cards.",
+      "reviewed": "Try gentle tummy time on your chest, and show high-contrast black and white cards.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#1/focusCards/1/detail",
+      "context": "Weeks 4 to 5: play_connection card, detail",
+      "current": "Lie back and let your baby rest on you. Hand-drawn black and white shapes on paper work well.",
+      "reviewed": "Lie back and let your baby rest on you. Hand-drawn black and white shapes on paper work well.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#1/focusCards/2/title",
+      "context": "Weeks 4 to 5: health_routine card, title",
+      "current": "One-Month Checkup Prep",
+      "reviewed": "One-Month Checkup Prep",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#1/focusCards/2/preview",
+      "context": "Weeks 4 to 5: health_routine card, preview",
+      "current": "A one-month checkup is common. It can help to note hunger and tired cues you spot.",
+      "reviewed": "A one-month checkup is common. It can help to note hunger and tired cues you spot.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#1/focusCards/2/detail",
+      "context": "Weeks 4 to 5: health_routine card, detail",
+      "current": "Many babies show early hunger by rooting or sucking on hands. Write down questions to share with your clinic.",
+      "reviewed": "Many babies show early hunger by rooting or sucking on hands. Write down questions to share with your clinic.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#2/phase/isLeapWindow",
+      "context": "Weeks 6 to 9: shown as a developmental leap window (true or false)",
+      "current": true,
+      "reviewed": true,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#2/phase/title",
+      "context": "Weeks 6 to 9: phase title",
+      "current": "Social Smiles and Patterns",
+      "reviewed": "Social Smiles and Patterns",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#2/phase/summary",
+      "context": "Weeks 6 to 9: phase summary",
+      "current": "You might notice real social smiles, cooing, and eyes following you across the room. Every baby has their own timing.",
+      "reviewed": "You might notice real social smiles, cooing, and eyes following you across the room. Every baby has their own timing.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#2/phase/notice/0",
+      "context": "Weeks 6 to 9: what you might notice",
+      "current": "Smiling back at your face",
+      "reviewed": "Smiling back at your face",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#2/phase/notice/1",
+      "context": "Weeks 6 to 9: what you might notice",
+      "current": "Cooing and making vowel sounds",
+      "reviewed": "Cooing and making vowel sounds",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#2/phase/notice/2",
+      "context": "Weeks 6 to 9: what you might notice",
+      "current": "Following a moving object with their eyes",
+      "reviewed": "Following a moving object with their eyes",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#2/phase/support/0",
+      "context": "Weeks 6 to 9: ways to support",
+      "current": "Pause after cooing so your baby can answer",
+      "reviewed": "Pause after cooing so your baby can answer",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#2/phase/support/1",
+      "context": "Weeks 6 to 9: ways to support",
+      "current": "Move a soft cloth slowly side to side",
+      "reviewed": "Move a soft cloth slowly side to side",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#2/phase/support/2",
+      "context": "Weeks 6 to 9: ways to support",
+      "current": "Offer calm, quiet time if things feel busy",
+      "reviewed": "Offer calm, quiet time if things feel busy",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#2/focusCards/0/title",
+      "context": "Weeks 6 to 9: safety_care card, title",
+      "current": "Never Leave Baby on Heights",
+      "reviewed": "Never Leave Baby on Heights",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#2/focusCards/0/preview",
+      "context": "Weeks 6 to 9: safety_care card, preview",
+      "current": "Never leave your baby alone on a bed, sofa, or changing table. Keep a hand on baby.",
+      "reviewed": "Never leave your baby alone on a bed, sofa, or changing table. Keep a hand on baby.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#2/focusCards/0/detail",
+      "context": "Weeks 6 to 9: safety_care card, detail",
+      "current": "Babies can wriggle or roll suddenly. Keep one hand on your baby, or change diapers on the floor. Gather supplies first.",
+      "reviewed": "Babies can wriggle or roll suddenly. Keep one hand on your baby, or change diapers on the floor. Gather supplies first.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#2/focusCards/1/title",
+      "context": "Weeks 6 to 9: play_connection card, title",
+      "current": "Serve and Return Cooing",
+      "reviewed": "Serve and Return Cooing",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#2/focusCards/1/preview",
+      "context": "Weeks 6 to 9: play_connection card, preview",
+      "current": "Copy your baby's coos and wait. Many babies enjoy this back-and-forth game.",
+      "reviewed": "Copy your baby's coos and wait. Many babies enjoy this back-and-forth game.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#2/focusCards/1/detail",
+      "context": "Weeks 6 to 9: play_connection card, detail",
+      "current": "Smile, pause, and let your baby respond. Slowly moving a household item like a wooden spoon can also hold attention.",
+      "reviewed": "Smile, pause, and let your baby respond. Slowly moving a household item like a wooden spoon can also hold attention.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#2/focusCards/2/title",
+      "context": "Weeks 6 to 9: health_routine card, title",
+      "current": "Two-Month Vaccine Window",
+      "reviewed": "Two-Month Vaccine Window",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#2/focusCards/2/preview",
+      "context": "Weeks 6 to 9: health_routine card, preview",
+      "current": "Many regions offer routine two-month immunizations around now, per your local schedule.",
+      "reviewed": "Many regions offer routine two-month immunizations around now, per your local schedule.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#2/focusCards/2/detail",
+      "context": "Weeks 6 to 9: health_routine card, detail",
+      "current": "Ask your clinic what to expect afterward. Extra snuggles and feeds often help with post-vaccine fussiness.",
+      "reviewed": "Ask your clinic what to expect afterward. Extra snuggles and feeds often help with post-vaccine fussiness.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#3/phase/isLeapWindow",
+      "context": "Weeks 10 to 13: shown as a developmental leap window (true or false)",
+      "current": true,
+      "reviewed": true,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#3/phase/title",
+      "context": "Weeks 10 to 13: phase title",
+      "current": "Smooth Movements and Curiosity",
+      "reviewed": "Smooth Movements and Curiosity",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#3/phase/summary",
+      "context": "Weeks 10 to 13: phase summary",
+      "current": "Many babies discover their hands, bat at things, and hold their heads up more steadily around now.",
+      "reviewed": "Many babies discover their hands, bat at things, and hold their heads up more steadily around now.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#3/phase/notice/0",
+      "context": "Weeks 10 to 13: what you might notice",
+      "current": "Looking at and playing with their own hands",
+      "reviewed": "Looking at and playing with their own hands",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#3/phase/notice/1",
+      "context": "Weeks 10 to 13: what you might notice",
+      "current": "Swatting at things that dangle nearby",
+      "reviewed": "Swatting at things that dangle nearby",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#3/phase/notice/2",
+      "context": "Weeks 10 to 13: what you might notice",
+      "current": "Holding the head steadier during tummy time",
+      "reviewed": "Holding the head steadier during tummy time",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#3/phase/support/0",
+      "context": "Weeks 10 to 13: ways to support",
+      "current": "Lie beside your baby for side-lying play",
+      "reviewed": "Lie beside your baby for side-lying play",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#3/phase/support/1",
+      "context": "Weeks 10 to 13: ways to support",
+      "current": "Place a light, clean cloth in an open hand",
+      "reviewed": "Place a light, clean cloth in an open hand",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#3/phase/support/2",
+      "context": "Weeks 10 to 13: ways to support",
+      "current": "Narrate what you are doing during the day",
+      "reviewed": "Narrate what you are doing during the day",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#3/focusCards/0/title",
+      "context": "Weeks 10 to 13: safety_care card, title",
+      "current": "Rolling Might Be Near",
+      "reviewed": "Rolling Might Be Near",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#3/focusCards/0/preview",
+      "context": "Weeks 10 to 13: safety_care card, preview",
+      "current": "Watch for signs of rolling. Switch to an arms-free sleep sack or stop swaddling once rolling starts.",
+      "reviewed": "Watch for signs of rolling. Switch to an arms-free sleep sack or stop swaddling once rolling starts.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#3/focusCards/0/detail",
+      "context": "Weeks 10 to 13: safety_care card, detail",
+      "current": "Signs include rocking to the side or pushing up. Never swaddle a baby who is trying to roll. Keep the sleep space clear.",
+      "reviewed": "Signs include rocking to the side or pushing up. Never swaddle a baby who is trying to roll. Keep the sleep space clear.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#3/focusCards/1/title",
+      "context": "Weeks 10 to 13: play_connection card, title",
+      "current": "Side-Lying Play",
+      "reviewed": "Side-Lying Play",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#3/focusCards/1/preview",
+      "context": "Weeks 10 to 13: play_connection card, preview",
+      "current": "Lie your baby on their side and offer a safe, light object to look at or hold.",
+      "reviewed": "Lie your baby on their side and offer a safe, light object to look at or hold.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#3/focusCards/1/detail",
+      "context": "Weeks 10 to 13: play_connection card, detail",
+      "current": "A rolled sock or clean cloth works well. Stay close and follow your baby's interest.",
+      "reviewed": "A rolled sock or clean cloth works well. Stay close and follow your baby's interest.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#3/focusCards/2/title",
+      "context": "Weeks 10 to 13: health_routine card, title",
+      "current": "A Simple Bedtime Wind-Down",
+      "reviewed": "A Simple Bedtime Wind-Down",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#3/focusCards/2/preview",
+      "context": "Weeks 10 to 13: health_routine card, preview",
+      "current": "A short, repeatable bedtime routine of about 10 minutes can feel soothing.",
+      "reviewed": "A short, repeatable bedtime routine of about 10 minutes can feel soothing.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#3/focusCards/2/detail",
+      "context": "Weeks 10 to 13: health_routine card, detail",
+      "current": "Try dim lights, a song, and a cuddle in the same order each night. Routines grow at the pace that suits you.",
+      "reviewed": "Try dim lights, a song, and a cuddle in the same order each night. Routines grow at the pace that suits you.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#4/phase/isLeapWindow",
+      "context": "Weeks 14 to 19: shown as a developmental leap window (true or false)",
+      "current": true,
+      "reviewed": true,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#4/phase/title",
+      "context": "Weeks 14 to 19: phase title",
+      "current": "Cause, Effect and Rolling",
+      "reviewed": "Cause, Effect and Rolling",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#4/phase/summary",
+      "context": "Weeks 14 to 19: phase summary",
+      "current": "You might notice reaching, big laughs, and early rolling. Many babies try these out at different times.",
+      "reviewed": "You might notice reaching, big laughs, and early rolling. Many babies try these out at different times.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#4/phase/notice/0",
+      "context": "Weeks 14 to 19: what you might notice",
+      "current": "Reaching for things on purpose",
+      "reviewed": "Reaching for things on purpose",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#4/phase/notice/1",
+      "context": "Weeks 14 to 19: what you might notice",
+      "current": "Laughing out loud at funny faces",
+      "reviewed": "Laughing out loud at funny faces",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#4/phase/notice/2",
+      "context": "Weeks 14 to 19: what you might notice",
+      "current": "Rolling or pushing up during floor time",
+      "reviewed": "Rolling or pushing up during floor time",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#4/phase/support/0",
+      "context": "Weeks 14 to 19: ways to support",
+      "current": "Give plenty of floor time on a safe blanket",
+      "reviewed": "Give plenty of floor time on a safe blanket",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#4/phase/support/1",
+      "context": "Weeks 14 to 19: ways to support",
+      "current": "Make silly sounds and see if baby copies",
+      "reviewed": "Make silly sounds and see if baby copies",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#4/phase/support/2",
+      "context": "Weeks 14 to 19: ways to support",
+      "current": "Keep calm routines when sleep shifts",
+      "reviewed": "Keep calm routines when sleep shifts",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#4/focusCards/0/title",
+      "context": "Weeks 14 to 19: safety_care card, title",
+      "current": "Stop Swaddling When Rolling Starts",
+      "reviewed": "Stop Swaddling When Rolling Starts",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#4/focusCards/0/preview",
+      "context": "Weeks 14 to 19: safety_care card, preview",
+      "current": "Stop swaddling at the first signs of rolling. Use an arms-free sleep sack and lower the crib mattress.",
+      "reviewed": "Stop swaddling at the first signs of rolling. Use an arms-free sleep sack and lower the crib mattress.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#4/focusCards/0/detail",
+      "context": "Weeks 14 to 19: safety_care card, detail",
+      "current": "Always place baby on their back to sleep. Lower the crib mattress as baby sits up or pushes up, and keep the crib clear.",
+      "reviewed": "Always place baby on their back to sleep. Lower the crib mattress as baby sits up or pushes up, and keep the crib clear.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#4/focusCards/1/title",
+      "context": "Weeks 14 to 19: play_connection card, title",
+      "current": "Mirror and Song Play",
+      "reviewed": "Mirror and Song Play",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#4/focusCards/1/preview",
+      "context": "Weeks 14 to 19: play_connection card, preview",
+      "current": "Hold a safe mirror at tummy time and sing songs. Crinkly household fabric is fun to touch.",
+      "reviewed": "Hold a safe mirror at tummy time and sing songs. Crinkly household fabric is fun to touch.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#4/focusCards/1/detail",
+      "context": "Weeks 14 to 19: play_connection card, detail",
+      "current": "Babies often enjoy their own reflection. A clean, crinkly cloth gives something new to feel.",
+      "reviewed": "Babies often enjoy their own reflection. A clean, crinkly cloth gives something new to feel.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#4/focusCards/2/title",
+      "context": "Weeks 14 to 19: health_routine card, title",
+      "current": "Four-Month Window and Sleep Changes",
+      "reviewed": "Four-Month Window and Sleep Changes",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#4/focusCards/2/preview",
+      "context": "Weeks 14 to 19: health_routine card, preview",
+      "current": "Many regions schedule four-month vaccines around now. Sleep can shift for a while too.",
+      "reviewed": "Many regions schedule four-month vaccines around now. Sleep can shift for a while too.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#4/focusCards/2/detail",
+      "context": "Weeks 14 to 19: health_routine card, detail",
+      "current": "Temporary sleep changes are common at this age. Mention any worries at a routine visit.",
+      "reviewed": "Temporary sleep changes are common at this age. Mention any worries at a routine visit.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#5/phase/isLeapWindow",
+      "context": "Weeks 20 to 26: shown as a developmental leap window (true or false)",
+      "current": false,
+      "reviewed": false,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#5/phase/title",
+      "context": "Weeks 20 to 26: phase title",
+      "current": "Exploring Distances and Sitting",
+      "reviewed": "Exploring Distances and Sitting",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#5/phase/summary",
+      "context": "Weeks 20 to 26: phase summary",
+      "current": "Many babies begin to sit with support, pass toys between hands, and babble with new sounds around now.",
+      "reviewed": "Many babies begin to sit with support, pass toys between hands, and babble with new sounds around now.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#5/phase/notice/0",
+      "context": "Weeks 20 to 26: what you might notice",
+      "current": "Sitting with help from cushions or your lap",
+      "reviewed": "Sitting with help from cushions or your lap",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#5/phase/notice/1",
+      "context": "Weeks 20 to 26: what you might notice",
+      "current": "Passing items from one hand to the other",
+      "reviewed": "Passing items from one hand to the other",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#5/phase/notice/2",
+      "context": "Weeks 20 to 26: what you might notice",
+      "current": "Babbling with sounds like ba and da",
+      "reviewed": "Babbling with sounds like ba and da",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#5/phase/support/0",
+      "context": "Weeks 20 to 26: ways to support",
+      "current": "Sit your baby on your lap for supported play",
+      "reviewed": "Sit your baby on your lap for supported play",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#5/phase/support/1",
+      "context": "Weeks 20 to 26: ways to support",
+      "current": "Play peek-a-boo with a cloth",
+      "reviewed": "Play peek-a-boo with a cloth",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#5/phase/support/2",
+      "context": "Weeks 20 to 26: ways to support",
+      "current": "Repeat the sounds your baby makes",
+      "reviewed": "Repeat the sounds your baby makes",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#5/focusCards/0/title",
+      "context": "Weeks 20 to 26: safety_care card, title",
+      "current": "Early Baby-Proofing Sweep",
+      "reviewed": "Early Baby-Proofing Sweep",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#5/focusCards/0/preview",
+      "context": "Weeks 20 to 26: safety_care card, preview",
+      "current": "Sweep the floor for cords and small objects, and always buckle the high-chair straps.",
+      "reviewed": "Sweep the floor for cords and small objects, and always buckle the high-chair straps.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#5/focusCards/0/detail",
+      "context": "Weeks 20 to 26: safety_care card, detail",
+      "current": "Keep cords, coins, and small items out of reach. Crawl around at baby height to spot hazards. Use every high-chair strap.",
+      "reviewed": "Keep cords, coins, and small items out of reach. Crawl around at baby height to spot hazards. Use every high-chair strap.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#5/focusCards/1/title",
+      "context": "Weeks 20 to 26: play_connection card, title",
+      "current": "Supported Sitting and Peek-a-Boo",
+      "reviewed": "Supported Sitting and Peek-a-Boo",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#5/focusCards/1/preview",
+      "context": "Weeks 20 to 26: play_connection card, preview",
+      "current": "Try supported sitting play and peek-a-boo. Both can build early understanding that things still exist.",
+      "reviewed": "Try supported sitting play and peek-a-boo. Both can build early understanding that things still exist.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#5/focusCards/1/detail",
+      "context": "Weeks 20 to 26: play_connection card, detail",
+      "current": "Hide your face behind a cloth, then reveal it with a smile. Many babies giggle at the surprise.",
+      "reviewed": "Hide your face behind a cloth, then reveal it with a smile. Many babies giggle at the surprise.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#5/focusCards/2/title",
+      "context": "Weeks 20 to 26: health_routine card, title",
+      "current": "Six-Month Vaccines and Solids",
+      "reviewed": "Six-Month Vaccines and Solids",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#5/focusCards/2/preview",
+      "context": "Weeks 20 to 26: health_routine card, preview",
+      "current": "Many regions offer six-month vaccines, and some babies show signs of readiness for solid foods.",
+      "reviewed": "Many regions offer six-month vaccines, and some babies show signs of readiness for solid foods.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#5/focusCards/2/detail",
+      "context": "Weeks 20 to 26: health_routine card, detail",
+      "current": "Signs may include sitting with support and interest in food. Your pediatrician can help you choose the timing.",
+      "reviewed": "Signs may include sitting with support and interest in food. Your pediatrician can help you choose the timing.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#6/phase/isLeapWindow",
+      "context": "Weeks 27 to 36: shown as a developmental leap window (true or false)",
+      "current": false,
+      "reviewed": false,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#6/phase/title",
+      "context": "Weeks 27 to 36: phase title",
+      "current": "Movement and Separation Awareness",
+      "reviewed": "Movement and Separation Awareness",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#6/phase/summary",
+      "context": "Weeks 27 to 36: phase summary",
+      "current": "Many babies scoot, crawl, and practice a pincer grasp now. It is common to notice shyness with new faces.",
+      "reviewed": "Many babies scoot, crawl, and practice a pincer grasp now. It is common to notice shyness with new faces.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#6/phase/notice/0",
+      "context": "Weeks 27 to 36: what you might notice",
+      "current": "Scooting, crawling, or rocking on hands and knees",
+      "reviewed": "Scooting, crawling, or rocking on hands and knees",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#6/phase/notice/1",
+      "context": "Weeks 27 to 36: what you might notice",
+      "current": "Picking up small bits with finger and thumb",
+      "reviewed": "Picking up small bits with finger and thumb",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#6/phase/notice/2",
+      "context": "Weeks 27 to 36: what you might notice",
+      "current": "Fussing around people they do not know",
+      "reviewed": "Fussing around people they do not know",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#6/phase/support/0",
+      "context": "Weeks 27 to 36: ways to support",
+      "current": "Say goodbye calmly and clearly each time",
+      "reviewed": "Say goodbye calmly and clearly each time",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#6/phase/support/1",
+      "context": "Weeks 27 to 36: ways to support",
+      "current": "Name everyday objects as you handle them",
+      "reviewed": "Name everyday objects as you handle them",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#6/phase/support/2",
+      "context": "Weeks 27 to 36: ways to support",
+      "current": "Give safe floor space to move",
+      "reviewed": "Give safe floor space to move",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#6/focusCards/0/title",
+      "context": "Weeks 27 to 36: safety_care card, title",
+      "current": "Time for Bigger Baby-Proofing",
+      "reviewed": "Time for Bigger Baby-Proofing",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#6/focusCards/0/preview",
+      "context": "Weeks 27 to 36: safety_care card, preview",
+      "current": "Add outlet covers, cabinet locks, and stair gates. Anchor tall furniture to the wall.",
+      "reviewed": "Add outlet covers, cabinet locks, and stair gates. Anchor tall furniture to the wall.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#6/focusCards/0/detail",
+      "context": "Weeks 27 to 36: safety_care card, detail",
+      "current": "Mobile babies reach more places each week. Crawl around at baby height to spot new hazards, and keep stairs gated.",
+      "reviewed": "Mobile babies reach more places each week. Crawl around at baby height to spot new hazards, and keep stairs gated.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#6/focusCards/1/title",
+      "context": "Weeks 27 to 36: play_connection card, title",
+      "current": "Container Play",
+      "reviewed": "Container Play",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#6/focusCards/1/preview",
+      "context": "Weeks 27 to 36: play_connection card, preview",
+      "current": "Put blocks or soft items in and out of cups, bowls, or boxes you already have at home.",
+      "reviewed": "Put blocks or soft items in and out of cups, bowls, or boxes you already have at home.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#6/focusCards/1/detail",
+      "context": "Weeks 27 to 36: play_connection card, detail",
+      "current": "Name each item as you go. Babies often love filling and emptying again and again.",
+      "reviewed": "Name each item as you go. Babies often love filling and emptying again and again.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#6/focusCards/2/title",
+      "context": "Weeks 27 to 36: health_routine card, title",
+      "current": "New Textures and Allergens",
+      "reviewed": "New Textures and Allergens",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#6/focusCards/2/preview",
+      "context": "Weeks 27 to 36: health_routine card, preview",
+      "current": "Many babies try varied textures and common allergens at this stage, guided by their pediatrician.",
+      "reviewed": "Many babies try varied textures and common allergens at this stage, guided by their pediatrician.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#6/focusCards/2/detail",
+      "context": "Weeks 27 to 36: health_routine card, detail",
+      "current": "Talk with your pediatrician about what suits your baby. Jot down new foods and any questions in your diary.",
+      "reviewed": "Talk with your pediatrician about what suits your baby. Jot down new foods and any questions in your diary.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#7/phase/isLeapWindow",
+      "context": "Weeks 37 to 46: shown as a developmental leap window (true or false)",
+      "current": false,
+      "reviewed": false,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#7/phase/title",
+      "context": "Weeks 37 to 46: phase title",
+      "current": "Pulling Up and Pointing",
+      "reviewed": "Pulling Up and Pointing",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#7/phase/summary",
+      "context": "Weeks 37 to 46: phase summary",
+      "current": "Many babies pull to stand, cruise along furniture, point, and understand a few simple words around now.",
+      "reviewed": "Many babies pull to stand, cruise along furniture, point, and understand a few simple words around now.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#7/phase/notice/0",
+      "context": "Weeks 37 to 46: what you might notice",
+      "current": "Pulling up on sturdy furniture",
+      "reviewed": "Pulling up on sturdy furniture",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#7/phase/notice/1",
+      "context": "Weeks 37 to 46: what you might notice",
+      "current": "Pointing at things they find interesting",
+      "reviewed": "Pointing at things they find interesting",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#7/phase/notice/2",
+      "context": "Weeks 37 to 46: what you might notice",
+      "current": "Responding to simple words like no or bye",
+      "reviewed": "Responding to simple words like no or bye",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#7/phase/support/0",
+      "context": "Weeks 37 to 46: ways to support",
+      "current": "Say the name of what your baby points at",
+      "reviewed": "Say the name of what your baby points at",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#7/phase/support/1",
+      "context": "Weeks 37 to 46: ways to support",
+      "current": "Clap and wave together",
+      "reviewed": "Clap and wave together",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#7/phase/support/2",
+      "context": "Weeks 37 to 46: ways to support",
+      "current": "Let baby cruise along a safe sofa",
+      "reviewed": "Let baby cruise along a safe sofa",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#7/focusCards/0/title",
+      "context": "Weeks 37 to 46: safety_care card, title",
+      "current": "Lower the Crib Mattress",
+      "reviewed": "Lower the Crib Mattress",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#7/focusCards/0/preview",
+      "context": "Weeks 37 to 46: safety_care card, preview",
+      "current": "Once your baby pulls to stand, lower the crib mattress to its lowest setting.",
+      "reviewed": "Once your baby pulls to stand, lower the crib mattress to its lowest setting.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#7/focusCards/0/detail",
+      "context": "Weeks 37 to 46: safety_care card, detail",
+      "current": "Keep hot drinks and cords away from table edges. Standing babies can reach higher than you expect.",
+      "reviewed": "Keep hot drinks and cords away from table edges. Standing babies can reach higher than you expect.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#7/focusCards/1/title",
+      "context": "Weeks 37 to 46: play_connection card, title",
+      "current": "Point-and-Name Books",
+      "reviewed": "Point-and-Name Books",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#7/focusCards/1/preview",
+      "context": "Weeks 37 to 46: play_connection card, preview",
+      "current": "Share picture books and name what your baby points to. Clapping and waving games are fun too.",
+      "reviewed": "Share picture books and name what your baby points to. Clapping and waving games are fun too.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#7/focusCards/1/detail",
+      "context": "Weeks 37 to 46: play_connection card, detail",
+      "current": "Short, repeated words work best. Follow your baby's lead on which page to linger on.",
+      "reviewed": "Short, repeated words work best. Follow your baby's lead on which page to linger on.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#7/focusCards/2/title",
+      "context": "Weeks 37 to 46: health_routine card, title",
+      "current": "Toward Two Daytime Naps",
+      "reviewed": "Toward Two Daytime Naps",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#7/focusCards/2/preview",
+      "context": "Weeks 37 to 46: health_routine card, preview",
+      "current": "Many babies shift toward two predictable daytime naps. Practicing sips from a cup can start now.",
+      "reviewed": "Many babies shift toward two predictable daytime naps. Practicing sips from a cup can start now.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#7/focusCards/2/detail",
+      "context": "Weeks 37 to 46: health_routine card, detail",
+      "current": "Naps settle at different times for each baby. Offer small sips of water from an open cup with help.",
+      "reviewed": "Naps settle at different times for each baby. Offer small sips of water from an open cup with help.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#8/phase/isLeapWindow",
+      "context": "Weeks 47 to 52: shown as a developmental leap window (true or false)",
+      "current": false,
+      "reviewed": false,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#8/phase/title",
+      "context": "Weeks 47 to 52: phase title",
+      "current": "First Steps and First Words",
+      "reviewed": "First Steps and First Words",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#8/phase/summary",
+      "context": "Weeks 47 to 52: phase summary",
+      "current": "Many babies stand for a moment, try early words or gestures, and show big curiosity about the world.",
+      "reviewed": "Many babies stand for a moment, try early words or gestures, and show big curiosity about the world.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#8/phase/notice/0",
+      "context": "Weeks 47 to 52: what you might notice",
+      "current": "Standing alone for a few moments",
+      "reviewed": "Standing alone for a few moments",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#8/phase/notice/1",
+      "context": "Weeks 47 to 52: what you might notice",
+      "current": "Waving, pointing, or saying a first word",
+      "reviewed": "Waving, pointing, or saying a first word",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#8/phase/notice/2",
+      "context": "Weeks 47 to 52: what you might notice",
+      "current": "Exploring everything with hands and mouth",
+      "reviewed": "Exploring everything with hands and mouth",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#8/phase/support/0",
+      "context": "Weeks 47 to 52: ways to support",
+      "current": "Celebrate each try with a cheer",
+      "reviewed": "Celebrate each try with a cheer",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#8/phase/support/1",
+      "context": "Weeks 47 to 52: ways to support",
+      "current": "Name body parts during bath time",
+      "reviewed": "Name body parts during bath time",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#8/phase/support/2",
+      "context": "Weeks 47 to 52: ways to support",
+      "current": "Offer simple stacking games on the floor",
+      "reviewed": "Offer simple stacking games on the floor",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#8/focusCards/0/title",
+      "context": "Weeks 47 to 52: safety_care card, title",
+      "current": "Choking Hazards and Car Seat",
+      "reviewed": "Choking Hazards and Car Seat",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#8/focusCards/0/preview",
+      "context": "Weeks 47 to 52: safety_care card, preview",
+      "current": "Cut finger foods small and soft, stay with baby while eating, and re-check car seat limits.",
+      "reviewed": "Cut finger foods small and soft, stay with baby while eating, and re-check car seat limits.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#8/focusCards/0/detail",
+      "context": "Weeks 47 to 52: safety_care card, detail",
+      "current": "Avoid whole nuts, whole grapes, and hard chunks. The car seat label lists height and weight limits; move up only when your baby outgrows them.",
+      "reviewed": "Avoid whole nuts, whole grapes, and hard chunks. The car seat label lists height and weight limits; move up only when your baby outgrows them.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#8/focusCards/1/title",
+      "context": "Weeks 47 to 52: play_connection card, title",
+      "current": "Stacking and Body-Part Names",
+      "reviewed": "Stacking and Body-Part Names",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#8/focusCards/1/preview",
+      "context": "Weeks 47 to 52: play_connection card, preview",
+      "current": "Try stacking cups or boxes, and name body parts at bath time. Hold hands for practice steps.",
+      "reviewed": "Try stacking cups or boxes, and name body parts at bath time. Hold hands for practice steps.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#8/focusCards/1/detail",
+      "context": "Weeks 47 to 52: play_connection card, detail",
+      "current": "Small steps count. Name a nose, toes, and tummy and let your baby touch each one. Hold both hands for gentle practice steps.",
+      "reviewed": "Small steps count. Name a nose, toes, and tummy and let your baby touch each one. Hold both hands for gentle practice steps.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#8/focusCards/2/title",
+      "context": "Weeks 47 to 52: health_routine card, title",
+      "current": "Twelve-Month Checkup",
+      "reviewed": "Twelve-Month Checkup",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#8/focusCards/2/preview",
+      "context": "Weeks 47 to 52: health_routine card, preview",
+      "current": "A twelve-month checkup and vaccines are common. Some families also review the move from bottles.",
+      "reviewed": "A twelve-month checkup and vaccines are common. Some families also review the move from bottles.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/weeks.json#8/focusCards/2/detail",
+      "context": "Weeks 47 to 52: health_routine card, detail",
+      "current": "Ask your doctor about changes from formula or bottles. Write down questions about sleep, food, and new skills.",
+      "reviewed": "Ask your doctor about changes from formula or bottles. Write down questions about sleep, food, and new skills.",
+      "comment": ""
+    }
+  ]
+}

@@ -295,8 +295,8 @@ Roughly 35 new keys and 10 removed, in all six locale files. `i18n.test.ts` fail
 ### 4.5 Documents that become wrong
 
 - `mobile/DESIGN.md`: tokens (Pink, `onPrimarySoft`), §5.1 loading, §5.2 navigation, §5.3 Home header, §5.4 calendar, §5.5 pop-ups, §7 theme options, §8 spinner rule.
-- `docs/legal/support.md`: "Settings → Add another baby", "Settings → Delete [name]'s diary", "Settings → Restore from a backup".
-- `docs/legal/privacy_policy.md`: "delete a baby's diary in Settings".
+- `content/legal/support.md`: "Settings → Add another baby", "Settings → Delete [name]'s diary", "Settings → Restore from a backup".
+- `content/legal/privacy_policy.md`: "delete a baby's diary in Settings".
 
 ## 5. Build order
 

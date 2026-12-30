@@ -1,0 +1,1749 @@
+{
+  "reviewer": "Native Korean speaker with a medical background",
+  "howTo": "Change only `reviewed`. Use `comment` or `notes` for questions. Keep words in {braces}, and never change `id` or `current`. Fill in `reviewedBy` and `reviewedOn` when done.",
+  "questions": [
+    "Is the health meaning the same as in English?",
+    "Are these the vaccine names that parents know?"
+  ],
+  "reviewedBy": "",
+  "reviewedOn": "",
+  "notes": "",
+  "items": [
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#0/phase/title",
+      "context": "Weeks 0 to 3: phase title",
+      "en": "Adjusting to the Outside World",
+      "current": "바깥 세상에 적응하는 시기",
+      "reviewed": "바깥 세상에 적응하는 시기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#0/phase/summary",
+      "context": "Weeks 0 to 3: phase summary",
+      "en": "Many babies spend these first weeks getting used to warmth, feeding rhythms, and the sound and scent of familiar voices.",
+      "current": "많은 아기가 첫 몇 주 동안 따뜻함, 먹는 리듬, 익숙한 목소리와 냄새에 익숙해져요.",
+      "reviewed": "많은 아기가 첫 몇 주 동안 따뜻함, 먹는 리듬, 익숙한 목소리와 냄새에 익숙해져요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#0/phase/notice/0",
+      "context": "Weeks 0 to 3: what you might notice",
+      "en": "Short sleepy stretches mixed with brief alert moments",
+      "current": "짧게 졸다가 잠깐씩 깨어 또렷해져요",
+      "reviewed": "짧게 졸다가 잠깐씩 깨어 또렷해져요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#0/phase/notice/1",
+      "context": "Weeks 0 to 3: what you might notice",
+      "en": "Turning toward your voice or scent",
+      "current": "엄마 아빠의 목소리나 냄새 쪽으로 고개를 돌려요",
+      "reviewed": "엄마 아빠의 목소리나 냄새 쪽으로 고개를 돌려요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#0/phase/notice/2",
+      "context": "Weeks 0 to 3: what you might notice",
+      "en": "Feeding often, day and night",
+      "current": "낮이든 밤이든 자주 먹어요",
+      "reviewed": "낮이든 밤이든 자주 먹어요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#0/phase/support/0",
+      "context": "Weeks 0 to 3: ways to support",
+      "en": "Hold your baby skin-to-skin for calm and warmth",
+      "current": "평온함과 따뜻함을 위해 아기를 피부에 맞대고 안아 주세요",
+      "reviewed": "평온함과 따뜻함을 위해 아기를 피부에 맞대고 안아 주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#0/phase/support/1",
+      "context": "Weeks 0 to 3: ways to support",
+      "en": "Talk or sing softly during feeds",
+      "current": "수유할 때 부드럽게 말하거나 노래해 주세요",
+      "reviewed": "수유할 때 부드럽게 말하거나 노래해 주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#0/phase/support/2",
+      "context": "Weeks 0 to 3: ways to support",
+      "en": "Rest whenever your baby rests",
+      "current": "아기가 쉴 때 함께 쉬세요",
+      "reviewed": "아기가 쉴 때 함께 쉬세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#0/focusCards/0/title",
+      "context": "Weeks 0 to 3: safety_care card, title",
+      "en": "Safe Sleep Setup",
+      "current": "안전한 수면 환경 만들기",
+      "reviewed": "안전한 수면 환경 만들기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#0/focusCards/0/preview",
+      "context": "Weeks 0 to 3: safety_care card, preview",
+      "en": "Place your baby on their back on a firm, flat, empty sleep surface for every sleep.",
+      "current": "잠잘 때마다 아기를 등을 대고 눕히고, 단단하고 평평하며 아무것도 없는 잠자리를 사용해 주세요.",
+      "reviewed": "잠잘 때마다 아기를 등을 대고 눕히고, 단단하고 평평하며 아무것도 없는 잠자리를 사용해 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#0/focusCards/0/detail",
+      "context": "Weeks 0 to 3: safety_care card, detail",
+      "en": "Keep loose blankets, pillows, and soft toys out of the sleep space. Care for the umbilical area and newborn skin as your clinic advises.",
+      "current": "덮는 담요(고정되지 않은 담요), 베개, 부드러운 인형은 아기 잠자리에 두지 마세요. 배꼽 부위와 신생아 피부는 병원에서 안내받은 대로 관리해 주세요.",
+      "reviewed": "덮는 담요(고정되지 않은 담요), 베개, 부드러운 인형은 아기 잠자리에 두지 마세요. 배꼽 부위와 신생아 피부는 병원에서 안내받은 대로 관리해 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#0/focusCards/1/title",
+      "context": "Weeks 0 to 3: play_connection card, title",
+      "en": "Skin-to-Skin and Soft Talking",
+      "current": "피부 맞대기와 부드럽게 말 걸기",
+      "reviewed": "피부 맞대기와 부드럽게 말 걸기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#0/focusCards/1/preview",
+      "context": "Weeks 0 to 3: play_connection card, preview",
+      "en": "Cuddle skin-to-skin and talk slowly about 8–10 inches from your baby's face.",
+      "current": "아기를 피부에 맞대고 안아 주고, 아기 얼굴에서 약 20~25cm 떨어진 곳에서 천천히 말을 걸어 주세요.",
+      "reviewed": "아기를 피부에 맞대고 안아 주고, 아기 얼굴에서 약 20~25cm 떨어진 곳에서 천천히 말을 걸어 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#0/focusCards/1/detail",
+      "context": "Weeks 0 to 3: play_connection card, detail",
+      "en": "Your voice and closeness are all you need. Many babies love watching a face while hearing familiar words.",
+      "current": "엄마 아빠의 목소리와 따뜻한 품이면 충분해요. 많은 아기가 익숙한 말소리를 들으며 얼굴을 바라보는 걸 좋아해요.",
+      "reviewed": "엄마 아빠의 목소리와 따뜻한 품이면 충분해요. 많은 아기가 익숙한 말소리를 들으며 얼굴을 바라보는 걸 좋아해요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#0/focusCards/2/title",
+      "context": "Weeks 0 to 3: health_routine card, title",
+      "en": "Diapers and Newborn Checkup",
+      "current": "기저귀와 신생아 검진",
+      "reviewed": "기저귀와 신생아 검진",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#0/focusCards/2/preview",
+      "context": "Weeks 0 to 3: health_routine card, preview",
+      "en": "Wet and dirty diapers and weight regain are often reviewed at the newborn checkup.",
+      "current": "젖은 기저귀와 변 기저귀 횟수, 체중이 회복되는지는 신생아 검진에서 자주 확인해요.",
+      "reviewed": "젖은 기저귀와 변 기저귀 횟수, 체중이 회복되는지는 신생아 검진에서 자주 확인해요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#0/focusCards/2/detail",
+      "context": "Weeks 0 to 3: health_routine card, detail",
+      "en": "Jot down feeding or diaper questions in your diary so they are handy at the clinic.",
+      "current": "수유나 기저귀에 대한 궁금한 점을 다이어리에 적어 두면 병원에서 바로 물어볼 수 있어요.",
+      "reviewed": "수유나 기저귀에 대한 궁금한 점을 다이어리에 적어 두면 병원에서 바로 물어볼 수 있어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#1/phase/title",
+      "context": "Weeks 4 to 5: phase title",
+      "en": "First Sensory Awakening",
+      "current": "처음으로 감각이 깨어나는 시기",
+      "reviewed": "처음으로 감각이 깨어나는 시기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#1/phase/summary",
+      "context": "Weeks 4 to 5: phase summary",
+      "en": "Many babies now have longer alert windows and look at faces more closely. Early tears can show up too, and that is common.",
+      "current": "이제 많은 아기가 깨어 있는 시간이 길어지고 얼굴을 더 자세히 바라봐요. 초저녁에 울음이 늘 수도 있는데, 흔히 있는 일이에요.",
+      "reviewed": "이제 많은 아기가 깨어 있는 시간이 길어지고 얼굴을 더 자세히 바라봐요. 초저녁에 울음이 늘 수도 있는데, 흔히 있는 일이에요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#1/phase/notice/0",
+      "context": "Weeks 4 to 5: what you might notice",
+      "en": "Longer awake and alert stretches",
+      "current": "깨어서 또렷한 시간이 길어져요",
+      "reviewed": "깨어서 또렷한 시간이 길어져요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#1/phase/notice/1",
+      "context": "Weeks 4 to 5: what you might notice",
+      "en": "Close attention to faces and voices",
+      "current": "얼굴과 목소리에 집중해요",
+      "reviewed": "얼굴과 목소리에 집중해요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#1/phase/notice/2",
+      "context": "Weeks 4 to 5: what you might notice",
+      "en": "More crying in the early evening",
+      "current": "초저녁에 더 많이 울어요",
+      "reviewed": "초저녁에 더 많이 울어요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#1/phase/support/0",
+      "context": "Weeks 4 to 5: ways to support",
+      "en": "Hold and sway gently during fussy moments",
+      "current": "보채는 순간에는 부드럽게 안고 살살 흔들어 주세요",
+      "reviewed": "보채는 순간에는 부드럽게 안고 살살 흔들어 주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#1/phase/support/1",
+      "context": "Weeks 4 to 5: ways to support",
+      "en": "Dim the lights and quiet the room to wind down",
+      "current": "불을 어둡게 하고 방을 조용하게 해서 잠들 준비를 도와주세요",
+      "reviewed": "불을 어둡게 하고 방을 조용하게 해서 잠들 준비를 도와주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#1/phase/support/2",
+      "context": "Weeks 4 to 5: ways to support",
+      "en": "Make eye contact during calm alert times",
+      "current": "차분하고 또렷한 시간에 눈을 맞춰 주세요",
+      "reviewed": "차분하고 또렷한 시간에 눈을 맞춰 주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#1/focusCards/0/title",
+      "context": "Weeks 4 to 5: safety_care card, title",
+      "en": "Check Car Seat Harness Fit",
+      "current": "카시트 벨트 맞춤 확인",
+      "reviewed": "카시트 벨트 맞춤 확인",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#1/focusCards/0/preview",
+      "context": "Weeks 4 to 5: safety_care card, preview",
+      "en": "Re-check the car seat harness height and snugness. Keep straps flat with no slack.",
+      "current": "카시트 벨트의 높이와 조임을 다시 확인해 주세요. 끈은 꼬이지 않게 펴고 느슨함이 없어야 해요.",
+      "reviewed": "카시트 벨트의 높이와 조임을 다시 확인해 주세요. 끈은 꼬이지 않게 펴고 느슨함이 없어야 해요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#1/focusCards/0/detail",
+      "context": "Weeks 4 to 5: safety_care card, detail",
+      "en": "As newborn curl relaxes, the fit changes. Your car seat manual shows the correct harness position for your model.",
+      "current": "신생아 때의 웅크린 자세가 풀리면서 몸에 맞는 정도가 달라져요. 카시트 설명서에 우리 제품의 올바른 벨트 위치가 나와 있어요.",
+      "reviewed": "신생아 때의 웅크린 자세가 풀리면서 몸에 맞는 정도가 달라져요. 카시트 설명서에 우리 제품의 올바른 벨트 위치가 나와 있어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#1/focusCards/1/title",
+      "context": "Weeks 4 to 5: play_connection card, title",
+      "en": "Chest Tummy Time",
+      "current": "가슴 위 터미타임",
+      "reviewed": "가슴 위 터미타임",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#1/focusCards/1/preview",
+      "context": "Weeks 4 to 5: play_connection card, preview",
+      "en": "Try gentle tummy time on your chest, and show high-contrast black and white cards.",
+      "current": "엄마 아빠의 가슴 위에서 부드럽게 터미타임을 해 보고, 흑백 대비가 강한 카드를 보여 주세요.",
+      "reviewed": "엄마 아빠의 가슴 위에서 부드럽게 터미타임을 해 보고, 흑백 대비가 강한 카드를 보여 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#1/focusCards/1/detail",
+      "context": "Weeks 4 to 5: play_connection card, detail",
+      "en": "Lie back and let your baby rest on you. Hand-drawn black and white shapes on paper work well.",
+      "current": "편하게 누워서 아기가 몸 위에 쉬게 해 주세요. 종이에 직접 그린 흑백 도형도 좋아요.",
+      "reviewed": "편하게 누워서 아기가 몸 위에 쉬게 해 주세요. 종이에 직접 그린 흑백 도형도 좋아요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#1/focusCards/2/title",
+      "context": "Weeks 4 to 5: health_routine card, title",
+      "en": "One-Month Checkup Prep",
+      "current": "1개월 검진 준비",
+      "reviewed": "1개월 검진 준비",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#1/focusCards/2/preview",
+      "context": "Weeks 4 to 5: health_routine card, preview",
+      "en": "A one-month checkup is common. It can help to note hunger and tired cues you spot.",
+      "current": "1개월 검진을 받는 경우가 많아요. 아기가 보이는 배고픔과 졸림 신호를 메모해 두면 도움이 될 수 있어요.",
+      "reviewed": "1개월 검진을 받는 경우가 많아요. 아기가 보이는 배고픔과 졸림 신호를 메모해 두면 도움이 될 수 있어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#1/focusCards/2/detail",
+      "context": "Weeks 4 to 5: health_routine card, detail",
+      "en": "Many babies show early hunger by rooting or sucking on hands. Write down questions to share with your clinic.",
+      "current": "많은 아기가 입을 오물거리며 찾거나 손을 빠는 것으로 배고픔을 일찍 표현해요. 병원에 물어볼 질문도 적어 두세요.",
+      "reviewed": "많은 아기가 입을 오물거리며 찾거나 손을 빠는 것으로 배고픔을 일찍 표현해요. 병원에 물어볼 질문도 적어 두세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#2/phase/title",
+      "context": "Weeks 6 to 9: phase title",
+      "en": "Social Smiles and Patterns",
+      "current": "사회적 미소와 일과의 패턴",
+      "reviewed": "사회적 미소와 일과의 패턴",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#2/phase/summary",
+      "context": "Weeks 6 to 9: phase summary",
+      "en": "You might notice real social smiles, cooing, and eyes following you across the room. Every baby has their own timing.",
+      "current": "진짜 사회적 미소, 옹알이, 방 안에서 엄마 아빠를 따라가는 눈길을 볼 수 있어요. 아기마다 시기는 달라요.",
+      "reviewed": "진짜 사회적 미소, 옹알이, 방 안에서 엄마 아빠를 따라가는 눈길을 볼 수 있어요. 아기마다 시기는 달라요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#2/phase/notice/0",
+      "context": "Weeks 6 to 9: what you might notice",
+      "en": "Smiling back at your face",
+      "current": "얼굴을 보고 미소로 답해요",
+      "reviewed": "얼굴을 보고 미소로 답해요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#2/phase/notice/1",
+      "context": "Weeks 6 to 9: what you might notice",
+      "en": "Cooing and making vowel sounds",
+      "current": "옹알이를 하고 모음 소리를 내요",
+      "reviewed": "옹알이를 하고 모음 소리를 내요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#2/phase/notice/2",
+      "context": "Weeks 6 to 9: what you might notice",
+      "en": "Following a moving object with their eyes",
+      "current": "움직이는 물건을 눈으로 따라가요",
+      "reviewed": "움직이는 물건을 눈으로 따라가요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#2/phase/support/0",
+      "context": "Weeks 6 to 9: ways to support",
+      "en": "Pause after cooing so your baby can answer",
+      "current": "아기가 옹알이한 뒤 잠시 멈춰서 대답할 틈을 주세요",
+      "reviewed": "아기가 옹알이한 뒤 잠시 멈춰서 대답할 틈을 주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#2/phase/support/1",
+      "context": "Weeks 6 to 9: ways to support",
+      "en": "Move a soft cloth slowly side to side",
+      "current": "부드러운 천을 좌우로 천천히 움직여 보세요",
+      "reviewed": "부드러운 천을 좌우로 천천히 움직여 보세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#2/phase/support/2",
+      "context": "Weeks 6 to 9: ways to support",
+      "en": "Offer calm, quiet time if things feel busy",
+      "current": "정신없다 싶으면 차분하고 조용한 시간을 만들어 주세요",
+      "reviewed": "정신없다 싶으면 차분하고 조용한 시간을 만들어 주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#2/focusCards/0/title",
+      "context": "Weeks 6 to 9: safety_care card, title",
+      "en": "Never Leave Baby on Heights",
+      "current": "아기를 높은 곳에 혼자 두지 않기",
+      "reviewed": "아기를 높은 곳에 혼자 두지 않기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#2/focusCards/0/preview",
+      "context": "Weeks 6 to 9: safety_care card, preview",
+      "en": "Never leave your baby alone on a bed, sofa, or changing table. Keep a hand on baby.",
+      "current": "침대, 소파, 기저귀 교환대에 아기를 혼자 두지 마세요. 항상 한 손을 아기 몸에 올려 두세요.",
+      "reviewed": "침대, 소파, 기저귀 교환대에 아기를 혼자 두지 마세요. 항상 한 손을 아기 몸에 올려 두세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#2/focusCards/0/detail",
+      "context": "Weeks 6 to 9: safety_care card, detail",
+      "en": "Babies can wriggle or roll suddenly. Keep one hand on your baby, or change diapers on the floor. Gather supplies first.",
+      "current": "아기는 갑자기 꿈틀거리거나 뒤집을 수 있어요. 한 손으로 아기를 붙잡거나 바닥에서 기저귀를 갈아 주세요. 필요한 물건은 미리 챙겨 두세요.",
+      "reviewed": "아기는 갑자기 꿈틀거리거나 뒤집을 수 있어요. 한 손으로 아기를 붙잡거나 바닥에서 기저귀를 갈아 주세요. 필요한 물건은 미리 챙겨 두세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#2/focusCards/1/title",
+      "context": "Weeks 6 to 9: play_connection card, title",
+      "en": "Serve and Return Cooing",
+      "current": "주고받는 옹알이 놀이",
+      "reviewed": "주고받는 옹알이 놀이",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#2/focusCards/1/preview",
+      "context": "Weeks 6 to 9: play_connection card, preview",
+      "en": "Copy your baby's coos and wait. Many babies enjoy this back-and-forth game.",
+      "current": "아기의 옹알이를 따라 하고 기다려 주세요. 많은 아기가 이 주고받기 놀이를 즐거워해요.",
+      "reviewed": "아기의 옹알이를 따라 하고 기다려 주세요. 많은 아기가 이 주고받기 놀이를 즐거워해요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#2/focusCards/1/detail",
+      "context": "Weeks 6 to 9: play_connection card, detail",
+      "en": "Smile, pause, and let your baby respond. Slowly moving a household item like a wooden spoon can also hold attention.",
+      "current": "웃어 주고, 잠시 멈추고, 아기가 반응하게 해 주세요. 나무 주걱 같은 집 안 물건을 천천히 움직이는 것도 시선을 끌 수 있어요.",
+      "reviewed": "웃어 주고, 잠시 멈추고, 아기가 반응하게 해 주세요. 나무 주걱 같은 집 안 물건을 천천히 움직이는 것도 시선을 끌 수 있어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#2/focusCards/2/title",
+      "context": "Weeks 6 to 9: health_routine card, title",
+      "en": "Two-Month Vaccine Window",
+      "current": "2개월 예방접종 시기",
+      "reviewed": "2개월 예방접종 시기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#2/focusCards/2/preview",
+      "context": "Weeks 6 to 9: health_routine card, preview",
+      "en": "Many regions offer routine two-month immunizations around now, per your local schedule.",
+      "current": "많은 지역에서 이 무렵 2개월 정기 예방접종을 해요. 지역의 접종 일정을 따라 주세요.",
+      "reviewed": "많은 지역에서 이 무렵 2개월 정기 예방접종을 해요. 지역의 접종 일정을 따라 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#2/focusCards/2/detail",
+      "context": "Weeks 6 to 9: health_routine card, detail",
+      "en": "Ask your clinic what to expect afterward. Extra snuggles and feeds often help with post-vaccine fussiness.",
+      "current": "접종 후에 어떻게 지내면 좋은지 병원에 물어보세요. 접종 후 보챌 때는 더 많이 안아 주고 수유해 주는 것이 도움이 되는 경우가 많아요.",
+      "reviewed": "접종 후에 어떻게 지내면 좋은지 병원에 물어보세요. 접종 후 보챌 때는 더 많이 안아 주고 수유해 주는 것이 도움이 되는 경우가 많아요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#3/phase/title",
+      "context": "Weeks 10 to 13: phase title",
+      "en": "Smooth Movements and Curiosity",
+      "current": "부드러운 움직임과 호기심",
+      "reviewed": "부드러운 움직임과 호기심",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#3/phase/summary",
+      "context": "Weeks 10 to 13: phase summary",
+      "en": "Many babies discover their hands, bat at things, and hold their heads up more steadily around now.",
+      "current": "이 무렵 많은 아기가 자기 손을 발견하고, 물건을 툭툭 치고, 머리를 더 안정적으로 가누기 시작해요.",
+      "reviewed": "이 무렵 많은 아기가 자기 손을 발견하고, 물건을 툭툭 치고, 머리를 더 안정적으로 가누기 시작해요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#3/phase/notice/0",
+      "context": "Weeks 10 to 13: what you might notice",
+      "en": "Looking at and playing with their own hands",
+      "current": "자기 손을 바라보고 가지고 놀아요",
+      "reviewed": "자기 손을 바라보고 가지고 놀아요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#3/phase/notice/1",
+      "context": "Weeks 10 to 13: what you might notice",
+      "en": "Swatting at things that dangle nearby",
+      "current": "가까이 매달린 물건을 쳐 봐요",
+      "reviewed": "가까이 매달린 물건을 쳐 봐요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#3/phase/notice/2",
+      "context": "Weeks 10 to 13: what you might notice",
+      "en": "Holding the head steadier during tummy time",
+      "current": "터미타임에 머리를 더 안정적으로 들어요",
+      "reviewed": "터미타임에 머리를 더 안정적으로 들어요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#3/phase/support/0",
+      "context": "Weeks 10 to 13: ways to support",
+      "en": "Lie beside your baby for side-lying play",
+      "current": "아기 옆에 나란히 누워 옆으로 누운 자세로 놀아 주세요",
+      "reviewed": "아기 옆에 나란히 누워 옆으로 누운 자세로 놀아 주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#3/phase/support/1",
+      "context": "Weeks 10 to 13: ways to support",
+      "en": "Place a light, clean cloth in an open hand",
+      "current": "가볍고 깨끗한 천을 펴진 손에 쥐여 주세요",
+      "reviewed": "가볍고 깨끗한 천을 펴진 손에 쥐여 주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#3/phase/support/2",
+      "context": "Weeks 10 to 13: ways to support",
+      "en": "Narrate what you are doing during the day",
+      "current": "하루 동안 하는 일을 말로 들려주세요",
+      "reviewed": "하루 동안 하는 일을 말로 들려주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#3/focusCards/0/title",
+      "context": "Weeks 10 to 13: safety_care card, title",
+      "en": "Rolling Might Be Near",
+      "current": "곧 뒤집기가 시작될 수 있어요",
+      "reviewed": "곧 뒤집기가 시작될 수 있어요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#3/focusCards/0/preview",
+      "context": "Weeks 10 to 13: safety_care card, preview",
+      "en": "Watch for signs of rolling. Switch to an arms-free sleep sack or stop swaddling once rolling starts.",
+      "current": "뒤집기 신호를 살펴보세요. 뒤집기를 시작하면 팔이 자유로운 수면조끼로 바꾸거나 속싸개를 그만 사용하세요.",
+      "reviewed": "뒤집기 신호를 살펴보세요. 뒤집기를 시작하면 팔이 자유로운 수면조끼로 바꾸거나 속싸개를 그만 사용하세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#3/focusCards/0/detail",
+      "context": "Weeks 10 to 13: safety_care card, detail",
+      "en": "Signs include rocking to the side or pushing up. Never swaddle a baby who is trying to roll. Keep the sleep space clear.",
+      "current": "옆으로 몸을 흔들거나 상체를 밀어 올리는 것이 신호예요. 뒤집으려는 아기는 절대 속싸개로 싸지 마세요. 잠자리는 항상 깨끗하게 비워 두세요.",
+      "reviewed": "옆으로 몸을 흔들거나 상체를 밀어 올리는 것이 신호예요. 뒤집으려는 아기는 절대 속싸개로 싸지 마세요. 잠자리는 항상 깨끗하게 비워 두세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#3/focusCards/1/title",
+      "context": "Weeks 10 to 13: play_connection card, title",
+      "en": "Side-Lying Play",
+      "current": "옆으로 누워 놀기",
+      "reviewed": "옆으로 누워 놀기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#3/focusCards/1/preview",
+      "context": "Weeks 10 to 13: play_connection card, preview",
+      "en": "Lie your baby on their side and offer a safe, light object to look at or hold.",
+      "current": "아기를 옆으로 눕히고 보거나 쥘 수 있는 안전하고 가벼운 물건을 주세요.",
+      "reviewed": "아기를 옆으로 눕히고 보거나 쥘 수 있는 안전하고 가벼운 물건을 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#3/focusCards/1/detail",
+      "context": "Weeks 10 to 13: play_connection card, detail",
+      "en": "A rolled sock or clean cloth works well. Stay close and follow your baby's interest.",
+      "current": "돌돌 만 양말이나 깨끗한 천이 좋아요. 가까이에서 아기의 관심을 따라가 주세요.",
+      "reviewed": "돌돌 만 양말이나 깨끗한 천이 좋아요. 가까이에서 아기의 관심을 따라가 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#3/focusCards/2/title",
+      "context": "Weeks 10 to 13: health_routine card, title",
+      "en": "A Simple Bedtime Wind-Down",
+      "current": "간단한 잠자리 준비 루틴",
+      "reviewed": "간단한 잠자리 준비 루틴",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#3/focusCards/2/preview",
+      "context": "Weeks 10 to 13: health_routine card, preview",
+      "en": "A short, repeatable bedtime routine of about 10 minutes can feel soothing.",
+      "current": "약 10분 정도의 짧고 반복되는 잠자리 루틴이 마음을 편안하게 해 줄 수 있어요.",
+      "reviewed": "약 10분 정도의 짧고 반복되는 잠자리 루틴이 마음을 편안하게 해 줄 수 있어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#3/focusCards/2/detail",
+      "context": "Weeks 10 to 13: health_routine card, detail",
+      "en": "Try dim lights, a song, and a cuddle in the same order each night. Routines grow at the pace that suits you.",
+      "current": "조명을 어둡게 하고, 노래를 부르고, 안아 주는 것을 매일 밤 같은 순서로 해 보세요. 루틴은 우리 가족에게 맞는 속도로 자리 잡아요.",
+      "reviewed": "조명을 어둡게 하고, 노래를 부르고, 안아 주는 것을 매일 밤 같은 순서로 해 보세요. 루틴은 우리 가족에게 맞는 속도로 자리 잡아요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#4/phase/title",
+      "context": "Weeks 14 to 19: phase title",
+      "en": "Cause, Effect and Rolling",
+      "current": "원인과 결과, 그리고 뒤집기",
+      "reviewed": "원인과 결과, 그리고 뒤집기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#4/phase/summary",
+      "context": "Weeks 14 to 19: phase summary",
+      "en": "You might notice reaching, big laughs, and early rolling. Many babies try these out at different times.",
+      "current": "손을 뻗고, 크게 웃고, 일찍 뒤집기도 하는 모습을 볼 수 있어요. 많은 아기가 이런 것들을 각자 다른 때에 시도해요.",
+      "reviewed": "손을 뻗고, 크게 웃고, 일찍 뒤집기도 하는 모습을 볼 수 있어요. 많은 아기가 이런 것들을 각자 다른 때에 시도해요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#4/phase/notice/0",
+      "context": "Weeks 14 to 19: what you might notice",
+      "en": "Reaching for things on purpose",
+      "current": "일부러 물건을 향해 손을 뻗어요",
+      "reviewed": "일부러 물건을 향해 손을 뻗어요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#4/phase/notice/1",
+      "context": "Weeks 14 to 19: what you might notice",
+      "en": "Laughing out loud at funny faces",
+      "current": "재미있는 표정을 보고 소리 내어 웃어요",
+      "reviewed": "재미있는 표정을 보고 소리 내어 웃어요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#4/phase/notice/2",
+      "context": "Weeks 14 to 19: what you might notice",
+      "en": "Rolling or pushing up during floor time",
+      "current": "바닥 놀이 시간에 뒤집거나 상체를 밀어 올려요",
+      "reviewed": "바닥 놀이 시간에 뒤집거나 상체를 밀어 올려요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#4/phase/support/0",
+      "context": "Weeks 14 to 19: ways to support",
+      "en": "Give plenty of floor time on a safe blanket",
+      "current": "안전한 담요 위에서 바닥 놀이 시간을 충분히 가져 주세요",
+      "reviewed": "안전한 담요 위에서 바닥 놀이 시간을 충분히 가져 주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#4/phase/support/1",
+      "context": "Weeks 14 to 19: ways to support",
+      "en": "Make silly sounds and see if baby copies",
+      "current": "재미있는 소리를 내고 아기가 따라 하는지 보세요",
+      "reviewed": "재미있는 소리를 내고 아기가 따라 하는지 보세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#4/phase/support/2",
+      "context": "Weeks 14 to 19: ways to support",
+      "en": "Keep calm routines when sleep shifts",
+      "current": "잠이 달라져도 차분한 루틴을 유지해 주세요",
+      "reviewed": "잠이 달라져도 차분한 루틴을 유지해 주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#4/focusCards/0/title",
+      "context": "Weeks 14 to 19: safety_care card, title",
+      "en": "Stop Swaddling When Rolling Starts",
+      "current": "뒤집기가 시작되면 속싸개 그만하기",
+      "reviewed": "뒤집기가 시작되면 속싸개 그만하기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#4/focusCards/0/preview",
+      "context": "Weeks 14 to 19: safety_care card, preview",
+      "en": "Stop swaddling at the first signs of rolling. Use an arms-free sleep sack and lower the crib mattress.",
+      "current": "뒤집기 첫 신호가 보이면 속싸개를 그만두세요. 팔이 자유로운 수면조끼를 사용하고 아기 침대 매트리스를 낮춰 주세요.",
+      "reviewed": "뒤집기 첫 신호가 보이면 속싸개를 그만두세요. 팔이 자유로운 수면조끼를 사용하고 아기 침대 매트리스를 낮춰 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#4/focusCards/0/detail",
+      "context": "Weeks 14 to 19: safety_care card, detail",
+      "en": "Always place baby on their back to sleep. Lower the crib mattress as baby sits up or pushes up, and keep the crib clear.",
+      "current": "잠은 항상 아기를 등을 대고 눕혀서 재워 주세요. 아기가 앉거나 상체를 밀어 올리면 매트리스를 낮추고, 침대 안은 비워 두세요.",
+      "reviewed": "잠은 항상 아기를 등을 대고 눕혀서 재워 주세요. 아기가 앉거나 상체를 밀어 올리면 매트리스를 낮추고, 침대 안은 비워 두세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#4/focusCards/1/title",
+      "context": "Weeks 14 to 19: play_connection card, title",
+      "en": "Mirror and Song Play",
+      "current": "거울과 노래 놀이",
+      "reviewed": "거울과 노래 놀이",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#4/focusCards/1/preview",
+      "context": "Weeks 14 to 19: play_connection card, preview",
+      "en": "Hold a safe mirror at tummy time and sing songs. Crinkly household fabric is fun to touch.",
+      "current": "터미타임 때 안전한 거울을 보여 주고 노래를 불러 주세요. 바스락거리는 집 안의 천도 만져 보기에 재미있어요.",
+      "reviewed": "터미타임 때 안전한 거울을 보여 주고 노래를 불러 주세요. 바스락거리는 집 안의 천도 만져 보기에 재미있어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#4/focusCards/1/detail",
+      "context": "Weeks 14 to 19: play_connection card, detail",
+      "en": "Babies often enjoy their own reflection. A clean, crinkly cloth gives something new to feel.",
+      "current": "아기는 자기 모습을 비춰 보는 걸 자주 좋아해요. 깨끗하고 바스락거리는 천은 새로운 촉감을 느끼게 해 줘요.",
+      "reviewed": "아기는 자기 모습을 비춰 보는 걸 자주 좋아해요. 깨끗하고 바스락거리는 천은 새로운 촉감을 느끼게 해 줘요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#4/focusCards/2/title",
+      "context": "Weeks 14 to 19: health_routine card, title",
+      "en": "Four-Month Window and Sleep Changes",
+      "current": "4개월 시기와 수면 변화",
+      "reviewed": "4개월 시기와 수면 변화",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#4/focusCards/2/preview",
+      "context": "Weeks 14 to 19: health_routine card, preview",
+      "en": "Many regions schedule four-month vaccines around now. Sleep can shift for a while too.",
+      "current": "많은 지역에서 이 무렵 4개월 예방접종을 해요. 한동안 잠도 달라질 수 있어요.",
+      "reviewed": "많은 지역에서 이 무렵 4개월 예방접종을 해요. 한동안 잠도 달라질 수 있어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#4/focusCards/2/detail",
+      "context": "Weeks 14 to 19: health_routine card, detail",
+      "en": "Temporary sleep changes are common at this age. Mention any worries at a routine visit.",
+      "current": "이 나이에는 일시적인 수면 변화가 흔해요. 걱정되는 점은 정기 검진 때 이야기해 주세요.",
+      "reviewed": "이 나이에는 일시적인 수면 변화가 흔해요. 걱정되는 점은 정기 검진 때 이야기해 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#5/phase/title",
+      "context": "Weeks 20 to 26: phase title",
+      "en": "Exploring Distances and Sitting",
+      "current": "더 먼 곳 탐색과 앉기",
+      "reviewed": "더 먼 곳 탐색과 앉기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#5/phase/summary",
+      "context": "Weeks 20 to 26: phase summary",
+      "en": "Many babies begin to sit with support, pass toys between hands, and babble with new sounds around now.",
+      "current": "이 무렵 많은 아기가 도움을 받아 앉고, 장난감을 손에서 손으로 옮기고, 새로운 소리로 옹알이를 하기 시작해요.",
+      "reviewed": "이 무렵 많은 아기가 도움을 받아 앉고, 장난감을 손에서 손으로 옮기고, 새로운 소리로 옹알이를 하기 시작해요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#5/phase/notice/0",
+      "context": "Weeks 20 to 26: what you might notice",
+      "en": "Sitting with help from cushions or your lap",
+      "current": "쿠션이나 엄마 아빠의 무릎에 기대어 앉아요",
+      "reviewed": "쿠션이나 엄마 아빠의 무릎에 기대어 앉아요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#5/phase/notice/1",
+      "context": "Weeks 20 to 26: what you might notice",
+      "en": "Passing items from one hand to the other",
+      "current": "물건을 한 손에서 다른 손으로 옮겨 쥐어요",
+      "reviewed": "물건을 한 손에서 다른 손으로 옮겨 쥐어요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#5/phase/notice/2",
+      "context": "Weeks 20 to 26: what you might notice",
+      "en": "Babbling with sounds like ba and da",
+      "current": "'바', '다' 같은 소리로 옹알이를 해요",
+      "reviewed": "'바', '다' 같은 소리로 옹알이를 해요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#5/phase/support/0",
+      "context": "Weeks 20 to 26: ways to support",
+      "en": "Sit your baby on your lap for supported play",
+      "current": "아기를 무릎에 앉혀 받쳐 주며 놀아 주세요",
+      "reviewed": "아기를 무릎에 앉혀 받쳐 주며 놀아 주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#5/phase/support/1",
+      "context": "Weeks 20 to 26: ways to support",
+      "en": "Play peek-a-boo with a cloth",
+      "current": "천으로 까꿍 놀이를 해 보세요",
+      "reviewed": "천으로 까꿍 놀이를 해 보세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#5/phase/support/2",
+      "context": "Weeks 20 to 26: ways to support",
+      "en": "Repeat the sounds your baby makes",
+      "current": "아기가 내는 소리를 따라 해 주세요",
+      "reviewed": "아기가 내는 소리를 따라 해 주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#5/focusCards/0/title",
+      "context": "Weeks 20 to 26: safety_care card, title",
+      "en": "Early Baby-Proofing Sweep",
+      "current": "일찍 시작하는 아기 안전 점검",
+      "reviewed": "일찍 시작하는 아기 안전 점검",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#5/focusCards/0/preview",
+      "context": "Weeks 20 to 26: safety_care card, preview",
+      "en": "Sweep the floor for cords and small objects, and always buckle the high-chair straps.",
+      "current": "바닥에 있는 끈과 작은 물건이 없는지 살펴보고, 아기 식탁의자 벨트는 항상 채워 주세요.",
+      "reviewed": "바닥에 있는 끈과 작은 물건이 없는지 살펴보고, 아기 식탁의자 벨트는 항상 채워 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#5/focusCards/0/detail",
+      "context": "Weeks 20 to 26: safety_care card, detail",
+      "en": "Keep cords, coins, and small items out of reach. Crawl around at baby height to spot hazards. Use every high-chair strap.",
+      "current": "끈, 동전, 작은 물건은 손이 닿지 않는 곳에 두세요. 아기 눈높이에서 기어 다니며 위험한 곳을 찾아보세요. 식탁의자 벨트는 모두 사용해 주세요.",
+      "reviewed": "끈, 동전, 작은 물건은 손이 닿지 않는 곳에 두세요. 아기 눈높이에서 기어 다니며 위험한 곳을 찾아보세요. 식탁의자 벨트는 모두 사용해 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#5/focusCards/1/title",
+      "context": "Weeks 20 to 26: play_connection card, title",
+      "en": "Supported Sitting and Peek-a-Boo",
+      "current": "받쳐 앉기와 까꿍 놀이",
+      "reviewed": "받쳐 앉기와 까꿍 놀이",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#5/focusCards/1/preview",
+      "context": "Weeks 20 to 26: play_connection card, preview",
+      "en": "Try supported sitting play and peek-a-boo. Both can build early understanding that things still exist.",
+      "current": "받쳐 앉아 놀기와 까꿍 놀이를 해 보세요. 둘 다 눈앞에 없어도 사물이 계속 있다는 것을 이해하는 데 도움이 될 수 있어요.",
+      "reviewed": "받쳐 앉아 놀기와 까꿍 놀이를 해 보세요. 둘 다 눈앞에 없어도 사물이 계속 있다는 것을 이해하는 데 도움이 될 수 있어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#5/focusCards/1/detail",
+      "context": "Weeks 20 to 26: play_connection card, detail",
+      "en": "Hide your face behind a cloth, then reveal it with a smile. Many babies giggle at the surprise.",
+      "current": "천으로 얼굴을 가렸다가 웃으며 보여 주세요. 많은 아기가 이런 깜짝 놀람에 까르르 웃어요.",
+      "reviewed": "천으로 얼굴을 가렸다가 웃으며 보여 주세요. 많은 아기가 이런 깜짝 놀람에 까르르 웃어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#5/focusCards/2/title",
+      "context": "Weeks 20 to 26: health_routine card, title",
+      "en": "Six-Month Vaccines and Solids",
+      "current": "6개월 예방접종과 이유식",
+      "reviewed": "6개월 예방접종과 이유식",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#5/focusCards/2/preview",
+      "context": "Weeks 20 to 26: health_routine card, preview",
+      "en": "Many regions offer six-month vaccines, and some babies show signs of readiness for solid foods.",
+      "current": "많은 지역에서 6개월 예방접종을 하고, 어떤 아기는 이유식을 시작할 준비 신호를 보여요.",
+      "reviewed": "많은 지역에서 6개월 예방접종을 하고, 어떤 아기는 이유식을 시작할 준비 신호를 보여요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#5/focusCards/2/detail",
+      "context": "Weeks 20 to 26: health_routine card, detail",
+      "en": "Signs may include sitting with support and interest in food. Your pediatrician can help you choose the timing.",
+      "current": "도움을 받아 앉을 수 있고 음식에 관심을 보이는 것이 신호일 수 있어요. 시작 시기는 소아과 의사 선생님과 상의해서 정할 수 있어요.",
+      "reviewed": "도움을 받아 앉을 수 있고 음식에 관심을 보이는 것이 신호일 수 있어요. 시작 시기는 소아과 의사 선생님과 상의해서 정할 수 있어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#6/phase/title",
+      "context": "Weeks 27 to 36: phase title",
+      "en": "Movement and Separation Awareness",
+      "current": "움직임과 분리 인식",
+      "reviewed": "움직임과 분리 인식",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#6/phase/summary",
+      "context": "Weeks 27 to 36: phase summary",
+      "en": "Many babies scoot, crawl, and practice a pincer grasp now. It is common to notice shyness with new faces.",
+      "current": "이제 많은 아기가 배밀이와 기기를 하고 엄지와 검지로 집는 연습을 해요. 낯선 얼굴 앞에서 낯을 가리는 것도 흔한 일이에요.",
+      "reviewed": "이제 많은 아기가 배밀이와 기기를 하고 엄지와 검지로 집는 연습을 해요. 낯선 얼굴 앞에서 낯을 가리는 것도 흔한 일이에요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#6/phase/notice/0",
+      "context": "Weeks 27 to 36: what you might notice",
+      "en": "Scooting, crawling, or rocking on hands and knees",
+      "current": "배밀이, 기기, 또는 손과 무릎으로 몸을 흔들어요",
+      "reviewed": "배밀이, 기기, 또는 손과 무릎으로 몸을 흔들어요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#6/phase/notice/1",
+      "context": "Weeks 27 to 36: what you might notice",
+      "en": "Picking up small bits with finger and thumb",
+      "current": "엄지와 검지로 작은 것을 집어요",
+      "reviewed": "엄지와 검지로 작은 것을 집어요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#6/phase/notice/2",
+      "context": "Weeks 27 to 36: what you might notice",
+      "en": "Fussing around people they do not know",
+      "current": "모르는 사람 곁에서 보채요",
+      "reviewed": "모르는 사람 곁에서 보채요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#6/phase/support/0",
+      "context": "Weeks 27 to 36: ways to support",
+      "en": "Say goodbye calmly and clearly each time",
+      "current": "헤어질 때마다 차분하고 분명하게 인사해 주세요",
+      "reviewed": "헤어질 때마다 차분하고 분명하게 인사해 주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#6/phase/support/1",
+      "context": "Weeks 27 to 36: ways to support",
+      "en": "Name everyday objects as you handle them",
+      "current": "일상 물건을 다룰 때 이름을 말해 주세요",
+      "reviewed": "일상 물건을 다룰 때 이름을 말해 주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#6/phase/support/2",
+      "context": "Weeks 27 to 36: ways to support",
+      "en": "Give safe floor space to move",
+      "current": "움직일 수 있는 안전한 바닥 공간을 마련해 주세요",
+      "reviewed": "움직일 수 있는 안전한 바닥 공간을 마련해 주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#6/focusCards/0/title",
+      "context": "Weeks 27 to 36: safety_care card, title",
+      "en": "Time for Bigger Baby-Proofing",
+      "current": "본격적인 아기 안전 대비",
+      "reviewed": "본격적인 아기 안전 대비",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#6/focusCards/0/preview",
+      "context": "Weeks 27 to 36: safety_care card, preview",
+      "en": "Add outlet covers, cabinet locks, and stair gates. Anchor tall furniture to the wall.",
+      "current": "콘센트 덮개, 서랍장 잠금장치, 계단 안전문을 설치하세요. 키 큰 가구는 벽에 고정해 주세요.",
+      "reviewed": "콘센트 덮개, 서랍장 잠금장치, 계단 안전문을 설치하세요. 키 큰 가구는 벽에 고정해 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#6/focusCards/0/detail",
+      "context": "Weeks 27 to 36: safety_care card, detail",
+      "en": "Mobile babies reach more places each week. Crawl around at baby height to spot new hazards, and keep stairs gated.",
+      "current": "움직이는 아기는 매주 닿는 곳이 늘어나요. 아기 눈높이로 기어 다니며 새로운 위험 요소를 찾아보고, 계단에는 항상 안전문을 설치해 주세요.",
+      "reviewed": "움직이는 아기는 매주 닿는 곳이 늘어나요. 아기 눈높이로 기어 다니며 새로운 위험 요소를 찾아보고, 계단에는 항상 안전문을 설치해 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#6/focusCards/1/title",
+      "context": "Weeks 27 to 36: play_connection card, title",
+      "en": "Container Play",
+      "current": "통에 담기 놀이",
+      "reviewed": "통에 담기 놀이",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#6/focusCards/1/preview",
+      "context": "Weeks 27 to 36: play_connection card, preview",
+      "en": "Put blocks or soft items in and out of cups, bowls, or boxes you already have at home.",
+      "current": "집에 있는 컵, 그릇, 상자에 블록이나 부드러운 물건을 넣었다 빼 보세요.",
+      "reviewed": "집에 있는 컵, 그릇, 상자에 블록이나 부드러운 물건을 넣었다 빼 보세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#6/focusCards/1/detail",
+      "context": "Weeks 27 to 36: play_connection card, detail",
+      "en": "Name each item as you go. Babies often love filling and emptying again and again.",
+      "current": "하나씩 넣을 때마다 이름을 말해 주세요. 아기는 채우고 비우는 것을 여러 번 반복하는 걸 좋아해요.",
+      "reviewed": "하나씩 넣을 때마다 이름을 말해 주세요. 아기는 채우고 비우는 것을 여러 번 반복하는 걸 좋아해요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#6/focusCards/2/title",
+      "context": "Weeks 27 to 36: health_routine card, title",
+      "en": "New Textures and Allergens",
+      "current": "새로운 질감과 알레르기 유발 식품",
+      "reviewed": "새로운 질감과 알레르기 유발 식품",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#6/focusCards/2/preview",
+      "context": "Weeks 27 to 36: health_routine card, preview",
+      "en": "Many babies try varied textures and common allergens at this stage, guided by their pediatrician.",
+      "current": "이 시기에 많은 아기가 소아과 의사 선생님의 안내에 따라 다양한 질감과 알레르기를 일으킬 수 있는 흔한 식품을 시도해요.",
+      "reviewed": "이 시기에 많은 아기가 소아과 의사 선생님의 안내에 따라 다양한 질감과 알레르기를 일으킬 수 있는 흔한 식품을 시도해요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#6/focusCards/2/detail",
+      "context": "Weeks 27 to 36: health_routine card, detail",
+      "en": "Talk with your pediatrician about what suits your baby. Jot down new foods and any questions in your diary.",
+      "current": "우리 아기에게 맞는 것이 무엇인지 소아과 의사 선생님과 이야기해 보세요. 새로 먹어 본 음식과 궁금한 점은 다이어리에 적어 두세요.",
+      "reviewed": "우리 아기에게 맞는 것이 무엇인지 소아과 의사 선생님과 이야기해 보세요. 새로 먹어 본 음식과 궁금한 점은 다이어리에 적어 두세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#7/phase/title",
+      "context": "Weeks 37 to 46: phase title",
+      "en": "Pulling Up and Pointing",
+      "current": "붙잡고 서기와 손가락으로 가리키기",
+      "reviewed": "붙잡고 서기와 손가락으로 가리키기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#7/phase/summary",
+      "context": "Weeks 37 to 46: phase summary",
+      "en": "Many babies pull to stand, cruise along furniture, point, and understand a few simple words around now.",
+      "current": "이 무렵 많은 아기가 붙잡고 일어서고, 가구를 짚고 옆으로 걷고, 손가락으로 가리키고, 간단한 말을 알아듣기 시작해요.",
+      "reviewed": "이 무렵 많은 아기가 붙잡고 일어서고, 가구를 짚고 옆으로 걷고, 손가락으로 가리키고, 간단한 말을 알아듣기 시작해요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#7/phase/notice/0",
+      "context": "Weeks 37 to 46: what you might notice",
+      "en": "Pulling up on sturdy furniture",
+      "current": "튼튼한 가구를 붙잡고 일어서요",
+      "reviewed": "튼튼한 가구를 붙잡고 일어서요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#7/phase/notice/1",
+      "context": "Weeks 37 to 46: what you might notice",
+      "en": "Pointing at things they find interesting",
+      "current": "관심 있는 것을 손가락으로 가리켜요",
+      "reviewed": "관심 있는 것을 손가락으로 가리켜요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#7/phase/notice/2",
+      "context": "Weeks 37 to 46: what you might notice",
+      "en": "Responding to simple words like no or bye",
+      "current": "'안 돼', '안녕' 같은 간단한 말에 반응해요",
+      "reviewed": "'안 돼', '안녕' 같은 간단한 말에 반응해요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#7/phase/support/0",
+      "context": "Weeks 37 to 46: ways to support",
+      "en": "Say the name of what your baby points at",
+      "current": "아기가 가리키는 것의 이름을 말해 주세요",
+      "reviewed": "아기가 가리키는 것의 이름을 말해 주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#7/phase/support/1",
+      "context": "Weeks 37 to 46: ways to support",
+      "en": "Clap and wave together",
+      "current": "함께 박수 치고 손을 흔들어 보세요",
+      "reviewed": "함께 박수 치고 손을 흔들어 보세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#7/phase/support/2",
+      "context": "Weeks 37 to 46: ways to support",
+      "en": "Let baby cruise along a safe sofa",
+      "current": "안전한 소파를 짚고 옆으로 걸어 보게 해 주세요",
+      "reviewed": "안전한 소파를 짚고 옆으로 걸어 보게 해 주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#7/focusCards/0/title",
+      "context": "Weeks 37 to 46: safety_care card, title",
+      "en": "Lower the Crib Mattress",
+      "current": "아기 침대 매트리스 낮추기",
+      "reviewed": "아기 침대 매트리스 낮추기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#7/focusCards/0/preview",
+      "context": "Weeks 37 to 46: safety_care card, preview",
+      "en": "Once your baby pulls to stand, lower the crib mattress to its lowest setting.",
+      "current": "아기가 붙잡고 일어서면 아기 침대 매트리스를 가장 낮은 높이로 낮춰 주세요.",
+      "reviewed": "아기가 붙잡고 일어서면 아기 침대 매트리스를 가장 낮은 높이로 낮춰 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#7/focusCards/0/detail",
+      "context": "Weeks 37 to 46: safety_care card, detail",
+      "en": "Keep hot drinks and cords away from table edges. Standing babies can reach higher than you expect.",
+      "current": "뜨거운 음료와 끈은 테이블 가장자리에서 멀리 두세요. 일어선 아기는 생각보다 더 높은 곳까지 손이 닿아요.",
+      "reviewed": "뜨거운 음료와 끈은 테이블 가장자리에서 멀리 두세요. 일어선 아기는 생각보다 더 높은 곳까지 손이 닿아요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#7/focusCards/1/title",
+      "context": "Weeks 37 to 46: play_connection card, title",
+      "en": "Point-and-Name Books",
+      "current": "가리키고 이름 말하기 그림책",
+      "reviewed": "가리키고 이름 말하기 그림책",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#7/focusCards/1/preview",
+      "context": "Weeks 37 to 46: play_connection card, preview",
+      "en": "Share picture books and name what your baby points to. Clapping and waving games are fun too.",
+      "current": "그림책을 함께 보며 아기가 가리키는 것의 이름을 말해 주세요. 박수 치고 손 흔드는 놀이도 즐거워요.",
+      "reviewed": "그림책을 함께 보며 아기가 가리키는 것의 이름을 말해 주세요. 박수 치고 손 흔드는 놀이도 즐거워요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#7/focusCards/1/detail",
+      "context": "Weeks 37 to 46: play_connection card, detail",
+      "en": "Short, repeated words work best. Follow your baby's lead on which page to linger on.",
+      "current": "짧은 말을 반복하는 것이 가장 좋아요. 어느 쪽을 오래 볼지는 아기가 이끄는 대로 따라가 주세요.",
+      "reviewed": "짧은 말을 반복하는 것이 가장 좋아요. 어느 쪽을 오래 볼지는 아기가 이끄는 대로 따라가 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#7/focusCards/2/title",
+      "context": "Weeks 37 to 46: health_routine card, title",
+      "en": "Toward Two Daytime Naps",
+      "current": "낮잠 두 번으로 가는 시기",
+      "reviewed": "낮잠 두 번으로 가는 시기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#7/focusCards/2/preview",
+      "context": "Weeks 37 to 46: health_routine card, preview",
+      "en": "Many babies shift toward two predictable daytime naps. Practicing sips from a cup can start now.",
+      "current": "많은 아기가 규칙적인 낮잠 두 번으로 바뀌어 가요. 컵으로 물 마시는 연습도 지금 시작할 수 있어요.",
+      "reviewed": "많은 아기가 규칙적인 낮잠 두 번으로 바뀌어 가요. 컵으로 물 마시는 연습도 지금 시작할 수 있어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#7/focusCards/2/detail",
+      "context": "Weeks 37 to 46: health_routine card, detail",
+      "en": "Naps settle at different times for each baby. Offer small sips of water from an open cup with help.",
+      "current": "낮잠이 자리 잡는 시기는 아기마다 달라요. 뚜껑 없는 컵으로 물을 조금씩 마시도록 옆에서 도와주세요.",
+      "reviewed": "낮잠이 자리 잡는 시기는 아기마다 달라요. 뚜껑 없는 컵으로 물을 조금씩 마시도록 옆에서 도와주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#8/phase/title",
+      "context": "Weeks 47 to 52: phase title",
+      "en": "First Steps and First Words",
+      "current": "첫걸음과 첫말",
+      "reviewed": "첫걸음과 첫말",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#8/phase/summary",
+      "context": "Weeks 47 to 52: phase summary",
+      "en": "Many babies stand for a moment, try early words or gestures, and show big curiosity about the world.",
+      "current": "많은 아기가 잠깐 서 보고, 첫 말이나 몸짓을 시도하며 세상에 큰 호기심을 보여요.",
+      "reviewed": "많은 아기가 잠깐 서 보고, 첫 말이나 몸짓을 시도하며 세상에 큰 호기심을 보여요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#8/phase/notice/0",
+      "context": "Weeks 47 to 52: what you might notice",
+      "en": "Standing alone for a few moments",
+      "current": "잠깐 동안 혼자 서요",
+      "reviewed": "잠깐 동안 혼자 서요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#8/phase/notice/1",
+      "context": "Weeks 47 to 52: what you might notice",
+      "en": "Waving, pointing, or saying a first word",
+      "current": "손을 흔들거나, 가리키거나, 첫 말을 해요",
+      "reviewed": "손을 흔들거나, 가리키거나, 첫 말을 해요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#8/phase/notice/2",
+      "context": "Weeks 47 to 52: what you might notice",
+      "en": "Exploring everything with hands and mouth",
+      "current": "손과 입으로 모든 것을 탐색해요",
+      "reviewed": "손과 입으로 모든 것을 탐색해요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#8/phase/support/0",
+      "context": "Weeks 47 to 52: ways to support",
+      "en": "Celebrate each try with a cheer",
+      "current": "시도할 때마다 환호하며 응원해 주세요",
+      "reviewed": "시도할 때마다 환호하며 응원해 주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#8/phase/support/1",
+      "context": "Weeks 47 to 52: ways to support",
+      "en": "Name body parts during bath time",
+      "current": "목욕 시간에 몸의 이름을 말해 주세요",
+      "reviewed": "목욕 시간에 몸의 이름을 말해 주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#8/phase/support/2",
+      "context": "Weeks 47 to 52: ways to support",
+      "en": "Offer simple stacking games on the floor",
+      "current": "바닥에서 간단한 쌓기 놀이를 해 보세요",
+      "reviewed": "바닥에서 간단한 쌓기 놀이를 해 보세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#8/focusCards/0/title",
+      "context": "Weeks 47 to 52: safety_care card, title",
+      "en": "Choking Hazards and Car Seat",
+      "current": "질식 위험과 카시트",
+      "reviewed": "질식 위험과 카시트",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#8/focusCards/0/preview",
+      "context": "Weeks 47 to 52: safety_care card, preview",
+      "en": "Cut finger foods small and soft, stay with baby while eating, and re-check car seat limits.",
+      "current": "손으로 먹는 음식은 작고 부드럽게 잘라 주고, 먹는 동안 아기 곁을 지키고, 카시트 사용 한도를 다시 확인해 주세요.",
+      "reviewed": "손으로 먹는 음식은 작고 부드럽게 잘라 주고, 먹는 동안 아기 곁을 지키고, 카시트 사용 한도를 다시 확인해 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#8/focusCards/0/detail",
+      "context": "Weeks 47 to 52: safety_care card, detail",
+      "en": "Avoid whole nuts, whole grapes, and hard chunks. The car seat label lists height and weight limits; move up only when your baby outgrows them.",
+      "current": "통견과류, 통포도, 딱딱한 덩어리는 주지 마세요. 카시트 라벨에 키와 몸무게 한도가 나와 있어요. 아기가 그 한도를 넘어설 때만 다음 단계로 바꿔 주세요.",
+      "reviewed": "통견과류, 통포도, 딱딱한 덩어리는 주지 마세요. 카시트 라벨에 키와 몸무게 한도가 나와 있어요. 아기가 그 한도를 넘어설 때만 다음 단계로 바꿔 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#8/focusCards/1/title",
+      "context": "Weeks 47 to 52: play_connection card, title",
+      "en": "Stacking and Body-Part Names",
+      "current": "쌓기 놀이와 몸 이름 말하기",
+      "reviewed": "쌓기 놀이와 몸 이름 말하기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#8/focusCards/1/preview",
+      "context": "Weeks 47 to 52: play_connection card, preview",
+      "en": "Try stacking cups or boxes, and name body parts at bath time. Hold hands for practice steps.",
+      "current": "컵이나 상자 쌓기를 해 보고, 목욕 시간에 몸의 이름을 말해 주세요. 걸음마 연습을 위해 두 손을 잡아 주세요.",
+      "reviewed": "컵이나 상자 쌓기를 해 보고, 목욕 시간에 몸의 이름을 말해 주세요. 걸음마 연습을 위해 두 손을 잡아 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#8/focusCards/1/detail",
+      "context": "Weeks 47 to 52: play_connection card, detail",
+      "en": "Small steps count. Name a nose, toes, and tummy and let your baby touch each one. Hold both hands for gentle practice steps.",
+      "current": "작은 걸음도 소중해요. 코, 발가락, 배를 말해 주고 아기가 하나씩 만져 보게 하세요. 부드러운 걸음마 연습을 위해 두 손을 잡아 주세요.",
+      "reviewed": "작은 걸음도 소중해요. 코, 발가락, 배를 말해 주고 아기가 하나씩 만져 보게 하세요. 부드러운 걸음마 연습을 위해 두 손을 잡아 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#8/focusCards/2/title",
+      "context": "Weeks 47 to 52: health_routine card, title",
+      "en": "Twelve-Month Checkup",
+      "current": "12개월 검진",
+      "reviewed": "12개월 검진",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#8/focusCards/2/preview",
+      "context": "Weeks 47 to 52: health_routine card, preview",
+      "en": "A twelve-month checkup and vaccines are common. Some families also review the move from bottles.",
+      "current": "12개월 검진과 예방접종을 하는 경우가 많아요. 어떤 가정은 젖병을 떼는 것도 함께 상의해요.",
+      "reviewed": "12개월 검진과 예방접종을 하는 경우가 많아요. 어떤 가정은 젖병을 떼는 것도 함께 상의해요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/weeks.json#8/focusCards/2/detail",
+      "context": "Weeks 47 to 52: health_routine card, detail",
+      "en": "Ask your doctor about changes from formula or bottles. Write down questions about sleep, food, and new skills.",
+      "current": "분유나 젖병에서 바꾸는 것에 대해 의사 선생님께 물어보세요. 수면, 음식, 새로운 발달에 대한 질문도 적어 두세요.",
+      "reviewed": "분유나 젖병에서 바꾸는 것에 대해 의사 선생님께 물어보세요. 수면, 음식, 새로운 발달에 대한 질문도 적어 두세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#au-hepb-1",
+      "context": "vaccine name",
+      "en": "Hepatitis B (birth dose)",
+      "current": "B형간염 (출생 시 접종)",
+      "reviewed": "B형간염 (출생 시 접종)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#au-6in1-1",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 1)",
+      "current": "6종 혼합 (1차)",
+      "reviewed": "6종 혼합 (1차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#au-pcv-1",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 1)",
+      "current": "폐렴구균 (1차)",
+      "reviewed": "폐렴구균 (1차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#au-rv-1",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 1)",
+      "current": "로타바이러스 (1차)",
+      "reviewed": "로타바이러스 (1차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#au-6in1-2",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 2)",
+      "current": "6종 혼합 (2차)",
+      "reviewed": "6종 혼합 (2차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#au-pcv-2",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 2)",
+      "current": "폐렴구균 (2차)",
+      "reviewed": "폐렴구균 (2차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#au-rv-2",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 2)",
+      "current": "로타바이러스 (2차)",
+      "reviewed": "로타바이러스 (2차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#au-6in1-3",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 3)",
+      "current": "6종 혼합 (3차)",
+      "reviewed": "6종 혼합 (3차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#au-pcv-3",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 3)",
+      "current": "폐렴구균 (3차)",
+      "reviewed": "폐렴구균 (3차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#au-menacwy-1",
+      "context": "vaccine name",
+      "en": "Meningococcal ACWY (dose 1)",
+      "current": "수막구균 ACWY (1차)",
+      "reviewed": "수막구균 ACWY (1차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#au-mmr-1",
+      "context": "vaccine name",
+      "en": "MMR (dose 1)",
+      "current": "MMR (1차)",
+      "reviewed": "MMR (1차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#au-hib-4",
+      "context": "vaccine name",
+      "en": "Hib (booster)",
+      "current": "Hib (추가 접종)",
+      "reviewed": "Hib (추가 접종)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#au-dtap-4",
+      "context": "vaccine name",
+      "en": "DTaP (dose 4)",
+      "current": "DTaP (4차)",
+      "reviewed": "DTaP (4차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#au-mmrv-2",
+      "context": "vaccine name",
+      "en": "MMRV (dose 2)",
+      "current": "MMRV (2차)",
+      "reviewed": "MMRV (2차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#uk-6in1-1",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 1)",
+      "current": "6종 혼합 (1차)",
+      "reviewed": "6종 혼합 (1차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#uk-menb-1",
+      "context": "vaccine name",
+      "en": "Meningitis B (dose 1)",
+      "current": "수막염 B (1차)",
+      "reviewed": "수막염 B (1차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#uk-rv-1",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 1)",
+      "current": "로타바이러스 (1차)",
+      "reviewed": "로타바이러스 (1차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#uk-6in1-2",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 2)",
+      "current": "6종 혼합 (2차)",
+      "reviewed": "6종 혼합 (2차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#uk-menb-2",
+      "context": "vaccine name",
+      "en": "Meningitis B (dose 2)",
+      "current": "수막염 B (2차)",
+      "reviewed": "수막염 B (2차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#uk-rv-2",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 2)",
+      "current": "로타바이러스 (2차)",
+      "reviewed": "로타바이러스 (2차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#uk-6in1-3",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 3)",
+      "current": "6종 혼합 (3차)",
+      "reviewed": "6종 혼합 (3차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#uk-pcv-1",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 1)",
+      "current": "폐렴구균 (1차)",
+      "reviewed": "폐렴구균 (1차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#uk-menb-3",
+      "context": "vaccine name",
+      "en": "Meningitis B (dose 3)",
+      "current": "수막염 B (3차)",
+      "reviewed": "수막염 B (3차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#uk-mmr-1",
+      "context": "vaccine name",
+      "en": "MMR (dose 1)",
+      "current": "MMR (1차)",
+      "reviewed": "MMR (1차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#uk-pcv-2",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 2)",
+      "current": "폐렴구균 (2차)",
+      "reviewed": "폐렴구균 (2차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#us-hepb-1",
+      "context": "vaccine name",
+      "en": "Hepatitis B (dose 1)",
+      "current": "B형간염 (1차)",
+      "reviewed": "B형간염 (1차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#us-hepb-2",
+      "context": "vaccine name",
+      "en": "Hepatitis B (dose 2)",
+      "current": "B형간염 (2차)",
+      "reviewed": "B형간염 (2차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#us-rv-1",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 1)",
+      "current": "로타바이러스 (1차)",
+      "reviewed": "로타바이러스 (1차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#us-dtap-1",
+      "context": "vaccine name",
+      "en": "DTaP (dose 1)",
+      "current": "DTaP (1차)",
+      "reviewed": "DTaP (1차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#us-hib-1",
+      "context": "vaccine name",
+      "en": "Hib (dose 1)",
+      "current": "Hib (1차)",
+      "reviewed": "Hib (1차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#us-pcv-1",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 1)",
+      "current": "폐렴구균 (1차)",
+      "reviewed": "폐렴구균 (1차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#us-ipv-1",
+      "context": "vaccine name",
+      "en": "Polio (dose 1)",
+      "current": "소아마비 (1차)",
+      "reviewed": "소아마비 (1차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#us-rv-2",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 2)",
+      "current": "로타바이러스 (2차)",
+      "reviewed": "로타바이러스 (2차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#us-dtap-2",
+      "context": "vaccine name",
+      "en": "DTaP (dose 2)",
+      "current": "DTaP (2차)",
+      "reviewed": "DTaP (2차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#us-hib-2",
+      "context": "vaccine name",
+      "en": "Hib (dose 2)",
+      "current": "Hib (2차)",
+      "reviewed": "Hib (2차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#us-pcv-2",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 2)",
+      "current": "폐렴구균 (2차)",
+      "reviewed": "폐렴구균 (2차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#us-ipv-2",
+      "context": "vaccine name",
+      "en": "Polio (dose 2)",
+      "current": "소아마비 (2차)",
+      "reviewed": "소아마비 (2차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#us-hepb-3",
+      "context": "vaccine name",
+      "en": "Hepatitis B (dose 3)",
+      "current": "B형간염 (3차)",
+      "reviewed": "B형간염 (3차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#us-dtap-3",
+      "context": "vaccine name",
+      "en": "DTaP (dose 3)",
+      "current": "DTaP (3차)",
+      "reviewed": "DTaP (3차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#us-pcv-3",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 3)",
+      "current": "폐렴구균 (3차)",
+      "reviewed": "폐렴구균 (3차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#us-ipv-3",
+      "context": "vaccine name",
+      "en": "Polio (dose 3)",
+      "current": "소아마비 (3차)",
+      "reviewed": "소아마비 (3차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#us-hib-3",
+      "context": "vaccine name",
+      "en": "Hib (booster)",
+      "current": "Hib (추가 접종)",
+      "reviewed": "Hib (추가 접종)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#us-pcv-4",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 4)",
+      "current": "폐렴구균 (4차)",
+      "reviewed": "폐렴구균 (4차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#us-mmr-1",
+      "context": "vaccine name",
+      "en": "MMR (dose 1)",
+      "current": "MMR (1차)",
+      "reviewed": "MMR (1차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#us-var-1",
+      "context": "vaccine name",
+      "en": "Chickenpox (dose 1)",
+      "current": "수두 (1차)",
+      "reviewed": "수두 (1차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#us-hepa-1",
+      "context": "vaccine name",
+      "en": "Hepatitis A (dose 1)",
+      "current": "A형간염 (1차)",
+      "reviewed": "A형간염 (1차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#us-dtap-4",
+      "context": "vaccine name",
+      "en": "DTaP (dose 4)",
+      "current": "DTaP (4차)",
+      "reviewed": "DTaP (4차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#us-hepa-2",
+      "context": "vaccine name",
+      "en": "Hepatitis A (dose 2)",
+      "current": "A형간염 (2차)",
+      "reviewed": "A형간염 (2차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#vn-bcg",
+      "context": "vaccine name",
+      "en": "BCG (tuberculosis)",
+      "current": "BCG (결핵)",
+      "reviewed": "BCG (결핵)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#vn-hepb-1",
+      "context": "vaccine name",
+      "en": "Hepatitis B (birth dose)",
+      "current": "B형간염 (출생 시 접종)",
+      "reviewed": "B형간염 (출생 시 접종)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#vn-5in1-1",
+      "context": "vaccine name",
+      "en": "5-in-1 DTP-HepB-Hib (dose 1)",
+      "current": "5종 혼합 DTP-HepB-Hib (1차)",
+      "reviewed": "5종 혼합 DTP-HepB-Hib (1차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#vn-opv-1",
+      "context": "vaccine name",
+      "en": "Oral polio (dose 1)",
+      "current": "경구용 소아마비(OPV) (1차)",
+      "reviewed": "경구용 소아마비(OPV) (1차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#vn-5in1-2",
+      "context": "vaccine name",
+      "en": "5-in-1 DTP-HepB-Hib (dose 2)",
+      "current": "5종 혼합 DTP-HepB-Hib (2차)",
+      "reviewed": "5종 혼합 DTP-HepB-Hib (2차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#vn-opv-2",
+      "context": "vaccine name",
+      "en": "Oral polio (dose 2)",
+      "current": "경구용 소아마비(OPV) (2차)",
+      "reviewed": "경구용 소아마비(OPV) (2차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#vn-5in1-3",
+      "context": "vaccine name",
+      "en": "5-in-1 DTP-HepB-Hib (dose 3)",
+      "current": "5종 혼합 DTP-HepB-Hib (3차)",
+      "reviewed": "5종 혼합 DTP-HepB-Hib (3차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#vn-opv-3",
+      "context": "vaccine name",
+      "en": "Oral polio (dose 3)",
+      "current": "경구용 소아마비(OPV) (3차)",
+      "reviewed": "경구용 소아마비(OPV) (3차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#vn-ipv-1",
+      "context": "vaccine name",
+      "en": "Injected polio (dose 1)",
+      "current": "주사용 소아마비(IPV) (1차)",
+      "reviewed": "주사용 소아마비(IPV) (1차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#vn-ipv-2",
+      "context": "vaccine name",
+      "en": "Injected polio (dose 2)",
+      "current": "주사용 소아마비(IPV) (2차)",
+      "reviewed": "주사용 소아마비(IPV) (2차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#vn-measles-1",
+      "context": "vaccine name",
+      "en": "Measles (dose 1)",
+      "current": "홍역 (1차)",
+      "reviewed": "홍역 (1차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#vn-je-1",
+      "context": "vaccine name",
+      "en": "Japanese encephalitis (dose 1)",
+      "current": "일본뇌염 (1차)",
+      "reviewed": "일본뇌염 (1차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#vn-je-2",
+      "context": "vaccine name",
+      "en": "Japanese encephalitis (dose 2)",
+      "current": "일본뇌염 (2차)",
+      "reviewed": "일본뇌염 (2차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#vn-dtp-4",
+      "context": "vaccine name",
+      "en": "DTP (dose 4)",
+      "current": "DTP (4차)",
+      "reviewed": "DTP (4차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#vn-mr-2",
+      "context": "vaccine name",
+      "en": "Measles-rubella (dose 2)",
+      "current": "홍역-풍진 (2차)",
+      "reviewed": "홍역-풍진 (2차)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ko/vaccines.json#vn-je-3",
+      "context": "vaccine name",
+      "en": "Japanese encephalitis (dose 3)",
+      "current": "일본뇌염 (3차)",
+      "reviewed": "일본뇌염 (3차)",
+      "comment": ""
+    }
+  ]
+}

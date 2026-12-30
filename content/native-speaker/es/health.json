@@ -1,0 +1,1749 @@
+{
+  "reviewer": "Native Spanish speaker with a medical background",
+  "howTo": "Change only `reviewed`. Use `comment` or `notes` for questions. Keep words in {braces}, and never change `id` or `current`. Fill in `reviewedBy` and `reviewedOn` when done.",
+  "questions": [
+    "Is the health meaning the same as in English?",
+    "Are these the vaccine names that parents know?"
+  ],
+  "reviewedBy": "",
+  "reviewedOn": "",
+  "notes": "",
+  "items": [
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#0/phase/title",
+      "context": "Weeks 0 to 3: phase title",
+      "en": "Adjusting to the Outside World",
+      "current": "Adaptándose al mundo exterior",
+      "reviewed": "Adaptándose al mundo exterior",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#0/phase/summary",
+      "context": "Weeks 0 to 3: phase summary",
+      "en": "Many babies spend these first weeks getting used to warmth, feeding rhythms, and the sound and scent of familiar voices.",
+      "current": "Muchos bebés pasan estas primeras semanas acostumbrándose al calor, a los ritmos de alimentación y al sonido y olor de las voces conocidas.",
+      "reviewed": "Muchos bebés pasan estas primeras semanas acostumbrándose al calor, a los ritmos de alimentación y al sonido y olor de las voces conocidas.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#0/phase/notice/0",
+      "context": "Weeks 0 to 3: what you might notice",
+      "en": "Short sleepy stretches mixed with brief alert moments",
+      "current": "Ratos cortos de sueño mezclados con breves momentos de alerta",
+      "reviewed": "Ratos cortos de sueño mezclados con breves momentos de alerta",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#0/phase/notice/1",
+      "context": "Weeks 0 to 3: what you might notice",
+      "en": "Turning toward your voice or scent",
+      "current": "Girarse hacia tu voz o tu olor",
+      "reviewed": "Girarse hacia tu voz o tu olor",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#0/phase/notice/2",
+      "context": "Weeks 0 to 3: what you might notice",
+      "en": "Feeding often, day and night",
+      "current": "Comer con frecuencia, de día y de noche",
+      "reviewed": "Comer con frecuencia, de día y de noche",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#0/phase/support/0",
+      "context": "Weeks 0 to 3: ways to support",
+      "en": "Hold your baby skin-to-skin for calm and warmth",
+      "current": "Sostén a tu bebé piel con piel para darle calma y calor",
+      "reviewed": "Sostén a tu bebé piel con piel para darle calma y calor",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#0/phase/support/1",
+      "context": "Weeks 0 to 3: ways to support",
+      "en": "Talk or sing softly during feeds",
+      "current": "Háblale o cántale suavemente durante las tomas",
+      "reviewed": "Háblale o cántale suavemente durante las tomas",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#0/phase/support/2",
+      "context": "Weeks 0 to 3: ways to support",
+      "en": "Rest whenever your baby rests",
+      "current": "Descansa siempre que tu bebé descanse",
+      "reviewed": "Descansa siempre que tu bebé descanse",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#0/focusCards/0/title",
+      "context": "Weeks 0 to 3: safety_care card, title",
+      "en": "Safe Sleep Setup",
+      "current": "Preparar un lugar seguro para dormir",
+      "reviewed": "Preparar un lugar seguro para dormir",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#0/focusCards/0/preview",
+      "context": "Weeks 0 to 3: safety_care card, preview",
+      "en": "Place your baby on their back on a firm, flat, empty sleep surface for every sleep.",
+      "current": "Acuesta a tu bebé boca arriba, sobre una superficie firme, plana y vacía, en cada siesta y cada noche.",
+      "reviewed": "Acuesta a tu bebé boca arriba, sobre una superficie firme, plana y vacía, en cada siesta y cada noche.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#0/focusCards/0/detail",
+      "context": "Weeks 0 to 3: safety_care card, detail",
+      "en": "Keep loose blankets, pillows, and soft toys out of the sleep space. Care for the umbilical area and newborn skin as your clinic advises.",
+      "current": "Mantén mantas sueltas, almohadas y peluches fuera del espacio de sueño. Cuida la zona del ombligo y la piel del recién nacido como te indique tu centro de salud.",
+      "reviewed": "Mantén mantas sueltas, almohadas y peluches fuera del espacio de sueño. Cuida la zona del ombligo y la piel del recién nacido como te indique tu centro de salud.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#0/focusCards/1/title",
+      "context": "Weeks 0 to 3: play_connection card, title",
+      "en": "Skin-to-Skin and Soft Talking",
+      "current": "Piel con piel y charlas suaves",
+      "reviewed": "Piel con piel y charlas suaves",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#0/focusCards/1/preview",
+      "context": "Weeks 0 to 3: play_connection card, preview",
+      "en": "Cuddle skin-to-skin and talk slowly about 8–10 inches from your baby's face.",
+      "current": "Abraza a tu bebé piel con piel y háblale despacio a unos 20–25 cm de su cara.",
+      "reviewed": "Abraza a tu bebé piel con piel y háblale despacio a unos 20–25 cm de su cara.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#0/focusCards/1/detail",
+      "context": "Weeks 0 to 3: play_connection card, detail",
+      "en": "Your voice and closeness are all you need. Many babies love watching a face while hearing familiar words.",
+      "current": "Tu voz y tu cercanía son todo lo que necesita. A muchos bebés les encanta mirar un rostro mientras escuchan palabras conocidas.",
+      "reviewed": "Tu voz y tu cercanía son todo lo que necesita. A muchos bebés les encanta mirar un rostro mientras escuchan palabras conocidas.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#0/focusCards/2/title",
+      "context": "Weeks 0 to 3: health_routine card, title",
+      "en": "Diapers and Newborn Checkup",
+      "current": "Pañales y control del recién nacido",
+      "reviewed": "Pañales y control del recién nacido",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#0/focusCards/2/preview",
+      "context": "Weeks 0 to 3: health_routine card, preview",
+      "en": "Wet and dirty diapers and weight regain are often reviewed at the newborn checkup.",
+      "current": "En el control del recién nacido suelen revisarse los pañales mojados y sucios y la recuperación del peso.",
+      "reviewed": "En el control del recién nacido suelen revisarse los pañales mojados y sucios y la recuperación del peso.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#0/focusCards/2/detail",
+      "context": "Weeks 0 to 3: health_routine card, detail",
+      "en": "Jot down feeding or diaper questions in your diary so they are handy at the clinic.",
+      "current": "Anota en tu diario tus dudas sobre alimentación o pañales para tenerlas a mano en la consulta.",
+      "reviewed": "Anota en tu diario tus dudas sobre alimentación o pañales para tenerlas a mano en la consulta.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#1/phase/title",
+      "context": "Weeks 4 to 5: phase title",
+      "en": "First Sensory Awakening",
+      "current": "Primer despertar de los sentidos",
+      "reviewed": "Primer despertar de los sentidos",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#1/phase/summary",
+      "context": "Weeks 4 to 5: phase summary",
+      "en": "Many babies now have longer alert windows and look at faces more closely. Early tears can show up too, and that is common.",
+      "current": "Ahora muchos bebés tienen periodos de alerta más largos y miran los rostros con más atención. También pueden aparecer los primeros llantos más intensos, y es algo común.",
+      "reviewed": "Ahora muchos bebés tienen periodos de alerta más largos y miran los rostros con más atención. También pueden aparecer los primeros llantos más intensos, y es algo común.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#1/phase/notice/0",
+      "context": "Weeks 4 to 5: what you might notice",
+      "en": "Longer awake and alert stretches",
+      "current": "Periodos más largos de vigilia y alerta",
+      "reviewed": "Periodos más largos de vigilia y alerta",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#1/phase/notice/1",
+      "context": "Weeks 4 to 5: what you might notice",
+      "en": "Close attention to faces and voices",
+      "current": "Mucha atención a las caras y las voces",
+      "reviewed": "Mucha atención a las caras y las voces",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#1/phase/notice/2",
+      "context": "Weeks 4 to 5: what you might notice",
+      "en": "More crying in the early evening",
+      "current": "Más llanto al comienzo de la noche",
+      "reviewed": "Más llanto al comienzo de la noche",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#1/phase/support/0",
+      "context": "Weeks 4 to 5: ways to support",
+      "en": "Hold and sway gently during fussy moments",
+      "current": "Sostén y mece con suavidad en los momentos de irritabilidad",
+      "reviewed": "Sostén y mece con suavidad en los momentos de irritabilidad",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#1/phase/support/1",
+      "context": "Weeks 4 to 5: ways to support",
+      "en": "Dim the lights and quiet the room to wind down",
+      "current": "Baja las luces y haz silencio en la habitación para ayudarlo a calmarse",
+      "reviewed": "Baja las luces y haz silencio en la habitación para ayudarlo a calmarse",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#1/phase/support/2",
+      "context": "Weeks 4 to 5: ways to support",
+      "en": "Make eye contact during calm alert times",
+      "current": "Mantén el contacto visual en los momentos de alerta tranquila",
+      "reviewed": "Mantén el contacto visual en los momentos de alerta tranquila",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#1/focusCards/0/title",
+      "context": "Weeks 4 to 5: safety_care card, title",
+      "en": "Check Car Seat Harness Fit",
+      "current": "Revisa el ajuste del arnés del asiento de coche",
+      "reviewed": "Revisa el ajuste del arnés del asiento de coche",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#1/focusCards/0/preview",
+      "context": "Weeks 4 to 5: safety_care card, preview",
+      "en": "Re-check the car seat harness height and snugness. Keep straps flat with no slack.",
+      "current": "Vuelve a revisar la altura y lo ajustado del arnés del asiento de coche. Mantén las correas planas y sin holgura.",
+      "reviewed": "Vuelve a revisar la altura y lo ajustado del arnés del asiento de coche. Mantén las correas planas y sin holgura.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#1/focusCards/0/detail",
+      "context": "Weeks 4 to 5: safety_care card, detail",
+      "en": "As newborn curl relaxes, the fit changes. Your car seat manual shows the correct harness position for your model.",
+      "current": "A medida que el bebé se estira, el ajuste cambia. El manual de tu asiento de coche muestra la posición correcta del arnés para tu modelo.",
+      "reviewed": "A medida que el bebé se estira, el ajuste cambia. El manual de tu asiento de coche muestra la posición correcta del arnés para tu modelo.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#1/focusCards/1/title",
+      "context": "Weeks 4 to 5: play_connection card, title",
+      "en": "Chest Tummy Time",
+      "current": "Tiempo boca abajo sobre tu pecho",
+      "reviewed": "Tiempo boca abajo sobre tu pecho",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#1/focusCards/1/preview",
+      "context": "Weeks 4 to 5: play_connection card, preview",
+      "en": "Try gentle tummy time on your chest, and show high-contrast black and white cards.",
+      "current": "Prueba un tiempo boca abajo suave sobre tu pecho y muéstrale tarjetas de alto contraste en blanco y negro.",
+      "reviewed": "Prueba un tiempo boca abajo suave sobre tu pecho y muéstrale tarjetas de alto contraste en blanco y negro.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#1/focusCards/1/detail",
+      "context": "Weeks 4 to 5: play_connection card, detail",
+      "en": "Lie back and let your baby rest on you. Hand-drawn black and white shapes on paper work well.",
+      "current": "Recuéstate y deja que tu bebé descanse sobre ti. Las formas en blanco y negro dibujadas a mano sobre papel funcionan bien.",
+      "reviewed": "Recuéstate y deja que tu bebé descanse sobre ti. Las formas en blanco y negro dibujadas a mano sobre papel funcionan bien.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#1/focusCards/2/title",
+      "context": "Weeks 4 to 5: health_routine card, title",
+      "en": "One-Month Checkup Prep",
+      "current": "Preparar el control del primer mes",
+      "reviewed": "Preparar el control del primer mes",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#1/focusCards/2/preview",
+      "context": "Weeks 4 to 5: health_routine card, preview",
+      "en": "A one-month checkup is common. It can help to note hunger and tired cues you spot.",
+      "current": "Es común tener un control al mes de vida. Puede ayudar anotar las señales de hambre y de sueño que notes.",
+      "reviewed": "Es común tener un control al mes de vida. Puede ayudar anotar las señales de hambre y de sueño que notes.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#1/focusCards/2/detail",
+      "context": "Weeks 4 to 5: health_routine card, detail",
+      "en": "Many babies show early hunger by rooting or sucking on hands. Write down questions to share with your clinic.",
+      "current": "Muchos bebés muestran hambre temprana buscando el pecho con la boca o chupándose las manos. Anota las preguntas que quieras compartir con tu centro de salud.",
+      "reviewed": "Muchos bebés muestran hambre temprana buscando el pecho con la boca o chupándose las manos. Anota las preguntas que quieras compartir con tu centro de salud.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#2/phase/title",
+      "context": "Weeks 6 to 9: phase title",
+      "en": "Social Smiles and Patterns",
+      "current": "Sonrisas sociales y rutinas",
+      "reviewed": "Sonrisas sociales y rutinas",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#2/phase/summary",
+      "context": "Weeks 6 to 9: phase summary",
+      "en": "You might notice real social smiles, cooing, and eyes following you across the room. Every baby has their own timing.",
+      "current": "Quizás notes verdaderas sonrisas sociales, arrullos y ojos que te siguen por la habitación. Cada bebé tiene su propio ritmo.",
+      "reviewed": "Quizás notes verdaderas sonrisas sociales, arrullos y ojos que te siguen por la habitación. Cada bebé tiene su propio ritmo.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#2/phase/notice/0",
+      "context": "Weeks 6 to 9: what you might notice",
+      "en": "Smiling back at your face",
+      "current": "Sonreírte al ver tu cara",
+      "reviewed": "Sonreírte al ver tu cara",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#2/phase/notice/1",
+      "context": "Weeks 6 to 9: what you might notice",
+      "en": "Cooing and making vowel sounds",
+      "current": "Arrullar y hacer sonidos de vocales",
+      "reviewed": "Arrullar y hacer sonidos de vocales",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#2/phase/notice/2",
+      "context": "Weeks 6 to 9: what you might notice",
+      "en": "Following a moving object with their eyes",
+      "current": "Seguir con la mirada un objeto en movimiento",
+      "reviewed": "Seguir con la mirada un objeto en movimiento",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#2/phase/support/0",
+      "context": "Weeks 6 to 9: ways to support",
+      "en": "Pause after cooing so your baby can answer",
+      "current": "Haz una pausa después de que arrulle para que tu bebé responda",
+      "reviewed": "Haz una pausa después de que arrulle para que tu bebé responda",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#2/phase/support/1",
+      "context": "Weeks 6 to 9: ways to support",
+      "en": "Move a soft cloth slowly side to side",
+      "current": "Mueve despacio un paño suave de un lado a otro",
+      "reviewed": "Mueve despacio un paño suave de un lado a otro",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#2/phase/support/2",
+      "context": "Weeks 6 to 9: ways to support",
+      "en": "Offer calm, quiet time if things feel busy",
+      "current": "Ofrece un rato tranquilo y en calma si todo se siente muy agitado",
+      "reviewed": "Ofrece un rato tranquilo y en calma si todo se siente muy agitado",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#2/focusCards/0/title",
+      "context": "Weeks 6 to 9: safety_care card, title",
+      "en": "Never Leave Baby on Heights",
+      "current": "Nunca dejes al bebé solo en superficies altas",
+      "reviewed": "Nunca dejes al bebé solo en superficies altas",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#2/focusCards/0/preview",
+      "context": "Weeks 6 to 9: safety_care card, preview",
+      "en": "Never leave your baby alone on a bed, sofa, or changing table. Keep a hand on baby.",
+      "current": "Nunca dejes a tu bebé solo sobre una cama, un sofá o un cambiador. Mantén siempre una mano sobre él.",
+      "reviewed": "Nunca dejes a tu bebé solo sobre una cama, un sofá o un cambiador. Mantén siempre una mano sobre él.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#2/focusCards/0/detail",
+      "context": "Weeks 6 to 9: safety_care card, detail",
+      "en": "Babies can wriggle or roll suddenly. Keep one hand on your baby, or change diapers on the floor. Gather supplies first.",
+      "current": "Los bebés pueden retorcerse o rodar de repente. Mantén una mano sobre tu bebé o cámbiale el pañal en el suelo. Reúne antes todo lo que necesites.",
+      "reviewed": "Los bebés pueden retorcerse o rodar de repente. Mantén una mano sobre tu bebé o cámbiale el pañal en el suelo. Reúne antes todo lo que necesites.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#2/focusCards/1/title",
+      "context": "Weeks 6 to 9: play_connection card, title",
+      "en": "Serve and Return Cooing",
+      "current": "Arrullos de ida y vuelta",
+      "reviewed": "Arrullos de ida y vuelta",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#2/focusCards/1/preview",
+      "context": "Weeks 6 to 9: play_connection card, preview",
+      "en": "Copy your baby's coos and wait. Many babies enjoy this back-and-forth game.",
+      "current": "Imita los arrullos de tu bebé y espera. A muchos bebés les gusta este juego de ida y vuelta.",
+      "reviewed": "Imita los arrullos de tu bebé y espera. A muchos bebés les gusta este juego de ida y vuelta.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#2/focusCards/1/detail",
+      "context": "Weeks 6 to 9: play_connection card, detail",
+      "en": "Smile, pause, and let your baby respond. Slowly moving a household item like a wooden spoon can also hold attention.",
+      "current": "Sonríe, haz una pausa y deja que tu bebé responda. Mover despacio un objeto de casa, como una cuchara de madera, también puede captar su atención.",
+      "reviewed": "Sonríe, haz una pausa y deja que tu bebé responda. Mover despacio un objeto de casa, como una cuchara de madera, también puede captar su atención.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#2/focusCards/2/title",
+      "context": "Weeks 6 to 9: health_routine card, title",
+      "en": "Two-Month Vaccine Window",
+      "current": "Ventana de vacunas de los dos meses",
+      "reviewed": "Ventana de vacunas de los dos meses",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#2/focusCards/2/preview",
+      "context": "Weeks 6 to 9: health_routine card, preview",
+      "en": "Many regions offer routine two-month immunizations around now, per your local schedule.",
+      "current": "Muchas regiones ofrecen las vacunas de rutina de los dos meses por estas fechas, según tu calendario local.",
+      "reviewed": "Muchas regiones ofrecen las vacunas de rutina de los dos meses por estas fechas, según tu calendario local.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#2/focusCards/2/detail",
+      "context": "Weeks 6 to 9: health_routine card, detail",
+      "en": "Ask your clinic what to expect afterward. Extra snuggles and feeds often help with post-vaccine fussiness.",
+      "current": "Pregunta en tu centro de salud qué esperar después. Más mimos y más tomas suelen ayudar con la irritabilidad posterior a la vacuna.",
+      "reviewed": "Pregunta en tu centro de salud qué esperar después. Más mimos y más tomas suelen ayudar con la irritabilidad posterior a la vacuna.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#3/phase/title",
+      "context": "Weeks 10 to 13: phase title",
+      "en": "Smooth Movements and Curiosity",
+      "current": "Movimientos suaves y curiosidad",
+      "reviewed": "Movimientos suaves y curiosidad",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#3/phase/summary",
+      "context": "Weeks 10 to 13: phase summary",
+      "en": "Many babies discover their hands, bat at things, and hold their heads up more steadily around now.",
+      "current": "Muchos bebés descubren sus manos, manotean objetos y sostienen la cabeza con más firmeza por esta época.",
+      "reviewed": "Muchos bebés descubren sus manos, manotean objetos y sostienen la cabeza con más firmeza por esta época.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#3/phase/notice/0",
+      "context": "Weeks 10 to 13: what you might notice",
+      "en": "Looking at and playing with their own hands",
+      "current": "Mirar y jugar con sus propias manos",
+      "reviewed": "Mirar y jugar con sus propias manos",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#3/phase/notice/1",
+      "context": "Weeks 10 to 13: what you might notice",
+      "en": "Swatting at things that dangle nearby",
+      "current": "Golpear con la mano cosas que cuelgan cerca",
+      "reviewed": "Golpear con la mano cosas que cuelgan cerca",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#3/phase/notice/2",
+      "context": "Weeks 10 to 13: what you might notice",
+      "en": "Holding the head steadier during tummy time",
+      "current": "Sostener la cabeza con más firmeza boca abajo",
+      "reviewed": "Sostener la cabeza con más firmeza boca abajo",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#3/phase/support/0",
+      "context": "Weeks 10 to 13: ways to support",
+      "en": "Lie beside your baby for side-lying play",
+      "current": "Recuéstate junto a tu bebé para jugar de lado",
+      "reviewed": "Recuéstate junto a tu bebé para jugar de lado",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#3/phase/support/1",
+      "context": "Weeks 10 to 13: ways to support",
+      "en": "Place a light, clean cloth in an open hand",
+      "current": "Coloca un paño liviano y limpio en su mano abierta",
+      "reviewed": "Coloca un paño liviano y limpio en su mano abierta",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#3/phase/support/2",
+      "context": "Weeks 10 to 13: ways to support",
+      "en": "Narrate what you are doing during the day",
+      "current": "Cuéntale lo que haces durante el día",
+      "reviewed": "Cuéntale lo que haces durante el día",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#3/focusCards/0/title",
+      "context": "Weeks 10 to 13: safety_care card, title",
+      "en": "Rolling Might Be Near",
+      "current": "Puede que pronto empiece a rodar",
+      "reviewed": "Puede que pronto empiece a rodar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#3/focusCards/0/preview",
+      "context": "Weeks 10 to 13: safety_care card, preview",
+      "en": "Watch for signs of rolling. Switch to an arms-free sleep sack or stop swaddling once rolling starts.",
+      "current": "Observa las señales de que va a rodar. Cambia a un saco de dormir con los brazos libres o deja de envolverlo en cuanto empiece a rodar.",
+      "reviewed": "Observa las señales de que va a rodar. Cambia a un saco de dormir con los brazos libres o deja de envolverlo en cuanto empiece a rodar.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#3/focusCards/0/detail",
+      "context": "Weeks 10 to 13: safety_care card, detail",
+      "en": "Signs include rocking to the side or pushing up. Never swaddle a baby who is trying to roll. Keep the sleep space clear.",
+      "current": "Las señales incluyen balancearse hacia un lado o empujarse hacia arriba. Nunca envuelvas a un bebé que está intentando rodar. Mantén despejado el espacio de sueño.",
+      "reviewed": "Las señales incluyen balancearse hacia un lado o empujarse hacia arriba. Nunca envuelvas a un bebé que está intentando rodar. Mantén despejado el espacio de sueño.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#3/focusCards/1/title",
+      "context": "Weeks 10 to 13: play_connection card, title",
+      "en": "Side-Lying Play",
+      "current": "Juego de lado",
+      "reviewed": "Juego de lado",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#3/focusCards/1/preview",
+      "context": "Weeks 10 to 13: play_connection card, preview",
+      "en": "Lie your baby on their side and offer a safe, light object to look at or hold.",
+      "current": "Acuesta a tu bebé de lado y ofrécele un objeto seguro y liviano para mirar o sostener.",
+      "reviewed": "Acuesta a tu bebé de lado y ofrécele un objeto seguro y liviano para mirar o sostener.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#3/focusCards/1/detail",
+      "context": "Weeks 10 to 13: play_connection card, detail",
+      "en": "A rolled sock or clean cloth works well. Stay close and follow your baby's interest.",
+      "current": "Un calcetín enrollado o un paño limpio sirven bien. Quédate cerca y sigue el interés de tu bebé.",
+      "reviewed": "Un calcetín enrollado o un paño limpio sirven bien. Quédate cerca y sigue el interés de tu bebé.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#3/focusCards/2/title",
+      "context": "Weeks 10 to 13: health_routine card, title",
+      "en": "A Simple Bedtime Wind-Down",
+      "current": "Una rutina sencilla para ir a dormir",
+      "reviewed": "Una rutina sencilla para ir a dormir",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#3/focusCards/2/preview",
+      "context": "Weeks 10 to 13: health_routine card, preview",
+      "en": "A short, repeatable bedtime routine of about 10 minutes can feel soothing.",
+      "current": "Una rutina corta y repetible para la hora de dormir, de unos 10 minutos, puede resultar relajante.",
+      "reviewed": "Una rutina corta y repetible para la hora de dormir, de unos 10 minutos, puede resultar relajante.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#3/focusCards/2/detail",
+      "context": "Weeks 10 to 13: health_routine card, detail",
+      "en": "Try dim lights, a song, and a cuddle in the same order each night. Routines grow at the pace that suits you.",
+      "current": "Prueba con luces tenues, una canción y un abrazo, siempre en el mismo orden cada noche. Las rutinas se desarrollan al ritmo que mejor te convenga.",
+      "reviewed": "Prueba con luces tenues, una canción y un abrazo, siempre en el mismo orden cada noche. Las rutinas se desarrollan al ritmo que mejor te convenga.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#4/phase/title",
+      "context": "Weeks 14 to 19: phase title",
+      "en": "Cause, Effect and Rolling",
+      "current": "Causa, efecto y volteretas",
+      "reviewed": "Causa, efecto y volteretas",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#4/phase/summary",
+      "context": "Weeks 14 to 19: phase summary",
+      "en": "You might notice reaching, big laughs, and early rolling. Many babies try these out at different times.",
+      "current": "Quizás notes que estira los brazos para alcanzar cosas, ríe a carcajadas y empieza a rodar. Muchos bebés lo prueban en momentos distintos.",
+      "reviewed": "Quizás notes que estira los brazos para alcanzar cosas, ríe a carcajadas y empieza a rodar. Muchos bebés lo prueban en momentos distintos.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#4/phase/notice/0",
+      "context": "Weeks 14 to 19: what you might notice",
+      "en": "Reaching for things on purpose",
+      "current": "Alcanzar cosas a propósito",
+      "reviewed": "Alcanzar cosas a propósito",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#4/phase/notice/1",
+      "context": "Weeks 14 to 19: what you might notice",
+      "en": "Laughing out loud at funny faces",
+      "current": "Reírse a carcajadas con caras graciosas",
+      "reviewed": "Reírse a carcajadas con caras graciosas",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#4/phase/notice/2",
+      "context": "Weeks 14 to 19: what you might notice",
+      "en": "Rolling or pushing up during floor time",
+      "current": "Rodar o empujarse hacia arriba en el tiempo en el suelo",
+      "reviewed": "Rodar o empujarse hacia arriba en el tiempo en el suelo",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#4/phase/support/0",
+      "context": "Weeks 14 to 19: ways to support",
+      "en": "Give plenty of floor time on a safe blanket",
+      "current": "Dale mucho tiempo en el suelo sobre una manta segura",
+      "reviewed": "Dale mucho tiempo en el suelo sobre una manta segura",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#4/phase/support/1",
+      "context": "Weeks 14 to 19: ways to support",
+      "en": "Make silly sounds and see if baby copies",
+      "current": "Haz sonidos graciosos y mira si tu bebé los imita",
+      "reviewed": "Haz sonidos graciosos y mira si tu bebé los imita",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#4/phase/support/2",
+      "context": "Weeks 14 to 19: ways to support",
+      "en": "Keep calm routines when sleep shifts",
+      "current": "Mantén rutinas tranquilas cuando el sueño cambie",
+      "reviewed": "Mantén rutinas tranquilas cuando el sueño cambie",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#4/focusCards/0/title",
+      "context": "Weeks 14 to 19: safety_care card, title",
+      "en": "Stop Swaddling When Rolling Starts",
+      "current": "Deja de envolverlo cuando empiece a rodar",
+      "reviewed": "Deja de envolverlo cuando empiece a rodar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#4/focusCards/0/preview",
+      "context": "Weeks 14 to 19: safety_care card, preview",
+      "en": "Stop swaddling at the first signs of rolling. Use an arms-free sleep sack and lower the crib mattress.",
+      "current": "Deja de envolver a tu bebé a las primeras señales de que rueda. Usa un saco de dormir con los brazos libres y baja el colchón de la cuna.",
+      "reviewed": "Deja de envolver a tu bebé a las primeras señales de que rueda. Usa un saco de dormir con los brazos libres y baja el colchón de la cuna.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#4/focusCards/0/detail",
+      "context": "Weeks 14 to 19: safety_care card, detail",
+      "en": "Always place baby on their back to sleep. Lower the crib mattress as baby sits up or pushes up, and keep the crib clear.",
+      "current": "Acuesta siempre al bebé boca arriba para dormir. Baja el colchón de la cuna cuando el bebé se siente o se empuje hacia arriba, y mantén la cuna despejada.",
+      "reviewed": "Acuesta siempre al bebé boca arriba para dormir. Baja el colchón de la cuna cuando el bebé se siente o se empuje hacia arriba, y mantén la cuna despejada.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#4/focusCards/1/title",
+      "context": "Weeks 14 to 19: play_connection card, title",
+      "en": "Mirror and Song Play",
+      "current": "Juego con espejo y canciones",
+      "reviewed": "Juego con espejo y canciones",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#4/focusCards/1/preview",
+      "context": "Weeks 14 to 19: play_connection card, preview",
+      "en": "Hold a safe mirror at tummy time and sing songs. Crinkly household fabric is fun to touch.",
+      "current": "Sostén un espejo seguro durante el tiempo boca abajo y canta canciones. Una tela crujiente de casa es divertida para tocar.",
+      "reviewed": "Sostén un espejo seguro durante el tiempo boca abajo y canta canciones. Una tela crujiente de casa es divertida para tocar.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#4/focusCards/1/detail",
+      "context": "Weeks 14 to 19: play_connection card, detail",
+      "en": "Babies often enjoy their own reflection. A clean, crinkly cloth gives something new to feel.",
+      "current": "A los bebés suele gustarles su propio reflejo. Un paño limpio y crujiente les da algo nuevo que sentir.",
+      "reviewed": "A los bebés suele gustarles su propio reflejo. Un paño limpio y crujiente les da algo nuevo que sentir.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#4/focusCards/2/title",
+      "context": "Weeks 14 to 19: health_routine card, title",
+      "en": "Four-Month Window and Sleep Changes",
+      "current": "Ventana de los cuatro meses y cambios en el sueño",
+      "reviewed": "Ventana de los cuatro meses y cambios en el sueño",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#4/focusCards/2/preview",
+      "context": "Weeks 14 to 19: health_routine card, preview",
+      "en": "Many regions schedule four-month vaccines around now. Sleep can shift for a while too.",
+      "current": "Muchas regiones programan las vacunas de los cuatro meses por estas fechas. El sueño también puede cambiar por un tiempo.",
+      "reviewed": "Muchas regiones programan las vacunas de los cuatro meses por estas fechas. El sueño también puede cambiar por un tiempo.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#4/focusCards/2/detail",
+      "context": "Weeks 14 to 19: health_routine card, detail",
+      "en": "Temporary sleep changes are common at this age. Mention any worries at a routine visit.",
+      "current": "Los cambios temporales en el sueño son comunes a esta edad. Comenta cualquier preocupación en una consulta de rutina.",
+      "reviewed": "Los cambios temporales en el sueño son comunes a esta edad. Comenta cualquier preocupación en una consulta de rutina.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#5/phase/title",
+      "context": "Weeks 20 to 26: phase title",
+      "en": "Exploring Distances and Sitting",
+      "current": "Explorando distancias y sentándose",
+      "reviewed": "Explorando distancias y sentándose",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#5/phase/summary",
+      "context": "Weeks 20 to 26: phase summary",
+      "en": "Many babies begin to sit with support, pass toys between hands, and babble with new sounds around now.",
+      "current": "Muchos bebés empiezan a sentarse con apoyo, a pasarse juguetes de una mano a otra y a balbucear con sonidos nuevos por esta época.",
+      "reviewed": "Muchos bebés empiezan a sentarse con apoyo, a pasarse juguetes de una mano a otra y a balbucear con sonidos nuevos por esta época.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#5/phase/notice/0",
+      "context": "Weeks 20 to 26: what you might notice",
+      "en": "Sitting with help from cushions or your lap",
+      "current": "Sentarse con ayuda de cojines o de tu regazo",
+      "reviewed": "Sentarse con ayuda de cojines o de tu regazo",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#5/phase/notice/1",
+      "context": "Weeks 20 to 26: what you might notice",
+      "en": "Passing items from one hand to the other",
+      "current": "Pasar objetos de una mano a la otra",
+      "reviewed": "Pasar objetos de una mano a la otra",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#5/phase/notice/2",
+      "context": "Weeks 20 to 26: what you might notice",
+      "en": "Babbling with sounds like ba and da",
+      "current": "Balbucear con sonidos como ba y da",
+      "reviewed": "Balbucear con sonidos como ba y da",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#5/phase/support/0",
+      "context": "Weeks 20 to 26: ways to support",
+      "en": "Sit your baby on your lap for supported play",
+      "current": "Siéntalo en tu regazo para jugar con apoyo",
+      "reviewed": "Siéntalo en tu regazo para jugar con apoyo",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#5/phase/support/1",
+      "context": "Weeks 20 to 26: ways to support",
+      "en": "Play peek-a-boo with a cloth",
+      "current": "Juega al cucú con un paño",
+      "reviewed": "Juega al cucú con un paño",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#5/phase/support/2",
+      "context": "Weeks 20 to 26: ways to support",
+      "en": "Repeat the sounds your baby makes",
+      "current": "Repite los sonidos que hace tu bebé",
+      "reviewed": "Repite los sonidos que hace tu bebé",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#5/focusCards/0/title",
+      "context": "Weeks 20 to 26: safety_care card, title",
+      "en": "Early Baby-Proofing Sweep",
+      "current": "Primera revisión para proteger la casa",
+      "reviewed": "Primera revisión para proteger la casa",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#5/focusCards/0/preview",
+      "context": "Weeks 20 to 26: safety_care card, preview",
+      "en": "Sweep the floor for cords and small objects, and always buckle the high-chair straps.",
+      "current": "Revisa el suelo en busca de cables y objetos pequeños, y abrocha siempre las correas de la trona.",
+      "reviewed": "Revisa el suelo en busca de cables y objetos pequeños, y abrocha siempre las correas de la trona.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#5/focusCards/0/detail",
+      "context": "Weeks 20 to 26: safety_care card, detail",
+      "en": "Keep cords, coins, and small items out of reach. Crawl around at baby height to spot hazards. Use every high-chair strap.",
+      "current": "Mantén cables, monedas y objetos pequeños fuera de su alcance. Gatea por la casa a la altura del bebé para detectar peligros. Usa todas las correas de la trona.",
+      "reviewed": "Mantén cables, monedas y objetos pequeños fuera de su alcance. Gatea por la casa a la altura del bebé para detectar peligros. Usa todas las correas de la trona.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#5/focusCards/1/title",
+      "context": "Weeks 20 to 26: play_connection card, title",
+      "en": "Supported Sitting and Peek-a-Boo",
+      "current": "Sentado con apoyo y cucú",
+      "reviewed": "Sentado con apoyo y cucú",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#5/focusCards/1/preview",
+      "context": "Weeks 20 to 26: play_connection card, preview",
+      "en": "Try supported sitting play and peek-a-boo. Both can build early understanding that things still exist.",
+      "current": "Prueba juegos sentado con apoyo y el cucú. Ambos pueden ayudarle a entender que las cosas siguen existiendo aunque no las vea.",
+      "reviewed": "Prueba juegos sentado con apoyo y el cucú. Ambos pueden ayudarle a entender que las cosas siguen existiendo aunque no las vea.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#5/focusCards/1/detail",
+      "context": "Weeks 20 to 26: play_connection card, detail",
+      "en": "Hide your face behind a cloth, then reveal it with a smile. Many babies giggle at the surprise.",
+      "current": "Esconde tu cara detrás de un paño y luego muéstrala con una sonrisa. A muchos bebés les da risa la sorpresa.",
+      "reviewed": "Esconde tu cara detrás de un paño y luego muéstrala con una sonrisa. A muchos bebés les da risa la sorpresa.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#5/focusCards/2/title",
+      "context": "Weeks 20 to 26: health_routine card, title",
+      "en": "Six-Month Vaccines and Solids",
+      "current": "Vacunas de los seis meses y sólidos",
+      "reviewed": "Vacunas de los seis meses y sólidos",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#5/focusCards/2/preview",
+      "context": "Weeks 20 to 26: health_routine card, preview",
+      "en": "Many regions offer six-month vaccines, and some babies show signs of readiness for solid foods.",
+      "current": "Muchas regiones ofrecen vacunas a los seis meses, y algunos bebés muestran señales de estar listos para los alimentos sólidos.",
+      "reviewed": "Muchas regiones ofrecen vacunas a los seis meses, y algunos bebés muestran señales de estar listos para los alimentos sólidos.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#5/focusCards/2/detail",
+      "context": "Weeks 20 to 26: health_routine card, detail",
+      "en": "Signs may include sitting with support and interest in food. Your pediatrician can help you choose the timing.",
+      "current": "Las señales pueden incluir sentarse con apoyo e interés por la comida. Tu pediatra puede ayudarte a elegir el momento.",
+      "reviewed": "Las señales pueden incluir sentarse con apoyo e interés por la comida. Tu pediatra puede ayudarte a elegir el momento.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#6/phase/title",
+      "context": "Weeks 27 to 36: phase title",
+      "en": "Movement and Separation Awareness",
+      "current": "Movimiento y conciencia de la separación",
+      "reviewed": "Movimiento y conciencia de la separación",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#6/phase/summary",
+      "context": "Weeks 27 to 36: phase summary",
+      "en": "Many babies scoot, crawl, and practice a pincer grasp now. It is common to notice shyness with new faces.",
+      "current": "Muchos bebés ahora se arrastran, gatean y practican el agarre de pinza. Es común notar timidez con caras nuevas.",
+      "reviewed": "Muchos bebés ahora se arrastran, gatean y practican el agarre de pinza. Es común notar timidez con caras nuevas.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#6/phase/notice/0",
+      "context": "Weeks 27 to 36: what you might notice",
+      "en": "Scooting, crawling, or rocking on hands and knees",
+      "current": "Arrastrarse, gatear o mecerse sobre manos y rodillas",
+      "reviewed": "Arrastrarse, gatear o mecerse sobre manos y rodillas",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#6/phase/notice/1",
+      "context": "Weeks 27 to 36: what you might notice",
+      "en": "Picking up small bits with finger and thumb",
+      "current": "Recoger trocitos con el pulgar y el índice",
+      "reviewed": "Recoger trocitos con el pulgar y el índice",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#6/phase/notice/2",
+      "context": "Weeks 27 to 36: what you might notice",
+      "en": "Fussing around people they do not know",
+      "current": "Inquietarse cerca de personas que no conoce",
+      "reviewed": "Inquietarse cerca de personas que no conoce",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#6/phase/support/0",
+      "context": "Weeks 27 to 36: ways to support",
+      "en": "Say goodbye calmly and clearly each time",
+      "current": "Despídete con calma y claridad cada vez",
+      "reviewed": "Despídete con calma y claridad cada vez",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#6/phase/support/1",
+      "context": "Weeks 27 to 36: ways to support",
+      "en": "Name everyday objects as you handle them",
+      "current": "Nombra los objetos cotidianos mientras los usas",
+      "reviewed": "Nombra los objetos cotidianos mientras los usas",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#6/phase/support/2",
+      "context": "Weeks 27 to 36: ways to support",
+      "en": "Give safe floor space to move",
+      "current": "Dale espacio seguro en el suelo para moverse",
+      "reviewed": "Dale espacio seguro en el suelo para moverse",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#6/focusCards/0/title",
+      "context": "Weeks 27 to 36: safety_care card, title",
+      "en": "Time for Bigger Baby-Proofing",
+      "current": "Es hora de proteger mejor la casa",
+      "reviewed": "Es hora de proteger mejor la casa",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#6/focusCards/0/preview",
+      "context": "Weeks 27 to 36: safety_care card, preview",
+      "en": "Add outlet covers, cabinet locks, and stair gates. Anchor tall furniture to the wall.",
+      "current": "Pon cubretomacorrientes, seguros en los gabinetes y rejas en las escaleras. Fija los muebles altos a la pared.",
+      "reviewed": "Pon cubretomacorrientes, seguros en los gabinetes y rejas en las escaleras. Fija los muebles altos a la pared.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#6/focusCards/0/detail",
+      "context": "Weeks 27 to 36: safety_care card, detail",
+      "en": "Mobile babies reach more places each week. Crawl around at baby height to spot new hazards, and keep stairs gated.",
+      "current": "Los bebés que se mueven llegan a más lugares cada semana. Gatea a la altura del bebé para detectar nuevos peligros y mantén las escaleras con reja.",
+      "reviewed": "Los bebés que se mueven llegan a más lugares cada semana. Gatea a la altura del bebé para detectar nuevos peligros y mantén las escaleras con reja.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#6/focusCards/1/title",
+      "context": "Weeks 27 to 36: play_connection card, title",
+      "en": "Container Play",
+      "current": "Juego con recipientes",
+      "reviewed": "Juego con recipientes",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#6/focusCards/1/preview",
+      "context": "Weeks 27 to 36: play_connection card, preview",
+      "en": "Put blocks or soft items in and out of cups, bowls, or boxes you already have at home.",
+      "current": "Mete y saca bloques o cosas suaves de tazas, cuencos o cajas que ya tengas en casa.",
+      "reviewed": "Mete y saca bloques o cosas suaves de tazas, cuencos o cajas que ya tengas en casa.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#6/focusCards/1/detail",
+      "context": "Weeks 27 to 36: play_connection card, detail",
+      "en": "Name each item as you go. Babies often love filling and emptying again and again.",
+      "current": "Nombra cada objeto mientras juegas. A los bebés suele encantarles llenar y vaciar una y otra vez.",
+      "reviewed": "Nombra cada objeto mientras juegas. A los bebés suele encantarles llenar y vaciar una y otra vez.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#6/focusCards/2/title",
+      "context": "Weeks 27 to 36: health_routine card, title",
+      "en": "New Textures and Allergens",
+      "current": "Nuevas texturas y alérgenos",
+      "reviewed": "Nuevas texturas y alérgenos",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#6/focusCards/2/preview",
+      "context": "Weeks 27 to 36: health_routine card, preview",
+      "en": "Many babies try varied textures and common allergens at this stage, guided by their pediatrician.",
+      "current": "Muchos bebés prueban texturas variadas y alérgenos comunes en esta etapa, con la guía de su pediatra.",
+      "reviewed": "Muchos bebés prueban texturas variadas y alérgenos comunes en esta etapa, con la guía de su pediatra.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#6/focusCards/2/detail",
+      "context": "Weeks 27 to 36: health_routine card, detail",
+      "en": "Talk with your pediatrician about what suits your baby. Jot down new foods and any questions in your diary.",
+      "current": "Habla con tu pediatra sobre lo que le conviene a tu bebé. Anota en tu diario los alimentos nuevos y tus dudas.",
+      "reviewed": "Habla con tu pediatra sobre lo que le conviene a tu bebé. Anota en tu diario los alimentos nuevos y tus dudas.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#7/phase/title",
+      "context": "Weeks 37 to 46: phase title",
+      "en": "Pulling Up and Pointing",
+      "current": "Ponerse de pie y señalar",
+      "reviewed": "Ponerse de pie y señalar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#7/phase/summary",
+      "context": "Weeks 37 to 46: phase summary",
+      "en": "Many babies pull to stand, cruise along furniture, point, and understand a few simple words around now.",
+      "current": "Muchos bebés se ponen de pie agarrándose, caminan sujetándose de los muebles, señalan y entienden algunas palabras sencillas por esta época.",
+      "reviewed": "Muchos bebés se ponen de pie agarrándose, caminan sujetándose de los muebles, señalan y entienden algunas palabras sencillas por esta época.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#7/phase/notice/0",
+      "context": "Weeks 37 to 46: what you might notice",
+      "en": "Pulling up on sturdy furniture",
+      "current": "Ponerse de pie apoyándose en muebles firmes",
+      "reviewed": "Ponerse de pie apoyándose en muebles firmes",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#7/phase/notice/1",
+      "context": "Weeks 37 to 46: what you might notice",
+      "en": "Pointing at things they find interesting",
+      "current": "Señalar las cosas que le interesan",
+      "reviewed": "Señalar las cosas que le interesan",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#7/phase/notice/2",
+      "context": "Weeks 37 to 46: what you might notice",
+      "en": "Responding to simple words like no or bye",
+      "current": "Responder a palabras sencillas como no o adiós",
+      "reviewed": "Responder a palabras sencillas como no o adiós",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#7/phase/support/0",
+      "context": "Weeks 37 to 46: ways to support",
+      "en": "Say the name of what your baby points at",
+      "current": "Di el nombre de lo que tu bebé señala",
+      "reviewed": "Di el nombre de lo que tu bebé señala",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#7/phase/support/1",
+      "context": "Weeks 37 to 46: ways to support",
+      "en": "Clap and wave together",
+      "current": "Aplaudan y saluden juntos con la mano",
+      "reviewed": "Aplaudan y saluden juntos con la mano",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#7/phase/support/2",
+      "context": "Weeks 37 to 46: ways to support",
+      "en": "Let baby cruise along a safe sofa",
+      "current": "Deja que camine apoyándose en un sofá seguro",
+      "reviewed": "Deja que camine apoyándose en un sofá seguro",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#7/focusCards/0/title",
+      "context": "Weeks 37 to 46: safety_care card, title",
+      "en": "Lower the Crib Mattress",
+      "current": "Baja el colchón de la cuna",
+      "reviewed": "Baja el colchón de la cuna",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#7/focusCards/0/preview",
+      "context": "Weeks 37 to 46: safety_care card, preview",
+      "en": "Once your baby pulls to stand, lower the crib mattress to its lowest setting.",
+      "current": "En cuanto tu bebé se ponga de pie agarrándose, baja el colchón de la cuna a su posición más baja.",
+      "reviewed": "En cuanto tu bebé se ponga de pie agarrándose, baja el colchón de la cuna a su posición más baja.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#7/focusCards/0/detail",
+      "context": "Weeks 37 to 46: safety_care card, detail",
+      "en": "Keep hot drinks and cords away from table edges. Standing babies can reach higher than you expect.",
+      "current": "Mantén las bebidas calientes y los cables lejos de los bordes de las mesas. Los bebés que se paran alcanzan más alto de lo que imaginas.",
+      "reviewed": "Mantén las bebidas calientes y los cables lejos de los bordes de las mesas. Los bebés que se paran alcanzan más alto de lo que imaginas.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#7/focusCards/1/title",
+      "context": "Weeks 37 to 46: play_connection card, title",
+      "en": "Point-and-Name Books",
+      "current": "Libros de señalar y nombrar",
+      "reviewed": "Libros de señalar y nombrar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#7/focusCards/1/preview",
+      "context": "Weeks 37 to 46: play_connection card, preview",
+      "en": "Share picture books and name what your baby points to. Clapping and waving games are fun too.",
+      "current": "Comparte libros ilustrados y nombra lo que tu bebé señala. Los juegos de aplaudir y saludar también son divertidos.",
+      "reviewed": "Comparte libros ilustrados y nombra lo que tu bebé señala. Los juegos de aplaudir y saludar también son divertidos.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#7/focusCards/1/detail",
+      "context": "Weeks 37 to 46: play_connection card, detail",
+      "en": "Short, repeated words work best. Follow your baby's lead on which page to linger on.",
+      "current": "Las palabras cortas y repetidas funcionan mejor. Deja que tu bebé elija en qué página quedarse.",
+      "reviewed": "Las palabras cortas y repetidas funcionan mejor. Deja que tu bebé elija en qué página quedarse.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#7/focusCards/2/title",
+      "context": "Weeks 37 to 46: health_routine card, title",
+      "en": "Toward Two Daytime Naps",
+      "current": "Hacia dos siestas diurnas",
+      "reviewed": "Hacia dos siestas diurnas",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#7/focusCards/2/preview",
+      "context": "Weeks 37 to 46: health_routine card, preview",
+      "en": "Many babies shift toward two predictable daytime naps. Practicing sips from a cup can start now.",
+      "current": "Muchos bebés pasan a dos siestas diurnas más predecibles. Ya se puede empezar a practicar sorbos de una taza.",
+      "reviewed": "Muchos bebés pasan a dos siestas diurnas más predecibles. Ya se puede empezar a practicar sorbos de una taza.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#7/focusCards/2/detail",
+      "context": "Weeks 37 to 46: health_routine card, detail",
+      "en": "Naps settle at different times for each baby. Offer small sips of water from an open cup with help.",
+      "current": "Las siestas se acomodan en momentos distintos en cada bebé. Ofrécele con ayuda pequeños sorbos de agua de una taza abierta.",
+      "reviewed": "Las siestas se acomodan en momentos distintos en cada bebé. Ofrécele con ayuda pequeños sorbos de agua de una taza abierta.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#8/phase/title",
+      "context": "Weeks 47 to 52: phase title",
+      "en": "First Steps and First Words",
+      "current": "Primeros pasos y primeras palabras",
+      "reviewed": "Primeros pasos y primeras palabras",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#8/phase/summary",
+      "context": "Weeks 47 to 52: phase summary",
+      "en": "Many babies stand for a moment, try early words or gestures, and show big curiosity about the world.",
+      "current": "Muchos bebés se mantienen de pie un instante, prueban sus primeras palabras o gestos y muestran mucha curiosidad por el mundo.",
+      "reviewed": "Muchos bebés se mantienen de pie un instante, prueban sus primeras palabras o gestos y muestran mucha curiosidad por el mundo.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#8/phase/notice/0",
+      "context": "Weeks 47 to 52: what you might notice",
+      "en": "Standing alone for a few moments",
+      "current": "Mantenerse de pie solo unos instantes",
+      "reviewed": "Mantenerse de pie solo unos instantes",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#8/phase/notice/1",
+      "context": "Weeks 47 to 52: what you might notice",
+      "en": "Waving, pointing, or saying a first word",
+      "current": "Saludar con la mano, señalar o decir una primera palabra",
+      "reviewed": "Saludar con la mano, señalar o decir una primera palabra",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#8/phase/notice/2",
+      "context": "Weeks 47 to 52: what you might notice",
+      "en": "Exploring everything with hands and mouth",
+      "current": "Explorarlo todo con las manos y la boca",
+      "reviewed": "Explorarlo todo con las manos y la boca",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#8/phase/support/0",
+      "context": "Weeks 47 to 52: ways to support",
+      "en": "Celebrate each try with a cheer",
+      "current": "Celebra cada intento con un aplauso",
+      "reviewed": "Celebra cada intento con un aplauso",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#8/phase/support/1",
+      "context": "Weeks 47 to 52: ways to support",
+      "en": "Name body parts during bath time",
+      "current": "Nombra las partes del cuerpo a la hora del baño",
+      "reviewed": "Nombra las partes del cuerpo a la hora del baño",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#8/phase/support/2",
+      "context": "Weeks 47 to 52: ways to support",
+      "en": "Offer simple stacking games on the floor",
+      "current": "Ofrece juegos sencillos de apilar en el suelo",
+      "reviewed": "Ofrece juegos sencillos de apilar en el suelo",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#8/focusCards/0/title",
+      "context": "Weeks 47 to 52: safety_care card, title",
+      "en": "Choking Hazards and Car Seat",
+      "current": "Riesgos de atragantamiento y asiento de coche",
+      "reviewed": "Riesgos de atragantamiento y asiento de coche",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#8/focusCards/0/preview",
+      "context": "Weeks 47 to 52: safety_care card, preview",
+      "en": "Cut finger foods small and soft, stay with baby while eating, and re-check car seat limits.",
+      "current": "Corta los alimentos para comer con las manos en trozos pequeños y blandos, quédate con tu bebé mientras come y vuelve a revisar los límites del asiento de coche.",
+      "reviewed": "Corta los alimentos para comer con las manos en trozos pequeños y blandos, quédate con tu bebé mientras come y vuelve a revisar los límites del asiento de coche.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#8/focusCards/0/detail",
+      "context": "Weeks 47 to 52: safety_care card, detail",
+      "en": "Avoid whole nuts, whole grapes, and hard chunks. The car seat label lists height and weight limits; move up only when your baby outgrows them.",
+      "current": "Evita los frutos secos enteros, las uvas enteras y los trozos duros. La etiqueta del asiento de coche indica los límites de estatura y peso; cámbialo solo cuando tu bebé los supere.",
+      "reviewed": "Evita los frutos secos enteros, las uvas enteras y los trozos duros. La etiqueta del asiento de coche indica los límites de estatura y peso; cámbialo solo cuando tu bebé los supere.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#8/focusCards/1/title",
+      "context": "Weeks 47 to 52: play_connection card, title",
+      "en": "Stacking and Body-Part Names",
+      "current": "Apilar y nombres de partes del cuerpo",
+      "reviewed": "Apilar y nombres de partes del cuerpo",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#8/focusCards/1/preview",
+      "context": "Weeks 47 to 52: play_connection card, preview",
+      "en": "Try stacking cups or boxes, and name body parts at bath time. Hold hands for practice steps.",
+      "current": "Prueba a apilar vasos o cajas y nombra las partes del cuerpo a la hora del baño. Sostén sus manos para practicar pasos.",
+      "reviewed": "Prueba a apilar vasos o cajas y nombra las partes del cuerpo a la hora del baño. Sostén sus manos para practicar pasos.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#8/focusCards/1/detail",
+      "context": "Weeks 47 to 52: play_connection card, detail",
+      "en": "Small steps count. Name a nose, toes, and tummy and let your baby touch each one. Hold both hands for gentle practice steps.",
+      "current": "Los pasos pequeños cuentan. Nombra la nariz, los dedos de los pies y la barriguita, y deja que tu bebé toque cada uno. Sostén ambas manos para practicar pasos con suavidad.",
+      "reviewed": "Los pasos pequeños cuentan. Nombra la nariz, los dedos de los pies y la barriguita, y deja que tu bebé toque cada uno. Sostén ambas manos para practicar pasos con suavidad.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#8/focusCards/2/title",
+      "context": "Weeks 47 to 52: health_routine card, title",
+      "en": "Twelve-Month Checkup",
+      "current": "Control de los doce meses",
+      "reviewed": "Control de los doce meses",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#8/focusCards/2/preview",
+      "context": "Weeks 47 to 52: health_routine card, preview",
+      "en": "A twelve-month checkup and vaccines are common. Some families also review the move from bottles.",
+      "current": "Es común tener un control y vacunas a los doce meses. Algunas familias también revisan el paso del biberón.",
+      "reviewed": "Es común tener un control y vacunas a los doce meses. Algunas familias también revisan el paso del biberón.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/weeks.json#8/focusCards/2/detail",
+      "context": "Weeks 47 to 52: health_routine card, detail",
+      "en": "Ask your doctor about changes from formula or bottles. Write down questions about sleep, food, and new skills.",
+      "current": "Pregunta a tu médico sobre los cambios respecto a la fórmula o el biberón. Anota tus dudas sobre el sueño, la comida y las nuevas habilidades.",
+      "reviewed": "Pregunta a tu médico sobre los cambios respecto a la fórmula o el biberón. Anota tus dudas sobre el sueño, la comida y las nuevas habilidades.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#uk-6in1-1",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 1)",
+      "current": "6 en 1 (dosis 1)",
+      "reviewed": "6 en 1 (dosis 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#uk-menb-1",
+      "context": "vaccine name",
+      "en": "Meningitis B (dose 1)",
+      "current": "Meningitis B (dosis 1)",
+      "reviewed": "Meningitis B (dosis 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#uk-rv-1",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 1)",
+      "current": "Rotavirus (dosis 1)",
+      "reviewed": "Rotavirus (dosis 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#uk-6in1-2",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 2)",
+      "current": "6 en 1 (dosis 2)",
+      "reviewed": "6 en 1 (dosis 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#uk-menb-2",
+      "context": "vaccine name",
+      "en": "Meningitis B (dose 2)",
+      "current": "Meningitis B (dosis 2)",
+      "reviewed": "Meningitis B (dosis 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#uk-rv-2",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 2)",
+      "current": "Rotavirus (dosis 2)",
+      "reviewed": "Rotavirus (dosis 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#uk-6in1-3",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 3)",
+      "current": "6 en 1 (dosis 3)",
+      "reviewed": "6 en 1 (dosis 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#uk-pcv-1",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 1)",
+      "current": "Neumocócica (dosis 1)",
+      "reviewed": "Neumocócica (dosis 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#uk-menb-3",
+      "context": "vaccine name",
+      "en": "Meningitis B (dose 3)",
+      "current": "Meningitis B (dosis 3)",
+      "reviewed": "Meningitis B (dosis 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#uk-mmr-1",
+      "context": "vaccine name",
+      "en": "MMR (dose 1)",
+      "current": "MMR (dosis 1)",
+      "reviewed": "MMR (dosis 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#uk-pcv-2",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 2)",
+      "current": "Neumocócica (dosis 2)",
+      "reviewed": "Neumocócica (dosis 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#vn-bcg",
+      "context": "vaccine name",
+      "en": "BCG (tuberculosis)",
+      "current": "BCG (tuberculosis)",
+      "reviewed": "BCG (tuberculosis)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#vn-hepb-1",
+      "context": "vaccine name",
+      "en": "Hepatitis B (birth dose)",
+      "current": "Hepatitis B (dosis al nacer)",
+      "reviewed": "Hepatitis B (dosis al nacer)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#vn-5in1-1",
+      "context": "vaccine name",
+      "en": "5-in-1 DTP-HepB-Hib (dose 1)",
+      "current": "5 en 1 DTP-HepB-Hib (dosis 1)",
+      "reviewed": "5 en 1 DTP-HepB-Hib (dosis 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#vn-opv-1",
+      "context": "vaccine name",
+      "en": "Oral polio (dose 1)",
+      "current": "Polio oral (dosis 1)",
+      "reviewed": "Polio oral (dosis 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#vn-5in1-2",
+      "context": "vaccine name",
+      "en": "5-in-1 DTP-HepB-Hib (dose 2)",
+      "current": "5 en 1 DTP-HepB-Hib (dosis 2)",
+      "reviewed": "5 en 1 DTP-HepB-Hib (dosis 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#vn-opv-2",
+      "context": "vaccine name",
+      "en": "Oral polio (dose 2)",
+      "current": "Polio oral (dosis 2)",
+      "reviewed": "Polio oral (dosis 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#vn-5in1-3",
+      "context": "vaccine name",
+      "en": "5-in-1 DTP-HepB-Hib (dose 3)",
+      "current": "5 en 1 DTP-HepB-Hib (dosis 3)",
+      "reviewed": "5 en 1 DTP-HepB-Hib (dosis 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#vn-opv-3",
+      "context": "vaccine name",
+      "en": "Oral polio (dose 3)",
+      "current": "Polio oral (dosis 3)",
+      "reviewed": "Polio oral (dosis 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#vn-ipv-1",
+      "context": "vaccine name",
+      "en": "Injected polio (dose 1)",
+      "current": "Polio inyectable (dosis 1)",
+      "reviewed": "Polio inyectable (dosis 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#vn-ipv-2",
+      "context": "vaccine name",
+      "en": "Injected polio (dose 2)",
+      "current": "Polio inyectable (dosis 2)",
+      "reviewed": "Polio inyectable (dosis 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#vn-measles-1",
+      "context": "vaccine name",
+      "en": "Measles (dose 1)",
+      "current": "Sarampión (dosis 1)",
+      "reviewed": "Sarampión (dosis 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#vn-je-1",
+      "context": "vaccine name",
+      "en": "Japanese encephalitis (dose 1)",
+      "current": "Encefalitis japonesa (dosis 1)",
+      "reviewed": "Encefalitis japonesa (dosis 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#vn-je-2",
+      "context": "vaccine name",
+      "en": "Japanese encephalitis (dose 2)",
+      "current": "Encefalitis japonesa (dosis 2)",
+      "reviewed": "Encefalitis japonesa (dosis 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#vn-dtp-4",
+      "context": "vaccine name",
+      "en": "DTP (dose 4)",
+      "current": "DTP (dosis 4)",
+      "reviewed": "DTP (dosis 4)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#vn-mr-2",
+      "context": "vaccine name",
+      "en": "Measles-rubella (dose 2)",
+      "current": "Sarampión-rubéola (dosis 2)",
+      "reviewed": "Sarampión-rubéola (dosis 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#vn-je-3",
+      "context": "vaccine name",
+      "en": "Japanese encephalitis (dose 3)",
+      "current": "Encefalitis japonesa (dosis 3)",
+      "reviewed": "Encefalitis japonesa (dosis 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#au-hepb-1",
+      "context": "vaccine name",
+      "en": "Hepatitis B (birth dose)",
+      "current": "Hepatitis B (dosis al nacer)",
+      "reviewed": "Hepatitis B (dosis al nacer)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#au-6in1-1",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 1)",
+      "current": "6 en 1 (dosis 1)",
+      "reviewed": "6 en 1 (dosis 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#au-pcv-1",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 1)",
+      "current": "Neumocócica (dosis 1)",
+      "reviewed": "Neumocócica (dosis 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#au-rv-1",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 1)",
+      "current": "Rotavirus (dosis 1)",
+      "reviewed": "Rotavirus (dosis 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#au-6in1-2",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 2)",
+      "current": "6 en 1 (dosis 2)",
+      "reviewed": "6 en 1 (dosis 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#au-pcv-2",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 2)",
+      "current": "Neumocócica (dosis 2)",
+      "reviewed": "Neumocócica (dosis 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#au-rv-2",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 2)",
+      "current": "Rotavirus (dosis 2)",
+      "reviewed": "Rotavirus (dosis 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#au-6in1-3",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 3)",
+      "current": "6 en 1 (dosis 3)",
+      "reviewed": "6 en 1 (dosis 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#au-pcv-3",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 3)",
+      "current": "Neumocócica (dosis 3)",
+      "reviewed": "Neumocócica (dosis 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#au-menacwy-1",
+      "context": "vaccine name",
+      "en": "Meningococcal ACWY (dose 1)",
+      "current": "Meningocócica ACWY (dosis 1)",
+      "reviewed": "Meningocócica ACWY (dosis 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#au-mmr-1",
+      "context": "vaccine name",
+      "en": "MMR (dose 1)",
+      "current": "MMR (dosis 1)",
+      "reviewed": "MMR (dosis 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#au-hib-4",
+      "context": "vaccine name",
+      "en": "Hib (booster)",
+      "current": "Hib (refuerzo)",
+      "reviewed": "Hib (refuerzo)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#au-dtap-4",
+      "context": "vaccine name",
+      "en": "DTaP (dose 4)",
+      "current": "DTaP (dosis 4)",
+      "reviewed": "DTaP (dosis 4)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#au-mmrv-2",
+      "context": "vaccine name",
+      "en": "MMRV (dose 2)",
+      "current": "MMRV (dosis 2)",
+      "reviewed": "MMRV (dosis 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#us-hepb-1",
+      "context": "vaccine name",
+      "en": "Hepatitis B (dose 1)",
+      "current": "Hepatitis B (dosis 1)",
+      "reviewed": "Hepatitis B (dosis 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#us-hepb-2",
+      "context": "vaccine name",
+      "en": "Hepatitis B (dose 2)",
+      "current": "Hepatitis B (dosis 2)",
+      "reviewed": "Hepatitis B (dosis 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#us-rv-1",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 1)",
+      "current": "Rotavirus (dosis 1)",
+      "reviewed": "Rotavirus (dosis 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#us-dtap-1",
+      "context": "vaccine name",
+      "en": "DTaP (dose 1)",
+      "current": "DTaP (dosis 1)",
+      "reviewed": "DTaP (dosis 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#us-hib-1",
+      "context": "vaccine name",
+      "en": "Hib (dose 1)",
+      "current": "Hib (dosis 1)",
+      "reviewed": "Hib (dosis 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#us-pcv-1",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 1)",
+      "current": "Neumocócica (dosis 1)",
+      "reviewed": "Neumocócica (dosis 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#us-ipv-1",
+      "context": "vaccine name",
+      "en": "Polio (dose 1)",
+      "current": "Polio (dosis 1)",
+      "reviewed": "Polio (dosis 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#us-rv-2",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 2)",
+      "current": "Rotavirus (dosis 2)",
+      "reviewed": "Rotavirus (dosis 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#us-dtap-2",
+      "context": "vaccine name",
+      "en": "DTaP (dose 2)",
+      "current": "DTaP (dosis 2)",
+      "reviewed": "DTaP (dosis 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#us-hib-2",
+      "context": "vaccine name",
+      "en": "Hib (dose 2)",
+      "current": "Hib (dosis 2)",
+      "reviewed": "Hib (dosis 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#us-pcv-2",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 2)",
+      "current": "Neumocócica (dosis 2)",
+      "reviewed": "Neumocócica (dosis 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#us-ipv-2",
+      "context": "vaccine name",
+      "en": "Polio (dose 2)",
+      "current": "Polio (dosis 2)",
+      "reviewed": "Polio (dosis 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#us-hepb-3",
+      "context": "vaccine name",
+      "en": "Hepatitis B (dose 3)",
+      "current": "Hepatitis B (dosis 3)",
+      "reviewed": "Hepatitis B (dosis 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#us-dtap-3",
+      "context": "vaccine name",
+      "en": "DTaP (dose 3)",
+      "current": "DTaP (dosis 3)",
+      "reviewed": "DTaP (dosis 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#us-pcv-3",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 3)",
+      "current": "Neumocócica (dosis 3)",
+      "reviewed": "Neumocócica (dosis 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#us-ipv-3",
+      "context": "vaccine name",
+      "en": "Polio (dose 3)",
+      "current": "Polio (dosis 3)",
+      "reviewed": "Polio (dosis 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#us-hib-3",
+      "context": "vaccine name",
+      "en": "Hib (booster)",
+      "current": "Hib (refuerzo)",
+      "reviewed": "Hib (refuerzo)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#us-pcv-4",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 4)",
+      "current": "Neumocócica (dosis 4)",
+      "reviewed": "Neumocócica (dosis 4)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#us-mmr-1",
+      "context": "vaccine name",
+      "en": "MMR (dose 1)",
+      "current": "MMR (dosis 1)",
+      "reviewed": "MMR (dosis 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#us-var-1",
+      "context": "vaccine name",
+      "en": "Chickenpox (dose 1)",
+      "current": "Varicela (dosis 1)",
+      "reviewed": "Varicela (dosis 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#us-hepa-1",
+      "context": "vaccine name",
+      "en": "Hepatitis A (dose 1)",
+      "current": "Hepatitis A (dosis 1)",
+      "reviewed": "Hepatitis A (dosis 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#us-dtap-4",
+      "context": "vaccine name",
+      "en": "DTaP (dose 4)",
+      "current": "DTaP (dosis 4)",
+      "reviewed": "DTaP (dosis 4)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/es/vaccines.json#us-hepa-2",
+      "context": "vaccine name",
+      "en": "Hepatitis A (dose 2)",
+      "current": "Hepatitis A (dosis 2)",
+      "reviewed": "Hepatitis A (dosis 2)",
+      "comment": ""
+    }
+  ]
+}

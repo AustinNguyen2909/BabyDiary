@@ -1,0 +1,1749 @@
+{
+  "reviewer": "Native Vietnamese speaker with a medical background",
+  "howTo": "Change only `reviewed`. Use `comment` or `notes` for questions. Keep words in {braces}, and never change `id` or `current`. Fill in `reviewedBy` and `reviewedOn` when done.",
+  "questions": [
+    "Is the health meaning the same as in English?",
+    "Are these the vaccine names that parents know?"
+  ],
+  "reviewedBy": "",
+  "reviewedOn": "",
+  "notes": "",
+  "items": [
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#0/phase/title",
+      "context": "Weeks 0 to 3: phase title",
+      "en": "Adjusting to the Outside World",
+      "current": "Làm quen với thế giới bên ngoài",
+      "reviewed": "Làm quen với thế giới bên ngoài",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#0/phase/summary",
+      "context": "Weeks 0 to 3: phase summary",
+      "en": "Many babies spend these first weeks getting used to warmth, feeding rhythms, and the sound and scent of familiar voices.",
+      "current": "Nhiều bé dành những tuần đầu để làm quen với hơi ấm, nhịp bú và âm thanh, mùi hương của những giọng nói thân quen.",
+      "reviewed": "Nhiều bé dành những tuần đầu để làm quen với hơi ấm, nhịp bú và âm thanh, mùi hương của những giọng nói thân quen.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#0/phase/notice/0",
+      "context": "Weeks 0 to 3: what you might notice",
+      "en": "Short sleepy stretches mixed with brief alert moments",
+      "current": "Những quãng ngủ ngắn xen kẽ những lúc tỉnh táo ngắn",
+      "reviewed": "Những quãng ngủ ngắn xen kẽ những lúc tỉnh táo ngắn",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#0/phase/notice/1",
+      "context": "Weeks 0 to 3: what you might notice",
+      "en": "Turning toward your voice or scent",
+      "current": "Quay về phía giọng nói hoặc mùi hương của bạn",
+      "reviewed": "Quay về phía giọng nói hoặc mùi hương của bạn",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#0/phase/notice/2",
+      "context": "Weeks 0 to 3: what you might notice",
+      "en": "Feeding often, day and night",
+      "current": "Bú thường xuyên cả ngày lẫn đêm",
+      "reviewed": "Bú thường xuyên cả ngày lẫn đêm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#0/phase/support/0",
+      "context": "Weeks 0 to 3: ways to support",
+      "en": "Hold your baby skin-to-skin for calm and warmth",
+      "current": "Ôm bé da kề da để bé thấy bình yên và ấm áp",
+      "reviewed": "Ôm bé da kề da để bé thấy bình yên và ấm áp",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#0/phase/support/1",
+      "context": "Weeks 0 to 3: ways to support",
+      "en": "Talk or sing softly during feeds",
+      "current": "Nói chuyện hoặc hát nhẹ nhàng trong lúc cho bé bú",
+      "reviewed": "Nói chuyện hoặc hát nhẹ nhàng trong lúc cho bé bú",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#0/phase/support/2",
+      "context": "Weeks 0 to 3: ways to support",
+      "en": "Rest whenever your baby rests",
+      "current": "Bé nghỉ lúc nào, bạn cũng nghỉ lúc đó",
+      "reviewed": "Bé nghỉ lúc nào, bạn cũng nghỉ lúc đó",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#0/focusCards/0/title",
+      "context": "Weeks 0 to 3: safety_care card, title",
+      "en": "Safe Sleep Setup",
+      "current": "Chuẩn bị chỗ ngủ an toàn",
+      "reviewed": "Chuẩn bị chỗ ngủ an toàn",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#0/focusCards/0/preview",
+      "context": "Weeks 0 to 3: safety_care card, preview",
+      "en": "Place your baby on their back on a firm, flat, empty sleep surface for every sleep.",
+      "current": "Đặt bé nằm ngửa trên bề mặt ngủ phẳng, chắc và trống cho mọi giấc ngủ.",
+      "reviewed": "Đặt bé nằm ngửa trên bề mặt ngủ phẳng, chắc và trống cho mọi giấc ngủ.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#0/focusCards/0/detail",
+      "context": "Weeks 0 to 3: safety_care card, detail",
+      "en": "Keep loose blankets, pillows, and soft toys out of the sleep space. Care for the umbilical area and newborn skin as your clinic advises.",
+      "current": "Không để chăn rời, gối và thú nhồi bông trong chỗ bé ngủ. Chăm sóc vùng rốn và làn da sơ sinh theo hướng dẫn của cơ sở y tế.",
+      "reviewed": "Không để chăn rời, gối và thú nhồi bông trong chỗ bé ngủ. Chăm sóc vùng rốn và làn da sơ sinh theo hướng dẫn của cơ sở y tế.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#0/focusCards/1/title",
+      "context": "Weeks 0 to 3: play_connection card, title",
+      "en": "Skin-to-Skin and Soft Talking",
+      "current": "Da kề da và trò chuyện nhẹ nhàng",
+      "reviewed": "Da kề da và trò chuyện nhẹ nhàng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#0/focusCards/1/preview",
+      "context": "Weeks 0 to 3: play_connection card, preview",
+      "en": "Cuddle skin-to-skin and talk slowly about 8–10 inches from your baby's face.",
+      "current": "Ôm bé da kề da và nói chậm rãi, cách mặt bé khoảng 20–25 cm.",
+      "reviewed": "Ôm bé da kề da và nói chậm rãi, cách mặt bé khoảng 20–25 cm.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#0/focusCards/1/detail",
+      "context": "Weeks 0 to 3: play_connection card, detail",
+      "en": "Your voice and closeness are all you need. Many babies love watching a face while hearing familiar words.",
+      "current": "Giọng nói và sự gần gũi của bạn là tất cả những gì bé cần. Nhiều bé thích ngắm khuôn mặt trong khi nghe những lời quen thuộc.",
+      "reviewed": "Giọng nói và sự gần gũi của bạn là tất cả những gì bé cần. Nhiều bé thích ngắm khuôn mặt trong khi nghe những lời quen thuộc.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#0/focusCards/2/title",
+      "context": "Weeks 0 to 3: health_routine card, title",
+      "en": "Diapers and Newborn Checkup",
+      "current": "Tã và khám sơ sinh",
+      "reviewed": "Tã và khám sơ sinh",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#0/focusCards/2/preview",
+      "context": "Weeks 0 to 3: health_routine card, preview",
+      "en": "Wet and dirty diapers and weight regain are often reviewed at the newborn checkup.",
+      "current": "Số lần bé đi tiểu, đi ngoài và việc lấy lại cân nặng thường được xem lại ở buổi khám sơ sinh.",
+      "reviewed": "Số lần bé đi tiểu, đi ngoài và việc lấy lại cân nặng thường được xem lại ở buổi khám sơ sinh.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#0/focusCards/2/detail",
+      "context": "Weeks 0 to 3: health_routine card, detail",
+      "en": "Jot down feeding or diaper questions in your diary so they are handy at the clinic.",
+      "current": "Hãy ghi các thắc mắc về việc cho bé bú hoặc tã vào nhật ký để tiện hỏi khi đến phòng khám.",
+      "reviewed": "Hãy ghi các thắc mắc về việc cho bé bú hoặc tã vào nhật ký để tiện hỏi khi đến phòng khám.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#1/phase/title",
+      "context": "Weeks 4 to 5: phase title",
+      "en": "First Sensory Awakening",
+      "current": "Giác quan bắt đầu thức tỉnh",
+      "reviewed": "Giác quan bắt đầu thức tỉnh",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#1/phase/summary",
+      "context": "Weeks 4 to 5: phase summary",
+      "en": "Many babies now have longer alert windows and look at faces more closely. Early tears can show up too, and that is common.",
+      "current": "Nhiều bé giờ đã tỉnh táo lâu hơn và nhìn khuôn mặt kỹ hơn. Bé cũng có thể khóc nhiều hơn lúc đầu, điều này khá phổ biến.",
+      "reviewed": "Nhiều bé giờ đã tỉnh táo lâu hơn và nhìn khuôn mặt kỹ hơn. Bé cũng có thể khóc nhiều hơn lúc đầu, điều này khá phổ biến.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#1/phase/notice/0",
+      "context": "Weeks 4 to 5: what you might notice",
+      "en": "Longer awake and alert stretches",
+      "current": "Những quãng thức và tỉnh táo dài hơn",
+      "reviewed": "Những quãng thức và tỉnh táo dài hơn",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#1/phase/notice/1",
+      "context": "Weeks 4 to 5: what you might notice",
+      "en": "Close attention to faces and voices",
+      "current": "Chú ý kỹ đến khuôn mặt và giọng nói",
+      "reviewed": "Chú ý kỹ đến khuôn mặt và giọng nói",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#1/phase/notice/2",
+      "context": "Weeks 4 to 5: what you might notice",
+      "en": "More crying in the early evening",
+      "current": "Khóc nhiều hơn vào đầu buổi tối",
+      "reviewed": "Khóc nhiều hơn vào đầu buổi tối",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#1/phase/support/0",
+      "context": "Weeks 4 to 5: ways to support",
+      "en": "Hold and sway gently during fussy moments",
+      "current": "Ôm và đung đưa nhẹ nhàng khi bé quấy",
+      "reviewed": "Ôm và đung đưa nhẹ nhàng khi bé quấy",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#1/phase/support/1",
+      "context": "Weeks 4 to 5: ways to support",
+      "en": "Dim the lights and quiet the room to wind down",
+      "current": "Giảm đèn và giữ phòng yên tĩnh để bé thư giãn",
+      "reviewed": "Giảm đèn và giữ phòng yên tĩnh để bé thư giãn",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#1/phase/support/2",
+      "context": "Weeks 4 to 5: ways to support",
+      "en": "Make eye contact during calm alert times",
+      "current": "Nhìn vào mắt bé trong những lúc bé tỉnh táo, bình tĩnh",
+      "reviewed": "Nhìn vào mắt bé trong những lúc bé tỉnh táo, bình tĩnh",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#1/focusCards/0/title",
+      "context": "Weeks 4 to 5: safety_care card, title",
+      "en": "Check Car Seat Harness Fit",
+      "current": "Kiểm tra dây đai ghế ô tô",
+      "reviewed": "Kiểm tra dây đai ghế ô tô",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#1/focusCards/0/preview",
+      "context": "Weeks 4 to 5: safety_care card, preview",
+      "en": "Re-check the car seat harness height and snugness. Keep straps flat with no slack.",
+      "current": "Kiểm tra lại độ cao và độ vừa của dây đai ghế ô tô. Giữ dây phẳng, không bị chùng.",
+      "reviewed": "Kiểm tra lại độ cao và độ vừa của dây đai ghế ô tô. Giữ dây phẳng, không bị chùng.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#1/focusCards/0/detail",
+      "context": "Weeks 4 to 5: safety_care card, detail",
+      "en": "As newborn curl relaxes, the fit changes. Your car seat manual shows the correct harness position for your model.",
+      "current": "Khi bé duỗi ra khỏi tư thế co người sơ sinh, độ vừa vặn sẽ thay đổi. Sách hướng dẫn ghế ô tô chỉ rõ vị trí dây đai đúng cho mẫu ghế của bạn.",
+      "reviewed": "Khi bé duỗi ra khỏi tư thế co người sơ sinh, độ vừa vặn sẽ thay đổi. Sách hướng dẫn ghế ô tô chỉ rõ vị trí dây đai đúng cho mẫu ghế của bạn.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#1/focusCards/1/title",
+      "context": "Weeks 4 to 5: play_connection card, title",
+      "en": "Chest Tummy Time",
+      "current": "Tập nằm sấp trên ngực bạn",
+      "reviewed": "Tập nằm sấp trên ngực bạn",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#1/focusCards/1/preview",
+      "context": "Weeks 4 to 5: play_connection card, preview",
+      "en": "Try gentle tummy time on your chest, and show high-contrast black and white cards.",
+      "current": "Thử cho bé nằm sấp nhẹ nhàng trên ngực bạn và cho bé xem thẻ đen trắng tương phản cao.",
+      "reviewed": "Thử cho bé nằm sấp nhẹ nhàng trên ngực bạn và cho bé xem thẻ đen trắng tương phản cao.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#1/focusCards/1/detail",
+      "context": "Weeks 4 to 5: play_connection card, detail",
+      "en": "Lie back and let your baby rest on you. Hand-drawn black and white shapes on paper work well.",
+      "current": "Bạn nằm ngả lưng và để bé nằm lên người bạn. Những hình đen trắng vẽ tay trên giấy rất phù hợp.",
+      "reviewed": "Bạn nằm ngả lưng và để bé nằm lên người bạn. Những hình đen trắng vẽ tay trên giấy rất phù hợp.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#1/focusCards/2/title",
+      "context": "Weeks 4 to 5: health_routine card, title",
+      "en": "One-Month Checkup Prep",
+      "current": "Chuẩn bị khám lúc một tháng",
+      "reviewed": "Chuẩn bị khám lúc một tháng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#1/focusCards/2/preview",
+      "context": "Weeks 4 to 5: health_routine card, preview",
+      "en": "A one-month checkup is common. It can help to note hunger and tired cues you spot.",
+      "current": "Khám lúc một tháng tuổi khá phổ biến. Bạn có thể ghi lại những dấu hiệu đói và buồn ngủ của bé.",
+      "reviewed": "Khám lúc một tháng tuổi khá phổ biến. Bạn có thể ghi lại những dấu hiệu đói và buồn ngủ của bé.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#1/focusCards/2/detail",
+      "context": "Weeks 4 to 5: health_routine card, detail",
+      "en": "Many babies show early hunger by rooting or sucking on hands. Write down questions to share with your clinic.",
+      "current": "Nhiều bé biểu hiện đói sớm bằng cách quay đầu tìm vú hoặc mút tay. Hãy ghi lại các câu hỏi để hỏi cơ sở y tế.",
+      "reviewed": "Nhiều bé biểu hiện đói sớm bằng cách quay đầu tìm vú hoặc mút tay. Hãy ghi lại các câu hỏi để hỏi cơ sở y tế.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#2/phase/title",
+      "context": "Weeks 6 to 9: phase title",
+      "en": "Social Smiles and Patterns",
+      "current": "Nụ cười giao tiếp và nhịp sinh hoạt",
+      "reviewed": "Nụ cười giao tiếp và nhịp sinh hoạt",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#2/phase/summary",
+      "context": "Weeks 6 to 9: phase summary",
+      "en": "You might notice real social smiles, cooing, and eyes following you across the room. Every baby has their own timing.",
+      "current": "Bạn có thể nhận thấy bé cười đáp lại, ê a và mắt dõi theo bạn khắp phòng. Mỗi bé có nhịp phát triển riêng.",
+      "reviewed": "Bạn có thể nhận thấy bé cười đáp lại, ê a và mắt dõi theo bạn khắp phòng. Mỗi bé có nhịp phát triển riêng.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#2/phase/notice/0",
+      "context": "Weeks 6 to 9: what you might notice",
+      "en": "Smiling back at your face",
+      "current": "Cười lại khi nhìn thấy mặt bạn",
+      "reviewed": "Cười lại khi nhìn thấy mặt bạn",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#2/phase/notice/1",
+      "context": "Weeks 6 to 9: what you might notice",
+      "en": "Cooing and making vowel sounds",
+      "current": "Ê a và phát ra các âm nguyên âm",
+      "reviewed": "Ê a và phát ra các âm nguyên âm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#2/phase/notice/2",
+      "context": "Weeks 6 to 9: what you might notice",
+      "en": "Following a moving object with their eyes",
+      "current": "Dùng mắt dõi theo vật đang chuyển động",
+      "reviewed": "Dùng mắt dõi theo vật đang chuyển động",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#2/phase/support/0",
+      "context": "Weeks 6 to 9: ways to support",
+      "en": "Pause after cooing so your baby can answer",
+      "current": "Dừng lại sau khi bé ê a để bé có thể đáp lại",
+      "reviewed": "Dừng lại sau khi bé ê a để bé có thể đáp lại",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#2/phase/support/1",
+      "context": "Weeks 6 to 9: ways to support",
+      "en": "Move a soft cloth slowly side to side",
+      "current": "Di chuyển chậm một miếng vải mềm từ bên này sang bên kia",
+      "reviewed": "Di chuyển chậm một miếng vải mềm từ bên này sang bên kia",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#2/phase/support/2",
+      "context": "Weeks 6 to 9: ways to support",
+      "en": "Offer calm, quiet time if things feel busy",
+      "current": "Dành cho bé thời gian yên tĩnh, êm dịu nếu mọi thứ có vẻ ồn ào",
+      "reviewed": "Dành cho bé thời gian yên tĩnh, êm dịu nếu mọi thứ có vẻ ồn ào",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#2/focusCards/0/title",
+      "context": "Weeks 6 to 9: safety_care card, title",
+      "en": "Never Leave Baby on Heights",
+      "current": "Không bao giờ để bé một mình trên chỗ cao",
+      "reviewed": "Không bao giờ để bé một mình trên chỗ cao",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#2/focusCards/0/preview",
+      "context": "Weeks 6 to 9: safety_care card, preview",
+      "en": "Never leave your baby alone on a bed, sofa, or changing table. Keep a hand on baby.",
+      "current": "Không bao giờ để bé một mình trên giường, ghế sofa hay bàn thay tã. Luôn giữ một tay trên người bé.",
+      "reviewed": "Không bao giờ để bé một mình trên giường, ghế sofa hay bàn thay tã. Luôn giữ một tay trên người bé.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#2/focusCards/0/detail",
+      "context": "Weeks 6 to 9: safety_care card, detail",
+      "en": "Babies can wriggle or roll suddenly. Keep one hand on your baby, or change diapers on the floor. Gather supplies first.",
+      "current": "Bé có thể bất ngờ vặn người hoặc lật. Hãy luôn giữ một tay trên người bé, hoặc thay tã dưới sàn. Chuẩn bị đồ trước khi bắt đầu.",
+      "reviewed": "Bé có thể bất ngờ vặn người hoặc lật. Hãy luôn giữ một tay trên người bé, hoặc thay tã dưới sàn. Chuẩn bị đồ trước khi bắt đầu.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#2/focusCards/1/title",
+      "context": "Weeks 6 to 9: play_connection card, title",
+      "en": "Serve and Return Cooing",
+      "current": "Trò \"bé nói, bạn đáp\"",
+      "reviewed": "Trò \"bé nói, bạn đáp\"",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#2/focusCards/1/preview",
+      "context": "Weeks 6 to 9: play_connection card, preview",
+      "en": "Copy your baby's coos and wait. Many babies enjoy this back-and-forth game.",
+      "current": "Bắt chước tiếng ê a của bé rồi chờ. Nhiều bé thích trò qua lại này.",
+      "reviewed": "Bắt chước tiếng ê a của bé rồi chờ. Nhiều bé thích trò qua lại này.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#2/focusCards/1/detail",
+      "context": "Weeks 6 to 9: play_connection card, detail",
+      "en": "Smile, pause, and let your baby respond. Slowly moving a household item like a wooden spoon can also hold attention.",
+      "current": "Mỉm cười, dừng lại và để bé đáp lời. Từ từ di chuyển một món đồ trong nhà như chiếc thìa gỗ cũng có thể thu hút sự chú ý của bé.",
+      "reviewed": "Mỉm cười, dừng lại và để bé đáp lời. Từ từ di chuyển một món đồ trong nhà như chiếc thìa gỗ cũng có thể thu hút sự chú ý của bé.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#2/focusCards/2/title",
+      "context": "Weeks 6 to 9: health_routine card, title",
+      "en": "Two-Month Vaccine Window",
+      "current": "Mốc tiêm chủng lúc hai tháng",
+      "reviewed": "Mốc tiêm chủng lúc hai tháng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#2/focusCards/2/preview",
+      "context": "Weeks 6 to 9: health_routine card, preview",
+      "en": "Many regions offer routine two-month immunizations around now, per your local schedule.",
+      "current": "Nhiều nơi tiêm chủng định kỳ lúc hai tháng tuổi, theo lịch tiêm tại địa phương của bạn.",
+      "reviewed": "Nhiều nơi tiêm chủng định kỳ lúc hai tháng tuổi, theo lịch tiêm tại địa phương của bạn.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#2/focusCards/2/detail",
+      "context": "Weeks 6 to 9: health_routine card, detail",
+      "en": "Ask your clinic what to expect afterward. Extra snuggles and feeds often help with post-vaccine fussiness.",
+      "current": "Hãy hỏi phòng khám về những điều có thể xảy ra sau tiêm. Ôm ấp và cho bú thêm thường giúp bé đỡ quấy sau tiêm.",
+      "reviewed": "Hãy hỏi phòng khám về những điều có thể xảy ra sau tiêm. Ôm ấp và cho bú thêm thường giúp bé đỡ quấy sau tiêm.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#3/phase/title",
+      "context": "Weeks 10 to 13: phase title",
+      "en": "Smooth Movements and Curiosity",
+      "current": "Cử động mượt mà và sự tò mò",
+      "reviewed": "Cử động mượt mà và sự tò mò",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#3/phase/summary",
+      "context": "Weeks 10 to 13: phase summary",
+      "en": "Many babies discover their hands, bat at things, and hold their heads up more steadily around now.",
+      "current": "Nhiều bé giờ khám phá đôi tay, quơ vào đồ vật và giữ đầu vững hơn.",
+      "reviewed": "Nhiều bé giờ khám phá đôi tay, quơ vào đồ vật và giữ đầu vững hơn.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#3/phase/notice/0",
+      "context": "Weeks 10 to 13: what you might notice",
+      "en": "Looking at and playing with their own hands",
+      "current": "Nhìn và chơi với bàn tay của chính mình",
+      "reviewed": "Nhìn và chơi với bàn tay của chính mình",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#3/phase/notice/1",
+      "context": "Weeks 10 to 13: what you might notice",
+      "en": "Swatting at things that dangle nearby",
+      "current": "Quơ vào những vật treo lủng lẳng gần đó",
+      "reviewed": "Quơ vào những vật treo lủng lẳng gần đó",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#3/phase/notice/2",
+      "context": "Weeks 10 to 13: what you might notice",
+      "en": "Holding the head steadier during tummy time",
+      "current": "Giữ đầu vững hơn khi nằm sấp",
+      "reviewed": "Giữ đầu vững hơn khi nằm sấp",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#3/phase/support/0",
+      "context": "Weeks 10 to 13: ways to support",
+      "en": "Lie beside your baby for side-lying play",
+      "current": "Nằm cạnh bé để chơi ở tư thế nằm nghiêng",
+      "reviewed": "Nằm cạnh bé để chơi ở tư thế nằm nghiêng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#3/phase/support/1",
+      "context": "Weeks 10 to 13: ways to support",
+      "en": "Place a light, clean cloth in an open hand",
+      "current": "Đặt một miếng vải nhẹ, sạch vào bàn tay đang mở của bé",
+      "reviewed": "Đặt một miếng vải nhẹ, sạch vào bàn tay đang mở của bé",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#3/phase/support/2",
+      "context": "Weeks 10 to 13: ways to support",
+      "en": "Narrate what you are doing during the day",
+      "current": "Kể cho bé nghe những gì bạn đang làm trong ngày",
+      "reviewed": "Kể cho bé nghe những gì bạn đang làm trong ngày",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#3/focusCards/0/title",
+      "context": "Weeks 10 to 13: safety_care card, title",
+      "en": "Rolling Might Be Near",
+      "current": "Bé có thể sắp biết lật",
+      "reviewed": "Bé có thể sắp biết lật",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#3/focusCards/0/preview",
+      "context": "Weeks 10 to 13: safety_care card, preview",
+      "en": "Watch for signs of rolling. Switch to an arms-free sleep sack or stop swaddling once rolling starts.",
+      "current": "Hãy để ý các dấu hiệu bé sắp lật. Chuyển sang túi ngủ để hở tay hoặc ngừng quấn khăn khi bé bắt đầu lật.",
+      "reviewed": "Hãy để ý các dấu hiệu bé sắp lật. Chuyển sang túi ngủ để hở tay hoặc ngừng quấn khăn khi bé bắt đầu lật.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#3/focusCards/0/detail",
+      "context": "Weeks 10 to 13: safety_care card, detail",
+      "en": "Signs include rocking to the side or pushing up. Never swaddle a baby who is trying to roll. Keep the sleep space clear.",
+      "current": "Dấu hiệu gồm đung đưa sang một bên hoặc chống người lên. Không bao giờ quấn khăn cho bé đang cố lật. Giữ chỗ ngủ trống.",
+      "reviewed": "Dấu hiệu gồm đung đưa sang một bên hoặc chống người lên. Không bao giờ quấn khăn cho bé đang cố lật. Giữ chỗ ngủ trống.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#3/focusCards/1/title",
+      "context": "Weeks 10 to 13: play_connection card, title",
+      "en": "Side-Lying Play",
+      "current": "Chơi ở tư thế nằm nghiêng",
+      "reviewed": "Chơi ở tư thế nằm nghiêng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#3/focusCards/1/preview",
+      "context": "Weeks 10 to 13: play_connection card, preview",
+      "en": "Lie your baby on their side and offer a safe, light object to look at or hold.",
+      "current": "Cho bé nằm nghiêng và đưa một món đồ nhẹ, an toàn để bé nhìn hoặc cầm.",
+      "reviewed": "Cho bé nằm nghiêng và đưa một món đồ nhẹ, an toàn để bé nhìn hoặc cầm.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#3/focusCards/1/detail",
+      "context": "Weeks 10 to 13: play_connection card, detail",
+      "en": "A rolled sock or clean cloth works well. Stay close and follow your baby's interest.",
+      "current": "Một chiếc tất cuộn lại hoặc miếng vải sạch là đủ. Ở gần bé và theo sự quan tâm của bé.",
+      "reviewed": "Một chiếc tất cuộn lại hoặc miếng vải sạch là đủ. Ở gần bé và theo sự quan tâm của bé.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#3/focusCards/2/title",
+      "context": "Weeks 10 to 13: health_routine card, title",
+      "en": "A Simple Bedtime Wind-Down",
+      "current": "Thói quen thư giãn đơn giản trước khi ngủ",
+      "reviewed": "Thói quen thư giãn đơn giản trước khi ngủ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#3/focusCards/2/preview",
+      "context": "Weeks 10 to 13: health_routine card, preview",
+      "en": "A short, repeatable bedtime routine of about 10 minutes can feel soothing.",
+      "current": "Một thói quen đi ngủ ngắn, lặp lại, khoảng 10 phút, có thể giúp bé dễ chịu.",
+      "reviewed": "Một thói quen đi ngủ ngắn, lặp lại, khoảng 10 phút, có thể giúp bé dễ chịu.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#3/focusCards/2/detail",
+      "context": "Weeks 10 to 13: health_routine card, detail",
+      "en": "Try dim lights, a song, and a cuddle in the same order each night. Routines grow at the pace that suits you.",
+      "current": "Thử giảm đèn, hát một bài và ôm bé theo cùng một thứ tự mỗi tối. Thói quen sẽ hình thành theo nhịp phù hợp với bạn.",
+      "reviewed": "Thử giảm đèn, hát một bài và ôm bé theo cùng một thứ tự mỗi tối. Thói quen sẽ hình thành theo nhịp phù hợp với bạn.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#4/phase/title",
+      "context": "Weeks 14 to 19: phase title",
+      "en": "Cause, Effect and Rolling",
+      "current": "Nguyên nhân, kết quả và biết lật",
+      "reviewed": "Nguyên nhân, kết quả và biết lật",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#4/phase/summary",
+      "context": "Weeks 14 to 19: phase summary",
+      "en": "You might notice reaching, big laughs, and early rolling. Many babies try these out at different times.",
+      "current": "Bạn có thể thấy bé với tay, cười thành tiếng và bắt đầu lật. Nhiều bé thử những điều này vào các thời điểm khác nhau.",
+      "reviewed": "Bạn có thể thấy bé với tay, cười thành tiếng và bắt đầu lật. Nhiều bé thử những điều này vào các thời điểm khác nhau.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#4/phase/notice/0",
+      "context": "Weeks 14 to 19: what you might notice",
+      "en": "Reaching for things on purpose",
+      "current": "Chủ động với tay lấy đồ vật",
+      "reviewed": "Chủ động với tay lấy đồ vật",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#4/phase/notice/1",
+      "context": "Weeks 14 to 19: what you might notice",
+      "en": "Laughing out loud at funny faces",
+      "current": "Cười thành tiếng khi thấy những khuôn mặt ngộ nghĩnh",
+      "reviewed": "Cười thành tiếng khi thấy những khuôn mặt ngộ nghĩnh",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#4/phase/notice/2",
+      "context": "Weeks 14 to 19: what you might notice",
+      "en": "Rolling or pushing up during floor time",
+      "current": "Lật hoặc chống người lên khi chơi trên sàn",
+      "reviewed": "Lật hoặc chống người lên khi chơi trên sàn",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#4/phase/support/0",
+      "context": "Weeks 14 to 19: ways to support",
+      "en": "Give plenty of floor time on a safe blanket",
+      "current": "Cho bé nhiều thời gian chơi trên sàn, trên tấm chăn an toàn",
+      "reviewed": "Cho bé nhiều thời gian chơi trên sàn, trên tấm chăn an toàn",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#4/phase/support/1",
+      "context": "Weeks 14 to 19: ways to support",
+      "en": "Make silly sounds and see if baby copies",
+      "current": "Tạo những âm thanh ngộ nghĩnh và xem bé có bắt chước không",
+      "reviewed": "Tạo những âm thanh ngộ nghĩnh và xem bé có bắt chước không",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#4/phase/support/2",
+      "context": "Weeks 14 to 19: ways to support",
+      "en": "Keep calm routines when sleep shifts",
+      "current": "Giữ thói quen bình tĩnh khi giấc ngủ của bé thay đổi",
+      "reviewed": "Giữ thói quen bình tĩnh khi giấc ngủ của bé thay đổi",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#4/focusCards/0/title",
+      "context": "Weeks 14 to 19: safety_care card, title",
+      "en": "Stop Swaddling When Rolling Starts",
+      "current": "Ngừng quấn khăn khi bé bắt đầu lật",
+      "reviewed": "Ngừng quấn khăn khi bé bắt đầu lật",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#4/focusCards/0/preview",
+      "context": "Weeks 14 to 19: safety_care card, preview",
+      "en": "Stop swaddling at the first signs of rolling. Use an arms-free sleep sack and lower the crib mattress.",
+      "current": "Ngừng quấn khăn ngay khi có dấu hiệu bé biết lật. Dùng túi ngủ để hở tay và hạ thấp đệm cũi.",
+      "reviewed": "Ngừng quấn khăn ngay khi có dấu hiệu bé biết lật. Dùng túi ngủ để hở tay và hạ thấp đệm cũi.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#4/focusCards/0/detail",
+      "context": "Weeks 14 to 19: safety_care card, detail",
+      "en": "Always place baby on their back to sleep. Lower the crib mattress as baby sits up or pushes up, and keep the crib clear.",
+      "current": "Luôn đặt bé nằm ngửa khi ngủ. Hạ thấp đệm cũi khi bé biết ngồi hoặc chống người lên, và giữ cũi trống.",
+      "reviewed": "Luôn đặt bé nằm ngửa khi ngủ. Hạ thấp đệm cũi khi bé biết ngồi hoặc chống người lên, và giữ cũi trống.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#4/focusCards/1/title",
+      "context": "Weeks 14 to 19: play_connection card, title",
+      "en": "Mirror and Song Play",
+      "current": "Chơi với gương và bài hát",
+      "reviewed": "Chơi với gương và bài hát",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#4/focusCards/1/preview",
+      "context": "Weeks 14 to 19: play_connection card, preview",
+      "en": "Hold a safe mirror at tummy time and sing songs. Crinkly household fabric is fun to touch.",
+      "current": "Cầm một chiếc gương an toàn khi bé tập nằm sấp và hát cho bé nghe. Vải trong nhà phát ra tiếng sột soạt sẽ khiến bé thích sờ.",
+      "reviewed": "Cầm một chiếc gương an toàn khi bé tập nằm sấp và hát cho bé nghe. Vải trong nhà phát ra tiếng sột soạt sẽ khiến bé thích sờ.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#4/focusCards/1/detail",
+      "context": "Weeks 14 to 19: play_connection card, detail",
+      "en": "Babies often enjoy their own reflection. A clean, crinkly cloth gives something new to feel.",
+      "current": "Bé thường thích ngắm hình phản chiếu của mình. Một miếng vải sạch phát ra tiếng sột soạt mang lại cảm giác mới lạ cho bé.",
+      "reviewed": "Bé thường thích ngắm hình phản chiếu của mình. Một miếng vải sạch phát ra tiếng sột soạt mang lại cảm giác mới lạ cho bé.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#4/focusCards/2/title",
+      "context": "Weeks 14 to 19: health_routine card, title",
+      "en": "Four-Month Window and Sleep Changes",
+      "current": "Mốc bốn tháng và thay đổi giấc ngủ",
+      "reviewed": "Mốc bốn tháng và thay đổi giấc ngủ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#4/focusCards/2/preview",
+      "context": "Weeks 14 to 19: health_routine card, preview",
+      "en": "Many regions schedule four-month vaccines around now. Sleep can shift for a while too.",
+      "current": "Nhiều nơi có lịch tiêm chủng lúc bốn tháng quanh thời điểm này. Giấc ngủ của bé cũng có thể thay đổi một thời gian.",
+      "reviewed": "Nhiều nơi có lịch tiêm chủng lúc bốn tháng quanh thời điểm này. Giấc ngủ của bé cũng có thể thay đổi một thời gian.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#4/focusCards/2/detail",
+      "context": "Weeks 14 to 19: health_routine card, detail",
+      "en": "Temporary sleep changes are common at this age. Mention any worries at a routine visit.",
+      "current": "Giấc ngủ thay đổi tạm thời là điều thường gặp ở độ tuổi này. Hãy nói với bác sĩ về bất kỳ băn khoăn nào trong lần khám định kỳ.",
+      "reviewed": "Giấc ngủ thay đổi tạm thời là điều thường gặp ở độ tuổi này. Hãy nói với bác sĩ về bất kỳ băn khoăn nào trong lần khám định kỳ.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#5/phase/title",
+      "context": "Weeks 20 to 26: phase title",
+      "en": "Exploring Distances and Sitting",
+      "current": "Khám phá khoảng cách và tập ngồi",
+      "reviewed": "Khám phá khoảng cách và tập ngồi",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#5/phase/summary",
+      "context": "Weeks 20 to 26: phase summary",
+      "en": "Many babies begin to sit with support, pass toys between hands, and babble with new sounds around now.",
+      "current": "Nhiều bé bắt đầu ngồi có người đỡ, chuyền đồ chơi qua lại giữa hai tay và bập bẹ những âm mới vào khoảng thời gian này.",
+      "reviewed": "Nhiều bé bắt đầu ngồi có người đỡ, chuyền đồ chơi qua lại giữa hai tay và bập bẹ những âm mới vào khoảng thời gian này.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#5/phase/notice/0",
+      "context": "Weeks 20 to 26: what you might notice",
+      "en": "Sitting with help from cushions or your lap",
+      "current": "Ngồi với sự hỗ trợ của gối hoặc lòng bạn",
+      "reviewed": "Ngồi với sự hỗ trợ của gối hoặc lòng bạn",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#5/phase/notice/1",
+      "context": "Weeks 20 to 26: what you might notice",
+      "en": "Passing items from one hand to the other",
+      "current": "Chuyền đồ vật từ tay này sang tay kia",
+      "reviewed": "Chuyền đồ vật từ tay này sang tay kia",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#5/phase/notice/2",
+      "context": "Weeks 20 to 26: what you might notice",
+      "en": "Babbling with sounds like ba and da",
+      "current": "Bập bẹ những âm như ba và da",
+      "reviewed": "Bập bẹ những âm như ba và da",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#5/phase/support/0",
+      "context": "Weeks 20 to 26: ways to support",
+      "en": "Sit your baby on your lap for supported play",
+      "current": "Cho bé ngồi trong lòng bạn để chơi có người đỡ",
+      "reviewed": "Cho bé ngồi trong lòng bạn để chơi có người đỡ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#5/phase/support/1",
+      "context": "Weeks 20 to 26: ways to support",
+      "en": "Play peek-a-boo with a cloth",
+      "current": "Chơi ú òa bằng một miếng vải",
+      "reviewed": "Chơi ú òa bằng một miếng vải",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#5/phase/support/2",
+      "context": "Weeks 20 to 26: ways to support",
+      "en": "Repeat the sounds your baby makes",
+      "current": "Lặp lại những âm thanh bé phát ra",
+      "reviewed": "Lặp lại những âm thanh bé phát ra",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#5/focusCards/0/title",
+      "context": "Weeks 20 to 26: safety_care card, title",
+      "en": "Early Baby-Proofing Sweep",
+      "current": "Rà soát an toàn sớm cho bé",
+      "reviewed": "Rà soát an toàn sớm cho bé",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#5/focusCards/0/preview",
+      "context": "Weeks 20 to 26: safety_care card, preview",
+      "en": "Sweep the floor for cords and small objects, and always buckle the high-chair straps.",
+      "current": "Kiểm tra sàn nhà xem có dây điện và vật nhỏ không, và luôn cài tất cả dây đai ghế ăn.",
+      "reviewed": "Kiểm tra sàn nhà xem có dây điện và vật nhỏ không, và luôn cài tất cả dây đai ghế ăn.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#5/focusCards/0/detail",
+      "context": "Weeks 20 to 26: safety_care card, detail",
+      "en": "Keep cords, coins, and small items out of reach. Crawl around at baby height to spot hazards. Use every high-chair strap.",
+      "current": "Để dây điện, đồng xu và đồ vật nhỏ ngoài tầm với của bé. Bò quanh nhà ở độ cao của bé để phát hiện nguy cơ. Dùng đủ mọi dây đai của ghế ăn.",
+      "reviewed": "Để dây điện, đồng xu và đồ vật nhỏ ngoài tầm với của bé. Bò quanh nhà ở độ cao của bé để phát hiện nguy cơ. Dùng đủ mọi dây đai của ghế ăn.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#5/focusCards/1/title",
+      "context": "Weeks 20 to 26: play_connection card, title",
+      "en": "Supported Sitting and Peek-a-Boo",
+      "current": "Ngồi có đỡ và trò ú òa",
+      "reviewed": "Ngồi có đỡ và trò ú òa",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#5/focusCards/1/preview",
+      "context": "Weeks 20 to 26: play_connection card, preview",
+      "en": "Try supported sitting play and peek-a-boo. Both can build early understanding that things still exist.",
+      "current": "Thử chơi ngồi có đỡ và ú òa. Cả hai có thể giúp bé hiểu sớm rằng đồ vật vẫn còn đó dù không thấy.",
+      "reviewed": "Thử chơi ngồi có đỡ và ú òa. Cả hai có thể giúp bé hiểu sớm rằng đồ vật vẫn còn đó dù không thấy.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#5/focusCards/1/detail",
+      "context": "Weeks 20 to 26: play_connection card, detail",
+      "en": "Hide your face behind a cloth, then reveal it with a smile. Many babies giggle at the surprise.",
+      "current": "Giấu mặt sau miếng vải rồi hé ra với nụ cười. Nhiều bé khúc khích cười vì bất ngờ.",
+      "reviewed": "Giấu mặt sau miếng vải rồi hé ra với nụ cười. Nhiều bé khúc khích cười vì bất ngờ.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#5/focusCards/2/title",
+      "context": "Weeks 20 to 26: health_routine card, title",
+      "en": "Six-Month Vaccines and Solids",
+      "current": "Tiêm chủng sáu tháng và ăn dặm",
+      "reviewed": "Tiêm chủng sáu tháng và ăn dặm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#5/focusCards/2/preview",
+      "context": "Weeks 20 to 26: health_routine card, preview",
+      "en": "Many regions offer six-month vaccines, and some babies show signs of readiness for solid foods.",
+      "current": "Nhiều nơi tiêm chủng lúc sáu tháng, và một số bé có dấu hiệu sẵn sàng ăn dặm.",
+      "reviewed": "Nhiều nơi tiêm chủng lúc sáu tháng, và một số bé có dấu hiệu sẵn sàng ăn dặm.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#5/focusCards/2/detail",
+      "context": "Weeks 20 to 26: health_routine card, detail",
+      "en": "Signs may include sitting with support and interest in food. Your pediatrician can help you choose the timing.",
+      "current": "Dấu hiệu có thể gồm ngồi được khi có đỡ và tỏ ra quan tâm đến thức ăn. Bác sĩ nhi khoa có thể giúp bạn chọn thời điểm phù hợp.",
+      "reviewed": "Dấu hiệu có thể gồm ngồi được khi có đỡ và tỏ ra quan tâm đến thức ăn. Bác sĩ nhi khoa có thể giúp bạn chọn thời điểm phù hợp.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#6/phase/title",
+      "context": "Weeks 27 to 36: phase title",
+      "en": "Movement and Separation Awareness",
+      "current": "Vận động và nhận biết sự xa cách",
+      "reviewed": "Vận động và nhận biết sự xa cách",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#6/phase/summary",
+      "context": "Weeks 27 to 36: phase summary",
+      "en": "Many babies scoot, crawl, and practice a pincer grasp now. It is common to notice shyness with new faces.",
+      "current": "Nhiều bé giờ trườn, bò và tập cầm nắm bằng hai ngón. Bé ngại người lạ là điều thường gặp.",
+      "reviewed": "Nhiều bé giờ trườn, bò và tập cầm nắm bằng hai ngón. Bé ngại người lạ là điều thường gặp.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#6/phase/notice/0",
+      "context": "Weeks 27 to 36: what you might notice",
+      "en": "Scooting, crawling, or rocking on hands and knees",
+      "current": "Trườn, bò hoặc đung đưa người trên hai tay và hai đầu gối",
+      "reviewed": "Trườn, bò hoặc đung đưa người trên hai tay và hai đầu gối",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#6/phase/notice/1",
+      "context": "Weeks 27 to 36: what you might notice",
+      "en": "Picking up small bits with finger and thumb",
+      "current": "Nhặt những mẩu nhỏ bằng ngón cái và ngón trỏ",
+      "reviewed": "Nhặt những mẩu nhỏ bằng ngón cái và ngón trỏ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#6/phase/notice/2",
+      "context": "Weeks 27 to 36: what you might notice",
+      "en": "Fussing around people they do not know",
+      "current": "Quấy khi ở gần người bé không quen",
+      "reviewed": "Quấy khi ở gần người bé không quen",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#6/phase/support/0",
+      "context": "Weeks 27 to 36: ways to support",
+      "en": "Say goodbye calmly and clearly each time",
+      "current": "Chào tạm biệt bình tĩnh và rõ ràng mỗi lần",
+      "reviewed": "Chào tạm biệt bình tĩnh và rõ ràng mỗi lần",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#6/phase/support/1",
+      "context": "Weeks 27 to 36: ways to support",
+      "en": "Name everyday objects as you handle them",
+      "current": "Gọi tên những đồ vật quen thuộc khi bạn cầm chúng",
+      "reviewed": "Gọi tên những đồ vật quen thuộc khi bạn cầm chúng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#6/phase/support/2",
+      "context": "Weeks 27 to 36: ways to support",
+      "en": "Give safe floor space to move",
+      "current": "Dành cho bé khoảng sàn an toàn để vận động",
+      "reviewed": "Dành cho bé khoảng sàn an toàn để vận động",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#6/focusCards/0/title",
+      "context": "Weeks 27 to 36: safety_care card, title",
+      "en": "Time for Bigger Baby-Proofing",
+      "current": "Đến lúc rà soát an toàn kỹ hơn",
+      "reviewed": "Đến lúc rà soát an toàn kỹ hơn",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#6/focusCards/0/preview",
+      "context": "Weeks 27 to 36: safety_care card, preview",
+      "en": "Add outlet covers, cabinet locks, and stair gates. Anchor tall furniture to the wall.",
+      "current": "Thêm nắp che ổ điện, khóa tủ và cổng chắn cầu thang. Cố định đồ nội thất cao vào tường.",
+      "reviewed": "Thêm nắp che ổ điện, khóa tủ và cổng chắn cầu thang. Cố định đồ nội thất cao vào tường.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#6/focusCards/0/detail",
+      "context": "Weeks 27 to 36: safety_care card, detail",
+      "en": "Mobile babies reach more places each week. Crawl around at baby height to spot new hazards, and keep stairs gated.",
+      "current": "Bé biết di chuyển với tới thêm nhiều chỗ mỗi tuần. Bò quanh nhà ở độ cao của bé để phát hiện nguy cơ mới, và luôn chắn cầu thang.",
+      "reviewed": "Bé biết di chuyển với tới thêm nhiều chỗ mỗi tuần. Bò quanh nhà ở độ cao của bé để phát hiện nguy cơ mới, và luôn chắn cầu thang.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#6/focusCards/1/title",
+      "context": "Weeks 27 to 36: play_connection card, title",
+      "en": "Container Play",
+      "current": "Chơi với hộp đựng",
+      "reviewed": "Chơi với hộp đựng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#6/focusCards/1/preview",
+      "context": "Weeks 27 to 36: play_connection card, preview",
+      "en": "Put blocks or soft items in and out of cups, bowls, or boxes you already have at home.",
+      "current": "Cho khối gỗ hoặc đồ mềm vào rồi lấy ra khỏi cốc, bát hoặc hộp có sẵn trong nhà.",
+      "reviewed": "Cho khối gỗ hoặc đồ mềm vào rồi lấy ra khỏi cốc, bát hoặc hộp có sẵn trong nhà.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#6/focusCards/1/detail",
+      "context": "Weeks 27 to 36: play_connection card, detail",
+      "en": "Name each item as you go. Babies often love filling and emptying again and again.",
+      "current": "Gọi tên từng món đồ khi chơi. Bé thường thích bỏ vào, đổ ra lặp đi lặp lại.",
+      "reviewed": "Gọi tên từng món đồ khi chơi. Bé thường thích bỏ vào, đổ ra lặp đi lặp lại.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#6/focusCards/2/title",
+      "context": "Weeks 27 to 36: health_routine card, title",
+      "en": "New Textures and Allergens",
+      "current": "Kết cấu mới và chất gây dị ứng",
+      "reviewed": "Kết cấu mới và chất gây dị ứng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#6/focusCards/2/preview",
+      "context": "Weeks 27 to 36: health_routine card, preview",
+      "en": "Many babies try varied textures and common allergens at this stage, guided by their pediatrician.",
+      "current": "Nhiều bé thử các kết cấu thức ăn đa dạng và các chất gây dị ứng thường gặp vào giai đoạn này, theo hướng dẫn của bác sĩ nhi khoa.",
+      "reviewed": "Nhiều bé thử các kết cấu thức ăn đa dạng và các chất gây dị ứng thường gặp vào giai đoạn này, theo hướng dẫn của bác sĩ nhi khoa.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#6/focusCards/2/detail",
+      "context": "Weeks 27 to 36: health_routine card, detail",
+      "en": "Talk with your pediatrician about what suits your baby. Jot down new foods and any questions in your diary.",
+      "current": "Hãy trao đổi với bác sĩ nhi khoa về điều phù hợp với bé. Ghi lại các món mới và thắc mắc vào nhật ký.",
+      "reviewed": "Hãy trao đổi với bác sĩ nhi khoa về điều phù hợp với bé. Ghi lại các món mới và thắc mắc vào nhật ký.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#7/phase/title",
+      "context": "Weeks 37 to 46: phase title",
+      "en": "Pulling Up and Pointing",
+      "current": "Vịn đứng và chỉ tay",
+      "reviewed": "Vịn đứng và chỉ tay",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#7/phase/summary",
+      "context": "Weeks 37 to 46: phase summary",
+      "en": "Many babies pull to stand, cruise along furniture, point, and understand a few simple words around now.",
+      "current": "Nhiều bé vịn đứng lên, men theo đồ nội thất, chỉ tay và hiểu vài từ đơn giản vào khoảng thời gian này.",
+      "reviewed": "Nhiều bé vịn đứng lên, men theo đồ nội thất, chỉ tay và hiểu vài từ đơn giản vào khoảng thời gian này.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#7/phase/notice/0",
+      "context": "Weeks 37 to 46: what you might notice",
+      "en": "Pulling up on sturdy furniture",
+      "current": "Vịn vào đồ nội thất chắc chắn để đứng lên",
+      "reviewed": "Vịn vào đồ nội thất chắc chắn để đứng lên",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#7/phase/notice/1",
+      "context": "Weeks 37 to 46: what you might notice",
+      "en": "Pointing at things they find interesting",
+      "current": "Chỉ vào những thứ bé thấy thú vị",
+      "reviewed": "Chỉ vào những thứ bé thấy thú vị",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#7/phase/notice/2",
+      "context": "Weeks 37 to 46: what you might notice",
+      "en": "Responding to simple words like no or bye",
+      "current": "Phản ứng với những từ đơn giản như không hoặc tạm biệt",
+      "reviewed": "Phản ứng với những từ đơn giản như không hoặc tạm biệt",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#7/phase/support/0",
+      "context": "Weeks 37 to 46: ways to support",
+      "en": "Say the name of what your baby points at",
+      "current": "Nói tên thứ mà bé chỉ vào",
+      "reviewed": "Nói tên thứ mà bé chỉ vào",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#7/phase/support/1",
+      "context": "Weeks 37 to 46: ways to support",
+      "en": "Clap and wave together",
+      "current": "Cùng nhau vỗ tay và vẫy tay",
+      "reviewed": "Cùng nhau vỗ tay và vẫy tay",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#7/phase/support/2",
+      "context": "Weeks 37 to 46: ways to support",
+      "en": "Let baby cruise along a safe sofa",
+      "current": "Để bé men dọc theo ghế sofa an toàn",
+      "reviewed": "Để bé men dọc theo ghế sofa an toàn",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#7/focusCards/0/title",
+      "context": "Weeks 37 to 46: safety_care card, title",
+      "en": "Lower the Crib Mattress",
+      "current": "Hạ thấp đệm cũi",
+      "reviewed": "Hạ thấp đệm cũi",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#7/focusCards/0/preview",
+      "context": "Weeks 37 to 46: safety_care card, preview",
+      "en": "Once your baby pulls to stand, lower the crib mattress to its lowest setting.",
+      "current": "Khi bé vịn đứng lên được, hãy hạ đệm cũi xuống mức thấp nhất.",
+      "reviewed": "Khi bé vịn đứng lên được, hãy hạ đệm cũi xuống mức thấp nhất.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#7/focusCards/0/detail",
+      "context": "Weeks 37 to 46: safety_care card, detail",
+      "en": "Keep hot drinks and cords away from table edges. Standing babies can reach higher than you expect.",
+      "current": "Để đồ uống nóng và dây điện tránh xa mép bàn. Bé đứng được có thể với cao hơn bạn nghĩ.",
+      "reviewed": "Để đồ uống nóng và dây điện tránh xa mép bàn. Bé đứng được có thể với cao hơn bạn nghĩ.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#7/focusCards/1/title",
+      "context": "Weeks 37 to 46: play_connection card, title",
+      "en": "Point-and-Name Books",
+      "current": "Sách chỉ và gọi tên",
+      "reviewed": "Sách chỉ và gọi tên",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#7/focusCards/1/preview",
+      "context": "Weeks 37 to 46: play_connection card, preview",
+      "en": "Share picture books and name what your baby points to. Clapping and waving games are fun too.",
+      "current": "Cùng xem sách tranh và gọi tên thứ bé chỉ vào. Các trò vỗ tay và vẫy tay cũng rất vui.",
+      "reviewed": "Cùng xem sách tranh và gọi tên thứ bé chỉ vào. Các trò vỗ tay và vẫy tay cũng rất vui.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#7/focusCards/1/detail",
+      "context": "Weeks 37 to 46: play_connection card, detail",
+      "en": "Short, repeated words work best. Follow your baby's lead on which page to linger on.",
+      "current": "Từ ngắn, lặp lại là hiệu quả nhất. Hãy theo bé xem bé muốn dừng lại ở trang nào.",
+      "reviewed": "Từ ngắn, lặp lại là hiệu quả nhất. Hãy theo bé xem bé muốn dừng lại ở trang nào.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#7/focusCards/2/title",
+      "context": "Weeks 37 to 46: health_routine card, title",
+      "en": "Toward Two Daytime Naps",
+      "current": "Hướng đến hai giấc ngủ ngày",
+      "reviewed": "Hướng đến hai giấc ngủ ngày",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#7/focusCards/2/preview",
+      "context": "Weeks 37 to 46: health_routine card, preview",
+      "en": "Many babies shift toward two predictable daytime naps. Practicing sips from a cup can start now.",
+      "current": "Nhiều bé chuyển dần sang hai giấc ngủ ngày đều đặn. Có thể bắt đầu tập nhấp từng ngụm từ cốc.",
+      "reviewed": "Nhiều bé chuyển dần sang hai giấc ngủ ngày đều đặn. Có thể bắt đầu tập nhấp từng ngụm từ cốc.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#7/focusCards/2/detail",
+      "context": "Weeks 37 to 46: health_routine card, detail",
+      "en": "Naps settle at different times for each baby. Offer small sips of water from an open cup with help.",
+      "current": "Giấc ngủ ngày ổn định vào những thời điểm khác nhau ở mỗi bé. Hãy đỡ cho bé nhấp từng ngụm nước nhỏ từ cốc không nắp.",
+      "reviewed": "Giấc ngủ ngày ổn định vào những thời điểm khác nhau ở mỗi bé. Hãy đỡ cho bé nhấp từng ngụm nước nhỏ từ cốc không nắp.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#8/phase/title",
+      "context": "Weeks 47 to 52: phase title",
+      "en": "First Steps and First Words",
+      "current": "Những bước đi và từ đầu tiên",
+      "reviewed": "Những bước đi và từ đầu tiên",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#8/phase/summary",
+      "context": "Weeks 47 to 52: phase summary",
+      "en": "Many babies stand for a moment, try early words or gestures, and show big curiosity about the world.",
+      "current": "Nhiều bé đứng được một lúc, thử nói vài từ hoặc làm cử chỉ đầu tiên và rất tò mò về thế giới.",
+      "reviewed": "Nhiều bé đứng được một lúc, thử nói vài từ hoặc làm cử chỉ đầu tiên và rất tò mò về thế giới.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#8/phase/notice/0",
+      "context": "Weeks 47 to 52: what you might notice",
+      "en": "Standing alone for a few moments",
+      "current": "Tự đứng một vài giây",
+      "reviewed": "Tự đứng một vài giây",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#8/phase/notice/1",
+      "context": "Weeks 47 to 52: what you might notice",
+      "en": "Waving, pointing, or saying a first word",
+      "current": "Vẫy tay, chỉ tay hoặc nói từ đầu tiên",
+      "reviewed": "Vẫy tay, chỉ tay hoặc nói từ đầu tiên",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#8/phase/notice/2",
+      "context": "Weeks 47 to 52: what you might notice",
+      "en": "Exploring everything with hands and mouth",
+      "current": "Khám phá mọi thứ bằng tay và miệng",
+      "reviewed": "Khám phá mọi thứ bằng tay và miệng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#8/phase/support/0",
+      "context": "Weeks 47 to 52: ways to support",
+      "en": "Celebrate each try with a cheer",
+      "current": "Reo mừng mỗi lần bé cố gắng",
+      "reviewed": "Reo mừng mỗi lần bé cố gắng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#8/phase/support/1",
+      "context": "Weeks 47 to 52: ways to support",
+      "en": "Name body parts during bath time",
+      "current": "Gọi tên các bộ phận cơ thể khi tắm",
+      "reviewed": "Gọi tên các bộ phận cơ thể khi tắm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#8/phase/support/2",
+      "context": "Weeks 47 to 52: ways to support",
+      "en": "Offer simple stacking games on the floor",
+      "current": "Chơi trò xếp chồng đơn giản trên sàn",
+      "reviewed": "Chơi trò xếp chồng đơn giản trên sàn",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#8/focusCards/0/title",
+      "context": "Weeks 47 to 52: safety_care card, title",
+      "en": "Choking Hazards and Car Seat",
+      "current": "Nguy cơ nghẹn và ghế ô tô",
+      "reviewed": "Nguy cơ nghẹn và ghế ô tô",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#8/focusCards/0/preview",
+      "context": "Weeks 47 to 52: safety_care card, preview",
+      "en": "Cut finger foods small and soft, stay with baby while eating, and re-check car seat limits.",
+      "current": "Cắt thức ăn bốc tay nhỏ và mềm, ở bên bé khi bé ăn, và kiểm tra lại giới hạn của ghế ô tô.",
+      "reviewed": "Cắt thức ăn bốc tay nhỏ và mềm, ở bên bé khi bé ăn, và kiểm tra lại giới hạn của ghế ô tô.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#8/focusCards/0/detail",
+      "context": "Weeks 47 to 52: safety_care card, detail",
+      "en": "Avoid whole nuts, whole grapes, and hard chunks. The car seat label lists height and weight limits; move up only when your baby outgrows them.",
+      "current": "Tránh hạt nguyên, nho nguyên quả và miếng cứng. Nhãn ghế ô tô ghi giới hạn chiều cao và cân nặng; chỉ chuyển sang loại khác khi bé đã vượt quá giới hạn đó.",
+      "reviewed": "Tránh hạt nguyên, nho nguyên quả và miếng cứng. Nhãn ghế ô tô ghi giới hạn chiều cao và cân nặng; chỉ chuyển sang loại khác khi bé đã vượt quá giới hạn đó.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#8/focusCards/1/title",
+      "context": "Weeks 47 to 52: play_connection card, title",
+      "en": "Stacking and Body-Part Names",
+      "current": "Xếp chồng và tên các bộ phận cơ thể",
+      "reviewed": "Xếp chồng và tên các bộ phận cơ thể",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#8/focusCards/1/preview",
+      "context": "Weeks 47 to 52: play_connection card, preview",
+      "en": "Try stacking cups or boxes, and name body parts at bath time. Hold hands for practice steps.",
+      "current": "Thử xếp chồng cốc hoặc hộp, và gọi tên các bộ phận cơ thể khi tắm. Nắm tay bé để tập những bước đi.",
+      "reviewed": "Thử xếp chồng cốc hoặc hộp, và gọi tên các bộ phận cơ thể khi tắm. Nắm tay bé để tập những bước đi.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#8/focusCards/1/detail",
+      "context": "Weeks 47 to 52: play_connection card, detail",
+      "en": "Small steps count. Name a nose, toes, and tummy and let your baby touch each one. Hold both hands for gentle practice steps.",
+      "current": "Những bước nhỏ cũng đáng kể. Gọi tên mũi, ngón chân, bụng và để bé chạm vào từng nơi. Nắm cả hai tay bé để tập bước nhẹ nhàng.",
+      "reviewed": "Những bước nhỏ cũng đáng kể. Gọi tên mũi, ngón chân, bụng và để bé chạm vào từng nơi. Nắm cả hai tay bé để tập bước nhẹ nhàng.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#8/focusCards/2/title",
+      "context": "Weeks 47 to 52: health_routine card, title",
+      "en": "Twelve-Month Checkup",
+      "current": "Khám lúc mười hai tháng",
+      "reviewed": "Khám lúc mười hai tháng",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#8/focusCards/2/preview",
+      "context": "Weeks 47 to 52: health_routine card, preview",
+      "en": "A twelve-month checkup and vaccines are common. Some families also review the move from bottles.",
+      "current": "Khám và tiêm chủng lúc mười hai tháng khá phổ biến. Một số gia đình cũng xem xét việc bỏ dần bình sữa.",
+      "reviewed": "Khám và tiêm chủng lúc mười hai tháng khá phổ biến. Một số gia đình cũng xem xét việc bỏ dần bình sữa.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/weeks.json#8/focusCards/2/detail",
+      "context": "Weeks 47 to 52: health_routine card, detail",
+      "en": "Ask your doctor about changes from formula or bottles. Write down questions about sleep, food, and new skills.",
+      "current": "Hãy hỏi bác sĩ về việc chuyển đổi từ sữa công thức hoặc bình sữa. Ghi lại các câu hỏi về giấc ngủ, ăn uống và kỹ năng mới.",
+      "reviewed": "Hãy hỏi bác sĩ về việc chuyển đổi từ sữa công thức hoặc bình sữa. Ghi lại các câu hỏi về giấc ngủ, ăn uống và kỹ năng mới.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#au-hepb-1",
+      "context": "vaccine name",
+      "en": "Hepatitis B (birth dose)",
+      "current": "Viêm gan B (mũi sơ sinh)",
+      "reviewed": "Viêm gan B (mũi sơ sinh)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#au-6in1-1",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 1)",
+      "current": "6 trong 1 (mũi 1)",
+      "reviewed": "6 trong 1 (mũi 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#au-pcv-1",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 1)",
+      "current": "Phế cầu (mũi 1)",
+      "reviewed": "Phế cầu (mũi 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#au-rv-1",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 1)",
+      "current": "Rotavirus (mũi 1)",
+      "reviewed": "Rotavirus (mũi 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#au-6in1-2",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 2)",
+      "current": "6 trong 1 (mũi 2)",
+      "reviewed": "6 trong 1 (mũi 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#au-pcv-2",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 2)",
+      "current": "Phế cầu (mũi 2)",
+      "reviewed": "Phế cầu (mũi 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#au-rv-2",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 2)",
+      "current": "Rotavirus (mũi 2)",
+      "reviewed": "Rotavirus (mũi 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#au-6in1-3",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 3)",
+      "current": "6 trong 1 (mũi 3)",
+      "reviewed": "6 trong 1 (mũi 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#au-pcv-3",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 3)",
+      "current": "Phế cầu (mũi 3)",
+      "reviewed": "Phế cầu (mũi 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#au-menacwy-1",
+      "context": "vaccine name",
+      "en": "Meningococcal ACWY (dose 1)",
+      "current": "Não mô cầu ACWY (mũi 1)",
+      "reviewed": "Não mô cầu ACWY (mũi 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#au-mmr-1",
+      "context": "vaccine name",
+      "en": "MMR (dose 1)",
+      "current": "MMR (mũi 1)",
+      "reviewed": "MMR (mũi 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#au-hib-4",
+      "context": "vaccine name",
+      "en": "Hib (booster)",
+      "current": "Hib (mũi nhắc lại)",
+      "reviewed": "Hib (mũi nhắc lại)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#au-dtap-4",
+      "context": "vaccine name",
+      "en": "DTaP (dose 4)",
+      "current": "DTaP (mũi 4)",
+      "reviewed": "DTaP (mũi 4)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#au-mmrv-2",
+      "context": "vaccine name",
+      "en": "MMRV (dose 2)",
+      "current": "MMRV (mũi 2)",
+      "reviewed": "MMRV (mũi 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#uk-6in1-1",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 1)",
+      "current": "6 trong 1 (mũi 1)",
+      "reviewed": "6 trong 1 (mũi 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#uk-menb-1",
+      "context": "vaccine name",
+      "en": "Meningitis B (dose 1)",
+      "current": "Viêm màng não B (mũi 1)",
+      "reviewed": "Viêm màng não B (mũi 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#uk-rv-1",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 1)",
+      "current": "Rotavirus (mũi 1)",
+      "reviewed": "Rotavirus (mũi 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#uk-6in1-2",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 2)",
+      "current": "6 trong 1 (mũi 2)",
+      "reviewed": "6 trong 1 (mũi 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#uk-menb-2",
+      "context": "vaccine name",
+      "en": "Meningitis B (dose 2)",
+      "current": "Viêm màng não B (mũi 2)",
+      "reviewed": "Viêm màng não B (mũi 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#uk-rv-2",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 2)",
+      "current": "Rotavirus (mũi 2)",
+      "reviewed": "Rotavirus (mũi 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#uk-6in1-3",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 3)",
+      "current": "6 trong 1 (mũi 3)",
+      "reviewed": "6 trong 1 (mũi 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#uk-pcv-1",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 1)",
+      "current": "Phế cầu (mũi 1)",
+      "reviewed": "Phế cầu (mũi 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#uk-menb-3",
+      "context": "vaccine name",
+      "en": "Meningitis B (dose 3)",
+      "current": "Viêm màng não B (mũi 3)",
+      "reviewed": "Viêm màng não B (mũi 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#uk-mmr-1",
+      "context": "vaccine name",
+      "en": "MMR (dose 1)",
+      "current": "MMR (mũi 1)",
+      "reviewed": "MMR (mũi 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#uk-pcv-2",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 2)",
+      "current": "Phế cầu (mũi 2)",
+      "reviewed": "Phế cầu (mũi 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#us-hepb-1",
+      "context": "vaccine name",
+      "en": "Hepatitis B (dose 1)",
+      "current": "Viêm gan B (mũi 1)",
+      "reviewed": "Viêm gan B (mũi 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#us-hepb-2",
+      "context": "vaccine name",
+      "en": "Hepatitis B (dose 2)",
+      "current": "Viêm gan B (mũi 2)",
+      "reviewed": "Viêm gan B (mũi 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#us-rv-1",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 1)",
+      "current": "Rotavirus (mũi 1)",
+      "reviewed": "Rotavirus (mũi 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#us-dtap-1",
+      "context": "vaccine name",
+      "en": "DTaP (dose 1)",
+      "current": "DTaP (mũi 1)",
+      "reviewed": "DTaP (mũi 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#us-hib-1",
+      "context": "vaccine name",
+      "en": "Hib (dose 1)",
+      "current": "Hib (mũi 1)",
+      "reviewed": "Hib (mũi 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#us-pcv-1",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 1)",
+      "current": "Phế cầu (mũi 1)",
+      "reviewed": "Phế cầu (mũi 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#us-ipv-1",
+      "context": "vaccine name",
+      "en": "Polio (dose 1)",
+      "current": "Bại liệt (mũi 1)",
+      "reviewed": "Bại liệt (mũi 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#us-rv-2",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 2)",
+      "current": "Rotavirus (mũi 2)",
+      "reviewed": "Rotavirus (mũi 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#us-dtap-2",
+      "context": "vaccine name",
+      "en": "DTaP (dose 2)",
+      "current": "DTaP (mũi 2)",
+      "reviewed": "DTaP (mũi 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#us-hib-2",
+      "context": "vaccine name",
+      "en": "Hib (dose 2)",
+      "current": "Hib (mũi 2)",
+      "reviewed": "Hib (mũi 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#us-pcv-2",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 2)",
+      "current": "Phế cầu (mũi 2)",
+      "reviewed": "Phế cầu (mũi 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#us-ipv-2",
+      "context": "vaccine name",
+      "en": "Polio (dose 2)",
+      "current": "Bại liệt (mũi 2)",
+      "reviewed": "Bại liệt (mũi 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#us-hepb-3",
+      "context": "vaccine name",
+      "en": "Hepatitis B (dose 3)",
+      "current": "Viêm gan B (mũi 3)",
+      "reviewed": "Viêm gan B (mũi 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#us-dtap-3",
+      "context": "vaccine name",
+      "en": "DTaP (dose 3)",
+      "current": "DTaP (mũi 3)",
+      "reviewed": "DTaP (mũi 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#us-pcv-3",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 3)",
+      "current": "Phế cầu (mũi 3)",
+      "reviewed": "Phế cầu (mũi 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#us-ipv-3",
+      "context": "vaccine name",
+      "en": "Polio (dose 3)",
+      "current": "Bại liệt (mũi 3)",
+      "reviewed": "Bại liệt (mũi 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#us-hib-3",
+      "context": "vaccine name",
+      "en": "Hib (booster)",
+      "current": "Hib (mũi nhắc lại)",
+      "reviewed": "Hib (mũi nhắc lại)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#us-pcv-4",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 4)",
+      "current": "Phế cầu (mũi 4)",
+      "reviewed": "Phế cầu (mũi 4)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#us-mmr-1",
+      "context": "vaccine name",
+      "en": "MMR (dose 1)",
+      "current": "MMR (mũi 1)",
+      "reviewed": "MMR (mũi 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#us-var-1",
+      "context": "vaccine name",
+      "en": "Chickenpox (dose 1)",
+      "current": "Thủy đậu (mũi 1)",
+      "reviewed": "Thủy đậu (mũi 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#us-hepa-1",
+      "context": "vaccine name",
+      "en": "Hepatitis A (dose 1)",
+      "current": "Viêm gan A (mũi 1)",
+      "reviewed": "Viêm gan A (mũi 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#us-dtap-4",
+      "context": "vaccine name",
+      "en": "DTaP (dose 4)",
+      "current": "DTaP (mũi 4)",
+      "reviewed": "DTaP (mũi 4)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#us-hepa-2",
+      "context": "vaccine name",
+      "en": "Hepatitis A (dose 2)",
+      "current": "Viêm gan A (mũi 2)",
+      "reviewed": "Viêm gan A (mũi 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#vn-bcg",
+      "context": "vaccine name",
+      "en": "BCG (tuberculosis)",
+      "current": "BCG (lao)",
+      "reviewed": "BCG (lao)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#vn-hepb-1",
+      "context": "vaccine name",
+      "en": "Hepatitis B (birth dose)",
+      "current": "Viêm gan B (mũi sơ sinh)",
+      "reviewed": "Viêm gan B (mũi sơ sinh)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#vn-5in1-1",
+      "context": "vaccine name",
+      "en": "5-in-1 DTP-HepB-Hib (dose 1)",
+      "current": "5 trong 1 DTP-VGB-Hib (mũi 1)",
+      "reviewed": "5 trong 1 DTP-VGB-Hib (mũi 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#vn-opv-1",
+      "context": "vaccine name",
+      "en": "Oral polio (dose 1)",
+      "current": "Bại liệt uống (OPV) (mũi 1)",
+      "reviewed": "Bại liệt uống (OPV) (mũi 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#vn-5in1-2",
+      "context": "vaccine name",
+      "en": "5-in-1 DTP-HepB-Hib (dose 2)",
+      "current": "5 trong 1 DTP-VGB-Hib (mũi 2)",
+      "reviewed": "5 trong 1 DTP-VGB-Hib (mũi 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#vn-opv-2",
+      "context": "vaccine name",
+      "en": "Oral polio (dose 2)",
+      "current": "Bại liệt uống (OPV) (mũi 2)",
+      "reviewed": "Bại liệt uống (OPV) (mũi 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#vn-5in1-3",
+      "context": "vaccine name",
+      "en": "5-in-1 DTP-HepB-Hib (dose 3)",
+      "current": "5 trong 1 DTP-VGB-Hib (mũi 3)",
+      "reviewed": "5 trong 1 DTP-VGB-Hib (mũi 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#vn-opv-3",
+      "context": "vaccine name",
+      "en": "Oral polio (dose 3)",
+      "current": "Bại liệt uống (OPV) (mũi 3)",
+      "reviewed": "Bại liệt uống (OPV) (mũi 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#vn-ipv-1",
+      "context": "vaccine name",
+      "en": "Injected polio (dose 1)",
+      "current": "Bại liệt tiêm (IPV) (mũi 1)",
+      "reviewed": "Bại liệt tiêm (IPV) (mũi 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#vn-ipv-2",
+      "context": "vaccine name",
+      "en": "Injected polio (dose 2)",
+      "current": "Bại liệt tiêm (IPV) (mũi 2)",
+      "reviewed": "Bại liệt tiêm (IPV) (mũi 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#vn-measles-1",
+      "context": "vaccine name",
+      "en": "Measles (dose 1)",
+      "current": "Sởi (mũi 1)",
+      "reviewed": "Sởi (mũi 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#vn-je-1",
+      "context": "vaccine name",
+      "en": "Japanese encephalitis (dose 1)",
+      "current": "Viêm não Nhật Bản (mũi 1)",
+      "reviewed": "Viêm não Nhật Bản (mũi 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#vn-je-2",
+      "context": "vaccine name",
+      "en": "Japanese encephalitis (dose 2)",
+      "current": "Viêm não Nhật Bản (mũi 2)",
+      "reviewed": "Viêm não Nhật Bản (mũi 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#vn-dtp-4",
+      "context": "vaccine name",
+      "en": "DTP (dose 4)",
+      "current": "DTP (mũi 4)",
+      "reviewed": "DTP (mũi 4)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#vn-mr-2",
+      "context": "vaccine name",
+      "en": "Measles-rubella (dose 2)",
+      "current": "Sởi - Rubella (mũi 2)",
+      "reviewed": "Sởi - Rubella (mũi 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/vi/vaccines.json#vn-je-3",
+      "context": "vaccine name",
+      "en": "Japanese encephalitis (dose 3)",
+      "current": "Viêm não Nhật Bản (mũi 3)",
+      "reviewed": "Viêm não Nhật Bản (mũi 3)",
+      "comment": ""
+    }
+  ]
+}

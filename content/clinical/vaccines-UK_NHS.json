@@ -1,0 +1,246 @@
+{
+  "reviewer": "Clinician who knows the vaccine schedule in United Kingdom",
+  "howTo": "Change only `reviewed`. Use `comment` or `notes` for questions. Keep words in {braces}, and never change `id` or `current`. Fill in `reviewedBy` and `reviewedOn` when done.",
+  "questions": [
+    "Does this match the current national schedule? Write missing or removed doses in `notes`.",
+    "The 18-month doses added in January 2026 are missing. Which vaccines and ages should we add?",
+    "Should MMR now be MMRV?"
+  ],
+  "source": "https://immunizationdata.who.int/global?topic=Vaccination-schedule (WHO/UNICEF JRF, 2025)",
+  "reviewedBy": "",
+  "reviewedOn": "",
+  "notes": "",
+  "items": [
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/0/name",
+      "context": "vaccine name",
+      "current": "6-in-1 (dose 1)",
+      "reviewed": "6-in-1 (dose 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/0/ageWeeks",
+      "context": "6-in-1 (dose 1): age when due, in weeks after birth",
+      "current": 8,
+      "reviewed": 8,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/0/windowWeeks",
+      "context": "6-in-1 (dose 1): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/1/name",
+      "context": "vaccine name",
+      "current": "Meningitis B (dose 1)",
+      "reviewed": "Meningitis B (dose 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/1/ageWeeks",
+      "context": "Meningitis B (dose 1): age when due, in weeks after birth",
+      "current": 8,
+      "reviewed": 8,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/1/windowWeeks",
+      "context": "Meningitis B (dose 1): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/2/name",
+      "context": "vaccine name",
+      "current": "Rotavirus (dose 1)",
+      "reviewed": "Rotavirus (dose 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/2/ageWeeks",
+      "context": "Rotavirus (dose 1): age when due, in weeks after birth",
+      "current": 8,
+      "reviewed": 8,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/2/windowWeeks",
+      "context": "Rotavirus (dose 1): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/3/name",
+      "context": "vaccine name",
+      "current": "6-in-1 (dose 2)",
+      "reviewed": "6-in-1 (dose 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/3/ageWeeks",
+      "context": "6-in-1 (dose 2): age when due, in weeks after birth",
+      "current": 12,
+      "reviewed": 12,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/3/windowWeeks",
+      "context": "6-in-1 (dose 2): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/4/name",
+      "context": "vaccine name",
+      "current": "Meningitis B (dose 2)",
+      "reviewed": "Meningitis B (dose 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/4/ageWeeks",
+      "context": "Meningitis B (dose 2): age when due, in weeks after birth",
+      "current": 12,
+      "reviewed": 12,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/4/windowWeeks",
+      "context": "Meningitis B (dose 2): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/5/name",
+      "context": "vaccine name",
+      "current": "Rotavirus (dose 2)",
+      "reviewed": "Rotavirus (dose 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/5/ageWeeks",
+      "context": "Rotavirus (dose 2): age when due, in weeks after birth",
+      "current": 12,
+      "reviewed": 12,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/5/windowWeeks",
+      "context": "Rotavirus (dose 2): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/6/name",
+      "context": "vaccine name",
+      "current": "6-in-1 (dose 3)",
+      "reviewed": "6-in-1 (dose 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/6/ageWeeks",
+      "context": "6-in-1 (dose 3): age when due, in weeks after birth",
+      "current": 16,
+      "reviewed": 16,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/6/windowWeeks",
+      "context": "6-in-1 (dose 3): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/7/name",
+      "context": "vaccine name",
+      "current": "Pneumococcal (dose 1)",
+      "reviewed": "Pneumococcal (dose 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/7/ageWeeks",
+      "context": "Pneumococcal (dose 1): age when due, in weeks after birth",
+      "current": 16,
+      "reviewed": 16,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/7/windowWeeks",
+      "context": "Pneumococcal (dose 1): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/8/name",
+      "context": "vaccine name",
+      "current": "Meningitis B (dose 3)",
+      "reviewed": "Meningitis B (dose 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/8/ageWeeks",
+      "context": "Meningitis B (dose 3): age when due, in weeks after birth",
+      "current": 52,
+      "reviewed": 52,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/8/windowWeeks",
+      "context": "Meningitis B (dose 3): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/9/name",
+      "context": "vaccine name",
+      "current": "MMR (dose 1)",
+      "reviewed": "MMR (dose 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/9/ageWeeks",
+      "context": "MMR (dose 1): age when due, in weeks after birth",
+      "current": 52,
+      "reviewed": 52,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/9/windowWeeks",
+      "context": "MMR (dose 1): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/10/name",
+      "context": "vaccine name",
+      "current": "Pneumococcal (dose 2)",
+      "reviewed": "Pneumococcal (dose 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/10/ageWeeks",
+      "context": "Pneumococcal (dose 2): age when due, in weeks after birth",
+      "current": 52,
+      "reviewed": 52,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/UK_NHS.json#items/10/windowWeeks",
+      "context": "Pneumococcal (dose 2): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    }
+  ]
+}

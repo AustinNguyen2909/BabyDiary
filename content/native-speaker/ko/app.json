@@ -1,0 +1,2780 @@
+{
+  "reviewer": "Native Korean speaker",
+  "howTo": "Change only `reviewed`. Use `comment` or `notes` for questions. Keep words in {braces}, and never change `id` or `current`. Fill in `reviewedBy` and `reviewedOn` when done.",
+  "questions": [
+    "Is it correct, natural and warm for a new parent?"
+  ],
+  "reviewedBy": "",
+  "reviewedOn": "",
+  "notes": "",
+  "items": [
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.cancel",
+      "en": "Cancel",
+      "current": "취소",
+      "reviewed": "취소",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.switchHint",
+      "en": "Switch, edit or add a baby",
+      "current": "아기 전환, 편집 또는 추가",
+      "reviewed": "아기 전환, 편집 또는 추가",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#babyMenu.edit",
+      "en": "Edit {name}",
+      "current": "{name} 편집",
+      "reviewed": "{name} 편집",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#editBaby.title",
+      "en": "Edit baby",
+      "current": "아기 편집",
+      "reviewed": "아기 편집",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#addBaby.title",
+      "en": "Add a baby",
+      "current": "아기 추가",
+      "reviewed": "아기 추가",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.forBaby",
+      "en": "For {name}",
+      "current": "{name}의 기록",
+      "reviewed": "{name}의 기록",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.alsoFor",
+      "en": "Also save for {name}",
+      "current": "{name}에게도 저장",
+      "reviewed": "{name}에게도 저장",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.save",
+      "en": "Save",
+      "current": "저장",
+      "reviewed": "저장",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.back",
+      "en": "Back",
+      "current": "뒤로",
+      "reviewed": "뒤로",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.clear",
+      "en": "Clear",
+      "current": "입력 지우기",
+      "reviewed": "입력 지우기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.loading",
+      "en": "Loading",
+      "current": "불러오는 중",
+      "reviewed": "불러오는 중",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.delete",
+      "en": "Delete",
+      "current": "삭제",
+      "reviewed": "삭제",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.play",
+      "en": "Play",
+      "current": "재생",
+      "reviewed": "재생",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.pause",
+      "en": "Pause",
+      "current": "일시정지",
+      "reviewed": "일시정지",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.date",
+      "en": "Date",
+      "current": "날짜",
+      "reviewed": "날짜",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.note",
+      "en": "Note",
+      "current": "메모",
+      "reviewed": "메모",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.babyName",
+      "en": "Baby's name",
+      "current": "아기 이름",
+      "reviewed": "아기 이름",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.namePlaceholder",
+      "en": "What do you call your baby?",
+      "current": "아기를 뭐라고 부르나요?",
+      "reviewed": "아기를 뭐라고 부르나요?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.notePlaceholder",
+      "en": "Anything you want to remember",
+      "current": "기억하고 싶은 것을 적어 주세요",
+      "reviewed": "기억하고 싶은 것을 적어 주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.example",
+      "en": "e.g. {value}",
+      "current": "예: {value}",
+      "reviewed": "예: {value}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.birthDate",
+      "en": "Birth date",
+      "current": "생년월일",
+      "reviewed": "생년월일",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.dueDate",
+      "en": "Due date",
+      "current": "출산 예정일",
+      "reviewed": "출산 예정일",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.addDueDate",
+      "en": "Add due date",
+      "current": "출산 예정일 추가",
+      "reviewed": "출산 예정일 추가",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.country",
+      "en": "Country",
+      "current": "국가",
+      "reviewed": "국가",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#country.US",
+      "en": "United States",
+      "current": "미국",
+      "reviewed": "미국",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#country.GB",
+      "en": "United Kingdom",
+      "current": "영국",
+      "reviewed": "영국",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#country.VN",
+      "en": "Vietnam",
+      "current": "베트남",
+      "reviewed": "베트남",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#country.AU",
+      "en": "Australia",
+      "current": "호주",
+      "reviewed": "호주",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.language",
+      "en": "Language",
+      "current": "언어",
+      "reviewed": "언어",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.countryWhy",
+      "en": "Used to pick your baby's vaccine schedule and reminders.",
+      "current": "아기의 예방접종 일정과 알림을 정하는 데 사용됩니다.",
+      "reviewed": "아기의 예방접종 일정과 알림을 정하는 데 사용됩니다.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.close",
+      "en": "Close",
+      "current": "닫기",
+      "reviewed": "닫기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.other",
+      "en": "Other",
+      "current": "기타",
+      "reviewed": "기타",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.leaps",
+      "en": "Show developmental leap windows",
+      "current": "발달 도약기 보기",
+      "reviewed": "발달 도약기 보기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.nameRequired",
+      "en": "Please enter a name",
+      "current": "이름을 입력해 주세요",
+      "reviewed": "이름을 입력해 주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.saveFailed",
+      "en": "Couldn't save. Please try again.",
+      "current": "저장하지 못했어요. 다시 시도해 주세요.",
+      "reviewed": "저장하지 못했어요. 다시 시도해 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.dateRange",
+      "en": "Choose a date between {from} and today.",
+      "current": "{from}부터 오늘까지의 날짜를 선택해 주세요.",
+      "reviewed": "{from}부터 오늘까지의 날짜를 선택해 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#common.voiceNote",
+      "en": "voice note",
+      "current": "음성 메모",
+      "reviewed": "음성 메모",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#voice.play",
+      "en": "Play voice note",
+      "current": "음성 메모 재생",
+      "reviewed": "음성 메모 재생",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#voice.pause",
+      "en": "Pause voice note",
+      "current": "음성 메모 일시정지",
+      "reviewed": "음성 메모 일시정지",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#voice.delete",
+      "en": "Delete voice note",
+      "current": "음성 메모 삭제",
+      "reviewed": "음성 메모 삭제",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#age.week_one",
+      "en": "{count} week",
+      "current": "{count}주",
+      "reviewed": "{count}주",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#age.week_other",
+      "en": "{count} weeks",
+      "current": "{count}주",
+      "reviewed": "{count}주",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#age.day_one",
+      "en": "{count} day",
+      "current": "{count}일",
+      "reviewed": "{count}일",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#age.day_other",
+      "en": "{count} days",
+      "current": "{count}일",
+      "reviewed": "{count}일",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#age.month_one",
+      "en": "{count} month",
+      "current": "{count}개월",
+      "reviewed": "{count}개월",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#age.month_other",
+      "en": "{count} months",
+      "current": "{count}개월",
+      "reviewed": "{count}개월",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#age.sep",
+      "en": ", ",
+      "current": " ",
+      "reviewed": " ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#age.adjusted",
+      "en": "Adjusted: {age}",
+      "current": "교정 나이: {age}",
+      "reviewed": "교정 나이: {age}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#age.wasOld",
+      "en": "{name} was {age} old",
+      "current": "{name}, 생후 {age}",
+      "reviewed": "{name}, 생후 {age}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#cat.diary",
+      "en": "Diary",
+      "current": "일기",
+      "reviewed": "일기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#cat.milestone",
+      "en": "Milestone",
+      "current": "성장 기록",
+      "reviewed": "성장 기록",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#cat.vaccine",
+      "en": "Vaccine",
+      "current": "예방접종",
+      "reviewed": "예방접종",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#cat.health",
+      "en": "Health",
+      "current": "건강",
+      "reviewed": "건강",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#milestone.firstSmile",
+      "en": "First smile",
+      "current": "첫 미소",
+      "reviewed": "첫 미소",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#milestone.rolledOver",
+      "en": "Rolled over",
+      "current": "뒤집기",
+      "reviewed": "뒤집기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#milestone.satUp",
+      "en": "Sat up",
+      "current": "혼자 앉기",
+      "reviewed": "혼자 앉기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#milestone.firstTooth",
+      "en": "First tooth",
+      "current": "첫 이",
+      "reviewed": "첫 이",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#milestone.crawled",
+      "en": "Crawled",
+      "current": "기어가기",
+      "reviewed": "기어가기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#milestone.firstWord",
+      "en": "First word",
+      "current": "첫 말",
+      "reviewed": "첫 말",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#milestone.firstSteps",
+      "en": "First steps",
+      "current": "첫걸음",
+      "reviewed": "첫걸음",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#milestone.firstSolids",
+      "en": "First solids",
+      "current": "첫 이유식",
+      "reviewed": "첫 이유식",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#tab.home",
+      "en": "Home",
+      "current": "홈",
+      "reviewed": "홈",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#tab.calendar",
+      "en": "Calendar",
+      "current": "캘린더",
+      "reviewed": "캘린더",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#tab.add",
+      "en": "Add a memory",
+      "current": "추억 추가",
+      "reviewed": "추억 추가",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#add.event",
+      "en": "Event",
+      "current": "이벤트",
+      "reviewed": "이벤트",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#root.openError",
+      "en": "Couldn't open your diary. Please restart the app.",
+      "current": "일기를 열지 못했어요. 앱을 다시 시작해 주세요.",
+      "reviewed": "일기를 열지 못했어요. 앱을 다시 시작해 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.settings",
+      "en": "Settings",
+      "current": "설정",
+      "reviewed": "설정",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.ageHintAdjusted",
+      "en": "Double tap to show adjusted age",
+      "current": "두 번 탭하면 교정 나이를 볼 수 있어요",
+      "reviewed": "두 번 탭하면 교정 나이를 볼 수 있어요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.ageHintChronological",
+      "en": "Double tap to show chronological age",
+      "current": "두 번 탭하면 실제 나이를 볼 수 있어요",
+      "reviewed": "두 번 탭하면 실제 나이를 볼 수 있어요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.vaccinesCatchUp",
+      "en": "Vaccines to catch up on",
+      "current": "챙겨야 할 예방접종",
+      "reviewed": "챙겨야 할 예방접종",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.vaccinesSoon",
+      "en": "Vaccines due soon",
+      "current": "곧 예방접종 시기예요",
+      "reviewed": "곧 예방접종 시기예요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.recommendedFrom",
+      "en": "Recommended from {date}",
+      "current": "{date}부터 접종 권장",
+      "reviewed": "{date}부터 접종 권장",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.dueToday",
+      "en": "Due today",
+      "current": "오늘이 접종일이에요",
+      "reviewed": "오늘이 접종일이에요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.dueIn_one",
+      "en": "Due in {count} day",
+      "current": "{count}일 남았어요",
+      "reviewed": "{count}일 남았어요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.dueIn_other",
+      "en": "Due in {count} days",
+      "current": "{count}일 남았어요",
+      "reviewed": "{count}일 남았어요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.logDone",
+      "en": "Log done",
+      "current": "접종 기록",
+      "reviewed": "접종 기록",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.phaseEyebrow",
+      "en": "Week {week} · Developmental phase",
+      "current": "{week}주차 · 발달 시기",
+      "reviewed": "{week}주차 · 발달 시기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.noticeHeading",
+      "en": "What you might notice",
+      "current": "이런 모습이 보일 수 있어요",
+      "reviewed": "이런 모습이 보일 수 있어요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.supportHeading",
+      "en": "Simple ways to support",
+      "current": "쉽게 도와주는 방법",
+      "reviewed": "쉽게 도와주는 방법",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.hideDetails",
+      "en": "Hide details",
+      "current": "자세히 닫기",
+      "reviewed": "자세히 닫기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.showDetails",
+      "en": "What you might notice · Ways to support",
+      "current": "보일 수 있는 모습 · 도와주는 방법",
+      "reviewed": "보일 수 있는 모습 · 도와주는 방법",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.focusSection",
+      "en": "What to pay attention to",
+      "current": "살펴볼 점",
+      "reviewed": "살펴볼 점",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.focusSafety",
+      "en": "Safety",
+      "current": "안전",
+      "reviewed": "안전",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.focusPlay",
+      "en": "Play",
+      "current": "놀이",
+      "reviewed": "놀이",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.focusHealth",
+      "en": "Health",
+      "current": "건강",
+      "reviewed": "건강",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.hideWeek",
+      "en": "Hide for this week",
+      "current": "이번 주는 숨기기",
+      "reviewed": "이번 주는 숨기기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.recentMemory",
+      "en": "Recent memory",
+      "current": "최근 추억",
+      "reviewed": "최근 추억",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.memoryPhoto",
+      "en": "Memory photo",
+      "current": "추억 사진",
+      "reviewed": "추억 사진",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.voiceNote",
+      "en": "Voice note · {duration}",
+      "current": "음성 메모 · {duration}",
+      "reviewed": "음성 메모 · {duration}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.addToday",
+      "en": "Add today's note",
+      "current": "오늘의 메모 추가",
+      "reviewed": "오늘의 메모 추가",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.otdTitle",
+      "en": "On this day",
+      "current": "이날의 추억",
+      "reviewed": "이날의 추억",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.otdMonths_one",
+      "en": "{count} month ago",
+      "current": "{count}개월 전",
+      "reviewed": "{count}개월 전",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.otdMonths_other",
+      "en": "{count} months ago",
+      "current": "{count}개월 전",
+      "reviewed": "{count}개월 전",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.otdYears_one",
+      "en": "{count} year ago",
+      "current": "{count}년 전",
+      "reviewed": "{count}년 전",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.otdYears_other",
+      "en": "{count} years ago",
+      "current": "{count}년 전",
+      "reviewed": "{count}년 전",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.monthDayMonths_one",
+      "en": "{name} is {count} month today",
+      "current": "오늘은 {name}의 {count}개월이 되는 날이에요",
+      "reviewed": "오늘은 {name}의 {count}개월이 되는 날이에요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.monthDayMonths_other",
+      "en": "{name} is {count} months today",
+      "current": "오늘은 {name}의 {count}개월이 되는 날이에요",
+      "reviewed": "오늘은 {name}의 {count}개월이 되는 날이에요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.monthDayYears_one",
+      "en": "{name} is {count} year today",
+      "current": "오늘은 {name}의 {count}살이 되는 날이에요",
+      "reviewed": "오늘은 {name}의 {count}살이 되는 날이에요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.monthDayYears_other",
+      "en": "{name} is {count} years today",
+      "current": "오늘은 {name}의 {count}살이 되는 날이에요",
+      "reviewed": "오늘은 {name}의 {count}살이 되는 날이에요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.monthDayPhoto",
+      "en": "Take this month's photo",
+      "current": "이번 달 사진 찍기",
+      "reviewed": "이번 달 사진 찍기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#cal.filterAll",
+      "en": "All",
+      "current": "전체",
+      "reviewed": "전체",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#cal.filterMilestone",
+      "en": "Milestones",
+      "current": "성장 기록",
+      "reviewed": "성장 기록",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#cal.filterVaccine",
+      "en": "Vaccines",
+      "current": "예방접종",
+      "reviewed": "예방접종",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#cal.filterHealth",
+      "en": "Health",
+      "current": "건강",
+      "reviewed": "건강",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#cal.filterDiary",
+      "en": "Diary",
+      "current": "일기",
+      "reviewed": "일기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#cal.filterPhotos",
+      "en": "With photos",
+      "current": "사진 있음",
+      "reviewed": "사진 있음",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#cal.filter",
+      "en": "Filter",
+      "current": "필터",
+      "reviewed": "필터",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#cal.birthday",
+      "en": "{name}'s birthday",
+      "current": "{name} 생일",
+      "reviewed": "{name} 생일",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#cal.conception",
+      "en": "Estimated conception",
+      "current": "추정 수정일",
+      "reviewed": "추정 수정일",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#cal.vaccineDue",
+      "en": "Vaccine due",
+      "current": "예방접종 예정일",
+      "reviewed": "예방접종 예정일",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#cal.entries_one",
+      "en": "{count} entry",
+      "current": "기록 {count}개",
+      "reviewed": "기록 {count}개",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#cal.entries_other",
+      "en": "{count} entries",
+      "current": "기록 {count}개",
+      "reviewed": "기록 {count}개",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#search.title",
+      "en": "Search",
+      "current": "검색",
+      "reviewed": "검색",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#search.placeholder",
+      "en": "Search notes and milestones",
+      "current": "메모와 성장 기록 검색",
+      "reviewed": "메모와 성장 기록 검색",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#search.open",
+      "en": "Search",
+      "current": "검색",
+      "reviewed": "검색",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#search.age",
+      "en": "Age",
+      "current": "월령",
+      "reviewed": "월령",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#search.anyAge",
+      "en": "Any age",
+      "current": "모든 월령",
+      "reviewed": "모든 월령",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#search.empty",
+      "en": "No entries match",
+      "current": "일치하는 기록이 없어요",
+      "reviewed": "일치하는 기록이 없어요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#firsts.title",
+      "en": "Firsts",
+      "current": "성장 기록",
+      "reviewed": "성장 기록",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#firsts.open",
+      "en": "Firsts",
+      "current": "성장 기록",
+      "reviewed": "성장 기록",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#firsts.empty",
+      "en": "Milestones you log will appear here, oldest first.",
+      "current": "기록한 성장 기록이 여기에 시간순으로 나타나요.",
+      "reviewed": "기록한 성장 기록이 여기에 시간순으로 나타나요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#day.empty",
+      "en": "Nothing saved for this day yet.",
+      "current": "이 날은 아직 저장된 기록이 없어요.",
+      "reviewed": "이 날은 아직 저장된 기록이 없어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#day.emptySub",
+      "en": "Quiet days are part of growing too.",
+      "current": "조용한 날도 자라는 시간의 일부예요.",
+      "reviewed": "조용한 날도 자라는 시간의 일부예요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#day.add",
+      "en": "Add to this day",
+      "current": "이 날에 추가",
+      "reviewed": "이 날에 추가",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#day.editEntry",
+      "en": "Edit {category} entry",
+      "current": "{category} 기록 수정",
+      "reviewed": "{category} 기록 수정",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#day.beforeBirth",
+      "en": "{age} before {name} was born",
+      "current": "{name} 출생 {age} 전",
+      "reviewed": "{name} 출생 {age} 전",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#day.vaccinesDue",
+      "en": "Vaccines due on this day",
+      "current": "이날 예정된 예방접종",
+      "reviewed": "이날 예정된 예방접종",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.new",
+      "en": "New entry",
+      "current": "새 기록",
+      "reviewed": "새 기록",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.edit",
+      "en": "Edit entry",
+      "current": "기록 수정",
+      "reviewed": "기록 수정",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.notePlaceholder",
+      "en": "What happened today?",
+      "current": "오늘은 어떤 일이 있었나요?",
+      "reviewed": "오늘은 어떤 일이 있었나요?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.photo",
+      "en": "Photo {n}",
+      "current": "사진 {n}",
+      "reviewed": "사진 {n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.removePhoto",
+      "en": "Remove photo {n}",
+      "current": "사진 {n} 삭제",
+      "reviewed": "사진 {n} 삭제",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.addPhotos",
+      "en": "Add photos",
+      "current": "사진 추가",
+      "reviewed": "사진 추가",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.recording",
+      "en": "Recording",
+      "current": "녹음 중",
+      "reviewed": "녹음 중",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.stop",
+      "en": "Stop",
+      "current": "중지",
+      "reviewed": "중지",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.stopRecording",
+      "en": "Stop recording",
+      "current": "녹음 중지",
+      "reviewed": "녹음 중지",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.record",
+      "en": "Record a voice note",
+      "current": "음성 메모 녹음",
+      "reviewed": "음성 메모 녹음",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.tapToStart",
+      "en": "Tap to start",
+      "current": "탭해서 시작",
+      "reviewed": "탭해서 시작",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.voiceLimit",
+      "en": "Up to {n} min",
+      "current": "최대 {n}분",
+      "reviewed": "최대 {n}분",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#viewer.count",
+      "en": "{n} of {total}",
+      "current": "{total}장 중 {n}",
+      "reviewed": "{total}장 중 {n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.micOff",
+      "en": "The microphone is off for Baby Journal. You can turn it on in Settings to record voice notes.",
+      "current": "Baby Journal의 마이크가 꺼져 있어요. 음성 메모를 녹음하려면 설정에서 켜 주세요.",
+      "reviewed": "Baby Journal의 마이크가 꺼져 있어요. 음성 메모를 녹음하려면 설정에서 켜 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.errLoad",
+      "en": "Couldn't load this entry.",
+      "current": "이 기록을 불러오지 못했어요.",
+      "reviewed": "이 기록을 불러오지 못했어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.errPhotos",
+      "en": "Couldn't open your photos. Please try again.",
+      "current": "사진을 열지 못했어요. 다시 시도해 주세요.",
+      "reviewed": "사진을 열지 못했어요. 다시 시도해 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.errRecordStart",
+      "en": "Couldn't start recording. Please try again.",
+      "current": "녹음을 시작하지 못했어요. 다시 시도해 주세요.",
+      "reviewed": "녹음을 시작하지 못했어요. 다시 시도해 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.errRecordSave",
+      "en": "Couldn't save the recording. Please try again.",
+      "current": "녹음을 저장하지 못했어요. 다시 시도해 주세요.",
+      "reviewed": "녹음을 저장하지 못했어요. 다시 시도해 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.errMedia",
+      "en": "That photo or voice note couldn't be added. Please try again.",
+      "current": "사진 또는 음성 메모를 추가하지 못했어요. 다시 시도해 주세요.",
+      "reviewed": "사진 또는 음성 메모를 추가하지 못했어요. 다시 시도해 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.errDelete",
+      "en": "Couldn't delete. Please try again.",
+      "current": "삭제하지 못했어요. 다시 시도해 주세요.",
+      "reviewed": "삭제하지 못했어요. 다시 시도해 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.savedTitle",
+      "en": "Saved",
+      "current": "저장했어요",
+      "reviewed": "저장했어요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.partialPhotos_one",
+      "en": "One photo couldn't be added.",
+      "current": "사진 1장을 추가하지 못했어요.",
+      "reviewed": "사진 1장을 추가하지 못했어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.partialPhotos_other",
+      "en": "{count} photos couldn't be added.",
+      "current": "사진 {count}장을 추가하지 못했어요.",
+      "reviewed": "사진 {count}장을 추가하지 못했어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.partialVoice",
+      "en": "The voice note couldn't be added.",
+      "current": "음성 메모를 추가하지 못했어요.",
+      "reviewed": "음성 메모를 추가하지 못했어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.partialBoth_one",
+      "en": "One photo and the voice note couldn't be added.",
+      "current": "사진 1장과 음성 메모를 추가하지 못했어요.",
+      "reviewed": "사진 1장과 음성 메모를 추가하지 못했어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.partialBoth_other",
+      "en": "{count} photos and the voice note couldn't be added.",
+      "current": "사진 {count}장과 음성 메모를 추가하지 못했어요.",
+      "reviewed": "사진 {count}장과 음성 메모를 추가하지 못했어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.deleteEntry",
+      "en": "Delete entry",
+      "current": "기록 삭제",
+      "reviewed": "기록 삭제",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.deleteTitle",
+      "en": "Delete this entry?",
+      "current": "이 기록을 삭제할까요?",
+      "reviewed": "이 기록을 삭제할까요?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#compose.deleteBody",
+      "en": "The note, photos and voice note will be removed from this device.",
+      "current": "메모, 사진, 음성 메모가 이 기기에서 삭제돼요.",
+      "reviewed": "메모, 사진, 음성 메모가 이 기기에서 삭제돼요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#draft.restored",
+      "en": "Draft restored",
+      "current": "임시 저장한 내용을 불러왔어요",
+      "reviewed": "임시 저장한 내용을 불러왔어요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#draft.discard",
+      "en": "Discard",
+      "current": "삭제",
+      "reviewed": "삭제",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#draft.choiceTitle",
+      "en": "You have an unfinished entry",
+      "current": "작성 중인 기록이 있어요",
+      "reviewed": "작성 중인 기록이 있어요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#draft.choiceBody",
+      "en": "From {date}. Continue it, or discard it to open this one.",
+      "current": "{date}에 쓰던 기록이에요. 이어서 쓰거나, 삭제하고 이 기록을 열어 주세요.",
+      "reviewed": "{date}에 쓰던 기록이에요. 이어서 쓰거나, 삭제하고 이 기록을 열어 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#draft.continue",
+      "en": "Continue draft",
+      "current": "이어서 쓰기",
+      "reviewed": "이어서 쓰기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#draft.drop",
+      "en": "Discard draft",
+      "current": "임시 저장 삭제",
+      "reviewed": "임시 저장 삭제",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#vaccine.eyebrow",
+      "en": "Log immunization",
+      "current": "예방접종 기록",
+      "reviewed": "예방접종 기록",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#vaccine.title",
+      "en": "Log vaccines done",
+      "current": "접종 완료 기록",
+      "reviewed": "접종 완료 기록",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#vaccine.dateGiven",
+      "en": "Date given",
+      "current": "접종일",
+      "reviewed": "접종일",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#vaccine.note",
+      "en": "Note (optional)",
+      "current": "메모 (선택)",
+      "reviewed": "메모 (선택)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#vaccine.save",
+      "en": "Save record",
+      "current": "기록 저장",
+      "reviewed": "기록 저장",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#backup.title",
+      "en": "Keep a copy of your diary",
+      "current": "일기 사본을 보관하세요",
+      "reviewed": "일기 사본을 보관하세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#backup.bodyExported",
+      "en": "{n} new entries since your last export on {date}. Save a fresh copy somewhere safe.",
+      "current": "{date}의 마지막 내보내기 이후 새 기록이 {n}개 있어요. 새 사본을 안전한 곳에 저장해 두세요.",
+      "reviewed": "{date}의 마지막 내보내기 이후 새 기록이 {n}개 있어요. 새 사본을 안전한 곳에 저장해 두세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#backup.bodyNever",
+      "en": "You have {n} entries. Save a copy somewhere safe, in case this phone is lost.",
+      "current": "기록이 {n}개 있어요. 이 휴대폰을 잃어버릴 때를 대비해 사본을 안전한 곳에 저장해 두세요.",
+      "reviewed": "기록이 {n}개 있어요. 이 휴대폰을 잃어버릴 때를 대비해 사본을 안전한 곳에 저장해 두세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#onb.welcome",
+      "en": "Welcome",
+      "current": "환영해요",
+      "reviewed": "환영해요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#onb.continue",
+      "en": "Continue",
+      "current": "계속",
+      "reviewed": "계속",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#onb.remindTitle",
+      "en": "Remind me before vaccines?",
+      "current": "예방접종 전에 알려 드릴까요?",
+      "reviewed": "예방접종 전에 알려 드릴까요?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#onb.remindBody",
+      "en": "We'll send a gentle note a week before and the day before. Reminders are set on this phone and nothing is sent to us.",
+      "current": "일주일 전과 하루 전에 부드럽게 알려 드려요. 알림은 이 휴대폰에서 설정되며 저희에게 전송되는 정보는 없어요.",
+      "reviewed": "일주일 전과 하루 전에 부드럽게 알려 드려요. 알림은 이 휴대폰에서 설정되며 저희에게 전송되는 정보는 없어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#onb.remindYes",
+      "en": "Yes, remind me",
+      "current": "네, 알려 주세요",
+      "reviewed": "네, 알려 주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#onb.notNow",
+      "en": "Not now",
+      "current": "나중에",
+      "reviewed": "나중에",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.allBabies",
+      "en": "For all babies",
+      "current": "모든 아기에게 적용",
+      "reviewed": "모든 아기에게 적용",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.yourData",
+      "en": "Your data",
+      "current": "내 데이터",
+      "reviewed": "내 데이터",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.exportShort",
+      "en": "Export",
+      "current": "내보내기",
+      "reviewed": "내보내기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.importShort",
+      "en": "Import",
+      "current": "가져오기",
+      "reviewed": "가져오기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.reminders",
+      "en": "Vaccine reminders",
+      "current": "예방접종 알림",
+      "reviewed": "예방접종 알림",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.remindersHelper",
+      "en": "A gentle note a week before and the day before.",
+      "current": "일주일 전과 하루 전에 부드럽게 알려 드려요.",
+      "reviewed": "일주일 전과 하루 전에 부드럽게 알려 드려요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.notifOff",
+      "en": "Notifications are off in your phone's system settings.",
+      "current": "휴대폰 시스템 설정에서 알림이 꺼져 있어요.",
+      "reviewed": "휴대폰 시스템 설정에서 알림이 꺼져 있어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.bookTitle",
+      "en": "Memory book",
+      "current": "추억 책",
+      "reviewed": "추억 책",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.bookHelper",
+      "en": "A keepsake PDF of one year, a page per month, to share or print.",
+      "current": "1년 동안의 추억을 PDF로 만들어요. 한 달에 한 페이지, 공유하거나 인쇄할 수 있어요.",
+      "reviewed": "1년 동안의 추억을 PDF로 만들어요. 한 달에 한 페이지, 공유하거나 인쇄할 수 있어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.bookButton",
+      "en": "Create memory book",
+      "current": "추억 책 만들기",
+      "reviewed": "추억 책 만들기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#book.title",
+      "en": "Memory book",
+      "current": "추억 책",
+      "reviewed": "추억 책",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#book.year",
+      "en": "Year {n}",
+      "current": "{n}년차",
+      "reviewed": "{n}년차",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#book.create",
+      "en": "Create",
+      "current": "만들기",
+      "reviewed": "만들기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#book.busy",
+      "en": "Preparing month {n} of {total}",
+      "current": "{total}개월 중 {n}번째 달 준비 중",
+      "reviewed": "{total}개월 중 {n}번째 달 준비 중",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#book.empty",
+      "en": "Nothing to put in a book for this year yet.",
+      "current": "이 해에는 아직 책에 담을 기록이 없어요.",
+      "reviewed": "이 해에는 아직 책에 담을 기록이 없어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#book.error",
+      "en": "Couldn't create the book right now. Please try again.",
+      "current": "지금은 책을 만들 수 없어요. 다시 시도해 주세요.",
+      "reviewed": "지금은 책을 만들 수 없어요. 다시 시도해 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#book.born",
+      "en": "Born {date}",
+      "current": "{date} 출생",
+      "reviewed": "{date} 출생",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#book.firstMonth",
+      "en": "First month",
+      "current": "첫 달",
+      "reviewed": "첫 달",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#book.beforeBirth",
+      "en": "Before birth",
+      "current": "태어나기 전",
+      "reviewed": "태어나기 전",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#book.dialog",
+      "en": "Save your memory book",
+      "current": "추억 책 저장",
+      "reviewed": "추억 책 저장",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#book.voice_one",
+      "en": "{count} voice note recorded",
+      "current": "음성 메모 {count}개 녹음됨",
+      "reviewed": "음성 메모 {count}개 녹음됨",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#book.voice_other",
+      "en": "{count} voice notes recorded",
+      "current": "음성 메모 {count}개 녹음됨",
+      "reviewed": "음성 메모 {count}개 녹음됨",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.stays",
+      "en": "Your diary is kept on this phone. Baby Journal has no account and never sends it anywhere. Your phone's own backup may include it.",
+      "current": "일기는 이 휴대폰에 저장돼요. Baby Journal에는 계정이 없고 일기를 어디로도 보내지 않아요. 휴대폰 자체 백업에는 포함될 수 있어요.",
+      "reviewed": "일기는 이 휴대폰에 저장돼요. Baby Journal에는 계정이 없고 일기를 어디로도 보내지 않아요. 휴대폰 자체 백업에는 포함될 수 있어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#lock.setting",
+      "en": "App lock",
+      "current": "앱 잠금",
+      "reviewed": "앱 잠금",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#lock.limit",
+      "en": "This is a screen lock only. It does not encrypt your diary or exported backups.",
+      "current": "화면 잠금일 뿐입니다. 일기와 내보낸 백업은 암호화되지 않습니다.",
+      "reviewed": "화면 잠금일 뿐입니다. 일기와 내보낸 백업은 암호화되지 않습니다.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#consent.title",
+      "en": "Help improve Baby Journal?",
+      "current": "Baby Journal 개선에 도움을 주시겠어요?",
+      "reviewed": "Baby Journal 개선에 도움을 주시겠어요?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#consent.body",
+      "en": "Sends crash reports and anonymous usage. Never your diary, photos or your baby's details.",
+      "current": "충돌 보고서와 익명 사용 정보를 보냅니다. 일기, 사진, 아기 정보는 절대 보내지 않아요.",
+      "reviewed": "충돌 보고서와 익명 사용 정보를 보냅니다. 일기, 사진, 아기 정보는 절대 보내지 않아요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#consent.yes",
+      "en": "Share",
+      "current": "공유",
+      "reviewed": "공유",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#consent.no",
+      "en": "Not now",
+      "current": "나중에",
+      "reviewed": "나중에",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#crash.title",
+      "en": "Baby Journal closed unexpectedly",
+      "current": "Baby Journal이 예기치 않게 종료되었어요",
+      "reviewed": "Baby Journal이 예기치 않게 종료되었어요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#crash.sendBody",
+      "en": "Send the crash report? It never includes your diary, photos or your baby's details.",
+      "current": "충돌 보고서를 보낼까요? 일기, 사진, 아기 정보는 절대 포함되지 않아요.",
+      "reviewed": "충돌 보고서를 보낼까요? 일기, 사진, 아기 정보는 절대 포함되지 않아요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#crash.send",
+      "en": "Send",
+      "current": "보내기",
+      "reviewed": "보내기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#crash.dontSend",
+      "en": "Don't send",
+      "current": "보내지 않기",
+      "reviewed": "보내지 않기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#crash.tell",
+      "en": "Tell us what happened",
+      "current": "무슨 일이 있었는지 알려주기",
+      "reviewed": "무슨 일이 있었는지 알려주기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#crash.sentBody",
+      "en": "A crash report was sent. Tell us what happened?",
+      "current": "충돌 보고서를 보냈어요. 무슨 일이 있었는지 알려주시겠어요?",
+      "reviewed": "충돌 보고서를 보냈어요. 무슨 일이 있었는지 알려주시겠어요?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#crash.notNow",
+      "en": "Not now",
+      "current": "나중에",
+      "reviewed": "나중에",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.diagnostics",
+      "en": "Share crash reports and usage",
+      "current": "충돌 보고서 및 사용 정보 공유",
+      "reviewed": "충돌 보고서 및 사용 정보 공유",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.diagnosticsHelper",
+      "en": "Crash reports and anonymous usage only. Never your diary, photos or your baby's details. You can change this any time.",
+      "current": "충돌 보고서와 익명 사용 정보만 보냅니다. 일기, 사진, 아기 정보는 절대 보내지 않아요. 언제든 바꿀 수 있어요.",
+      "reviewed": "충돌 보고서와 익명 사용 정보만 보냅니다. 일기, 사진, 아기 정보는 절대 보내지 않아요. 언제든 바꿀 수 있어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#lock.noPasscode",
+      "en": "Set a passcode on this phone first, then you can turn on the app lock.",
+      "current": "먼저 이 휴대폰에 암호를 설정한 뒤 앱 잠금을 켤 수 있어요.",
+      "reviewed": "먼저 이 휴대폰에 암호를 설정한 뒤 앱 잠금을 켤 수 있어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#lock.prompt",
+      "en": "Unlock your diary",
+      "current": "일기 잠금 해제",
+      "reviewed": "일기 잠금 해제",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#lock.title",
+      "en": "Baby Journal is locked",
+      "current": "Baby Journal이 잠겨 있어요",
+      "reviewed": "Baby Journal이 잠겨 있어요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#lock.line",
+      "en": "Your diary is private. Unlock to continue.",
+      "current": "일기는 비공개예요. 잠금을 해제하고 계속하세요.",
+      "reviewed": "일기는 비공개예요. 잠금을 해제하고 계속하세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#lock.unlock",
+      "en": "Unlock",
+      "current": "잠금 해제",
+      "reviewed": "잠금 해제",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.deleteBaby",
+      "en": "Delete {name}'s diary",
+      "current": "{name}의 일기 삭제",
+      "reviewed": "{name}의 일기 삭제",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#deleteBaby.title",
+      "en": "Delete {name}'s diary?",
+      "current": "{name}의 일기를 삭제할까요?",
+      "reviewed": "{name}의 일기를 삭제할까요?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#deleteBaby.body_one",
+      "en": "This removes {count} entry with its photos and voice notes from this phone. It can't be undone.",
+      "current": "이 휴대폰에서 기록 {count}개와 사진, 음성 메모가 삭제돼요. 되돌릴 수 없어요.",
+      "reviewed": "이 휴대폰에서 기록 {count}개와 사진, 음성 메모가 삭제돼요. 되돌릴 수 없어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#deleteBaby.body_other",
+      "en": "This removes {count} entries with their photos and voice notes from this phone. It can't be undone.",
+      "current": "이 휴대폰에서 기록 {count}개와 사진, 음성 메모가 삭제돼요. 되돌릴 수 없어요.",
+      "reviewed": "이 휴대폰에서 기록 {count}개와 사진, 음성 메모가 삭제돼요. 되돌릴 수 없어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#deleteBaby.typeLabel",
+      "en": "Type {name} to confirm",
+      "current": "확인하려면 {name}을(를) 입력하세요",
+      "reviewed": "확인하려면 {name}을(를) 입력하세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#deleteBaby.namePlaceholder",
+      "en": "The baby's name",
+      "current": "아기 이름",
+      "reviewed": "아기 이름",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#deleteBaby.error",
+      "en": "Couldn't delete. Nothing was changed, so you can try again.",
+      "current": "삭제하지 못했어요. 바뀐 것은 없으니 다시 시도해 주세요.",
+      "reviewed": "삭제하지 못했어요. 바뀐 것은 없으니 다시 시도해 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.exportHelper",
+      "en": "A single ZIP with your entries, photos and voice notes, to keep somewhere safe.",
+      "current": "기록, 사진, 음성 메모를 ZIP 하나로 묶어 안전한 곳에 보관하세요.",
+      "reviewed": "기록, 사진, 음성 메모를 ZIP 하나로 묶어 안전한 곳에 보관하세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.exportButton",
+      "en": "Export my data",
+      "current": "내 데이터 내보내기",
+      "reviewed": "내 데이터 내보내기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.exportBusy",
+      "en": "Preparing your export…",
+      "current": "내보내기를 준비하고 있어요…",
+      "reviewed": "내보내기를 준비하고 있어요…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.exportProgress",
+      "en": "Preparing {n} of {total}…",
+      "current": "{total}개 중 {n}개를 준비하고 있어요…",
+      "reviewed": "{total}개 중 {n}개를 준비하고 있어요…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.exportError",
+      "en": "Couldn't export right now. Please try again.",
+      "current": "지금은 내보낼 수 없어요. 다시 시도해 주세요.",
+      "reviewed": "지금은 내보낼 수 없어요. 다시 시도해 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.exportNoSpace",
+      "en": "Not enough free space to make the export. Free up some space and try again.",
+      "current": "내보내기를 만들 저장 공간이 부족해요. 공간을 확보한 뒤 다시 시도해 주세요.",
+      "reviewed": "내보내기를 만들 저장 공간이 부족해요. 공간을 확보한 뒤 다시 시도해 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.exportDialog",
+      "en": "Save your baby diary",
+      "current": "아기 일기 저장",
+      "reviewed": "아기 일기 저장",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.restoreHelper",
+      "en": "Bring back a diary from an export ZIP made by Baby Journal.",
+      "current": "Baby Journal에서 내보낸 ZIP으로 일기를 되살려요.",
+      "reviewed": "Baby Journal에서 내보낸 ZIP으로 일기를 되살려요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.button",
+      "en": "Restore from a backup",
+      "current": "백업에서 복원",
+      "reviewed": "백업에서 복원",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.busy",
+      "en": "Checking the backup…",
+      "current": "백업을 확인하고 있어요…",
+      "reviewed": "백업을 확인하고 있어요…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.confirmTitle",
+      "en": "Replace this diary?",
+      "current": "이 일기를 바꿀까요?",
+      "reviewed": "이 일기를 바꿀까요?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.inBackup",
+      "en": "In the backup",
+      "current": "백업 내용",
+      "reviewed": "백업 내용",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.onPhone",
+      "en": "On this phone now",
+      "current": "지금 이 휴대폰에 있는 내용",
+      "reviewed": "지금 이 휴대폰에 있는 내용",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.baby",
+      "en": "Baby: {name}",
+      "current": "아기: {name}",
+      "reviewed": "아기: {name}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.exported",
+      "en": "Exported on {date}",
+      "current": "내보낸 날짜: {date}",
+      "reviewed": "내보낸 날짜: {date}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.entries",
+      "en": "Entries: {n}",
+      "current": "기록: {n}",
+      "reviewed": "기록: {n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.photos",
+      "en": "Photos: {n}",
+      "current": "사진: {n}",
+      "reviewed": "사진: {n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.voice",
+      "en": "Voice notes: {n}",
+      "current": "음성 메모: {n}",
+      "reviewed": "음성 메모: {n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.warning",
+      "en": "Restoring replaces everything on this phone with the backup. It can't be undone.",
+      "current": "복원하면 이 휴대폰의 모든 내용이 백업으로 바뀌어요. 되돌릴 수 없어요.",
+      "reviewed": "복원하면 이 휴대폰의 모든 내용이 백업으로 바뀌어요. 되돌릴 수 없어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.exportFirst",
+      "en": "Export first",
+      "current": "먼저 내보내기",
+      "reviewed": "먼저 내보내기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.replace",
+      "en": "Replace",
+      "current": "바꾸기",
+      "reviewed": "바꾸기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.restoringTitle",
+      "en": "Restoring your diary",
+      "current": "일기를 복원하고 있어요",
+      "reviewed": "일기를 복원하고 있어요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.restoring",
+      "en": "Restoring…",
+      "current": "복원하고 있어요…",
+      "reviewed": "복원하고 있어요…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.progress",
+      "en": "Restoring {n} of {total}…",
+      "current": "{total}개 중 {n}번째 복원 중…",
+      "reviewed": "{total}개 중 {n}번째 복원 중…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.keepOpen",
+      "en": "Keep the app open until this finishes.",
+      "current": "끝날 때까지 앱을 열어 두세요.",
+      "reviewed": "끝날 때까지 앱을 열어 두세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.doneTitle",
+      "en": "Backup restored",
+      "current": "백업을 복원했어요",
+      "reviewed": "백업을 복원했어요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.done",
+      "en": "Done",
+      "current": "완료",
+      "reviewed": "완료",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.missingCount",
+      "en": "Files missing from the backup: {n}",
+      "current": "백업에 없던 파일: {n}",
+      "reviewed": "백업에 없던 파일: {n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.missingDays",
+      "en": "Missing on these days: {days}",
+      "current": "파일이 없는 날짜: {days}",
+      "reviewed": "파일이 없는 날짜: {days}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.missingDaysMore",
+      "en": "Missing on these days: {days}, and more",
+      "current": "파일이 없는 날짜: {days} 외 더 있음",
+      "reviewed": "파일이 없는 날짜: {days} 외 더 있음",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.err.notBackup",
+      "en": "This file is not a complete Baby Journal backup. It may be another kind of file, or a download that did not finish. Nothing on this phone was changed.",
+      "current": "이 파일은 완전한 Baby Journal 백업이 아니에요. 다른 종류의 파일이거나 다운로드가 끝나지 않았을 수 있어요. 이 휴대폰의 내용은 바뀌지 않았어요.",
+      "reviewed": "이 파일은 완전한 Baby Journal 백업이 아니에요. 다른 종류의 파일이거나 다운로드가 끝나지 않았을 수 있어요. 이 휴대폰의 내용은 바뀌지 않았어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.err.damaged",
+      "en": "This backup looks damaged and can't be read. Nothing on this phone was changed.",
+      "current": "이 백업이 손상된 것 같아 읽을 수 없어요. 이 휴대폰의 내용은 바뀌지 않았어요.",
+      "reviewed": "이 백업이 손상된 것 같아 읽을 수 없어요. 이 휴대폰의 내용은 바뀌지 않았어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.err.newer",
+      "en": "This backup was made by a newer version of Baby Journal. Update the app first. Nothing on this phone was changed.",
+      "current": "이 백업은 더 최신 버전의 Baby Journal에서 만들었어요. 먼저 앱을 업데이트해 주세요. 이 휴대폰의 내용은 바뀌지 않았어요.",
+      "reviewed": "이 백업은 더 최신 버전의 Baby Journal에서 만들었어요. 먼저 앱을 업데이트해 주세요. 이 휴대폰의 내용은 바뀌지 않았어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.err.noSpace",
+      "en": "Not enough free space to restore this backup. Free up some space and try again. Nothing on this phone was changed.",
+      "current": "이 백업을 복원할 저장 공간이 부족해요. 공간을 확보한 뒤 다시 시도해 주세요. 이 휴대폰의 내용은 바뀌지 않았어요.",
+      "reviewed": "이 백업을 복원할 저장 공간이 부족해요. 공간을 확보한 뒤 다시 시도해 주세요. 이 휴대폰의 내용은 바뀌지 않았어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#restore.err.other",
+      "en": "Couldn't restore this backup. Nothing on this phone was changed. Please try again.",
+      "current": "이 백업을 복원하지 못했어요. 이 휴대폰의 내용은 바뀌지 않았어요. 다시 시도해 주세요.",
+      "reviewed": "이 백업을 복원하지 못했어요. 이 휴대폰의 내용은 바뀌지 않았어요. 다시 시도해 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.appearance",
+      "en": "Appearance",
+      "current": "화면 모드",
+      "reviewed": "화면 모드",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.darkMode",
+      "en": "Dark mode",
+      "current": "다크 모드",
+      "reviewed": "다크 모드",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.primaryColour",
+      "en": "Primary color",
+      "current": "기본 색상",
+      "reviewed": "기본 색상",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.colour.orange",
+      "en": "Orange",
+      "current": "오렌지",
+      "reviewed": "오렌지",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.colour.pink",
+      "en": "Pink",
+      "current": "핑크",
+      "reviewed": "핑크",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#settings.colour.green",
+      "en": "Green",
+      "current": "그린",
+      "reviewed": "그린",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#reminder.channel",
+      "en": "Vaccine reminders",
+      "current": "예방접종 알림",
+      "reviewed": "예방접종 알림",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#reminder.title",
+      "en": "Vaccines coming up",
+      "current": "곧 예방접종 시기예요",
+      "reviewed": "곧 예방접종 시기예요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#reminder.bodyWeek",
+      "en": "{name}'s vaccines are coming up next week: {names}",
+      "current": "{name}의 예방접종이 다음 주예요: {names}",
+      "reviewed": "{name}의 예방접종이 다음 주예요: {names}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#reminder.bodyDay",
+      "en": "{name}'s vaccines are tomorrow: {names}",
+      "current": "{name}의 예방접종이 내일이에요: {names}",
+      "reviewed": "{name}의 예방접종이 내일이에요: {names}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#share.title",
+      "en": "Share memory",
+      "current": "추억 공유",
+      "reviewed": "추억 공유",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#share.open",
+      "en": "Share this memory",
+      "current": "이 추억 공유하기",
+      "reviewed": "이 추억 공유하기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#share.name",
+      "en": "Show name",
+      "current": "이름 표시",
+      "reviewed": "이름 표시",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#share.age",
+      "en": "Show age",
+      "current": "나이 표시",
+      "reviewed": "나이 표시",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#share.go",
+      "en": "Share",
+      "current": "공유",
+      "reviewed": "공유",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#share.error",
+      "en": "Couldn't share this memory. Please try again.",
+      "current": "이 추억을 공유하지 못했어요. 다시 시도해 주세요.",
+      "reviewed": "이 추억을 공유하지 못했어요. 다시 시도해 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#share.mark",
+      "en": "Baby Journal",
+      "current": "Baby Journal",
+      "reviewed": "Baby Journal",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#home.health",
+      "en": "Health",
+      "current": "건강",
+      "reviewed": "건강",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.title",
+      "en": "Health",
+      "current": "건강",
+      "reviewed": "건강",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.empty",
+      "en": "Temperatures, symptoms, medicines and doctor visits you note will appear here.",
+      "current": "기록한 체온, 증상, 약, 진료 내용이 여기에 표시돼요.",
+      "reviewed": "기록한 체온, 증상, 약, 진료 내용이 여기에 표시돼요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.temperature",
+      "en": "Temperature",
+      "current": "체온",
+      "reviewed": "체온",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.symptom",
+      "en": "Symptom",
+      "current": "증상",
+      "reviewed": "증상",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.medicine",
+      "en": "Medicine",
+      "current": "약",
+      "reviewed": "약",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.visit",
+      "en": "Doctor visit",
+      "current": "진료",
+      "reviewed": "진료",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.tempValue",
+      "en": "{value} °C",
+      "current": "{value} °C",
+      "reviewed": "{value} °C",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.tempLabel",
+      "en": "Temperature (°C)",
+      "current": "체온(°C)",
+      "reviewed": "체온(°C)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.tempPlaceholder",
+      "en": "e.g. 37.5",
+      "current": "예: 37.5",
+      "reviewed": "예: 37.5",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.checkNumber",
+      "en": "Please check this number",
+      "current": "이 숫자를 확인해 주세요",
+      "reviewed": "이 숫자를 확인해 주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.symptomPlaceholder",
+      "en": "What did you notice?",
+      "current": "어떤 점을 보셨나요?",
+      "reviewed": "어떤 점을 보셨나요?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.medicinePlaceholder",
+      "en": "Medicine, written as you like",
+      "current": "약 이름, 편한 대로 적어요",
+      "reviewed": "약 이름, 편한 대로 적어요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.visitPlaceholder",
+      "en": "What the doctor said",
+      "current": "의사가 한 말",
+      "reviewed": "의사가 한 말",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.note",
+      "en": "Note (optional)",
+      "current": "메모(선택)",
+      "reviewed": "메모(선택)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.date",
+      "en": "Date",
+      "current": "날짜",
+      "reviewed": "날짜",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.time",
+      "en": "Time",
+      "current": "시간",
+      "reviewed": "시간",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.deleteTitle",
+      "en": "Delete this note?",
+      "current": "이 기록을 삭제할까요?",
+      "reviewed": "이 기록을 삭제할까요?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.deleteBody",
+      "en": "This can't be undone.",
+      "current": "되돌릴 수 없어요.",
+      "reviewed": "되돌릴 수 없어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.dayCount_one",
+      "en": "{count} health note",
+      "current": "건강 기록 {count}건",
+      "reviewed": "건강 기록 {count}건",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.dayCount_other",
+      "en": "{count} health notes",
+      "current": "건강 기록 {count}건",
+      "reviewed": "건강 기록 {count}건",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.eyebrow",
+      "en": "Health log",
+      "current": "건강 기록",
+      "reviewed": "건강 기록",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.add",
+      "en": "Add a health note",
+      "current": "건강 기록 추가",
+      "reviewed": "건강 기록 추가",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.allDays",
+      "en": "All days",
+      "current": "모든 날",
+      "reviewed": "모든 날",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#food.title",
+      "en": "First foods",
+      "current": "첫 음식",
+      "reviewed": "첫 음식",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#food.add",
+      "en": "Add a food",
+      "current": "음식 추가",
+      "reviewed": "음식 추가",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#food.edit",
+      "en": "Edit food",
+      "current": "음식 수정",
+      "reviewed": "음식 수정",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#food.name",
+      "en": "Food",
+      "current": "음식",
+      "reviewed": "음식",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#food.namePlaceholder",
+      "en": "e.g. Mashed carrot",
+      "current": "예: 당근 퓌레",
+      "reviewed": "예: 당근 퓌레",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#food.date",
+      "en": "Date first tried",
+      "current": "처음 먹은 날",
+      "reviewed": "처음 먹은 날",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#food.reaction",
+      "en": "Had a reaction",
+      "current": "반응이 있었어요",
+      "reviewed": "반응이 있었어요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#food.note",
+      "en": "Note (optional)",
+      "current": "메모(선택)",
+      "reviewed": "메모(선택)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#food.empty",
+      "en": "Foods your baby tries will appear here, oldest first.",
+      "current": "아기가 먹어 본 음식이 오래된 순으로 여기에 표시돼요.",
+      "reviewed": "아기가 먹어 본 음식이 오래된 순으로 여기에 표시돼요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#food.emptyReaction",
+      "en": "No foods marked as had a reaction.",
+      "current": "반응이 있었던 음식이 없어요.",
+      "reviewed": "반응이 있었던 음식이 없어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#food.deleteTitle",
+      "en": "Delete this food?",
+      "current": "이 음식을 삭제할까요?",
+      "reviewed": "이 음식을 삭제할까요?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#food.deleteBody",
+      "en": "This can't be undone.",
+      "current": "되돌릴 수 없어요.",
+      "reviewed": "되돌릴 수 없어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.tab.log",
+      "en": "Log",
+      "current": "기록",
+      "reviewed": "기록",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.tab.foods",
+      "en": "Foods",
+      "current": "음식",
+      "reviewed": "음식",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#health.tab.growth",
+      "en": "Growth",
+      "current": "성장",
+      "reviewed": "성장",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#growth.title",
+      "en": "Growth",
+      "current": "성장",
+      "reviewed": "성장",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#growth.add",
+      "en": "Add a measurement",
+      "current": "측정 추가",
+      "reviewed": "측정 추가",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#growth.edit",
+      "en": "Edit measurement",
+      "current": "측정 수정",
+      "reviewed": "측정 수정",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#growth.empty",
+      "en": "Weight, length and head size you measure will appear here.",
+      "current": "잰 몸무게, 키, 머리둘레가 여기에 표시돼요.",
+      "reviewed": "잰 몸무게, 키, 머리둘레가 여기에 표시돼요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#growth.metric",
+      "en": "kg / cm",
+      "current": "kg / cm",
+      "reviewed": "kg / cm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#growth.imperial",
+      "en": "lb / in",
+      "current": "lb / 인치",
+      "reviewed": "lb / 인치",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#growth.weight",
+      "en": "Weight",
+      "current": "몸무게",
+      "reviewed": "몸무게",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#growth.length",
+      "en": "Length",
+      "current": "키",
+      "reviewed": "키",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#growth.head",
+      "en": "Head",
+      "current": "머리둘레",
+      "reviewed": "머리둘레",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#growth.date",
+      "en": "Date measured",
+      "current": "측정일",
+      "reviewed": "측정일",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#growth.note",
+      "en": "Note (optional)",
+      "current": "메모(선택)",
+      "reviewed": "메모(선택)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#growth.chartEmpty",
+      "en": "Nothing measured yet.",
+      "current": "아직 측정값이 없어요.",
+      "reviewed": "아직 측정값이 없어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#growth.chartLabel",
+      "en": "Chart of {measure} over time",
+      "current": "시간에 따른 {measure} 그래프",
+      "reviewed": "시간에 따른 {measure} 그래프",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#growth.deleteTitle",
+      "en": "Delete this measurement?",
+      "current": "이 측정을 삭제할까요?",
+      "reviewed": "이 측정을 삭제할까요?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#growth.deleteBody",
+      "en": "This can't be undone.",
+      "current": "되돌릴 수 없어요.",
+      "reviewed": "되돌릴 수 없어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#growth.typoTitle",
+      "en": "Is this right?",
+      "current": "이 숫자가 맞나요?",
+      "reviewed": "이 숫자가 맞나요?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#growth.typoBody",
+      "en": "{value} looks unusual. You can keep it or change it.",
+      "current": "{value}은(는) 드문 값이에요. 그대로 두거나 바꿀 수 있어요.",
+      "reviewed": "{value}은(는) 드문 값이에요. 그대로 두거나 바꿀 수 있어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#growth.keep",
+      "en": "Keep it",
+      "current": "그대로 저장",
+      "reviewed": "그대로 저장",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#growth.change",
+      "en": "Change",
+      "current": "수정",
+      "reviewed": "수정",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#growth.unit.kg",
+      "en": "kg",
+      "current": "kg",
+      "reviewed": "kg",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#growth.unit.lb",
+      "en": "lb",
+      "current": "lb",
+      "reviewed": "lb",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#growth.unit.cm",
+      "en": "cm",
+      "current": "cm",
+      "reviewed": "cm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#growth.unit.in",
+      "en": "in",
+      "current": "인치",
+      "reviewed": "인치",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#summary.open",
+      "en": "Show the doctor",
+      "current": "의사에게 보여주기",
+      "reviewed": "의사에게 보여주기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#summary.loadError",
+      "en": "Couldn't load the summary. Please try again.",
+      "current": "요약을 불러오지 못했어요. 다시 시도해 주세요.",
+      "reviewed": "요약을 불러오지 못했어요. 다시 시도해 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#summary.nothing",
+      "en": "Nothing recorded",
+      "current": "기록 없음",
+      "reviewed": "기록 없음",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#summary.days_one",
+      "en": "{count} day",
+      "current": "{count}일",
+      "reviewed": "{count}일",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#summary.days_other",
+      "en": "{count} days",
+      "current": "{count}일",
+      "reviewed": "{count}일",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#summary.range",
+      "en": "{from} to {to}",
+      "current": "{from} ~ {to}",
+      "reviewed": "{from} ~ {to}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#summary.foods",
+      "en": "Foods with a reaction",
+      "current": "반응이 있었던 음식",
+      "reviewed": "반응이 있었던 음식",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#summary.vaccines",
+      "en": "Vaccines given",
+      "current": "접종한 백신",
+      "reviewed": "접종한 백신",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#help.title",
+      "en": "Help & feedback",
+      "current": "도움말 및 의견",
+      "reviewed": "도움말 및 의견",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#help.helper",
+      "en": "Tell us what's wrong or what you'd love. We read every message.",
+      "current": "불편한 점이나 바라는 점을 알려 주세요. 모든 메시지를 읽고 있어요.",
+      "reviewed": "불편한 점이나 바라는 점을 알려 주세요. 모든 메시지를 읽고 있어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#help.problem",
+      "en": "Report a problem",
+      "current": "문제 신고",
+      "reviewed": "문제 신고",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#help.feature",
+      "en": "Suggest a feature",
+      "current": "기능 제안",
+      "reviewed": "기능 제안",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#help.problemShort",
+      "en": "Report",
+      "current": "신고",
+      "reviewed": "신고",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#help.featureShort",
+      "en": "Suggestion",
+      "current": "제안",
+      "reviewed": "제안",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.problemTitle",
+      "en": "Report a problem",
+      "current": "문제 신고",
+      "reviewed": "문제 신고",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.featureTitle",
+      "en": "Suggest a feature",
+      "current": "기능 제안",
+      "reviewed": "기능 제안",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.titleLabel",
+      "en": "Title",
+      "current": "제목",
+      "reviewed": "제목",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.titlePlaceholderProblem",
+      "en": "A few words about the problem",
+      "current": "어떤 문제인지 짧게 적어 주세요",
+      "reviewed": "어떤 문제인지 짧게 적어 주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.titlePlaceholderFeature",
+      "en": "A few words about your idea",
+      "current": "어떤 아이디어인지 짧게 적어 주세요",
+      "reviewed": "어떤 아이디어인지 짧게 적어 주세요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.whatHappened",
+      "en": "What happened",
+      "current": "어떤 일이 있었나요",
+      "reviewed": "어떤 일이 있었나요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.whatWanted",
+      "en": "What you'd like",
+      "current": "바라는 점",
+      "reviewed": "바라는 점",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.bodyPlaceholderProblem",
+      "en": "What did you do, and what went wrong?",
+      "current": "무엇을 했을 때 어떤 문제가 생겼나요?",
+      "reviewed": "무엇을 했을 때 어떤 문제가 생겼나요?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.bodyPlaceholderFeature",
+      "en": "What would you like Baby Journal to do?",
+      "current": "Baby Journal이 무엇을 해 주면 좋을까요?",
+      "reviewed": "Baby Journal이 무엇을 해 주면 좋을까요?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.steps",
+      "en": "Steps or how often (optional)",
+      "current": "재현 단계 또는 발생 빈도 (선택)",
+      "reviewed": "재현 단계 또는 발생 빈도 (선택)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.stepsPlaceholder",
+      "en": "e.g. Every time I open the calendar",
+      "current": "예: 캘린더를 열 때마다",
+      "reviewed": "예: 캘린더를 열 때마다",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.screenshot",
+      "en": "Screenshot (optional)",
+      "current": "스크린샷 (선택)",
+      "reviewed": "스크린샷 (선택)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.addScreenshot",
+      "en": "Add a screenshot",
+      "current": "스크린샷 추가",
+      "reviewed": "스크린샷 추가",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.removeScreenshot",
+      "en": "Remove screenshot",
+      "current": "스크린샷 삭제",
+      "reviewed": "스크린샷 삭제",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.screenshotError",
+      "en": "Couldn't use that picture. Try another one.",
+      "current": "그 사진은 사용할 수 없어요. 다른 사진을 선택해 주세요.",
+      "reviewed": "그 사진은 사용할 수 없어요. 다른 사진을 선택해 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.email",
+      "en": "Email for a reply (optional)",
+      "current": "답변 받을 이메일 (선택)",
+      "reviewed": "답변 받을 이메일 (선택)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.emailPlaceholder",
+      "en": "you@example.com",
+      "current": "you@example.com",
+      "reviewed": "you@example.com",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.emailHint",
+      "en": "Without an email we can't reply to you.",
+      "current": "이메일이 없으면 답변을 드릴 수 없어요.",
+      "reviewed": "이메일이 없으면 답변을 드릴 수 없어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.emailError",
+      "en": "That email doesn't look right.",
+      "current": "이메일 형식이 올바르지 않아요.",
+      "reviewed": "이메일 형식이 올바르지 않아요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.device",
+      "en": "Attach device info",
+      "current": "기기 정보 첨부",
+      "reviewed": "기기 정보 첨부",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.deviceHelper",
+      "en": "Helps us find the problem. Never your diary, names, photos or dates. This is exactly what is sent:",
+      "current": "문제를 찾는 데 도움이 돼요. 일기, 이름, 사진, 날짜는 포함되지 않아요. 전송되는 내용은 다음과 같아요:",
+      "reviewed": "문제를 찾는 데 도움이 돼요. 일기, 이름, 사진, 날짜는 포함되지 않아요. 전송되는 내용은 다음과 같아요:",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.send",
+      "en": "Send",
+      "current": "보내기",
+      "reviewed": "보내기",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.count",
+      "en": "{n}/{max}",
+      "current": "{n}/{max}",
+      "reviewed": "{n}/{max}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.titleError",
+      "en": "Add a title (up to {max} characters).",
+      "current": "제목을 입력해 주세요 (최대 {max}자).",
+      "reviewed": "제목을 입력해 주세요 (최대 {max}자).",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.bodyError",
+      "en": "Write a message (up to {max} characters).",
+      "current": "내용을 입력해 주세요 (최대 {max}자).",
+      "reviewed": "내용을 입력해 주세요 (최대 {max}자).",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.sent",
+      "en": "Sent. Your reference code is {code}",
+      "current": "전송했어요. 참조 코드는 {code}입니다",
+      "reviewed": "전송했어요. 참조 코드는 {code}입니다",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.saved",
+      "en": "Saved. It will send when you're online.",
+      "current": "저장했어요. 온라인이 되면 전송돼요.",
+      "reviewed": "저장했어요. 온라인이 되면 전송돼요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.reports",
+      "en": "Your reports",
+      "current": "내 신고 내역",
+      "reviewed": "내 신고 내역",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.waiting",
+      "en": "Waiting to send",
+      "current": "전송 대기 중",
+      "reviewed": "전송 대기 중",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.failed",
+      "en": "Couldn't send",
+      "current": "전송하지 못했어요",
+      "reviewed": "전송하지 못했어요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#feedback.stepsError",
+      "en": "Steps are too long (up to {max} characters).",
+      "current": "단계 설명이 너무 길어요 (최대 {max}자).",
+      "reviewed": "단계 설명이 너무 길어요 (최대 {max}자).",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#update.title",
+      "en": "Update needed",
+      "current": "업데이트가 필요해요",
+      "reviewed": "업데이트가 필요해요",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#update.body",
+      "en": "This version of Baby Journal no longer works. Please update to keep going.",
+      "current": "이 버전의 Baby Journal은 더 이상 사용할 수 없어요. 계속하려면 업데이트해 주세요.",
+      "reviewed": "이 버전의 Baby Journal은 더 이상 사용할 수 없어요. 계속하려면 업데이트해 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#update.safe",
+      "en": "Your diary is safe on this phone.",
+      "current": "일기는 이 휴대폰에 안전하게 저장되어 있어요.",
+      "reviewed": "일기는 이 휴대폰에 안전하게 저장되어 있어요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#update.button",
+      "en": "Update",
+      "current": "업데이트",
+      "reviewed": "업데이트",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#update.storeError",
+      "en": "Couldn't open the store. Search for Colly there.",
+      "current": "스토어를 열 수 없어요. 스토어에서 Colly를 검색해 주세요.",
+      "reviewed": "스토어를 열 수 없어요. 스토어에서 Colly를 검색해 주세요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#announcement.title",
+      "en": "News from Baby Journal",
+      "current": "Baby Journal 소식",
+      "reviewed": "Baby Journal 소식",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/ko.ts#announcement.dismiss",
+      "en": "Got it",
+      "current": "확인",
+      "reviewed": "확인",
+      "comment": ""
+    },
+    {
+      "id": "mobile/locales/ko.json#ios/NSPhotoLibraryUsageDescription",
+      "context": "iPhone permission question",
+      "en": "Baby Journal uses your photos so you can add them to diary entries or attach a screenshot to feedback. Diary photos are never uploaded.",
+      "current": "일기에 사진을 추가하거나 의견에 스크린샷을 첨부할 수 있도록 사진에 접근해요. 일기 사진은 절대 업로드하지 않아요.",
+      "reviewed": "일기에 사진을 추가하거나 의견에 스크린샷을 첨부할 수 있도록 사진에 접근해요. 일기 사진은 절대 업로드하지 않아요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/locales/ko.json#ios/NSMicrophoneUsageDescription",
+      "context": "iPhone permission question",
+      "en": "Baby Journal uses the microphone so you can record voice notes. Baby Journal doesn't upload them.",
+      "current": "음성 메모를 녹음할 수 있도록 마이크를 사용해요. Baby Journal은 업로드하지 않아요.",
+      "reviewed": "음성 메모를 녹음할 수 있도록 마이크를 사용해요. Baby Journal은 업로드하지 않아요.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/locales/ko.json#ios/NSFaceIDUsageDescription",
+      "context": "iPhone permission question",
+      "en": "Baby Journal uses Face ID to unlock your diary when the app lock is on.",
+      "current": "앱 잠금이 켜져 있으면 Baby Journal이 Face ID로 일기 잠금을 해제합니다.",
+      "reviewed": "앱 잠금이 켜져 있으면 Baby Journal이 Face ID로 일기 잠금을 해제합니다.",
+      "comment": ""
+    }
+  ]
+}

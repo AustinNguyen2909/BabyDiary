@@ -1,0 +1,496 @@
+{
+  "reviewer": "Clinician who knows the vaccine schedule in United States",
+  "howTo": "Change only `reviewed`. Use `comment` or `notes` for questions. Keep words in {braces}, and never change `id` or `current`. Fill in `reviewedBy` and `reviewedOn` when done.",
+  "questions": [
+    "Does this match the current national schedule? Write missing or removed doses in `notes`."
+  ],
+  "source": "https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-notes.html",
+  "reviewedBy": "",
+  "reviewedOn": "",
+  "notes": "",
+  "items": [
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/0/name",
+      "context": "vaccine name",
+      "current": "Hepatitis B (dose 1)",
+      "reviewed": "Hepatitis B (dose 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/0/ageWeeks",
+      "context": "Hepatitis B (dose 1): age when due, in weeks after birth",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/0/windowWeeks",
+      "context": "Hepatitis B (dose 1): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/1/name",
+      "context": "vaccine name",
+      "current": "Hepatitis B (dose 2)",
+      "reviewed": "Hepatitis B (dose 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/1/ageWeeks",
+      "context": "Hepatitis B (dose 2): age when due, in weeks after birth",
+      "current": 4,
+      "reviewed": 4,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/1/windowWeeks",
+      "context": "Hepatitis B (dose 2): length of the recommended window, in weeks",
+      "current": 5,
+      "reviewed": 5,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/2/name",
+      "context": "vaccine name",
+      "current": "Rotavirus (dose 1)",
+      "reviewed": "Rotavirus (dose 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/2/ageWeeks",
+      "context": "Rotavirus (dose 1): age when due, in weeks after birth",
+      "current": 9,
+      "reviewed": 9,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/2/windowWeeks",
+      "context": "Rotavirus (dose 1): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/3/name",
+      "context": "vaccine name",
+      "current": "DTaP (dose 1)",
+      "reviewed": "DTaP (dose 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/3/ageWeeks",
+      "context": "DTaP (dose 1): age when due, in weeks after birth",
+      "current": 9,
+      "reviewed": 9,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/3/windowWeeks",
+      "context": "DTaP (dose 1): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/4/name",
+      "context": "vaccine name",
+      "current": "Hib (dose 1)",
+      "reviewed": "Hib (dose 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/4/ageWeeks",
+      "context": "Hib (dose 1): age when due, in weeks after birth",
+      "current": 9,
+      "reviewed": 9,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/4/windowWeeks",
+      "context": "Hib (dose 1): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/5/name",
+      "context": "vaccine name",
+      "current": "Pneumococcal (dose 1)",
+      "reviewed": "Pneumococcal (dose 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/5/ageWeeks",
+      "context": "Pneumococcal (dose 1): age when due, in weeks after birth",
+      "current": 9,
+      "reviewed": 9,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/5/windowWeeks",
+      "context": "Pneumococcal (dose 1): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/6/name",
+      "context": "vaccine name",
+      "current": "Polio (dose 1)",
+      "reviewed": "Polio (dose 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/6/ageWeeks",
+      "context": "Polio (dose 1): age when due, in weeks after birth",
+      "current": 9,
+      "reviewed": 9,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/6/windowWeeks",
+      "context": "Polio (dose 1): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/7/name",
+      "context": "vaccine name",
+      "current": "Rotavirus (dose 2)",
+      "reviewed": "Rotavirus (dose 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/7/ageWeeks",
+      "context": "Rotavirus (dose 2): age when due, in weeks after birth",
+      "current": 17,
+      "reviewed": 17,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/7/windowWeeks",
+      "context": "Rotavirus (dose 2): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/8/name",
+      "context": "vaccine name",
+      "current": "DTaP (dose 2)",
+      "reviewed": "DTaP (dose 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/8/ageWeeks",
+      "context": "DTaP (dose 2): age when due, in weeks after birth",
+      "current": 17,
+      "reviewed": 17,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/8/windowWeeks",
+      "context": "DTaP (dose 2): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/9/name",
+      "context": "vaccine name",
+      "current": "Hib (dose 2)",
+      "reviewed": "Hib (dose 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/9/ageWeeks",
+      "context": "Hib (dose 2): age when due, in weeks after birth",
+      "current": 17,
+      "reviewed": 17,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/9/windowWeeks",
+      "context": "Hib (dose 2): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/10/name",
+      "context": "vaccine name",
+      "current": "Pneumococcal (dose 2)",
+      "reviewed": "Pneumococcal (dose 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/10/ageWeeks",
+      "context": "Pneumococcal (dose 2): age when due, in weeks after birth",
+      "current": 17,
+      "reviewed": 17,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/10/windowWeeks",
+      "context": "Pneumococcal (dose 2): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/11/name",
+      "context": "vaccine name",
+      "current": "Polio (dose 2)",
+      "reviewed": "Polio (dose 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/11/ageWeeks",
+      "context": "Polio (dose 2): age when due, in weeks after birth",
+      "current": 17,
+      "reviewed": 17,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/11/windowWeeks",
+      "context": "Polio (dose 2): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/12/name",
+      "context": "vaccine name",
+      "current": "Hepatitis B (dose 3)",
+      "reviewed": "Hepatitis B (dose 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/12/ageWeeks",
+      "context": "Hepatitis B (dose 3): age when due, in weeks after birth",
+      "current": 26,
+      "reviewed": 26,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/12/windowWeeks",
+      "context": "Hepatitis B (dose 3): length of the recommended window, in weeks",
+      "current": 52,
+      "reviewed": 52,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/13/name",
+      "context": "vaccine name",
+      "current": "DTaP (dose 3)",
+      "reviewed": "DTaP (dose 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/13/ageWeeks",
+      "context": "DTaP (dose 3): age when due, in weeks after birth",
+      "current": 26,
+      "reviewed": 26,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/13/windowWeeks",
+      "context": "DTaP (dose 3): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/14/name",
+      "context": "vaccine name",
+      "current": "Pneumococcal (dose 3)",
+      "reviewed": "Pneumococcal (dose 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/14/ageWeeks",
+      "context": "Pneumococcal (dose 3): age when due, in weeks after birth",
+      "current": 26,
+      "reviewed": 26,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/14/windowWeeks",
+      "context": "Pneumococcal (dose 3): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/15/name",
+      "context": "vaccine name",
+      "current": "Polio (dose 3)",
+      "reviewed": "Polio (dose 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/15/ageWeeks",
+      "context": "Polio (dose 3): age when due, in weeks after birth",
+      "current": 26,
+      "reviewed": 26,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/15/windowWeeks",
+      "context": "Polio (dose 3): length of the recommended window, in weeks",
+      "current": 52,
+      "reviewed": 52,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/16/name",
+      "context": "vaccine name",
+      "current": "Hib (booster)",
+      "reviewed": "Hib (booster)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/16/ageWeeks",
+      "context": "Hib (booster): age when due, in weeks after birth",
+      "current": 52,
+      "reviewed": 52,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/16/windowWeeks",
+      "context": "Hib (booster): length of the recommended window, in weeks",
+      "current": 13,
+      "reviewed": 13,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/17/name",
+      "context": "vaccine name",
+      "current": "Pneumococcal (dose 4)",
+      "reviewed": "Pneumococcal (dose 4)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/17/ageWeeks",
+      "context": "Pneumococcal (dose 4): age when due, in weeks after birth",
+      "current": 52,
+      "reviewed": 52,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/17/windowWeeks",
+      "context": "Pneumococcal (dose 4): length of the recommended window, in weeks",
+      "current": 13,
+      "reviewed": 13,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/18/name",
+      "context": "vaccine name",
+      "current": "MMR (dose 1)",
+      "reviewed": "MMR (dose 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/18/ageWeeks",
+      "context": "MMR (dose 1): age when due, in weeks after birth",
+      "current": 52,
+      "reviewed": 52,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/18/windowWeeks",
+      "context": "MMR (dose 1): length of the recommended window, in weeks",
+      "current": 13,
+      "reviewed": 13,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/19/name",
+      "context": "vaccine name",
+      "current": "Chickenpox (dose 1)",
+      "reviewed": "Chickenpox (dose 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/19/ageWeeks",
+      "context": "Chickenpox (dose 1): age when due, in weeks after birth",
+      "current": 52,
+      "reviewed": 52,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/19/windowWeeks",
+      "context": "Chickenpox (dose 1): length of the recommended window, in weeks",
+      "current": 13,
+      "reviewed": 13,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/20/name",
+      "context": "vaccine name",
+      "current": "Hepatitis A (dose 1)",
+      "reviewed": "Hepatitis A (dose 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/20/ageWeeks",
+      "context": "Hepatitis A (dose 1): age when due, in weeks after birth",
+      "current": 52,
+      "reviewed": 52,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/20/windowWeeks",
+      "context": "Hepatitis A (dose 1): length of the recommended window, in weeks",
+      "current": 48,
+      "reviewed": 48,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/21/name",
+      "context": "vaccine name",
+      "current": "DTaP (dose 4)",
+      "reviewed": "DTaP (dose 4)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/21/ageWeeks",
+      "context": "DTaP (dose 4): age when due, in weeks after birth",
+      "current": 65,
+      "reviewed": 65,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/21/windowWeeks",
+      "context": "DTaP (dose 4): length of the recommended window, in weeks",
+      "current": 13,
+      "reviewed": 13,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/22/name",
+      "context": "vaccine name",
+      "current": "Hepatitis A (dose 2)",
+      "reviewed": "Hepatitis A (dose 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/22/ageWeeks",
+      "context": "Hepatitis A (dose 2): age when due, in weeks after birth",
+      "current": 78,
+      "reviewed": 78,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/US_CDC.json#items/22/windowWeeks",
+      "context": "Hepatitis A (dose 2): length of the recommended window, in weeks",
+      "current": 22,
+      "reviewed": 22,
+      "comment": ""
+    }
+  ]
+}

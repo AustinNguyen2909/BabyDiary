@@ -1,0 +1,2780 @@
+{
+  "reviewer": "Native Spanish speaker",
+  "howTo": "Change only `reviewed`. Use `comment` or `notes` for questions. Keep words in {braces}, and never change `id` or `current`. Fill in `reviewedBy` and `reviewedOn` when done.",
+  "questions": [
+    "Is it correct, natural and warm for a new parent?"
+  ],
+  "reviewedBy": "",
+  "reviewedOn": "",
+  "notes": "",
+  "items": [
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.cancel",
+      "en": "Cancel",
+      "current": "Cancelar",
+      "reviewed": "Cancelar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.switchHint",
+      "en": "Switch, edit or add a baby",
+      "current": "Cambiar, editar o añadir un bebé",
+      "reviewed": "Cambiar, editar o añadir un bebé",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#babyMenu.edit",
+      "en": "Edit {name}",
+      "current": "Editar a {name}",
+      "reviewed": "Editar a {name}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#editBaby.title",
+      "en": "Edit baby",
+      "current": "Editar bebé",
+      "reviewed": "Editar bebé",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#addBaby.title",
+      "en": "Add a baby",
+      "current": "Añadir un bebé",
+      "reviewed": "Añadir un bebé",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.forBaby",
+      "en": "For {name}",
+      "current": "Para {name}",
+      "reviewed": "Para {name}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.alsoFor",
+      "en": "Also save for {name}",
+      "current": "Guardar también para {name}",
+      "reviewed": "Guardar también para {name}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.save",
+      "en": "Save",
+      "current": "Guardar",
+      "reviewed": "Guardar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.back",
+      "en": "Back",
+      "current": "Atrás",
+      "reviewed": "Atrás",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.clear",
+      "en": "Clear",
+      "current": "Borrar texto",
+      "reviewed": "Borrar texto",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.loading",
+      "en": "Loading",
+      "current": "Cargando",
+      "reviewed": "Cargando",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.delete",
+      "en": "Delete",
+      "current": "Eliminar",
+      "reviewed": "Eliminar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.play",
+      "en": "Play",
+      "current": "Reproducir",
+      "reviewed": "Reproducir",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.pause",
+      "en": "Pause",
+      "current": "Pausar",
+      "reviewed": "Pausar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.date",
+      "en": "Date",
+      "current": "Fecha",
+      "reviewed": "Fecha",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.note",
+      "en": "Note",
+      "current": "Nota",
+      "reviewed": "Nota",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.babyName",
+      "en": "Baby's name",
+      "current": "Nombre del bebé",
+      "reviewed": "Nombre del bebé",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.namePlaceholder",
+      "en": "What do you call your baby?",
+      "current": "¿Cómo llamas a tu bebé?",
+      "reviewed": "¿Cómo llamas a tu bebé?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.notePlaceholder",
+      "en": "Anything you want to remember",
+      "current": "Lo que quieras recordar",
+      "reviewed": "Lo que quieras recordar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.example",
+      "en": "e.g. {value}",
+      "current": "p. ej., {value}",
+      "reviewed": "p. ej., {value}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.birthDate",
+      "en": "Birth date",
+      "current": "Fecha de nacimiento",
+      "reviewed": "Fecha de nacimiento",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.dueDate",
+      "en": "Due date",
+      "current": "Fecha probable de parto",
+      "reviewed": "Fecha probable de parto",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.addDueDate",
+      "en": "Add due date",
+      "current": "Añadir fecha probable de parto",
+      "reviewed": "Añadir fecha probable de parto",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.country",
+      "en": "Country",
+      "current": "País",
+      "reviewed": "País",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#country.US",
+      "en": "United States",
+      "current": "Estados Unidos",
+      "reviewed": "Estados Unidos",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#country.GB",
+      "en": "United Kingdom",
+      "current": "Reino Unido",
+      "reviewed": "Reino Unido",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#country.VN",
+      "en": "Vietnam",
+      "current": "Vietnam",
+      "reviewed": "Vietnam",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#country.AU",
+      "en": "Australia",
+      "current": "Australia",
+      "reviewed": "Australia",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.language",
+      "en": "Language",
+      "current": "Idioma",
+      "reviewed": "Idioma",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.countryWhy",
+      "en": "Used to pick your baby's vaccine schedule and reminders.",
+      "current": "Se usa para elegir el calendario de vacunas y los recordatorios de tu bebé.",
+      "reviewed": "Se usa para elegir el calendario de vacunas y los recordatorios de tu bebé.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.close",
+      "en": "Close",
+      "current": "Cerrar",
+      "reviewed": "Cerrar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.other",
+      "en": "Other",
+      "current": "Otro",
+      "reviewed": "Otro",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.leaps",
+      "en": "Show developmental leap windows",
+      "current": "Mostrar etapas de desarrollo",
+      "reviewed": "Mostrar etapas de desarrollo",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.nameRequired",
+      "en": "Please enter a name",
+      "current": "Escribe un nombre",
+      "reviewed": "Escribe un nombre",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.saveFailed",
+      "en": "Couldn't save. Please try again.",
+      "current": "No se pudo guardar. Inténtalo de nuevo.",
+      "reviewed": "No se pudo guardar. Inténtalo de nuevo.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.dateRange",
+      "en": "Choose a date between {from} and today.",
+      "current": "Elige una fecha entre {from} y hoy.",
+      "reviewed": "Elige una fecha entre {from} y hoy.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#common.voiceNote",
+      "en": "voice note",
+      "current": "nota de voz",
+      "reviewed": "nota de voz",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#voice.play",
+      "en": "Play voice note",
+      "current": "Reproducir nota de voz",
+      "reviewed": "Reproducir nota de voz",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#voice.pause",
+      "en": "Pause voice note",
+      "current": "Pausar nota de voz",
+      "reviewed": "Pausar nota de voz",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#voice.delete",
+      "en": "Delete voice note",
+      "current": "Eliminar nota de voz",
+      "reviewed": "Eliminar nota de voz",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#age.week_one",
+      "en": "{count} week",
+      "current": "{count} semana",
+      "reviewed": "{count} semana",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#age.week_other",
+      "en": "{count} weeks",
+      "current": "{count} semanas",
+      "reviewed": "{count} semanas",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#age.day_one",
+      "en": "{count} day",
+      "current": "{count} día",
+      "reviewed": "{count} día",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#age.day_other",
+      "en": "{count} days",
+      "current": "{count} días",
+      "reviewed": "{count} días",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#age.month_one",
+      "en": "{count} month",
+      "current": "{count} mes",
+      "reviewed": "{count} mes",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#age.month_other",
+      "en": "{count} months",
+      "current": "{count} meses",
+      "reviewed": "{count} meses",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#age.sep",
+      "en": ", ",
+      "current": ", ",
+      "reviewed": ", ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#age.adjusted",
+      "en": "Adjusted: {age}",
+      "current": "Edad corregida: {age}",
+      "reviewed": "Edad corregida: {age}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#age.wasOld",
+      "en": "{name} was {age} old",
+      "current": "{name} tenía {age}",
+      "reviewed": "{name} tenía {age}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#cat.diary",
+      "en": "Diary",
+      "current": "Diario",
+      "reviewed": "Diario",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#cat.milestone",
+      "en": "Milestone",
+      "current": "Hito",
+      "reviewed": "Hito",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#cat.vaccine",
+      "en": "Vaccine",
+      "current": "Vacuna",
+      "reviewed": "Vacuna",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#cat.health",
+      "en": "Health",
+      "current": "Salud",
+      "reviewed": "Salud",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#milestone.firstSmile",
+      "en": "First smile",
+      "current": "Primera sonrisa",
+      "reviewed": "Primera sonrisa",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#milestone.rolledOver",
+      "en": "Rolled over",
+      "current": "Se dio vuelta",
+      "reviewed": "Se dio vuelta",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#milestone.satUp",
+      "en": "Sat up",
+      "current": "Se sentó",
+      "reviewed": "Se sentó",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#milestone.firstTooth",
+      "en": "First tooth",
+      "current": "Primer diente",
+      "reviewed": "Primer diente",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#milestone.crawled",
+      "en": "Crawled",
+      "current": "Gateó",
+      "reviewed": "Gateó",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#milestone.firstWord",
+      "en": "First word",
+      "current": "Primera palabra",
+      "reviewed": "Primera palabra",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#milestone.firstSteps",
+      "en": "First steps",
+      "current": "Primeros pasos",
+      "reviewed": "Primeros pasos",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#milestone.firstSolids",
+      "en": "First solids",
+      "current": "Primeros sólidos",
+      "reviewed": "Primeros sólidos",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#tab.home",
+      "en": "Home",
+      "current": "Inicio",
+      "reviewed": "Inicio",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#tab.calendar",
+      "en": "Calendar",
+      "current": "Calendario",
+      "reviewed": "Calendario",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#tab.add",
+      "en": "Add a memory",
+      "current": "Añadir un recuerdo",
+      "reviewed": "Añadir un recuerdo",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#add.event",
+      "en": "Event",
+      "current": "Evento",
+      "reviewed": "Evento",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#root.openError",
+      "en": "Couldn't open your diary. Please restart the app.",
+      "current": "No pudimos abrir tu diario. Reinicia la app.",
+      "reviewed": "No pudimos abrir tu diario. Reinicia la app.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.settings",
+      "en": "Settings",
+      "current": "Ajustes",
+      "reviewed": "Ajustes",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.ageHintAdjusted",
+      "en": "Double tap to show adjusted age",
+      "current": "Toca dos veces para ver la edad corregida",
+      "reviewed": "Toca dos veces para ver la edad corregida",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.ageHintChronological",
+      "en": "Double tap to show chronological age",
+      "current": "Toca dos veces para ver la edad cronológica",
+      "reviewed": "Toca dos veces para ver la edad cronológica",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.vaccinesCatchUp",
+      "en": "Vaccines to catch up on",
+      "current": "Vacunas por ponerse al día",
+      "reviewed": "Vacunas por ponerse al día",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.vaccinesSoon",
+      "en": "Vaccines due soon",
+      "current": "Vacunas próximas",
+      "reviewed": "Vacunas próximas",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.recommendedFrom",
+      "en": "Recommended from {date}",
+      "current": "Recomendada desde el {date}",
+      "reviewed": "Recomendada desde el {date}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.dueToday",
+      "en": "Due today",
+      "current": "Para hoy",
+      "reviewed": "Para hoy",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.dueIn_one",
+      "en": "Due in {count} day",
+      "current": "Falta {count} día",
+      "reviewed": "Falta {count} día",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.dueIn_other",
+      "en": "Due in {count} days",
+      "current": "Faltan {count} días",
+      "reviewed": "Faltan {count} días",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.logDone",
+      "en": "Log done",
+      "current": "Marcar hecha",
+      "reviewed": "Marcar hecha",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.phaseEyebrow",
+      "en": "Week {week} · Developmental phase",
+      "current": "Semana {week} · Etapa de desarrollo",
+      "reviewed": "Semana {week} · Etapa de desarrollo",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.noticeHeading",
+      "en": "What you might notice",
+      "current": "Lo que podrías notar",
+      "reviewed": "Lo que podrías notar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.supportHeading",
+      "en": "Simple ways to support",
+      "current": "Formas sencillas de acompañar",
+      "reviewed": "Formas sencillas de acompañar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.hideDetails",
+      "en": "Hide details",
+      "current": "Ocultar detalles",
+      "reviewed": "Ocultar detalles",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.showDetails",
+      "en": "What you might notice · Ways to support",
+      "current": "Lo que podrías notar · Cómo acompañar",
+      "reviewed": "Lo que podrías notar · Cómo acompañar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.focusSection",
+      "en": "What to pay attention to",
+      "current": "A qué prestar atención",
+      "reviewed": "A qué prestar atención",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.focusSafety",
+      "en": "Safety",
+      "current": "Seguridad",
+      "reviewed": "Seguridad",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.focusPlay",
+      "en": "Play",
+      "current": "Juego",
+      "reviewed": "Juego",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.focusHealth",
+      "en": "Health",
+      "current": "Salud",
+      "reviewed": "Salud",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.hideWeek",
+      "en": "Hide for this week",
+      "current": "Ocultar esta semana",
+      "reviewed": "Ocultar esta semana",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.recentMemory",
+      "en": "Recent memory",
+      "current": "Recuerdo reciente",
+      "reviewed": "Recuerdo reciente",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.memoryPhoto",
+      "en": "Memory photo",
+      "current": "Foto del recuerdo",
+      "reviewed": "Foto del recuerdo",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.voiceNote",
+      "en": "Voice note · {duration}",
+      "current": "Nota de voz · {duration}",
+      "reviewed": "Nota de voz · {duration}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.addToday",
+      "en": "Add today's note",
+      "current": "Añadir nota de hoy",
+      "reviewed": "Añadir nota de hoy",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.otdTitle",
+      "en": "On this day",
+      "current": "Un día como hoy",
+      "reviewed": "Un día como hoy",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.otdMonths_one",
+      "en": "{count} month ago",
+      "current": "Hace {count} mes",
+      "reviewed": "Hace {count} mes",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.otdMonths_other",
+      "en": "{count} months ago",
+      "current": "Hace {count} meses",
+      "reviewed": "Hace {count} meses",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.otdYears_one",
+      "en": "{count} year ago",
+      "current": "Hace {count} año",
+      "reviewed": "Hace {count} año",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.otdYears_other",
+      "en": "{count} years ago",
+      "current": "Hace {count} años",
+      "reviewed": "Hace {count} años",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.monthDayMonths_one",
+      "en": "{name} is {count} month today",
+      "current": "{name} cumple {count} mes hoy",
+      "reviewed": "{name} cumple {count} mes hoy",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.monthDayMonths_other",
+      "en": "{name} is {count} months today",
+      "current": "{name} cumple {count} meses hoy",
+      "reviewed": "{name} cumple {count} meses hoy",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.monthDayYears_one",
+      "en": "{name} is {count} year today",
+      "current": "{name} cumple {count} año hoy",
+      "reviewed": "{name} cumple {count} año hoy",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.monthDayYears_other",
+      "en": "{name} is {count} years today",
+      "current": "{name} cumple {count} años hoy",
+      "reviewed": "{name} cumple {count} años hoy",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.monthDayPhoto",
+      "en": "Take this month's photo",
+      "current": "Hacer la foto de este mes",
+      "reviewed": "Hacer la foto de este mes",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#cal.filterAll",
+      "en": "All",
+      "current": "Todo",
+      "reviewed": "Todo",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#cal.filterMilestone",
+      "en": "Milestones",
+      "current": "Hitos",
+      "reviewed": "Hitos",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#cal.filterVaccine",
+      "en": "Vaccines",
+      "current": "Vacunas",
+      "reviewed": "Vacunas",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#cal.filterHealth",
+      "en": "Health",
+      "current": "Salud",
+      "reviewed": "Salud",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#cal.filterDiary",
+      "en": "Diary",
+      "current": "Diario",
+      "reviewed": "Diario",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#cal.filterPhotos",
+      "en": "With photos",
+      "current": "Con fotos",
+      "reviewed": "Con fotos",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#cal.filter",
+      "en": "Filter",
+      "current": "Filtrar",
+      "reviewed": "Filtrar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#cal.birthday",
+      "en": "{name}'s birthday",
+      "current": "Cumpleaños de {name}",
+      "reviewed": "Cumpleaños de {name}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#cal.conception",
+      "en": "Estimated conception",
+      "current": "Concepción estimada",
+      "reviewed": "Concepción estimada",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#cal.vaccineDue",
+      "en": "Vaccine due",
+      "current": "Vacuna prevista",
+      "reviewed": "Vacuna prevista",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#cal.entries_one",
+      "en": "{count} entry",
+      "current": "{count} entrada",
+      "reviewed": "{count} entrada",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#cal.entries_other",
+      "en": "{count} entries",
+      "current": "{count} entradas",
+      "reviewed": "{count} entradas",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#search.title",
+      "en": "Search",
+      "current": "Buscar",
+      "reviewed": "Buscar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#search.placeholder",
+      "en": "Search notes and milestones",
+      "current": "Buscar notas e hitos",
+      "reviewed": "Buscar notas e hitos",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#search.open",
+      "en": "Search",
+      "current": "Buscar",
+      "reviewed": "Buscar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#search.age",
+      "en": "Age",
+      "current": "Edad",
+      "reviewed": "Edad",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#search.anyAge",
+      "en": "Any age",
+      "current": "Cualquier edad",
+      "reviewed": "Cualquier edad",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#search.empty",
+      "en": "No entries match",
+      "current": "Ninguna entrada coincide",
+      "reviewed": "Ninguna entrada coincide",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#firsts.title",
+      "en": "Firsts",
+      "current": "Primeras veces",
+      "reviewed": "Primeras veces",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#firsts.open",
+      "en": "Firsts",
+      "current": "Primeras veces",
+      "reviewed": "Primeras veces",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#firsts.empty",
+      "en": "Milestones you log will appear here, oldest first.",
+      "current": "Los hitos que registres aparecerán aquí, una pequeña historia de primeras veces.",
+      "reviewed": "Los hitos que registres aparecerán aquí, una pequeña historia de primeras veces.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#day.empty",
+      "en": "Nothing saved for this day yet.",
+      "current": "Todavía no hay nada guardado para este día.",
+      "reviewed": "Todavía no hay nada guardado para este día.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#day.emptySub",
+      "en": "Quiet days are part of growing too.",
+      "current": "Los días tranquilos también son parte de crecer.",
+      "reviewed": "Los días tranquilos también son parte de crecer.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#day.add",
+      "en": "Add to this day",
+      "current": "Añadir a este día",
+      "reviewed": "Añadir a este día",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#day.editEntry",
+      "en": "Edit {category} entry",
+      "current": "Editar entrada de {category}",
+      "reviewed": "Editar entrada de {category}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#day.beforeBirth",
+      "en": "{age} before {name} was born",
+      "current": "{age} antes de que naciera {name}",
+      "reviewed": "{age} antes de que naciera {name}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#day.vaccinesDue",
+      "en": "Vaccines due on this day",
+      "current": "Vacunas previstas para este día",
+      "reviewed": "Vacunas previstas para este día",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.new",
+      "en": "New entry",
+      "current": "Nueva entrada",
+      "reviewed": "Nueva entrada",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.edit",
+      "en": "Edit entry",
+      "current": "Editar entrada",
+      "reviewed": "Editar entrada",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.notePlaceholder",
+      "en": "What happened today?",
+      "current": "¿Qué pasó hoy?",
+      "reviewed": "¿Qué pasó hoy?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.photo",
+      "en": "Photo {n}",
+      "current": "Foto {n}",
+      "reviewed": "Foto {n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.removePhoto",
+      "en": "Remove photo {n}",
+      "current": "Quitar foto {n}",
+      "reviewed": "Quitar foto {n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.addPhotos",
+      "en": "Add photos",
+      "current": "Añadir fotos",
+      "reviewed": "Añadir fotos",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.recording",
+      "en": "Recording",
+      "current": "Grabando",
+      "reviewed": "Grabando",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.stop",
+      "en": "Stop",
+      "current": "Parar",
+      "reviewed": "Parar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.stopRecording",
+      "en": "Stop recording",
+      "current": "Parar grabación",
+      "reviewed": "Parar grabación",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.record",
+      "en": "Record a voice note",
+      "current": "Grabar una nota de voz",
+      "reviewed": "Grabar una nota de voz",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.tapToStart",
+      "en": "Tap to start",
+      "current": "Toca para empezar",
+      "reviewed": "Toca para empezar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.voiceLimit",
+      "en": "Up to {n} min",
+      "current": "Hasta {n} min",
+      "reviewed": "Hasta {n} min",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#viewer.count",
+      "en": "{n} of {total}",
+      "current": "{n} de {total}",
+      "reviewed": "{n} de {total}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.micOff",
+      "en": "The microphone is off for Baby Journal. You can turn it on in Settings to record voice notes.",
+      "current": "El micrófono está desactivado para Baby Journal. Puedes activarlo en Ajustes para grabar notas de voz.",
+      "reviewed": "El micrófono está desactivado para Baby Journal. Puedes activarlo en Ajustes para grabar notas de voz.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.errLoad",
+      "en": "Couldn't load this entry.",
+      "current": "No pudimos cargar esta entrada.",
+      "reviewed": "No pudimos cargar esta entrada.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.errPhotos",
+      "en": "Couldn't open your photos. Please try again.",
+      "current": "No pudimos abrir tus fotos. Inténtalo de nuevo.",
+      "reviewed": "No pudimos abrir tus fotos. Inténtalo de nuevo.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.errRecordStart",
+      "en": "Couldn't start recording. Please try again.",
+      "current": "No pudimos iniciar la grabación. Inténtalo de nuevo.",
+      "reviewed": "No pudimos iniciar la grabación. Inténtalo de nuevo.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.errRecordSave",
+      "en": "Couldn't save the recording. Please try again.",
+      "current": "No pudimos guardar la grabación. Inténtalo de nuevo.",
+      "reviewed": "No pudimos guardar la grabación. Inténtalo de nuevo.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.errMedia",
+      "en": "That photo or voice note couldn't be added. Please try again.",
+      "current": "No pudimos añadir esa foto o nota de voz. Inténtalo de nuevo.",
+      "reviewed": "No pudimos añadir esa foto o nota de voz. Inténtalo de nuevo.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.errDelete",
+      "en": "Couldn't delete. Please try again.",
+      "current": "No se pudo eliminar. Inténtalo de nuevo.",
+      "reviewed": "No se pudo eliminar. Inténtalo de nuevo.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.savedTitle",
+      "en": "Saved",
+      "current": "Guardado",
+      "reviewed": "Guardado",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.partialPhotos_one",
+      "en": "One photo couldn't be added.",
+      "current": "No se pudo añadir una foto.",
+      "reviewed": "No se pudo añadir una foto.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.partialPhotos_other",
+      "en": "{count} photos couldn't be added.",
+      "current": "No se pudieron añadir {count} fotos.",
+      "reviewed": "No se pudieron añadir {count} fotos.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.partialVoice",
+      "en": "The voice note couldn't be added.",
+      "current": "No se pudo añadir la nota de voz.",
+      "reviewed": "No se pudo añadir la nota de voz.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.partialBoth_one",
+      "en": "One photo and the voice note couldn't be added.",
+      "current": "No se pudieron añadir una foto y la nota de voz.",
+      "reviewed": "No se pudieron añadir una foto y la nota de voz.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.partialBoth_other",
+      "en": "{count} photos and the voice note couldn't be added.",
+      "current": "No se pudieron añadir {count} fotos y la nota de voz.",
+      "reviewed": "No se pudieron añadir {count} fotos y la nota de voz.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.deleteEntry",
+      "en": "Delete entry",
+      "current": "Eliminar entrada",
+      "reviewed": "Eliminar entrada",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.deleteTitle",
+      "en": "Delete this entry?",
+      "current": "¿Eliminar esta entrada?",
+      "reviewed": "¿Eliminar esta entrada?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#compose.deleteBody",
+      "en": "The note, photos and voice note will be removed from this device.",
+      "current": "La nota, las fotos y la nota de voz se quitarán de este dispositivo.",
+      "reviewed": "La nota, las fotos y la nota de voz se quitarán de este dispositivo.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#draft.restored",
+      "en": "Draft restored",
+      "current": "Borrador restaurado",
+      "reviewed": "Borrador restaurado",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#draft.discard",
+      "en": "Discard",
+      "current": "Descartar",
+      "reviewed": "Descartar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#draft.choiceTitle",
+      "en": "You have an unfinished entry",
+      "current": "Tienes una entrada sin terminar",
+      "reviewed": "Tienes una entrada sin terminar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#draft.choiceBody",
+      "en": "From {date}. Continue it, or discard it to open this one.",
+      "current": "Del {date}. Continúala o descártala para abrir esta.",
+      "reviewed": "Del {date}. Continúala o descártala para abrir esta.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#draft.continue",
+      "en": "Continue draft",
+      "current": "Continuar borrador",
+      "reviewed": "Continuar borrador",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#draft.drop",
+      "en": "Discard draft",
+      "current": "Descartar borrador",
+      "reviewed": "Descartar borrador",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#vaccine.eyebrow",
+      "en": "Log immunization",
+      "current": "Registrar vacunación",
+      "reviewed": "Registrar vacunación",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#vaccine.title",
+      "en": "Log vaccines done",
+      "current": "Registrar vacunas puestas",
+      "reviewed": "Registrar vacunas puestas",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#vaccine.dateGiven",
+      "en": "Date given",
+      "current": "Fecha de aplicación",
+      "reviewed": "Fecha de aplicación",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#vaccine.note",
+      "en": "Note (optional)",
+      "current": "Nota (opcional)",
+      "reviewed": "Nota (opcional)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#vaccine.save",
+      "en": "Save record",
+      "current": "Guardar registro",
+      "reviewed": "Guardar registro",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#backup.title",
+      "en": "Keep a copy of your diary",
+      "current": "Guarda una copia de tu diario",
+      "reviewed": "Guarda una copia de tu diario",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#backup.bodyExported",
+      "en": "{n} new entries since your last export on {date}. Save a fresh copy somewhere safe.",
+      "current": "{n} entradas nuevas desde tu última exportación del {date}. Guarda una copia nueva en un lugar seguro.",
+      "reviewed": "{n} entradas nuevas desde tu última exportación del {date}. Guarda una copia nueva en un lugar seguro.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#backup.bodyNever",
+      "en": "You have {n} entries. Save a copy somewhere safe, in case this phone is lost.",
+      "current": "Tienes {n} entradas. Guarda una copia en un lugar seguro, por si pierdes este teléfono.",
+      "reviewed": "Tienes {n} entradas. Guarda una copia en un lugar seguro, por si pierdes este teléfono.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#onb.welcome",
+      "en": "Welcome",
+      "current": "Te damos la bienvenida",
+      "reviewed": "Te damos la bienvenida",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#onb.continue",
+      "en": "Continue",
+      "current": "Continuar",
+      "reviewed": "Continuar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#onb.remindTitle",
+      "en": "Remind me before vaccines?",
+      "current": "¿Quieres un aviso antes de las vacunas?",
+      "reviewed": "¿Quieres un aviso antes de las vacunas?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#onb.remindBody",
+      "en": "We'll send a gentle note a week before and the day before. Reminders are set on this phone and nothing is sent to us.",
+      "current": "Te enviaremos un recordatorio suave una semana antes y el día anterior. Los recordatorios se programan en este teléfono y no se nos envía nada.",
+      "reviewed": "Te enviaremos un recordatorio suave una semana antes y el día anterior. Los recordatorios se programan en este teléfono y no se nos envía nada.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#onb.remindYes",
+      "en": "Yes, remind me",
+      "current": "Sí, avísame",
+      "reviewed": "Sí, avísame",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#onb.notNow",
+      "en": "Not now",
+      "current": "Ahora no",
+      "reviewed": "Ahora no",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.allBabies",
+      "en": "For all babies",
+      "current": "Para todos los bebés",
+      "reviewed": "Para todos los bebés",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.yourData",
+      "en": "Your data",
+      "current": "Tus datos",
+      "reviewed": "Tus datos",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.exportShort",
+      "en": "Export",
+      "current": "Exportar",
+      "reviewed": "Exportar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.importShort",
+      "en": "Import",
+      "current": "Importar",
+      "reviewed": "Importar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.reminders",
+      "en": "Vaccine reminders",
+      "current": "Recordatorios de vacunas",
+      "reviewed": "Recordatorios de vacunas",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.remindersHelper",
+      "en": "A gentle note a week before and the day before.",
+      "current": "Un aviso suave una semana antes y el día anterior.",
+      "reviewed": "Un aviso suave una semana antes y el día anterior.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.notifOff",
+      "en": "Notifications are off in your phone's system settings.",
+      "current": "Las notificaciones están desactivadas en los ajustes del sistema.",
+      "reviewed": "Las notificaciones están desactivadas en los ajustes del sistema.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.bookTitle",
+      "en": "Memory book",
+      "current": "Libro de recuerdos",
+      "reviewed": "Libro de recuerdos",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.bookHelper",
+      "en": "A keepsake PDF of one year, a page per month, to share or print.",
+      "current": "Un PDF de recuerdo de un año, una página por mes, para compartir o imprimir.",
+      "reviewed": "Un PDF de recuerdo de un año, una página por mes, para compartir o imprimir.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.bookButton",
+      "en": "Create memory book",
+      "current": "Crear libro de recuerdos",
+      "reviewed": "Crear libro de recuerdos",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#book.title",
+      "en": "Memory book",
+      "current": "Libro de recuerdos",
+      "reviewed": "Libro de recuerdos",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#book.year",
+      "en": "Year {n}",
+      "current": "Año {n}",
+      "reviewed": "Año {n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#book.create",
+      "en": "Create",
+      "current": "Crear",
+      "reviewed": "Crear",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#book.busy",
+      "en": "Preparing month {n} of {total}",
+      "current": "Preparando el mes {n} de {total}",
+      "reviewed": "Preparando el mes {n} de {total}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#book.empty",
+      "en": "Nothing to put in a book for this year yet.",
+      "current": "Aún no hay nada para el libro de este año.",
+      "reviewed": "Aún no hay nada para el libro de este año.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#book.error",
+      "en": "Couldn't create the book right now. Please try again.",
+      "current": "No se pudo crear el libro ahora. Inténtalo de nuevo.",
+      "reviewed": "No se pudo crear el libro ahora. Inténtalo de nuevo.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#book.born",
+      "en": "Born {date}",
+      "current": "Nació el {date}",
+      "reviewed": "Nació el {date}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#book.firstMonth",
+      "en": "First month",
+      "current": "Primer mes",
+      "reviewed": "Primer mes",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#book.beforeBirth",
+      "en": "Before birth",
+      "current": "Antes de nacer",
+      "reviewed": "Antes de nacer",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#book.dialog",
+      "en": "Save your memory book",
+      "current": "Guardar tu libro de recuerdos",
+      "reviewed": "Guardar tu libro de recuerdos",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#book.voice_one",
+      "en": "{count} voice note recorded",
+      "current": "{count} nota de voz grabada",
+      "reviewed": "{count} nota de voz grabada",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#book.voice_other",
+      "en": "{count} voice notes recorded",
+      "current": "{count} notas de voz grabadas",
+      "reviewed": "{count} notas de voz grabadas",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.stays",
+      "en": "Your diary is kept on this phone. Baby Journal has no account and never sends it anywhere. Your phone's own backup may include it.",
+      "current": "Tu diario se guarda en este teléfono. Baby Journal no tiene cuentas y nunca lo envía a ningún sitio. La copia de seguridad del propio teléfono puede incluirlo.",
+      "reviewed": "Tu diario se guarda en este teléfono. Baby Journal no tiene cuentas y nunca lo envía a ningún sitio. La copia de seguridad del propio teléfono puede incluirlo.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#lock.setting",
+      "en": "App lock",
+      "current": "Bloqueo de la app",
+      "reviewed": "Bloqueo de la app",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#lock.limit",
+      "en": "This is a screen lock only. It does not encrypt your diary or exported backups.",
+      "current": "Es solo un bloqueo de pantalla. No cifra tu diario ni las copias de seguridad exportadas.",
+      "reviewed": "Es solo un bloqueo de pantalla. No cifra tu diario ni las copias de seguridad exportadas.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#consent.title",
+      "en": "Help improve Baby Journal?",
+      "current": "¿Ayudar a mejorar Baby Journal?",
+      "reviewed": "¿Ayudar a mejorar Baby Journal?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#consent.body",
+      "en": "Sends crash reports and anonymous usage. Never your diary, photos or your baby's details.",
+      "current": "Envía informes de fallos y un uso anónimo. Nunca tu diario, fotos ni los datos de tu bebé.",
+      "reviewed": "Envía informes de fallos y un uso anónimo. Nunca tu diario, fotos ni los datos de tu bebé.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#consent.yes",
+      "en": "Share",
+      "current": "Compartir",
+      "reviewed": "Compartir",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#consent.no",
+      "en": "Not now",
+      "current": "Ahora no",
+      "reviewed": "Ahora no",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#crash.title",
+      "en": "Baby Journal closed unexpectedly",
+      "current": "Baby Journal se cerró inesperadamente",
+      "reviewed": "Baby Journal se cerró inesperadamente",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#crash.sendBody",
+      "en": "Send the crash report? It never includes your diary, photos or your baby's details.",
+      "current": "¿Enviar el informe del fallo? Nunca incluye tu diario, fotos ni los datos de tu bebé.",
+      "reviewed": "¿Enviar el informe del fallo? Nunca incluye tu diario, fotos ni los datos de tu bebé.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#crash.send",
+      "en": "Send",
+      "current": "Enviar",
+      "reviewed": "Enviar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#crash.dontSend",
+      "en": "Don't send",
+      "current": "No enviar",
+      "reviewed": "No enviar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#crash.tell",
+      "en": "Tell us what happened",
+      "current": "Cuéntanos qué pasó",
+      "reviewed": "Cuéntanos qué pasó",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#crash.sentBody",
+      "en": "A crash report was sent. Tell us what happened?",
+      "current": "Se envió un informe del fallo. ¿Nos cuentas qué pasó?",
+      "reviewed": "Se envió un informe del fallo. ¿Nos cuentas qué pasó?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#crash.notNow",
+      "en": "Not now",
+      "current": "Ahora no",
+      "reviewed": "Ahora no",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.diagnostics",
+      "en": "Share crash reports and usage",
+      "current": "Compartir informes de fallos y uso",
+      "reviewed": "Compartir informes de fallos y uso",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.diagnosticsHelper",
+      "en": "Crash reports and anonymous usage only. Never your diary, photos or your baby's details. You can change this any time.",
+      "current": "Solo informes de fallos y uso anónimo. Nunca tu diario, fotos ni los datos de tu bebé. Puedes cambiarlo cuando quieras.",
+      "reviewed": "Solo informes de fallos y uso anónimo. Nunca tu diario, fotos ni los datos de tu bebé. Puedes cambiarlo cuando quieras.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#lock.noPasscode",
+      "en": "Set a passcode on this phone first, then you can turn on the app lock.",
+      "current": "Primero configura un código en este teléfono y luego podrás activar el bloqueo.",
+      "reviewed": "Primero configura un código en este teléfono y luego podrás activar el bloqueo.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#lock.prompt",
+      "en": "Unlock your diary",
+      "current": "Desbloquea tu diario",
+      "reviewed": "Desbloquea tu diario",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#lock.title",
+      "en": "Baby Journal is locked",
+      "current": "Baby Journal está bloqueado",
+      "reviewed": "Baby Journal está bloqueado",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#lock.line",
+      "en": "Your diary is private. Unlock to continue.",
+      "current": "Tu diario es privado. Desbloquea para continuar.",
+      "reviewed": "Tu diario es privado. Desbloquea para continuar.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#lock.unlock",
+      "en": "Unlock",
+      "current": "Desbloquear",
+      "reviewed": "Desbloquear",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.deleteBaby",
+      "en": "Delete {name}'s diary",
+      "current": "Eliminar el diario de {name}",
+      "reviewed": "Eliminar el diario de {name}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#deleteBaby.title",
+      "en": "Delete {name}'s diary?",
+      "current": "¿Eliminar el diario de {name}?",
+      "reviewed": "¿Eliminar el diario de {name}?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#deleteBaby.body_one",
+      "en": "This removes {count} entry with its photos and voice notes from this phone. It can't be undone.",
+      "current": "Esto elimina {count} entrada con sus fotos y notas de voz de este teléfono. No se puede deshacer.",
+      "reviewed": "Esto elimina {count} entrada con sus fotos y notas de voz de este teléfono. No se puede deshacer.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#deleteBaby.body_other",
+      "en": "This removes {count} entries with their photos and voice notes from this phone. It can't be undone.",
+      "current": "Esto elimina {count} entradas con sus fotos y notas de voz de este teléfono. No se puede deshacer.",
+      "reviewed": "Esto elimina {count} entradas con sus fotos y notas de voz de este teléfono. No se puede deshacer.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#deleteBaby.typeLabel",
+      "en": "Type {name} to confirm",
+      "current": "Escribe {name} para confirmar",
+      "reviewed": "Escribe {name} para confirmar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#deleteBaby.namePlaceholder",
+      "en": "The baby's name",
+      "current": "El nombre del bebé",
+      "reviewed": "El nombre del bebé",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#deleteBaby.error",
+      "en": "Couldn't delete. Nothing was changed, so you can try again.",
+      "current": "No se pudo eliminar. No se cambió nada, así que puedes volver a intentarlo.",
+      "reviewed": "No se pudo eliminar. No se cambió nada, así que puedes volver a intentarlo.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.exportHelper",
+      "en": "A single ZIP with your entries, photos and voice notes, to keep somewhere safe.",
+      "current": "Un solo ZIP con tus entradas, fotos y notas de voz, para guardarlo en un lugar seguro.",
+      "reviewed": "Un solo ZIP con tus entradas, fotos y notas de voz, para guardarlo en un lugar seguro.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.exportButton",
+      "en": "Export my data",
+      "current": "Exportar mis datos",
+      "reviewed": "Exportar mis datos",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.exportBusy",
+      "en": "Preparing your export…",
+      "current": "Preparando tu exportación…",
+      "reviewed": "Preparando tu exportación…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.exportProgress",
+      "en": "Preparing {n} of {total}…",
+      "current": "Preparando {n} de {total}…",
+      "reviewed": "Preparando {n} de {total}…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.exportError",
+      "en": "Couldn't export right now. Please try again.",
+      "current": "No se pudo exportar ahora. Inténtalo de nuevo.",
+      "reviewed": "No se pudo exportar ahora. Inténtalo de nuevo.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.exportNoSpace",
+      "en": "Not enough free space to make the export. Free up some space and try again.",
+      "current": "No hay espacio libre suficiente para crear la exportación. Libera espacio e inténtalo de nuevo.",
+      "reviewed": "No hay espacio libre suficiente para crear la exportación. Libera espacio e inténtalo de nuevo.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.exportDialog",
+      "en": "Save your baby diary",
+      "current": "Guardar el diario del bebé",
+      "reviewed": "Guardar el diario del bebé",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.restoreHelper",
+      "en": "Bring back a diary from an export ZIP made by Baby Journal.",
+      "current": "Recupera un diario desde un ZIP exportado por Baby Journal.",
+      "reviewed": "Recupera un diario desde un ZIP exportado por Baby Journal.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.button",
+      "en": "Restore from a backup",
+      "current": "Restaurar desde una copia",
+      "reviewed": "Restaurar desde una copia",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.busy",
+      "en": "Checking the backup…",
+      "current": "Comprobando la copia…",
+      "reviewed": "Comprobando la copia…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.confirmTitle",
+      "en": "Replace this diary?",
+      "current": "¿Reemplazar este diario?",
+      "reviewed": "¿Reemplazar este diario?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.inBackup",
+      "en": "In the backup",
+      "current": "En la copia",
+      "reviewed": "En la copia",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.onPhone",
+      "en": "On this phone now",
+      "current": "En este teléfono ahora",
+      "reviewed": "En este teléfono ahora",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.baby",
+      "en": "Baby: {name}",
+      "current": "Bebé: {name}",
+      "reviewed": "Bebé: {name}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.exported",
+      "en": "Exported on {date}",
+      "current": "Exportada el {date}",
+      "reviewed": "Exportada el {date}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.entries",
+      "en": "Entries: {n}",
+      "current": "Entradas: {n}",
+      "reviewed": "Entradas: {n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.photos",
+      "en": "Photos: {n}",
+      "current": "Fotos: {n}",
+      "reviewed": "Fotos: {n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.voice",
+      "en": "Voice notes: {n}",
+      "current": "Notas de voz: {n}",
+      "reviewed": "Notas de voz: {n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.warning",
+      "en": "Restoring replaces everything on this phone with the backup. It can't be undone.",
+      "current": "Restaurar reemplaza todo lo de este teléfono por la copia. No se puede deshacer.",
+      "reviewed": "Restaurar reemplaza todo lo de este teléfono por la copia. No se puede deshacer.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.exportFirst",
+      "en": "Export first",
+      "current": "Exportar antes",
+      "reviewed": "Exportar antes",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.replace",
+      "en": "Replace",
+      "current": "Reemplazar",
+      "reviewed": "Reemplazar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.restoringTitle",
+      "en": "Restoring your diary",
+      "current": "Restaurando tu diario",
+      "reviewed": "Restaurando tu diario",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.restoring",
+      "en": "Restoring…",
+      "current": "Restaurando…",
+      "reviewed": "Restaurando…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.progress",
+      "en": "Restoring {n} of {total}…",
+      "current": "Restaurando {n} de {total}…",
+      "reviewed": "Restaurando {n} de {total}…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.keepOpen",
+      "en": "Keep the app open until this finishes.",
+      "current": "Mantén la app abierta hasta que termine.",
+      "reviewed": "Mantén la app abierta hasta que termine.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.doneTitle",
+      "en": "Backup restored",
+      "current": "Copia restaurada",
+      "reviewed": "Copia restaurada",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.done",
+      "en": "Done",
+      "current": "Listo",
+      "reviewed": "Listo",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.missingCount",
+      "en": "Files missing from the backup: {n}",
+      "current": "Archivos que faltaban en la copia: {n}",
+      "reviewed": "Archivos que faltaban en la copia: {n}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.missingDays",
+      "en": "Missing on these days: {days}",
+      "current": "Faltan en estos días: {days}",
+      "reviewed": "Faltan en estos días: {days}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.missingDaysMore",
+      "en": "Missing on these days: {days}, and more",
+      "current": "Faltan en estos días: {days} y más",
+      "reviewed": "Faltan en estos días: {days} y más",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.err.notBackup",
+      "en": "This file is not a complete Baby Journal backup. It may be another kind of file, or a download that did not finish. Nothing on this phone was changed.",
+      "current": "Este archivo no es una copia completa de Baby Journal. Puede ser otro tipo de archivo o una descarga que no terminó. No se cambió nada en este teléfono.",
+      "reviewed": "Este archivo no es una copia completa de Baby Journal. Puede ser otro tipo de archivo o una descarga que no terminó. No se cambió nada en este teléfono.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.err.damaged",
+      "en": "This backup looks damaged and can't be read. Nothing on this phone was changed.",
+      "current": "Esta copia parece dañada y no se puede leer. No se cambió nada en este teléfono.",
+      "reviewed": "Esta copia parece dañada y no se puede leer. No se cambió nada en este teléfono.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.err.newer",
+      "en": "This backup was made by a newer version of Baby Journal. Update the app first. Nothing on this phone was changed.",
+      "current": "Esta copia la creó una versión más nueva de Baby Journal. Actualiza primero la app. No se cambió nada en este teléfono.",
+      "reviewed": "Esta copia la creó una versión más nueva de Baby Journal. Actualiza primero la app. No se cambió nada en este teléfono.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.err.noSpace",
+      "en": "Not enough free space to restore this backup. Free up some space and try again. Nothing on this phone was changed.",
+      "current": "No hay espacio libre suficiente para restaurar esta copia. Libera espacio e inténtalo de nuevo. No se cambió nada en este teléfono.",
+      "reviewed": "No hay espacio libre suficiente para restaurar esta copia. Libera espacio e inténtalo de nuevo. No se cambió nada en este teléfono.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#restore.err.other",
+      "en": "Couldn't restore this backup. Nothing on this phone was changed. Please try again.",
+      "current": "No se pudo restaurar esta copia. No se cambió nada en este teléfono. Inténtalo de nuevo.",
+      "reviewed": "No se pudo restaurar esta copia. No se cambió nada en este teléfono. Inténtalo de nuevo.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.appearance",
+      "en": "Appearance",
+      "current": "Apariencia",
+      "reviewed": "Apariencia",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.darkMode",
+      "en": "Dark mode",
+      "current": "Modo oscuro",
+      "reviewed": "Modo oscuro",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.primaryColour",
+      "en": "Primary color",
+      "current": "Color principal",
+      "reviewed": "Color principal",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.colour.orange",
+      "en": "Orange",
+      "current": "Naranja",
+      "reviewed": "Naranja",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.colour.pink",
+      "en": "Pink",
+      "current": "Rosa",
+      "reviewed": "Rosa",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#settings.colour.green",
+      "en": "Green",
+      "current": "Verde",
+      "reviewed": "Verde",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#reminder.channel",
+      "en": "Vaccine reminders",
+      "current": "Recordatorios de vacunas",
+      "reviewed": "Recordatorios de vacunas",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#reminder.title",
+      "en": "Vaccines coming up",
+      "current": "Vacunas próximas",
+      "reviewed": "Vacunas próximas",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#reminder.bodyWeek",
+      "en": "{name}'s vaccines are coming up next week: {names}",
+      "current": "Las vacunas de {name} son la próxima semana: {names}",
+      "reviewed": "Las vacunas de {name} son la próxima semana: {names}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#reminder.bodyDay",
+      "en": "{name}'s vaccines are tomorrow: {names}",
+      "current": "Las vacunas de {name} son mañana: {names}",
+      "reviewed": "Las vacunas de {name} son mañana: {names}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#share.title",
+      "en": "Share memory",
+      "current": "Compartir recuerdo",
+      "reviewed": "Compartir recuerdo",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#share.open",
+      "en": "Share this memory",
+      "current": "Compartir este recuerdo",
+      "reviewed": "Compartir este recuerdo",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#share.name",
+      "en": "Show name",
+      "current": "Mostrar nombre",
+      "reviewed": "Mostrar nombre",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#share.age",
+      "en": "Show age",
+      "current": "Mostrar edad",
+      "reviewed": "Mostrar edad",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#share.go",
+      "en": "Share",
+      "current": "Compartir",
+      "reviewed": "Compartir",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#share.error",
+      "en": "Couldn't share this memory. Please try again.",
+      "current": "No se pudo compartir este recuerdo. Inténtalo de nuevo.",
+      "reviewed": "No se pudo compartir este recuerdo. Inténtalo de nuevo.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#share.mark",
+      "en": "Baby Journal",
+      "current": "Baby Journal",
+      "reviewed": "Baby Journal",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#home.health",
+      "en": "Health",
+      "current": "Salud",
+      "reviewed": "Salud",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.title",
+      "en": "Health",
+      "current": "Salud",
+      "reviewed": "Salud",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.empty",
+      "en": "Temperatures, symptoms, medicines and doctor visits you note will appear here.",
+      "current": "Aquí aparecerán las temperaturas, síntomas, medicinas y visitas al médico que anotes.",
+      "reviewed": "Aquí aparecerán las temperaturas, síntomas, medicinas y visitas al médico que anotes.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.temperature",
+      "en": "Temperature",
+      "current": "Temperatura",
+      "reviewed": "Temperatura",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.symptom",
+      "en": "Symptom",
+      "current": "Síntoma",
+      "reviewed": "Síntoma",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.medicine",
+      "en": "Medicine",
+      "current": "Medicina",
+      "reviewed": "Medicina",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.visit",
+      "en": "Doctor visit",
+      "current": "Visita al médico",
+      "reviewed": "Visita al médico",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.tempValue",
+      "en": "{value} °C",
+      "current": "{value} °C",
+      "reviewed": "{value} °C",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.tempLabel",
+      "en": "Temperature (°C)",
+      "current": "Temperatura (°C)",
+      "reviewed": "Temperatura (°C)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.tempPlaceholder",
+      "en": "e.g. 37.5",
+      "current": "p. ej. 37,5",
+      "reviewed": "p. ej. 37,5",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.checkNumber",
+      "en": "Please check this number",
+      "current": "Revisa este número",
+      "reviewed": "Revisa este número",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.symptomPlaceholder",
+      "en": "What did you notice?",
+      "current": "¿Qué has notado?",
+      "reviewed": "¿Qué has notado?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.medicinePlaceholder",
+      "en": "Medicine, written as you like",
+      "current": "Medicina, escrita como quieras",
+      "reviewed": "Medicina, escrita como quieras",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.visitPlaceholder",
+      "en": "What the doctor said",
+      "current": "Lo que dijo el médico",
+      "reviewed": "Lo que dijo el médico",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.note",
+      "en": "Note (optional)",
+      "current": "Nota (opcional)",
+      "reviewed": "Nota (opcional)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.date",
+      "en": "Date",
+      "current": "Fecha",
+      "reviewed": "Fecha",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.time",
+      "en": "Time",
+      "current": "Hora",
+      "reviewed": "Hora",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.deleteTitle",
+      "en": "Delete this note?",
+      "current": "¿Eliminar esta nota?",
+      "reviewed": "¿Eliminar esta nota?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.deleteBody",
+      "en": "This can't be undone.",
+      "current": "No se puede deshacer.",
+      "reviewed": "No se puede deshacer.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.dayCount_one",
+      "en": "{count} health note",
+      "current": "{count} nota de salud",
+      "reviewed": "{count} nota de salud",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.dayCount_other",
+      "en": "{count} health notes",
+      "current": "{count} notas de salud",
+      "reviewed": "{count} notas de salud",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.eyebrow",
+      "en": "Health log",
+      "current": "Registro de salud",
+      "reviewed": "Registro de salud",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.add",
+      "en": "Add a health note",
+      "current": "Añadir nota de salud",
+      "reviewed": "Añadir nota de salud",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.allDays",
+      "en": "All days",
+      "current": "Todos los días",
+      "reviewed": "Todos los días",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#food.title",
+      "en": "First foods",
+      "current": "Primeros alimentos",
+      "reviewed": "Primeros alimentos",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#food.add",
+      "en": "Add a food",
+      "current": "Añadir alimento",
+      "reviewed": "Añadir alimento",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#food.edit",
+      "en": "Edit food",
+      "current": "Editar alimento",
+      "reviewed": "Editar alimento",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#food.name",
+      "en": "Food",
+      "current": "Alimento",
+      "reviewed": "Alimento",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#food.namePlaceholder",
+      "en": "e.g. Mashed carrot",
+      "current": "p. ej., puré de zanahoria",
+      "reviewed": "p. ej., puré de zanahoria",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#food.date",
+      "en": "Date first tried",
+      "current": "Fecha de la primera vez",
+      "reviewed": "Fecha de la primera vez",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#food.reaction",
+      "en": "Had a reaction",
+      "current": "Tuvo una reacción",
+      "reviewed": "Tuvo una reacción",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#food.note",
+      "en": "Note (optional)",
+      "current": "Nota (opcional)",
+      "reviewed": "Nota (opcional)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#food.empty",
+      "en": "Foods your baby tries will appear here, oldest first.",
+      "current": "Los alimentos que pruebe tu bebé aparecerán aquí, del más antiguo al más reciente.",
+      "reviewed": "Los alimentos que pruebe tu bebé aparecerán aquí, del más antiguo al más reciente.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#food.emptyReaction",
+      "en": "No foods marked as had a reaction.",
+      "current": "Ningún alimento marcado con reacción.",
+      "reviewed": "Ningún alimento marcado con reacción.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#food.deleteTitle",
+      "en": "Delete this food?",
+      "current": "¿Eliminar este alimento?",
+      "reviewed": "¿Eliminar este alimento?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#food.deleteBody",
+      "en": "This can't be undone.",
+      "current": "No se puede deshacer.",
+      "reviewed": "No se puede deshacer.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.tab.log",
+      "en": "Log",
+      "current": "Registro",
+      "reviewed": "Registro",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.tab.foods",
+      "en": "Foods",
+      "current": "Alimentos",
+      "reviewed": "Alimentos",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#health.tab.growth",
+      "en": "Growth",
+      "current": "Crecimiento",
+      "reviewed": "Crecimiento",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#growth.title",
+      "en": "Growth",
+      "current": "Crecimiento",
+      "reviewed": "Crecimiento",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#growth.add",
+      "en": "Add a measurement",
+      "current": "Añadir medida",
+      "reviewed": "Añadir medida",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#growth.edit",
+      "en": "Edit measurement",
+      "current": "Editar medida",
+      "reviewed": "Editar medida",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#growth.empty",
+      "en": "Weight, length and head size you measure will appear here.",
+      "current": "Aquí aparecerán el peso, la longitud y el perímetro de la cabeza que midas.",
+      "reviewed": "Aquí aparecerán el peso, la longitud y el perímetro de la cabeza que midas.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#growth.metric",
+      "en": "kg / cm",
+      "current": "kg / cm",
+      "reviewed": "kg / cm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#growth.imperial",
+      "en": "lb / in",
+      "current": "lb / pulg",
+      "reviewed": "lb / pulg",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#growth.weight",
+      "en": "Weight",
+      "current": "Peso",
+      "reviewed": "Peso",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#growth.length",
+      "en": "Length",
+      "current": "Longitud",
+      "reviewed": "Longitud",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#growth.head",
+      "en": "Head",
+      "current": "Cabeza",
+      "reviewed": "Cabeza",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#growth.date",
+      "en": "Date measured",
+      "current": "Fecha de la medida",
+      "reviewed": "Fecha de la medida",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#growth.note",
+      "en": "Note (optional)",
+      "current": "Nota (opcional)",
+      "reviewed": "Nota (opcional)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#growth.chartEmpty",
+      "en": "Nothing measured yet.",
+      "current": "Aún no hay medidas.",
+      "reviewed": "Aún no hay medidas.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#growth.chartLabel",
+      "en": "Chart of {measure} over time",
+      "current": "Gráfico de {measure} en el tiempo",
+      "reviewed": "Gráfico de {measure} en el tiempo",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#growth.deleteTitle",
+      "en": "Delete this measurement?",
+      "current": "¿Eliminar esta medida?",
+      "reviewed": "¿Eliminar esta medida?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#growth.deleteBody",
+      "en": "This can't be undone.",
+      "current": "No se puede deshacer.",
+      "reviewed": "No se puede deshacer.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#growth.typoTitle",
+      "en": "Is this right?",
+      "current": "¿Es correcto?",
+      "reviewed": "¿Es correcto?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#growth.typoBody",
+      "en": "{value} looks unusual. You can keep it or change it.",
+      "current": "{value} parece poco habitual. Puedes mantenerlo o cambiarlo.",
+      "reviewed": "{value} parece poco habitual. Puedes mantenerlo o cambiarlo.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#growth.keep",
+      "en": "Keep it",
+      "current": "Mantener",
+      "reviewed": "Mantener",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#growth.change",
+      "en": "Change",
+      "current": "Cambiar",
+      "reviewed": "Cambiar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#growth.unit.kg",
+      "en": "kg",
+      "current": "kg",
+      "reviewed": "kg",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#growth.unit.lb",
+      "en": "lb",
+      "current": "lb",
+      "reviewed": "lb",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#growth.unit.cm",
+      "en": "cm",
+      "current": "cm",
+      "reviewed": "cm",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#growth.unit.in",
+      "en": "in",
+      "current": "pulg",
+      "reviewed": "pulg",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#summary.open",
+      "en": "Show the doctor",
+      "current": "Mostrar al médico",
+      "reviewed": "Mostrar al médico",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#summary.loadError",
+      "en": "Couldn't load the summary. Please try again.",
+      "current": "No se pudo cargar el resumen. Inténtalo de nuevo.",
+      "reviewed": "No se pudo cargar el resumen. Inténtalo de nuevo.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#summary.nothing",
+      "en": "Nothing recorded",
+      "current": "Nada registrado",
+      "reviewed": "Nada registrado",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#summary.days_one",
+      "en": "{count} day",
+      "current": "{count} día",
+      "reviewed": "{count} día",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#summary.days_other",
+      "en": "{count} days",
+      "current": "{count} días",
+      "reviewed": "{count} días",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#summary.range",
+      "en": "{from} to {to}",
+      "current": "Del {from} al {to}",
+      "reviewed": "Del {from} al {to}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#summary.foods",
+      "en": "Foods with a reaction",
+      "current": "Alimentos con reacción",
+      "reviewed": "Alimentos con reacción",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#summary.vaccines",
+      "en": "Vaccines given",
+      "current": "Vacunas puestas",
+      "reviewed": "Vacunas puestas",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#help.title",
+      "en": "Help & feedback",
+      "current": "Ayuda y comentarios",
+      "reviewed": "Ayuda y comentarios",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#help.helper",
+      "en": "Tell us what's wrong or what you'd love. We read every message.",
+      "current": "Cuéntanos qué falla o qué te gustaría. Leemos todos los mensajes.",
+      "reviewed": "Cuéntanos qué falla o qué te gustaría. Leemos todos los mensajes.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#help.problem",
+      "en": "Report a problem",
+      "current": "Informar de un problema",
+      "reviewed": "Informar de un problema",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#help.feature",
+      "en": "Suggest a feature",
+      "current": "Sugerir una función",
+      "reviewed": "Sugerir una función",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#help.problemShort",
+      "en": "Report",
+      "current": "Informar",
+      "reviewed": "Informar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#help.featureShort",
+      "en": "Suggestion",
+      "current": "Sugerencia",
+      "reviewed": "Sugerencia",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.problemTitle",
+      "en": "Report a problem",
+      "current": "Informar de un problema",
+      "reviewed": "Informar de un problema",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.featureTitle",
+      "en": "Suggest a feature",
+      "current": "Sugerir una función",
+      "reviewed": "Sugerir una función",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.titleLabel",
+      "en": "Title",
+      "current": "Título",
+      "reviewed": "Título",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.titlePlaceholderProblem",
+      "en": "A few words about the problem",
+      "current": "El problema en pocas palabras",
+      "reviewed": "El problema en pocas palabras",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.titlePlaceholderFeature",
+      "en": "A few words about your idea",
+      "current": "Tu idea en pocas palabras",
+      "reviewed": "Tu idea en pocas palabras",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.whatHappened",
+      "en": "What happened",
+      "current": "Qué ocurrió",
+      "reviewed": "Qué ocurrió",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.whatWanted",
+      "en": "What you'd like",
+      "current": "Qué te gustaría",
+      "reviewed": "Qué te gustaría",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.bodyPlaceholderProblem",
+      "en": "What did you do, and what went wrong?",
+      "current": "¿Qué hiciste y qué salió mal?",
+      "reviewed": "¿Qué hiciste y qué salió mal?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.bodyPlaceholderFeature",
+      "en": "What would you like Baby Journal to do?",
+      "current": "¿Qué te gustaría que hiciera Baby Journal?",
+      "reviewed": "¿Qué te gustaría que hiciera Baby Journal?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.steps",
+      "en": "Steps or how often (optional)",
+      "current": "Pasos o con qué frecuencia (opcional)",
+      "reviewed": "Pasos o con qué frecuencia (opcional)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.stepsPlaceholder",
+      "en": "e.g. Every time I open the calendar",
+      "current": "p. ej., cada vez que abro el calendario",
+      "reviewed": "p. ej., cada vez que abro el calendario",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.screenshot",
+      "en": "Screenshot (optional)",
+      "current": "Captura de pantalla (opcional)",
+      "reviewed": "Captura de pantalla (opcional)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.addScreenshot",
+      "en": "Add a screenshot",
+      "current": "Añadir una captura",
+      "reviewed": "Añadir una captura",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.removeScreenshot",
+      "en": "Remove screenshot",
+      "current": "Quitar la captura",
+      "reviewed": "Quitar la captura",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.screenshotError",
+      "en": "Couldn't use that picture. Try another one.",
+      "current": "No se pudo usar esa imagen. Prueba con otra.",
+      "reviewed": "No se pudo usar esa imagen. Prueba con otra.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.email",
+      "en": "Email for a reply (optional)",
+      "current": "Correo para responderte (opcional)",
+      "reviewed": "Correo para responderte (opcional)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.emailPlaceholder",
+      "en": "you@example.com",
+      "current": "tu@example.com",
+      "reviewed": "tu@example.com",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.emailHint",
+      "en": "Without an email we can't reply to you.",
+      "current": "Sin correo no podemos responderte.",
+      "reviewed": "Sin correo no podemos responderte.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.emailError",
+      "en": "That email doesn't look right.",
+      "current": "Ese correo no parece correcto.",
+      "reviewed": "Ese correo no parece correcto.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.device",
+      "en": "Attach device info",
+      "current": "Adjuntar información del dispositivo",
+      "reviewed": "Adjuntar información del dispositivo",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.deviceHelper",
+      "en": "Helps us find the problem. Never your diary, names, photos or dates. This is exactly what is sent:",
+      "current": "Nos ayuda a encontrar el problema. Nunca tu diario, nombres, fotos ni fechas. Esto es exactamente lo que se envía:",
+      "reviewed": "Nos ayuda a encontrar el problema. Nunca tu diario, nombres, fotos ni fechas. Esto es exactamente lo que se envía:",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.send",
+      "en": "Send",
+      "current": "Enviar",
+      "reviewed": "Enviar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.count",
+      "en": "{n}/{max}",
+      "current": "{n}/{max}",
+      "reviewed": "{n}/{max}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.titleError",
+      "en": "Add a title (up to {max} characters).",
+      "current": "Añade un título (hasta {max} caracteres).",
+      "reviewed": "Añade un título (hasta {max} caracteres).",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.bodyError",
+      "en": "Write a message (up to {max} characters).",
+      "current": "Escribe un mensaje (hasta {max} caracteres).",
+      "reviewed": "Escribe un mensaje (hasta {max} caracteres).",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.sent",
+      "en": "Sent. Your reference code is {code}",
+      "current": "Enviado. Tu código de referencia es {code}",
+      "reviewed": "Enviado. Tu código de referencia es {code}",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.saved",
+      "en": "Saved. It will send when you're online.",
+      "current": "Guardado. Se enviará cuando tengas conexión.",
+      "reviewed": "Guardado. Se enviará cuando tengas conexión.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.reports",
+      "en": "Your reports",
+      "current": "Tus informes",
+      "reviewed": "Tus informes",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.waiting",
+      "en": "Waiting to send",
+      "current": "Pendiente de envío",
+      "reviewed": "Pendiente de envío",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.failed",
+      "en": "Couldn't send",
+      "current": "No se pudo enviar",
+      "reviewed": "No se pudo enviar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#feedback.stepsError",
+      "en": "Steps are too long (up to {max} characters).",
+      "current": "Los pasos son demasiado largos (hasta {max} caracteres).",
+      "reviewed": "Los pasos son demasiado largos (hasta {max} caracteres).",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#update.title",
+      "en": "Update needed",
+      "current": "Hay que actualizar",
+      "reviewed": "Hay que actualizar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#update.body",
+      "en": "This version of Baby Journal no longer works. Please update to keep going.",
+      "current": "Esta versión de Baby Journal ya no funciona. Actualízala para continuar.",
+      "reviewed": "Esta versión de Baby Journal ya no funciona. Actualízala para continuar.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#update.safe",
+      "en": "Your diary is safe on this phone.",
+      "current": "Tu diario está a salvo en este teléfono.",
+      "reviewed": "Tu diario está a salvo en este teléfono.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#update.button",
+      "en": "Update",
+      "current": "Actualizar",
+      "reviewed": "Actualizar",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#update.storeError",
+      "en": "Couldn't open the store. Search for Colly there.",
+      "current": "No se pudo abrir la tienda. Busca Colly en ella.",
+      "reviewed": "No se pudo abrir la tienda. Busca Colly en ella.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#announcement.title",
+      "en": "News from Baby Journal",
+      "current": "Novedades de Baby Journal",
+      "reviewed": "Novedades de Baby Journal",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/es.ts#announcement.dismiss",
+      "en": "Got it",
+      "current": "Entendido",
+      "reviewed": "Entendido",
+      "comment": ""
+    },
+    {
+      "id": "mobile/locales/es.json#ios/NSPhotoLibraryUsageDescription",
+      "context": "iPhone permission question",
+      "en": "Baby Journal uses your photos so you can add them to diary entries or attach a screenshot to feedback. Diary photos are never uploaded.",
+      "current": "Baby Journal usa tus fotos para que las añadas a las entradas del diario o adjuntes una captura a tus comentarios. Las fotos del diario nunca se suben.",
+      "reviewed": "Baby Journal usa tus fotos para que las añadas a las entradas del diario o adjuntes una captura a tus comentarios. Las fotos del diario nunca se suben.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/locales/es.json#ios/NSMicrophoneUsageDescription",
+      "context": "iPhone permission question",
+      "en": "Baby Journal uses the microphone so you can record voice notes. Baby Journal doesn't upload them.",
+      "current": "Baby Journal usa el micrófono para que grabes notas de voz. Baby Journal no las sube.",
+      "reviewed": "Baby Journal usa el micrófono para que grabes notas de voz. Baby Journal no las sube.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/locales/es.json#ios/NSFaceIDUsageDescription",
+      "context": "iPhone permission question",
+      "en": "Baby Journal uses Face ID to unlock your diary when the app lock is on.",
+      "current": "Baby Journal usa Face ID para desbloquear tu diario cuando el bloqueo de la app está activado.",
+      "reviewed": "Baby Journal usa Face ID para desbloquear tu diario cuando el bloqueo de la app está activado.",
+      "comment": ""
+    }
+  ]
+}

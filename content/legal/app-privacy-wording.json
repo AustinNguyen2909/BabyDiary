@@ -1,0 +1,285 @@
+{
+  "reviewer": "Lawyer",
+  "howTo": "Change only `reviewed`. Use `comment` or `notes` for questions. Keep words in {braces}, and never change `id` or `current`. Fill in `reviewedBy` and `reviewedOn` when done.",
+  "questions": [
+    "Does the wording match `privacy_policy.md`, and is the consent question valid?"
+  ],
+  "reviewedBy": "",
+  "reviewedOn": "",
+  "notes": "",
+  "items": [
+    {
+      "id": "mobile/src/i18n/locales/en.ts#settings.exportShort",
+      "current": "Export",
+      "reviewed": "Export",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#settings.stays",
+      "current": "Your diary is kept on this phone. Baby Journal has no account and never sends it anywhere. Your phone's own backup may include it.",
+      "reviewed": "Your diary is kept on this phone. Baby Journal has no account and never sends it anywhere. Your phone's own backup may include it.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#lock.setting",
+      "current": "App lock",
+      "reviewed": "App lock",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#lock.limit",
+      "current": "This is a screen lock only. It does not encrypt your diary or exported backups.",
+      "reviewed": "This is a screen lock only. It does not encrypt your diary or exported backups.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#consent.title",
+      "current": "Help improve Baby Journal?",
+      "reviewed": "Help improve Baby Journal?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#consent.body",
+      "current": "Sends crash reports and anonymous usage. Never your diary, photos or your baby's details.",
+      "reviewed": "Sends crash reports and anonymous usage. Never your diary, photos or your baby's details.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#consent.yes",
+      "current": "Share",
+      "reviewed": "Share",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#consent.no",
+      "current": "Not now",
+      "reviewed": "Not now",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#crash.title",
+      "current": "Baby Journal closed unexpectedly",
+      "reviewed": "Baby Journal closed unexpectedly",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#crash.sendBody",
+      "current": "Send the crash report? It never includes your diary, photos or your baby's details.",
+      "reviewed": "Send the crash report? It never includes your diary, photos or your baby's details.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#crash.send",
+      "current": "Send",
+      "reviewed": "Send",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#crash.dontSend",
+      "current": "Don't send",
+      "reviewed": "Don't send",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#crash.tell",
+      "current": "Tell us what happened",
+      "reviewed": "Tell us what happened",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#crash.sentBody",
+      "current": "A crash report was sent. Tell us what happened?",
+      "reviewed": "A crash report was sent. Tell us what happened?",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#crash.notNow",
+      "current": "Not now",
+      "reviewed": "Not now",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#settings.diagnostics",
+      "current": "Share crash reports and usage",
+      "reviewed": "Share crash reports and usage",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#settings.diagnosticsHelper",
+      "current": "Crash reports and anonymous usage only. Never your diary, photos or your baby's details. You can change this any time.",
+      "reviewed": "Crash reports and anonymous usage only. Never your diary, photos or your baby's details. You can change this any time.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#lock.noPasscode",
+      "current": "Set a passcode on this phone first, then you can turn on the app lock.",
+      "reviewed": "Set a passcode on this phone first, then you can turn on the app lock.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#lock.prompt",
+      "current": "Unlock your diary",
+      "reviewed": "Unlock your diary",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#lock.title",
+      "current": "Baby Journal is locked",
+      "reviewed": "Baby Journal is locked",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#lock.line",
+      "current": "Your diary is private. Unlock to continue.",
+      "reviewed": "Your diary is private. Unlock to continue.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#lock.unlock",
+      "current": "Unlock",
+      "reviewed": "Unlock",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#deleteBaby.body_one",
+      "current": "This removes {count} entry with its photos and voice notes from this phone. It can't be undone.",
+      "reviewed": "This removes {count} entry with its photos and voice notes from this phone. It can't be undone.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#deleteBaby.body_other",
+      "current": "This removes {count} entries with their photos and voice notes from this phone. It can't be undone.",
+      "reviewed": "This removes {count} entries with their photos and voice notes from this phone. It can't be undone.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#settings.exportHelper",
+      "current": "A single ZIP with your entries, photos and voice notes, to keep somewhere safe.",
+      "reviewed": "A single ZIP with your entries, photos and voice notes, to keep somewhere safe.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#settings.exportButton",
+      "current": "Export my data",
+      "reviewed": "Export my data",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#settings.exportBusy",
+      "current": "Preparing your export…",
+      "reviewed": "Preparing your export…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#settings.exportProgress",
+      "current": "Preparing {n} of {total}…",
+      "reviewed": "Preparing {n} of {total}…",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#settings.exportError",
+      "current": "Couldn't export right now. Please try again.",
+      "reviewed": "Couldn't export right now. Please try again.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#settings.exportNoSpace",
+      "current": "Not enough free space to make the export. Free up some space and try again.",
+      "reviewed": "Not enough free space to make the export. Free up some space and try again.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#settings.exportDialog",
+      "current": "Save your baby diary",
+      "reviewed": "Save your baby diary",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#settings.restoreHelper",
+      "current": "Bring back a diary from an export ZIP made by Baby Journal.",
+      "reviewed": "Bring back a diary from an export ZIP made by Baby Journal.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#restore.warning",
+      "current": "Restoring replaces everything on this phone with the backup. It can't be undone.",
+      "reviewed": "Restoring replaces everything on this phone with the backup. It can't be undone.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#feedback.screenshot",
+      "current": "Screenshot (optional)",
+      "reviewed": "Screenshot (optional)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#feedback.screenshotError",
+      "current": "Couldn't use that picture. Try another one.",
+      "reviewed": "Couldn't use that picture. Try another one.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#feedback.email",
+      "current": "Email for a reply (optional)",
+      "reviewed": "Email for a reply (optional)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#feedback.emailPlaceholder",
+      "current": "you@example.com",
+      "reviewed": "you@example.com",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#feedback.emailHint",
+      "current": "Without an email we can't reply to you.",
+      "reviewed": "Without an email we can't reply to you.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#feedback.emailError",
+      "current": "That email doesn't look right.",
+      "reviewed": "That email doesn't look right.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#feedback.device",
+      "current": "Attach device info",
+      "reviewed": "Attach device info",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#feedback.deviceHelper",
+      "current": "Helps us find the problem. Never your diary, names, photos or dates. This is exactly what is sent:",
+      "reviewed": "Helps us find the problem. Never your diary, names, photos or dates. This is exactly what is sent:",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/i18n/locales/en.ts#update.safe",
+      "current": "Your diary is safe on this phone.",
+      "reviewed": "Your diary is safe on this phone.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/locales/en.json#ios/NSPhotoLibraryUsageDescription",
+      "context": "iPhone permission question",
+      "current": "Baby Journal uses your photos so you can add them to diary entries or attach a screenshot to feedback. Diary photos are never uploaded.",
+      "reviewed": "Baby Journal uses your photos so you can add them to diary entries or attach a screenshot to feedback. Diary photos are never uploaded.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/locales/en.json#ios/NSMicrophoneUsageDescription",
+      "context": "iPhone permission question",
+      "current": "Baby Journal uses the microphone so you can record voice notes. Baby Journal doesn't upload them.",
+      "reviewed": "Baby Journal uses the microphone so you can record voice notes. Baby Journal doesn't upload them.",
+      "comment": ""
+    },
+    {
+      "id": "mobile/locales/en.json#ios/NSFaceIDUsageDescription",
+      "context": "iPhone permission question",
+      "current": "Baby Journal uses Face ID to unlock your diary when the app lock is on.",
+      "reviewed": "Baby Journal uses Face ID to unlock your diary when the app lock is on.",
+      "comment": ""
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "reviewer": "Clinician who knows the vaccine schedule in Australia",
+  "howTo": "Change only `reviewed`. Use `comment` or `notes` for questions. Keep words in {braces}, and never change `id` or `current`. Fill in `reviewedBy` and `reviewedOn` when done.",
+  "questions": [
+    "Does this match the current national schedule? Write missing or removed doses in `notes`."
+  ],
+  "source": "https://immunizationdata.who.int/global?topic=Vaccination-schedule (WHO/UNICEF JRF, 2025)",
+  "reviewedBy": "",
+  "reviewedOn": "",
+  "notes": "",
+  "items": [
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/0/name",
+      "context": "vaccine name",
+      "current": "Hepatitis B (birth dose)",
+      "reviewed": "Hepatitis B (birth dose)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/0/ageWeeks",
+      "context": "Hepatitis B (birth dose): age when due, in weeks after birth",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/0/windowWeeks",
+      "context": "Hepatitis B (birth dose): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/1/name",
+      "context": "vaccine name",
+      "current": "6-in-1 (dose 1)",
+      "reviewed": "6-in-1 (dose 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/1/ageWeeks",
+      "context": "6-in-1 (dose 1): age when due, in weeks after birth",
+      "current": 9,
+      "reviewed": 9,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/1/windowWeeks",
+      "context": "6-in-1 (dose 1): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/2/name",
+      "context": "vaccine name",
+      "current": "Pneumococcal (dose 1)",
+      "reviewed": "Pneumococcal (dose 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/2/ageWeeks",
+      "context": "Pneumococcal (dose 1): age when due, in weeks after birth",
+      "current": 9,
+      "reviewed": 9,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/2/windowWeeks",
+      "context": "Pneumococcal (dose 1): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/3/name",
+      "context": "vaccine name",
+      "current": "Rotavirus (dose 1)",
+      "reviewed": "Rotavirus (dose 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/3/ageWeeks",
+      "context": "Rotavirus (dose 1): age when due, in weeks after birth",
+      "current": 9,
+      "reviewed": 9,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/3/windowWeeks",
+      "context": "Rotavirus (dose 1): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/4/name",
+      "context": "vaccine name",
+      "current": "6-in-1 (dose 2)",
+      "reviewed": "6-in-1 (dose 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/4/ageWeeks",
+      "context": "6-in-1 (dose 2): age when due, in weeks after birth",
+      "current": 17,
+      "reviewed": 17,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/4/windowWeeks",
+      "context": "6-in-1 (dose 2): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/5/name",
+      "context": "vaccine name",
+      "current": "Pneumococcal (dose 2)",
+      "reviewed": "Pneumococcal (dose 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/5/ageWeeks",
+      "context": "Pneumococcal (dose 2): age when due, in weeks after birth",
+      "current": 17,
+      "reviewed": 17,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/5/windowWeeks",
+      "context": "Pneumococcal (dose 2): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/6/name",
+      "context": "vaccine name",
+      "current": "Rotavirus (dose 2)",
+      "reviewed": "Rotavirus (dose 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/6/ageWeeks",
+      "context": "Rotavirus (dose 2): age when due, in weeks after birth",
+      "current": 17,
+      "reviewed": 17,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/6/windowWeeks",
+      "context": "Rotavirus (dose 2): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/7/name",
+      "context": "vaccine name",
+      "current": "6-in-1 (dose 3)",
+      "reviewed": "6-in-1 (dose 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/7/ageWeeks",
+      "context": "6-in-1 (dose 3): age when due, in weeks after birth",
+      "current": 26,
+      "reviewed": 26,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/7/windowWeeks",
+      "context": "6-in-1 (dose 3): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/8/name",
+      "context": "vaccine name",
+      "current": "Pneumococcal (dose 3)",
+      "reviewed": "Pneumococcal (dose 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/8/ageWeeks",
+      "context": "Pneumococcal (dose 3): age when due, in weeks after birth",
+      "current": 52,
+      "reviewed": 52,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/8/windowWeeks",
+      "context": "Pneumococcal (dose 3): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/9/name",
+      "context": "vaccine name",
+      "current": "Meningococcal ACWY (dose 1)",
+      "reviewed": "Meningococcal ACWY (dose 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/9/ageWeeks",
+      "context": "Meningococcal ACWY (dose 1): age when due, in weeks after birth",
+      "current": 52,
+      "reviewed": 52,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/9/windowWeeks",
+      "context": "Meningococcal ACWY (dose 1): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/10/name",
+      "context": "vaccine name",
+      "current": "MMR (dose 1)",
+      "reviewed": "MMR (dose 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/10/ageWeeks",
+      "context": "MMR (dose 1): age when due, in weeks after birth",
+      "current": 52,
+      "reviewed": 52,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/10/windowWeeks",
+      "context": "MMR (dose 1): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/11/name",
+      "context": "vaccine name",
+      "current": "Hib (booster)",
+      "reviewed": "Hib (booster)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/11/ageWeeks",
+      "context": "Hib (booster): age when due, in weeks after birth",
+      "current": 78,
+      "reviewed": 78,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/11/windowWeeks",
+      "context": "Hib (booster): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/12/name",
+      "context": "vaccine name",
+      "current": "DTaP (dose 4)",
+      "reviewed": "DTaP (dose 4)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/12/ageWeeks",
+      "context": "DTaP (dose 4): age when due, in weeks after birth",
+      "current": 78,
+      "reviewed": 78,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/12/windowWeeks",
+      "context": "DTaP (dose 4): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/13/name",
+      "context": "vaccine name",
+      "current": "MMRV (dose 2)",
+      "reviewed": "MMRV (dose 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/13/ageWeeks",
+      "context": "MMRV (dose 2): age when due, in weeks after birth",
+      "current": 78,
+      "reviewed": 78,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/AU_NIP.json#items/13/windowWeeks",
+      "context": "MMRV (dose 2): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    }
+  ]
+}

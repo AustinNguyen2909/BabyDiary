@@ -117,10 +117,10 @@ Other store answers:
 | Support URL (App Store) | `https://ttl-apps.com/apps/colly/support` |
 | Marketing URL (App Store), Website (Play) | `https://ttl-apps.com/apps/colly` |
 
-Terms: `https://ttl-apps.com/apps/colly/terms`. Copies with open points: `docs/legal/`. Icon and splash brief: `docs/artwork_prompts.md`.
+Terms: `https://ttl-apps.com/apps/colly/terms`. Copies with open points: `content/legal/`. Icon and splash brief: `docs/artwork_prompts.md`.
 
 ## Before submitting
 
-- Re-check the App Privacy section, `docs/legal/privacy_policy.md` and the live page against the build: they must say the same.
+- Re-check the App Privacy section, `content/legal/privacy_policy.md` and the live page against the build: they must say the same.
 - Screenshots in all six languages (TODO). The three on the app page are from before the four-tab layout: take new ones too.
 - Native-speaker review of `store_listing_i18n.md`.

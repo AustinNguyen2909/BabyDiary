@@ -1,0 +1,1749 @@
+{
+  "reviewer": "Native Japanese speaker with a medical background",
+  "howTo": "Change only `reviewed`. Use `comment` or `notes` for questions. Keep words in {braces}, and never change `id` or `current`. Fill in `reviewedBy` and `reviewedOn` when done.",
+  "questions": [
+    "Is the health meaning the same as in English?",
+    "Are these the vaccine names that parents know?"
+  ],
+  "reviewedBy": "",
+  "reviewedOn": "",
+  "notes": "",
+  "items": [
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#0/phase/title",
+      "context": "Weeks 0 to 3: phase title",
+      "en": "Adjusting to the Outside World",
+      "current": "外の世界に慣れていく時期",
+      "reviewed": "外の世界に慣れていく時期",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#0/phase/summary",
+      "context": "Weeks 0 to 3: phase summary",
+      "en": "Many babies spend these first weeks getting used to warmth, feeding rhythms, and the sound and scent of familiar voices.",
+      "current": "最初の数週間は、赤ちゃんが温かさや授乳のリズム、聞き慣れた声やにおいに少しずつ慣れていく時期です。",
+      "reviewed": "最初の数週間は、赤ちゃんが温かさや授乳のリズム、聞き慣れた声やにおいに少しずつ慣れていく時期です。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#0/phase/notice/0",
+      "context": "Weeks 0 to 3: what you might notice",
+      "en": "Short sleepy stretches mixed with brief alert moments",
+      "current": "短くうとうとする時間と、少しだけ目覚めている時間が交互にある",
+      "reviewed": "短くうとうとする時間と、少しだけ目覚めている時間が交互にある",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#0/phase/notice/1",
+      "context": "Weeks 0 to 3: what you might notice",
+      "en": "Turning toward your voice or scent",
+      "current": "あなたの声やにおいのほうを向く",
+      "reviewed": "あなたの声やにおいのほうを向く",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#0/phase/notice/2",
+      "context": "Weeks 0 to 3: what you might notice",
+      "en": "Feeding often, day and night",
+      "current": "昼も夜も頻繁に授乳する",
+      "reviewed": "昼も夜も頻繁に授乳する",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#0/phase/support/0",
+      "context": "Weeks 0 to 3: ways to support",
+      "en": "Hold your baby skin-to-skin for calm and warmth",
+      "current": "安心感と温かさのために、赤ちゃんと肌と肌をふれあわせて抱っこしましょう",
+      "reviewed": "安心感と温かさのために、赤ちゃんと肌と肌をふれあわせて抱っこしましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#0/phase/support/1",
+      "context": "Weeks 0 to 3: ways to support",
+      "en": "Talk or sing softly during feeds",
+      "current": "授乳中にやさしく話しかけたり歌ったりしましょう",
+      "reviewed": "授乳中にやさしく話しかけたり歌ったりしましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#0/phase/support/2",
+      "context": "Weeks 0 to 3: ways to support",
+      "en": "Rest whenever your baby rests",
+      "current": "赤ちゃんが休むときは、あなたも休みましょう",
+      "reviewed": "赤ちゃんが休むときは、あなたも休みましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#0/focusCards/0/title",
+      "context": "Weeks 0 to 3: safety_care card, title",
+      "en": "Safe Sleep Setup",
+      "current": "安全な睡眠環境づくり",
+      "reviewed": "安全な睡眠環境づくり",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#0/focusCards/0/preview",
+      "context": "Weeks 0 to 3: safety_care card, preview",
+      "en": "Place your baby on their back on a firm, flat, empty sleep surface for every sleep.",
+      "current": "毎回の睡眠で、赤ちゃんを仰向けにして、かたく平らで何も置いていない寝具の上に寝かせましょう。",
+      "reviewed": "毎回の睡眠で、赤ちゃんを仰向けにして、かたく平らで何も置いていない寝具の上に寝かせましょう。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#0/focusCards/0/detail",
+      "context": "Weeks 0 to 3: safety_care card, detail",
+      "en": "Keep loose blankets, pillows, and soft toys out of the sleep space. Care for the umbilical area and newborn skin as your clinic advises.",
+      "current": "掛け毛布（固定されていない毛布）、枕、ぬいぐるみは寝る場所に置かないでください。おへそのまわりや新生児の肌のお世話は、かかりつけの医療機関の指示に従いましょう。",
+      "reviewed": "掛け毛布（固定されていない毛布）、枕、ぬいぐるみは寝る場所に置かないでください。おへそのまわりや新生児の肌のお世話は、かかりつけの医療機関の指示に従いましょう。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#0/focusCards/1/title",
+      "context": "Weeks 0 to 3: play_connection card, title",
+      "en": "Skin-to-Skin and Soft Talking",
+      "current": "肌のふれあいとやさしい語りかけ",
+      "reviewed": "肌のふれあいとやさしい語りかけ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#0/focusCards/1/preview",
+      "context": "Weeks 0 to 3: play_connection card, preview",
+      "en": "Cuddle skin-to-skin and talk slowly about 8–10 inches from your baby's face.",
+      "current": "肌と肌をふれあわせて抱っこし、赤ちゃんの顔から約20〜25cm(8〜10インチ)の距離でゆっくり話しかけましょう。",
+      "reviewed": "肌と肌をふれあわせて抱っこし、赤ちゃんの顔から約20〜25cm(8〜10インチ)の距離でゆっくり話しかけましょう。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#0/focusCards/1/detail",
+      "context": "Weeks 0 to 3: play_connection card, detail",
+      "en": "Your voice and closeness are all you need. Many babies love watching a face while hearing familiar words.",
+      "current": "あなたの声とぬくもりがあれば十分です。多くの赤ちゃんは、聞き慣れた言葉を聞きながら顔を見つめるのが大好きです。",
+      "reviewed": "あなたの声とぬくもりがあれば十分です。多くの赤ちゃんは、聞き慣れた言葉を聞きながら顔を見つめるのが大好きです。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#0/focusCards/2/title",
+      "context": "Weeks 0 to 3: health_routine card, title",
+      "en": "Diapers and Newborn Checkup",
+      "current": "おむつと新生児健診",
+      "reviewed": "おむつと新生児健診",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#0/focusCards/2/preview",
+      "context": "Weeks 0 to 3: health_routine card, preview",
+      "en": "Wet and dirty diapers and weight regain are often reviewed at the newborn checkup.",
+      "current": "おしっこやうんちのおむつの回数や、体重の戻り具合は、新生児健診でよく確認されます。",
+      "reviewed": "おしっこやうんちのおむつの回数や、体重の戻り具合は、新生児健診でよく確認されます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#0/focusCards/2/detail",
+      "context": "Weeks 0 to 3: health_routine card, detail",
+      "en": "Jot down feeding or diaper questions in your diary so they are handy at the clinic.",
+      "current": "授乳やおむつについての疑問を日記にメモしておくと、受診のときに役立ちます。",
+      "reviewed": "授乳やおむつについての疑問を日記にメモしておくと、受診のときに役立ちます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#1/phase/title",
+      "context": "Weeks 4 to 5: phase title",
+      "en": "First Sensory Awakening",
+      "current": "初めての感覚の目覚め",
+      "reviewed": "初めての感覚の目覚め",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#1/phase/summary",
+      "context": "Weeks 4 to 5: phase summary",
+      "en": "Many babies now have longer alert windows and look at faces more closely. Early tears can show up too, and that is common.",
+      "current": "長く起きていられる時間が増え、顔をじっと見つめるようになる赤ちゃんが多い時期です。夕方に泣くことが増えることもありますが、よくあることです。",
+      "reviewed": "長く起きていられる時間が増え、顔をじっと見つめるようになる赤ちゃんが多い時期です。夕方に泣くことが増えることもありますが、よくあることです。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#1/phase/notice/0",
+      "context": "Weeks 4 to 5: what you might notice",
+      "en": "Longer awake and alert stretches",
+      "current": "起きていて目がさえている時間が長くなる",
+      "reviewed": "起きていて目がさえている時間が長くなる",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#1/phase/notice/1",
+      "context": "Weeks 4 to 5: what you might notice",
+      "en": "Close attention to faces and voices",
+      "current": "顔や声をじっと見つめる",
+      "reviewed": "顔や声をじっと見つめる",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#1/phase/notice/2",
+      "context": "Weeks 4 to 5: what you might notice",
+      "en": "More crying in the early evening",
+      "current": "夕方の早い時間に泣くことが増える",
+      "reviewed": "夕方の早い時間に泣くことが増える",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#1/phase/support/0",
+      "context": "Weeks 4 to 5: ways to support",
+      "en": "Hold and sway gently during fussy moments",
+      "current": "ぐずるときは、やさしく抱いて揺らしましょう",
+      "reviewed": "ぐずるときは、やさしく抱いて揺らしましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#1/phase/support/1",
+      "context": "Weeks 4 to 5: ways to support",
+      "en": "Dim the lights and quiet the room to wind down",
+      "current": "照明を落として部屋を静かにし、気持ちを落ち着かせましょう",
+      "reviewed": "照明を落として部屋を静かにし、気持ちを落ち着かせましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#1/phase/support/2",
+      "context": "Weeks 4 to 5: ways to support",
+      "en": "Make eye contact during calm alert times",
+      "current": "機嫌のよい目覚めの時間に、目を合わせましょう",
+      "reviewed": "機嫌のよい目覚めの時間に、目を合わせましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#1/focusCards/0/title",
+      "context": "Weeks 4 to 5: safety_care card, title",
+      "en": "Check Car Seat Harness Fit",
+      "current": "チャイルドシートのベルト調整を確認",
+      "reviewed": "チャイルドシートのベルト調整を確認",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#1/focusCards/0/preview",
+      "context": "Weeks 4 to 5: safety_care card, preview",
+      "en": "Re-check the car seat harness height and snugness. Keep straps flat with no slack.",
+      "current": "チャイルドシートのベルトの高さと締まり具合をもう一度確認しましょう。ベルトはねじれず、たるみがないようにします。",
+      "reviewed": "チャイルドシートのベルトの高さと締まり具合をもう一度確認しましょう。ベルトはねじれず、たるみがないようにします。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#1/focusCards/0/detail",
+      "context": "Weeks 4 to 5: safety_care card, detail",
+      "en": "As newborn curl relaxes, the fit changes. Your car seat manual shows the correct harness position for your model.",
+      "current": "新生児のころの丸まった姿勢がほぐれると、体に合う位置が変わります。正しいベルトの位置は、お使いの機種の取扱説明書で確認できます。",
+      "reviewed": "新生児のころの丸まった姿勢がほぐれると、体に合う位置が変わります。正しいベルトの位置は、お使いの機種の取扱説明書で確認できます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#1/focusCards/1/title",
+      "context": "Weeks 4 to 5: play_connection card, title",
+      "en": "Chest Tummy Time",
+      "current": "胸の上でのうつ伏せ遊び",
+      "reviewed": "胸の上でのうつ伏せ遊び",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#1/focusCards/1/preview",
+      "context": "Weeks 4 to 5: play_connection card, preview",
+      "en": "Try gentle tummy time on your chest, and show high-contrast black and white cards.",
+      "current": "胸の上でやさしくうつ伏せ遊びをして、白黒のはっきりしたカードを見せてみましょう。",
+      "reviewed": "胸の上でやさしくうつ伏せ遊びをして、白黒のはっきりしたカードを見せてみましょう。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#1/focusCards/1/detail",
+      "context": "Weeks 4 to 5: play_connection card, detail",
+      "en": "Lie back and let your baby rest on you. Hand-drawn black and white shapes on paper work well.",
+      "current": "あおむけに寝転んで、赤ちゃんをあなたの上で休ませてあげましょう。紙に手書きした白黒の模様でも十分楽しめます。",
+      "reviewed": "あおむけに寝転んで、赤ちゃんをあなたの上で休ませてあげましょう。紙に手書きした白黒の模様でも十分楽しめます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#1/focusCards/2/title",
+      "context": "Weeks 4 to 5: health_routine card, title",
+      "en": "One-Month Checkup Prep",
+      "current": "1か月健診の準備",
+      "reviewed": "1か月健診の準備",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#1/focusCards/2/preview",
+      "context": "Weeks 4 to 5: health_routine card, preview",
+      "en": "A one-month checkup is common. It can help to note hunger and tired cues you spot.",
+      "current": "1か月健診を受けるのが一般的です。気づいた空腹やねむたいサインをメモしておくと役立ちます。",
+      "reviewed": "1か月健診を受けるのが一般的です。気づいた空腹やねむたいサインをメモしておくと役立ちます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#1/focusCards/2/detail",
+      "context": "Weeks 4 to 5: health_routine card, detail",
+      "en": "Many babies show early hunger by rooting or sucking on hands. Write down questions to share with your clinic.",
+      "current": "多くの赤ちゃんは、おっぱいを探すしぐさ（口元に触れるとそちらを向く）や手を吸うことで、早めに空腹を伝えます。気になることは書きとめて、医療機関で相談しましょう。",
+      "reviewed": "多くの赤ちゃんは、おっぱいを探すしぐさ（口元に触れるとそちらを向く）や手を吸うことで、早めに空腹を伝えます。気になることは書きとめて、医療機関で相談しましょう。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#2/phase/title",
+      "context": "Weeks 6 to 9: phase title",
+      "en": "Social Smiles and Patterns",
+      "current": "社会的な笑顔とリズム",
+      "reviewed": "社会的な笑顔とリズム",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#2/phase/summary",
+      "context": "Weeks 6 to 9: phase summary",
+      "en": "You might notice real social smiles, cooing, and eyes following you across the room. Every baby has their own timing.",
+      "current": "あなたに笑い返したり、「アー」「ウー」と声を出したり、部屋の中であなたを目で追ったりするようになるかもしれません。成長のタイミングは赤ちゃんそれぞれです。",
+      "reviewed": "あなたに笑い返したり、「アー」「ウー」と声を出したり、部屋の中であなたを目で追ったりするようになるかもしれません。成長のタイミングは赤ちゃんそれぞれです。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#2/phase/notice/0",
+      "context": "Weeks 6 to 9: what you might notice",
+      "en": "Smiling back at your face",
+      "current": "あなたの顔を見て笑い返す",
+      "reviewed": "あなたの顔を見て笑い返す",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#2/phase/notice/1",
+      "context": "Weeks 6 to 9: what you might notice",
+      "en": "Cooing and making vowel sounds",
+      "current": "「アー」「ウー」などの母音の声を出す",
+      "reviewed": "「アー」「ウー」などの母音の声を出す",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#2/phase/notice/2",
+      "context": "Weeks 6 to 9: what you might notice",
+      "en": "Following a moving object with their eyes",
+      "current": "動くものを目で追う",
+      "reviewed": "動くものを目で追う",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#2/phase/support/0",
+      "context": "Weeks 6 to 9: ways to support",
+      "en": "Pause after cooing so your baby can answer",
+      "current": "赤ちゃんが声を出したら少し間をおいて、返事をする時間をあげましょう",
+      "reviewed": "赤ちゃんが声を出したら少し間をおいて、返事をする時間をあげましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#2/phase/support/1",
+      "context": "Weeks 6 to 9: ways to support",
+      "en": "Move a soft cloth slowly side to side",
+      "current": "やわらかい布をゆっくり左右に動かしてみましょう",
+      "reviewed": "やわらかい布をゆっくり左右に動かしてみましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#2/phase/support/2",
+      "context": "Weeks 6 to 9: ways to support",
+      "en": "Offer calm, quiet time if things feel busy",
+      "current": "にぎやかで落ち着かないときは、静かで穏やかな時間をつくりましょう",
+      "reviewed": "にぎやかで落ち着かないときは、静かで穏やかな時間をつくりましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#2/focusCards/0/title",
+      "context": "Weeks 6 to 9: safety_care card, title",
+      "en": "Never Leave Baby on Heights",
+      "current": "高い場所に赤ちゃんを一人にしない",
+      "reviewed": "高い場所に赤ちゃんを一人にしない",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#2/focusCards/0/preview",
+      "context": "Weeks 6 to 9: safety_care card, preview",
+      "en": "Never leave your baby alone on a bed, sofa, or changing table. Keep a hand on baby.",
+      "current": "ベッド、ソファ、おむつ替え台の上に赤ちゃんを一人にしないでください。必ず赤ちゃんに手を添えておきましょう。",
+      "reviewed": "ベッド、ソファ、おむつ替え台の上に赤ちゃんを一人にしないでください。必ず赤ちゃんに手を添えておきましょう。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#2/focusCards/0/detail",
+      "context": "Weeks 6 to 9: safety_care card, detail",
+      "en": "Babies can wriggle or roll suddenly. Keep one hand on your baby, or change diapers on the floor. Gather supplies first.",
+      "current": "赤ちゃんは急に身をよじったり寝返りをしたりすることがあります。片手を赤ちゃんに添えておくか、床の上でおむつを替えましょう。必要なものは先にそろえておきます。",
+      "reviewed": "赤ちゃんは急に身をよじったり寝返りをしたりすることがあります。片手を赤ちゃんに添えておくか、床の上でおむつを替えましょう。必要なものは先にそろえておきます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#2/focusCards/1/title",
+      "context": "Weeks 6 to 9: play_connection card, title",
+      "en": "Serve and Return Cooing",
+      "current": "声のキャッチボール",
+      "reviewed": "声のキャッチボール",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#2/focusCards/1/preview",
+      "context": "Weeks 6 to 9: play_connection card, preview",
+      "en": "Copy your baby's coos and wait. Many babies enjoy this back-and-forth game.",
+      "current": "赤ちゃんの「アー」「ウー」をまねして、返事を待ってみましょう。このやりとりを楽しむ赤ちゃんは多いです。",
+      "reviewed": "赤ちゃんの「アー」「ウー」をまねして、返事を待ってみましょう。このやりとりを楽しむ赤ちゃんは多いです。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#2/focusCards/1/detail",
+      "context": "Weeks 6 to 9: play_connection card, detail",
+      "en": "Smile, pause, and let your baby respond. Slowly moving a household item like a wooden spoon can also hold attention.",
+      "current": "笑いかけて、少し間をおき、赤ちゃんが応えるのを待ちましょう。木のスプーンなど身近なものをゆっくり動かすのも、注意を引くのに役立ちます。",
+      "reviewed": "笑いかけて、少し間をおき、赤ちゃんが応えるのを待ちましょう。木のスプーンなど身近なものをゆっくり動かすのも、注意を引くのに役立ちます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#2/focusCards/2/title",
+      "context": "Weeks 6 to 9: health_routine card, title",
+      "en": "Two-Month Vaccine Window",
+      "current": "2か月のワクチン接種の時期",
+      "reviewed": "2か月のワクチン接種の時期",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#2/focusCards/2/preview",
+      "context": "Weeks 6 to 9: health_routine card, preview",
+      "en": "Many regions offer routine two-month immunizations around now, per your local schedule.",
+      "current": "多くの地域では、お住まいの地域のスケジュールに沿って、このころに2か月の定期予防接種があります。",
+      "reviewed": "多くの地域では、お住まいの地域のスケジュールに沿って、このころに2か月の定期予防接種があります。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#2/focusCards/2/detail",
+      "context": "Weeks 6 to 9: health_routine card, detail",
+      "en": "Ask your clinic what to expect afterward. Extra snuggles and feeds often help with post-vaccine fussiness.",
+      "current": "接種後にどんなことが起こりうるか、医療機関に聞いておきましょう。接種後のぐずりには、いつもより多めの抱っこや授乳が助けになることが多いです。",
+      "reviewed": "接種後にどんなことが起こりうるか、医療機関に聞いておきましょう。接種後のぐずりには、いつもより多めの抱っこや授乳が助けになることが多いです。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#3/phase/title",
+      "context": "Weeks 10 to 13: phase title",
+      "en": "Smooth Movements and Curiosity",
+      "current": "なめらかな動きと好奇心",
+      "reviewed": "なめらかな動きと好奇心",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#3/phase/summary",
+      "context": "Weeks 10 to 13: phase summary",
+      "en": "Many babies discover their hands, bat at things, and hold their heads up more steadily around now.",
+      "current": "自分の手を見つけたり、ものをたたこうとしたり、首がしっかりしてくる赤ちゃんが多い時期です。",
+      "reviewed": "自分の手を見つけたり、ものをたたこうとしたり、首がしっかりしてくる赤ちゃんが多い時期です。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#3/phase/notice/0",
+      "context": "Weeks 10 to 13: what you might notice",
+      "en": "Looking at and playing with their own hands",
+      "current": "自分の手を見つめたり、手で遊んだりする",
+      "reviewed": "自分の手を見つめたり、手で遊んだりする",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#3/phase/notice/1",
+      "context": "Weeks 10 to 13: what you might notice",
+      "en": "Swatting at things that dangle nearby",
+      "current": "近くにぶら下がっているものをたたこうとする",
+      "reviewed": "近くにぶら下がっているものをたたこうとする",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#3/phase/notice/2",
+      "context": "Weeks 10 to 13: what you might notice",
+      "en": "Holding the head steadier during tummy time",
+      "current": "うつ伏せのときに首が安定してくる",
+      "reviewed": "うつ伏せのときに首が安定してくる",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#3/phase/support/0",
+      "context": "Weeks 10 to 13: ways to support",
+      "en": "Lie beside your baby for side-lying play",
+      "current": "赤ちゃんのとなりに寝転んで、横向きで遊びましょう",
+      "reviewed": "赤ちゃんのとなりに寝転んで、横向きで遊びましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#3/phase/support/1",
+      "context": "Weeks 10 to 13: ways to support",
+      "en": "Place a light, clean cloth in an open hand",
+      "current": "軽くて清潔な布を、開いた手に持たせてみましょう",
+      "reviewed": "軽くて清潔な布を、開いた手に持たせてみましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#3/phase/support/2",
+      "context": "Weeks 10 to 13: ways to support",
+      "en": "Narrate what you are doing during the day",
+      "current": "日中にしていることを言葉にして語りかけましょう",
+      "reviewed": "日中にしていることを言葉にして語りかけましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#3/focusCards/0/title",
+      "context": "Weeks 10 to 13: safety_care card, title",
+      "en": "Rolling Might Be Near",
+      "current": "寝返りが近いかもしれません",
+      "reviewed": "寝返りが近いかもしれません",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#3/focusCards/0/preview",
+      "context": "Weeks 10 to 13: safety_care card, preview",
+      "en": "Watch for signs of rolling. Switch to an arms-free sleep sack or stop swaddling once rolling starts.",
+      "current": "寝返りのサインに注意しましょう。寝返りが始まったら、腕が自由に動かせるスリープサックに替えるか、おくるみをやめましょう。",
+      "reviewed": "寝返りのサインに注意しましょう。寝返りが始まったら、腕が自由に動かせるスリープサックに替えるか、おくるみをやめましょう。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#3/focusCards/0/detail",
+      "context": "Weeks 10 to 13: safety_care card, detail",
+      "en": "Signs include rocking to the side or pushing up. Never swaddle a baby who is trying to roll. Keep the sleep space clear.",
+      "current": "サインには、横に体を揺らす、腕で体を持ち上げるなどがあります。寝返りしようとしている赤ちゃんには、絶対におくるみを使わないでください。寝る場所は物を置かず、すっきり保ちましょう。",
+      "reviewed": "サインには、横に体を揺らす、腕で体を持ち上げるなどがあります。寝返りしようとしている赤ちゃんには、絶対におくるみを使わないでください。寝る場所は物を置かず、すっきり保ちましょう。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#3/focusCards/1/title",
+      "context": "Weeks 10 to 13: play_connection card, title",
+      "en": "Side-Lying Play",
+      "current": "横向きでの遊び",
+      "reviewed": "横向きでの遊び",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#3/focusCards/1/preview",
+      "context": "Weeks 10 to 13: play_connection card, preview",
+      "en": "Lie your baby on their side and offer a safe, light object to look at or hold.",
+      "current": "赤ちゃんを横向きに寝かせて、安全で軽いものを見せたり持たせたりしましょう。",
+      "reviewed": "赤ちゃんを横向きに寝かせて、安全で軽いものを見せたり持たせたりしましょう。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#3/focusCards/1/detail",
+      "context": "Weeks 10 to 13: play_connection card, detail",
+      "en": "A rolled sock or clean cloth works well. Stay close and follow your baby's interest.",
+      "current": "丸めた靴下や清潔な布がぴったりです。そばについて、赤ちゃんの興味に合わせましょう。",
+      "reviewed": "丸めた靴下や清潔な布がぴったりです。そばについて、赤ちゃんの興味に合わせましょう。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#3/focusCards/2/title",
+      "context": "Weeks 10 to 13: health_routine card, title",
+      "en": "A Simple Bedtime Wind-Down",
+      "current": "かんたんな寝る前のルーティン",
+      "reviewed": "かんたんな寝る前のルーティン",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#3/focusCards/2/preview",
+      "context": "Weeks 10 to 13: health_routine card, preview",
+      "en": "A short, repeatable bedtime routine of about 10 minutes can feel soothing.",
+      "current": "10分ほどの短くて毎日同じ寝る前の習慣は、気持ちを落ち着かせてくれます。",
+      "reviewed": "10分ほどの短くて毎日同じ寝る前の習慣は、気持ちを落ち着かせてくれます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#3/focusCards/2/detail",
+      "context": "Weeks 10 to 13: health_routine card, detail",
+      "en": "Try dim lights, a song, and a cuddle in the same order each night. Routines grow at the pace that suits you.",
+      "current": "照明を落とし、歌を歌い、抱っこする、という流れを毎晩同じ順番で試してみましょう。習慣は、あなたに合ったペースで少しずつ育っていきます。",
+      "reviewed": "照明を落とし、歌を歌い、抱っこする、という流れを毎晩同じ順番で試してみましょう。習慣は、あなたに合ったペースで少しずつ育っていきます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#4/phase/title",
+      "context": "Weeks 14 to 19: phase title",
+      "en": "Cause, Effect and Rolling",
+      "current": "原因と結果、そして寝返り",
+      "reviewed": "原因と結果、そして寝返り",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#4/phase/summary",
+      "context": "Weeks 14 to 19: phase summary",
+      "en": "You might notice reaching, big laughs, and early rolling. Many babies try these out at different times.",
+      "current": "手を伸ばしたり、大きな声で笑ったり、寝返りの練習を始めたりするかもしれません。赤ちゃんによって始まる時期はさまざまです。",
+      "reviewed": "手を伸ばしたり、大きな声で笑ったり、寝返りの練習を始めたりするかもしれません。赤ちゃんによって始まる時期はさまざまです。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#4/phase/notice/0",
+      "context": "Weeks 14 to 19: what you might notice",
+      "en": "Reaching for things on purpose",
+      "current": "意図してものに手を伸ばす",
+      "reviewed": "意図してものに手を伸ばす",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#4/phase/notice/1",
+      "context": "Weeks 14 to 19: what you might notice",
+      "en": "Laughing out loud at funny faces",
+      "current": "おかしな顔を見て声を出して笑う",
+      "reviewed": "おかしな顔を見て声を出して笑う",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#4/phase/notice/2",
+      "context": "Weeks 14 to 19: what you might notice",
+      "en": "Rolling or pushing up during floor time",
+      "current": "床遊びのときに寝返りをしたり、体を持ち上げたりする",
+      "reviewed": "床遊びのときに寝返りをしたり、体を持ち上げたりする",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#4/phase/support/0",
+      "context": "Weeks 14 to 19: ways to support",
+      "en": "Give plenty of floor time on a safe blanket",
+      "current": "安全な布の上で、たっぷり床遊びの時間をとりましょう",
+      "reviewed": "安全な布の上で、たっぷり床遊びの時間をとりましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#4/phase/support/1",
+      "context": "Weeks 14 to 19: ways to support",
+      "en": "Make silly sounds and see if baby copies",
+      "current": "おかしな音を出して、赤ちゃんがまねするか見てみましょう",
+      "reviewed": "おかしな音を出して、赤ちゃんがまねするか見てみましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#4/phase/support/2",
+      "context": "Weeks 14 to 19: ways to support",
+      "en": "Keep calm routines when sleep shifts",
+      "current": "睡眠のリズムが変わるときも、落ち着いた習慣を続けましょう",
+      "reviewed": "睡眠のリズムが変わるときも、落ち着いた習慣を続けましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#4/focusCards/0/title",
+      "context": "Weeks 14 to 19: safety_care card, title",
+      "en": "Stop Swaddling When Rolling Starts",
+      "current": "寝返りが始まったらおくるみをやめる",
+      "reviewed": "寝返りが始まったらおくるみをやめる",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#4/focusCards/0/preview",
+      "context": "Weeks 14 to 19: safety_care card, preview",
+      "en": "Stop swaddling at the first signs of rolling. Use an arms-free sleep sack and lower the crib mattress.",
+      "current": "寝返りの最初のサインが見られたら、おくるみをやめましょう。腕が自由に動かせるスリープサックを使い、ベビーベッドのマットレスを下げてください。",
+      "reviewed": "寝返りの最初のサインが見られたら、おくるみをやめましょう。腕が自由に動かせるスリープサックを使い、ベビーベッドのマットレスを下げてください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#4/focusCards/0/detail",
+      "context": "Weeks 14 to 19: safety_care card, detail",
+      "en": "Always place baby on their back to sleep. Lower the crib mattress as baby sits up or pushes up, and keep the crib clear.",
+      "current": "睡眠は必ず仰向けで寝かせましょう。赤ちゃんがお座りしたり体を持ち上げたりするようになったら、ベビーベッドのマットレスを下げ、ベッドの中は何も置かないようにしましょう。",
+      "reviewed": "睡眠は必ず仰向けで寝かせましょう。赤ちゃんがお座りしたり体を持ち上げたりするようになったら、ベビーベッドのマットレスを下げ、ベッドの中は何も置かないようにしましょう。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#4/focusCards/1/title",
+      "context": "Weeks 14 to 19: play_connection card, title",
+      "en": "Mirror and Song Play",
+      "current": "鏡と歌の遊び",
+      "reviewed": "鏡と歌の遊び",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#4/focusCards/1/preview",
+      "context": "Weeks 14 to 19: play_connection card, preview",
+      "en": "Hold a safe mirror at tummy time and sing songs. Crinkly household fabric is fun to touch.",
+      "current": "うつ伏せ遊びのときに安全な鏡を見せ、歌を歌いましょう。家にあるカサカサする布も、触って楽しめます。",
+      "reviewed": "うつ伏せ遊びのときに安全な鏡を見せ、歌を歌いましょう。家にあるカサカサする布も、触って楽しめます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#4/focusCards/1/detail",
+      "context": "Weeks 14 to 19: play_connection card, detail",
+      "en": "Babies often enjoy their own reflection. A clean, crinkly cloth gives something new to feel.",
+      "current": "赤ちゃんは自分の姿が映るのを喜ぶことが多いです。清潔なカサカサする布は、新しい感触を楽しませてくれます。",
+      "reviewed": "赤ちゃんは自分の姿が映るのを喜ぶことが多いです。清潔なカサカサする布は、新しい感触を楽しませてくれます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#4/focusCards/2/title",
+      "context": "Weeks 14 to 19: health_routine card, title",
+      "en": "Four-Month Window and Sleep Changes",
+      "current": "4か月の時期と睡眠の変化",
+      "reviewed": "4か月の時期と睡眠の変化",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#4/focusCards/2/preview",
+      "context": "Weeks 14 to 19: health_routine card, preview",
+      "en": "Many regions schedule four-month vaccines around now. Sleep can shift for a while too.",
+      "current": "多くの地域では、このころに4か月のワクチン接種があります。しばらくのあいだ、睡眠が変わることもあります。",
+      "reviewed": "多くの地域では、このころに4か月のワクチン接種があります。しばらくのあいだ、睡眠が変わることもあります。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#4/focusCards/2/detail",
+      "context": "Weeks 14 to 19: health_routine card, detail",
+      "en": "Temporary sleep changes are common at this age. Mention any worries at a routine visit.",
+      "current": "この月齢で一時的に睡眠が変わるのはよくあることです。気になることは、定期的な受診のときに相談しましょう。",
+      "reviewed": "この月齢で一時的に睡眠が変わるのはよくあることです。気になることは、定期的な受診のときに相談しましょう。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#5/phase/title",
+      "context": "Weeks 20 to 26: phase title",
+      "en": "Exploring Distances and Sitting",
+      "current": "距離への興味とお座り",
+      "reviewed": "距離への興味とお座り",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#5/phase/summary",
+      "context": "Weeks 20 to 26: phase summary",
+      "en": "Many babies begin to sit with support, pass toys between hands, and babble with new sounds around now.",
+      "current": "支えがあればお座りしたり、おもちゃを両手で持ち替えたり、新しい声でおしゃべりを始めたりする赤ちゃんが多い時期です。",
+      "reviewed": "支えがあればお座りしたり、おもちゃを両手で持ち替えたり、新しい声でおしゃべりを始めたりする赤ちゃんが多い時期です。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#5/phase/notice/0",
+      "context": "Weeks 20 to 26: what you might notice",
+      "en": "Sitting with help from cushions or your lap",
+      "current": "クッションやあなたの膝に支えられて座る",
+      "reviewed": "クッションやあなたの膝に支えられて座る",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#5/phase/notice/1",
+      "context": "Weeks 20 to 26: what you might notice",
+      "en": "Passing items from one hand to the other",
+      "current": "ものを片方の手からもう片方へ持ち替える",
+      "reviewed": "ものを片方の手からもう片方へ持ち替える",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#5/phase/notice/2",
+      "context": "Weeks 20 to 26: what you might notice",
+      "en": "Babbling with sounds like ba and da",
+      "current": "「バ」や「ダ」のような音でおしゃべりする",
+      "reviewed": "「バ」や「ダ」のような音でおしゃべりする",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#5/phase/support/0",
+      "context": "Weeks 20 to 26: ways to support",
+      "en": "Sit your baby on your lap for supported play",
+      "current": "赤ちゃんをあなたの膝に座らせて、支えながら遊びましょう",
+      "reviewed": "赤ちゃんをあなたの膝に座らせて、支えながら遊びましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#5/phase/support/1",
+      "context": "Weeks 20 to 26: ways to support",
+      "en": "Play peek-a-boo with a cloth",
+      "current": "布を使って「いないいないばあ」をしましょう",
+      "reviewed": "布を使って「いないいないばあ」をしましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#5/phase/support/2",
+      "context": "Weeks 20 to 26: ways to support",
+      "en": "Repeat the sounds your baby makes",
+      "current": "赤ちゃんが出した音をまねして繰り返しましょう",
+      "reviewed": "赤ちゃんが出した音をまねして繰り返しましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#5/focusCards/0/title",
+      "context": "Weeks 20 to 26: safety_care card, title",
+      "en": "Early Baby-Proofing Sweep",
+      "current": "早めのベビープルーフの見直し",
+      "reviewed": "早めのベビープルーフの見直し",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#5/focusCards/0/preview",
+      "context": "Weeks 20 to 26: safety_care card, preview",
+      "en": "Sweep the floor for cords and small objects, and always buckle the high-chair straps.",
+      "current": "床にコードや小さなものが落ちていないか確認し、ハイチェアのベルトは必ず締めましょう。",
+      "reviewed": "床にコードや小さなものが落ちていないか確認し、ハイチェアのベルトは必ず締めましょう。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#5/focusCards/0/detail",
+      "context": "Weeks 20 to 26: safety_care card, detail",
+      "en": "Keep cords, coins, and small items out of reach. Crawl around at baby height to spot hazards. Use every high-chair strap.",
+      "current": "コード、硬貨、小さなものは手の届かないところに置きましょう。赤ちゃんの目線の高さまで這って、危ないものを探してみてください。ハイチェアのベルトはすべて使いましょう。",
+      "reviewed": "コード、硬貨、小さなものは手の届かないところに置きましょう。赤ちゃんの目線の高さまで這って、危ないものを探してみてください。ハイチェアのベルトはすべて使いましょう。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#5/focusCards/1/title",
+      "context": "Weeks 20 to 26: play_connection card, title",
+      "en": "Supported Sitting and Peek-a-Boo",
+      "current": "支え座りといないいないばあ",
+      "reviewed": "支え座りといないいないばあ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#5/focusCards/1/preview",
+      "context": "Weeks 20 to 26: play_connection card, preview",
+      "en": "Try supported sitting play and peek-a-boo. Both can build early understanding that things still exist.",
+      "current": "支え座りでの遊びと「いないいないばあ」を試してみましょう。どちらも、ものはなくならないという理解を育てるのに役立ちます。",
+      "reviewed": "支え座りでの遊びと「いないいないばあ」を試してみましょう。どちらも、ものはなくならないという理解を育てるのに役立ちます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#5/focusCards/1/detail",
+      "context": "Weeks 20 to 26: play_connection card, detail",
+      "en": "Hide your face behind a cloth, then reveal it with a smile. Many babies giggle at the surprise.",
+      "current": "布で顔を隠し、笑顔でパッと見せましょう。びっくりして笑う赤ちゃんが多いです。",
+      "reviewed": "布で顔を隠し、笑顔でパッと見せましょう。びっくりして笑う赤ちゃんが多いです。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#5/focusCards/2/title",
+      "context": "Weeks 20 to 26: health_routine card, title",
+      "en": "Six-Month Vaccines and Solids",
+      "current": "6か月のワクチンと離乳食",
+      "reviewed": "6か月のワクチンと離乳食",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#5/focusCards/2/preview",
+      "context": "Weeks 20 to 26: health_routine card, preview",
+      "en": "Many regions offer six-month vaccines, and some babies show signs of readiness for solid foods.",
+      "current": "多くの地域で6か月のワクチン接種があり、離乳食を始める準備ができたサインを見せる赤ちゃんもいます。",
+      "reviewed": "多くの地域で6か月のワクチン接種があり、離乳食を始める準備ができたサインを見せる赤ちゃんもいます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#5/focusCards/2/detail",
+      "context": "Weeks 20 to 26: health_routine card, detail",
+      "en": "Signs may include sitting with support and interest in food. Your pediatrician can help you choose the timing.",
+      "current": "サインには、支えがあれば座れること、食べ物に興味を示すことなどがあります。始める時期は、小児科の先生と相談して決められます。",
+      "reviewed": "サインには、支えがあれば座れること、食べ物に興味を示すことなどがあります。始める時期は、小児科の先生と相談して決められます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#6/phase/title",
+      "context": "Weeks 27 to 36: phase title",
+      "en": "Movement and Separation Awareness",
+      "current": "動きと人見知り",
+      "reviewed": "動きと人見知り",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#6/phase/summary",
+      "context": "Weeks 27 to 36: phase summary",
+      "en": "Many babies scoot, crawl, and practice a pincer grasp now. It is common to notice shyness with new faces.",
+      "current": "ずりばいやはいはいをしたり、指先でつまむ練習をしたりする赤ちゃんが多い時期です。知らない顔に人見知りをするのもよくあることです。",
+      "reviewed": "ずりばいやはいはいをしたり、指先でつまむ練習をしたりする赤ちゃんが多い時期です。知らない顔に人見知りをするのもよくあることです。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#6/phase/notice/0",
+      "context": "Weeks 27 to 36: what you might notice",
+      "en": "Scooting, crawling, or rocking on hands and knees",
+      "current": "ずりばい、はいはい、四つ這いで体を揺らす",
+      "reviewed": "ずりばい、はいはい、四つ這いで体を揺らす",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#6/phase/notice/1",
+      "context": "Weeks 27 to 36: what you might notice",
+      "en": "Picking up small bits with finger and thumb",
+      "current": "指と親指で小さなものをつまむ",
+      "reviewed": "指と親指で小さなものをつまむ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#6/phase/notice/2",
+      "context": "Weeks 27 to 36: what you might notice",
+      "en": "Fussing around people they do not know",
+      "current": "知らない人の近くでぐずる",
+      "reviewed": "知らない人の近くでぐずる",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#6/phase/support/0",
+      "context": "Weeks 27 to 36: ways to support",
+      "en": "Say goodbye calmly and clearly each time",
+      "current": "お別れのときは、毎回落ち着いてはっきりと伝えましょう",
+      "reviewed": "お別れのときは、毎回落ち着いてはっきりと伝えましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#6/phase/support/1",
+      "context": "Weeks 27 to 36: ways to support",
+      "en": "Name everyday objects as you handle them",
+      "current": "身のまわりのものを手にしたら名前を教えましょう",
+      "reviewed": "身のまわりのものを手にしたら名前を教えましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#6/phase/support/2",
+      "context": "Weeks 27 to 36: ways to support",
+      "en": "Give safe floor space to move",
+      "current": "動き回れる安全な床のスペースをつくりましょう",
+      "reviewed": "動き回れる安全な床のスペースをつくりましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#6/focusCards/0/title",
+      "context": "Weeks 27 to 36: safety_care card, title",
+      "en": "Time for Bigger Baby-Proofing",
+      "current": "本格的なベビープルーフの時期",
+      "reviewed": "本格的なベビープルーフの時期",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#6/focusCards/0/preview",
+      "context": "Weeks 27 to 36: safety_care card, preview",
+      "en": "Add outlet covers, cabinet locks, and stair gates. Anchor tall furniture to the wall.",
+      "current": "コンセントカバー、戸棚のロック、階段のゲートを取りつけましょう。背の高い家具は壁に固定してください。",
+      "reviewed": "コンセントカバー、戸棚のロック、階段のゲートを取りつけましょう。背の高い家具は壁に固定してください。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#6/focusCards/0/detail",
+      "context": "Weeks 27 to 36: safety_care card, detail",
+      "en": "Mobile babies reach more places each week. Crawl around at baby height to spot new hazards, and keep stairs gated.",
+      "current": "動けるようになった赤ちゃんは、毎週届く場所が広がります。赤ちゃんの目線の高さまで這って新しい危険を探し、階段にはゲートをつけておきましょう。",
+      "reviewed": "動けるようになった赤ちゃんは、毎週届く場所が広がります。赤ちゃんの目線の高さまで這って新しい危険を探し、階段にはゲートをつけておきましょう。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#6/focusCards/1/title",
+      "context": "Weeks 27 to 36: play_connection card, title",
+      "en": "Container Play",
+      "current": "容器を使った遊び",
+      "reviewed": "容器を使った遊び",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#6/focusCards/1/preview",
+      "context": "Weeks 27 to 36: play_connection card, preview",
+      "en": "Put blocks or soft items in and out of cups, bowls, or boxes you already have at home.",
+      "current": "積み木ややわらかいものを、家にあるカップやボウル、箱に出し入れしてみましょう。",
+      "reviewed": "積み木ややわらかいものを、家にあるカップやボウル、箱に出し入れしてみましょう。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#6/focusCards/1/detail",
+      "context": "Weeks 27 to 36: play_connection card, detail",
+      "en": "Name each item as you go. Babies often love filling and emptying again and again.",
+      "current": "ひとつずつ名前を言いながら遊びましょう。赤ちゃんは入れたり出したりを何度も繰り返すのが大好きです。",
+      "reviewed": "ひとつずつ名前を言いながら遊びましょう。赤ちゃんは入れたり出したりを何度も繰り返すのが大好きです。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#6/focusCards/2/title",
+      "context": "Weeks 27 to 36: health_routine card, title",
+      "en": "New Textures and Allergens",
+      "current": "新しい食感とアレルゲン",
+      "reviewed": "新しい食感とアレルゲン",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#6/focusCards/2/preview",
+      "context": "Weeks 27 to 36: health_routine card, preview",
+      "en": "Many babies try varied textures and common allergens at this stage, guided by their pediatrician.",
+      "current": "この時期は、小児科の先生の指導のもと、さまざまな食感や、一般的なアレルギーの原因となる食べ物を試す赤ちゃんが多いです。",
+      "reviewed": "この時期は、小児科の先生の指導のもと、さまざまな食感や、一般的なアレルギーの原因となる食べ物を試す赤ちゃんが多いです。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#6/focusCards/2/detail",
+      "context": "Weeks 27 to 36: health_routine card, detail",
+      "en": "Talk with your pediatrician about what suits your baby. Jot down new foods and any questions in your diary.",
+      "current": "赤ちゃんに合った進め方を、小児科の先生に相談しましょう。新しく食べたものや疑問点は日記にメモしておきましょう。",
+      "reviewed": "赤ちゃんに合った進め方を、小児科の先生に相談しましょう。新しく食べたものや疑問点は日記にメモしておきましょう。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#7/phase/title",
+      "context": "Weeks 37 to 46: phase title",
+      "en": "Pulling Up and Pointing",
+      "current": "つかまり立ちと指さし",
+      "reviewed": "つかまり立ちと指さし",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#7/phase/summary",
+      "context": "Weeks 37 to 46: phase summary",
+      "en": "Many babies pull to stand, cruise along furniture, point, and understand a few simple words around now.",
+      "current": "つかまり立ちや伝い歩きをしたり、指さしをしたり、簡単な言葉がわかるようになったりする赤ちゃんが多い時期です。",
+      "reviewed": "つかまり立ちや伝い歩きをしたり、指さしをしたり、簡単な言葉がわかるようになったりする赤ちゃんが多い時期です。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#7/phase/notice/0",
+      "context": "Weeks 37 to 46: what you might notice",
+      "en": "Pulling up on sturdy furniture",
+      "current": "しっかりした家具につかまって立ち上がる",
+      "reviewed": "しっかりした家具につかまって立ち上がる",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#7/phase/notice/1",
+      "context": "Weeks 37 to 46: what you might notice",
+      "en": "Pointing at things they find interesting",
+      "current": "興味のあるものを指さす",
+      "reviewed": "興味のあるものを指さす",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#7/phase/notice/2",
+      "context": "Weeks 37 to 46: what you might notice",
+      "en": "Responding to simple words like no or bye",
+      "current": "「ダメ」や「バイバイ」などの簡単な言葉に反応する",
+      "reviewed": "「ダメ」や「バイバイ」などの簡単な言葉に反応する",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#7/phase/support/0",
+      "context": "Weeks 37 to 46: ways to support",
+      "en": "Say the name of what your baby points at",
+      "current": "赤ちゃんが指さしたものの名前を言ってあげましょう",
+      "reviewed": "赤ちゃんが指さしたものの名前を言ってあげましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#7/phase/support/1",
+      "context": "Weeks 37 to 46: ways to support",
+      "en": "Clap and wave together",
+      "current": "いっしょに拍手したり手を振ったりしましょう",
+      "reviewed": "いっしょに拍手したり手を振ったりしましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#7/phase/support/2",
+      "context": "Weeks 37 to 46: ways to support",
+      "en": "Let baby cruise along a safe sofa",
+      "current": "安全なソファで伝い歩きをさせてあげましょう",
+      "reviewed": "安全なソファで伝い歩きをさせてあげましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#7/focusCards/0/title",
+      "context": "Weeks 37 to 46: safety_care card, title",
+      "en": "Lower the Crib Mattress",
+      "current": "ベビーベッドのマットレスを下げる",
+      "reviewed": "ベビーベッドのマットレスを下げる",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#7/focusCards/0/preview",
+      "context": "Weeks 37 to 46: safety_care card, preview",
+      "en": "Once your baby pulls to stand, lower the crib mattress to its lowest setting.",
+      "current": "赤ちゃんがつかまり立ちをするようになったら、ベビーベッドのマットレスを一番低い位置にしましょう。",
+      "reviewed": "赤ちゃんがつかまり立ちをするようになったら、ベビーベッドのマットレスを一番低い位置にしましょう。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#7/focusCards/0/detail",
+      "context": "Weeks 37 to 46: safety_care card, detail",
+      "en": "Keep hot drinks and cords away from table edges. Standing babies can reach higher than you expect.",
+      "current": "熱い飲み物やコードは、テーブルの端から離しておきましょう。立てる赤ちゃんは、思ったより高いところまで手が届きます。",
+      "reviewed": "熱い飲み物やコードは、テーブルの端から離しておきましょう。立てる赤ちゃんは、思ったより高いところまで手が届きます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#7/focusCards/1/title",
+      "context": "Weeks 37 to 46: play_connection card, title",
+      "en": "Point-and-Name Books",
+      "current": "指さしと名前の絵本",
+      "reviewed": "指さしと名前の絵本",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#7/focusCards/1/preview",
+      "context": "Weeks 37 to 46: play_connection card, preview",
+      "en": "Share picture books and name what your baby points to. Clapping and waving games are fun too.",
+      "current": "絵本をいっしょに見て、赤ちゃんが指さしたものの名前を言ってあげましょう。拍手や手を振る遊びも楽しいです。",
+      "reviewed": "絵本をいっしょに見て、赤ちゃんが指さしたものの名前を言ってあげましょう。拍手や手を振る遊びも楽しいです。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#7/focusCards/1/detail",
+      "context": "Weeks 37 to 46: play_connection card, detail",
+      "en": "Short, repeated words work best. Follow your baby's lead on which page to linger on.",
+      "current": "短い言葉を繰り返すのが効果的です。どのページで立ち止まるかは、赤ちゃんに合わせましょう。",
+      "reviewed": "短い言葉を繰り返すのが効果的です。どのページで立ち止まるかは、赤ちゃんに合わせましょう。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#7/focusCards/2/title",
+      "context": "Weeks 37 to 46: health_routine card, title",
+      "en": "Toward Two Daytime Naps",
+      "current": "昼寝2回に向けて",
+      "reviewed": "昼寝2回に向けて",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#7/focusCards/2/preview",
+      "context": "Weeks 37 to 46: health_routine card, preview",
+      "en": "Many babies shift toward two predictable daytime naps. Practicing sips from a cup can start now.",
+      "current": "昼寝が決まった2回に落ち着いてくる赤ちゃんが多いです。コップで少しずつ飲む練習もこのころから始められます。",
+      "reviewed": "昼寝が決まった2回に落ち着いてくる赤ちゃんが多いです。コップで少しずつ飲む練習もこのころから始められます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#7/focusCards/2/detail",
+      "context": "Weeks 37 to 46: health_routine card, detail",
+      "en": "Naps settle at different times for each baby. Offer small sips of water from an open cup with help.",
+      "current": "昼寝のリズムが整う時期は赤ちゃんそれぞれです。ふたのないコップで、手を添えながら少量の水を飲ませてあげましょう。",
+      "reviewed": "昼寝のリズムが整う時期は赤ちゃんそれぞれです。ふたのないコップで、手を添えながら少量の水を飲ませてあげましょう。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#8/phase/title",
+      "context": "Weeks 47 to 52: phase title",
+      "en": "First Steps and First Words",
+      "current": "はじめの一歩とはじめての言葉",
+      "reviewed": "はじめの一歩とはじめての言葉",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#8/phase/summary",
+      "context": "Weeks 47 to 52: phase summary",
+      "en": "Many babies stand for a moment, try early words or gestures, and show big curiosity about the world.",
+      "current": "少しのあいだ立っていられたり、初めての言葉やしぐさが出てきたり、まわりの世界への好奇心がとても強くなったりする赤ちゃんが多い時期です。",
+      "reviewed": "少しのあいだ立っていられたり、初めての言葉やしぐさが出てきたり、まわりの世界への好奇心がとても強くなったりする赤ちゃんが多い時期です。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#8/phase/notice/0",
+      "context": "Weeks 47 to 52: what you might notice",
+      "en": "Standing alone for a few moments",
+      "current": "数秒間、ひとりで立つ",
+      "reviewed": "数秒間、ひとりで立つ",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#8/phase/notice/1",
+      "context": "Weeks 47 to 52: what you might notice",
+      "en": "Waving, pointing, or saying a first word",
+      "current": "手を振る、指さす、初めての言葉を話す",
+      "reviewed": "手を振る、指さす、初めての言葉を話す",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#8/phase/notice/2",
+      "context": "Weeks 47 to 52: what you might notice",
+      "en": "Exploring everything with hands and mouth",
+      "current": "手や口を使ってなんでも確かめる",
+      "reviewed": "手や口を使ってなんでも確かめる",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#8/phase/support/0",
+      "context": "Weeks 47 to 52: ways to support",
+      "en": "Celebrate each try with a cheer",
+      "current": "挑戦するたびに、拍手で喜んであげましょう",
+      "reviewed": "挑戦するたびに、拍手で喜んであげましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#8/phase/support/1",
+      "context": "Weeks 47 to 52: ways to support",
+      "en": "Name body parts during bath time",
+      "current": "お風呂のときに体の部位の名前を教えましょう",
+      "reviewed": "お風呂のときに体の部位の名前を教えましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#8/phase/support/2",
+      "context": "Weeks 47 to 52: ways to support",
+      "en": "Offer simple stacking games on the floor",
+      "current": "床で簡単な積み重ね遊びをしてみましょう",
+      "reviewed": "床で簡単な積み重ね遊びをしてみましょう",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#8/focusCards/0/title",
+      "context": "Weeks 47 to 52: safety_care card, title",
+      "en": "Choking Hazards and Car Seat",
+      "current": "窒息の危険とチャイルドシート",
+      "reviewed": "窒息の危険とチャイルドシート",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#8/focusCards/0/preview",
+      "context": "Weeks 47 to 52: safety_care card, preview",
+      "en": "Cut finger foods small and soft, stay with baby while eating, and re-check car seat limits.",
+      "current": "手づかみ食べのものは小さくてやわらかく切り、食事中は赤ちゃんのそばにいて、チャイルドシートの適応範囲をもう一度確認しましょう。",
+      "reviewed": "手づかみ食べのものは小さくてやわらかく切り、食事中は赤ちゃんのそばにいて、チャイルドシートの適応範囲をもう一度確認しましょう。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#8/focusCards/0/detail",
+      "context": "Weeks 47 to 52: safety_care card, detail",
+      "en": "Avoid whole nuts, whole grapes, and hard chunks. The car seat label lists height and weight limits; move up only when your baby outgrows them.",
+      "current": "ナッツの丸ごと、ぶどうの丸ごと、かたい塊は避けてください。チャイルドシートのラベルに身長と体重の上限が書かれています。上限を超えたときだけ、次のタイプに切り替えましょう。",
+      "reviewed": "ナッツの丸ごと、ぶどうの丸ごと、かたい塊は避けてください。チャイルドシートのラベルに身長と体重の上限が書かれています。上限を超えたときだけ、次のタイプに切り替えましょう。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#8/focusCards/1/title",
+      "context": "Weeks 47 to 52: play_connection card, title",
+      "en": "Stacking and Body-Part Names",
+      "current": "積み重ねと体の部位の名前",
+      "reviewed": "積み重ねと体の部位の名前",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#8/focusCards/1/preview",
+      "context": "Weeks 47 to 52: play_connection card, preview",
+      "en": "Try stacking cups or boxes, and name body parts at bath time. Hold hands for practice steps.",
+      "current": "カップや箱を積み重ねたり、お風呂で体の部位の名前を教えたりしてみましょう。両手をつないで歩く練習もできます。",
+      "reviewed": "カップや箱を積み重ねたり、お風呂で体の部位の名前を教えたりしてみましょう。両手をつないで歩く練習もできます。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#8/focusCards/1/detail",
+      "context": "Weeks 47 to 52: play_connection card, detail",
+      "en": "Small steps count. Name a nose, toes, and tummy and let your baby touch each one. Hold both hands for gentle practice steps.",
+      "current": "小さな一歩も大切です。鼻、足の指、おなかの名前を言いながら、赤ちゃんに触らせてあげましょう。両手をつないで、やさしく歩く練習をしてみましょう。",
+      "reviewed": "小さな一歩も大切です。鼻、足の指、おなかの名前を言いながら、赤ちゃんに触らせてあげましょう。両手をつないで、やさしく歩く練習をしてみましょう。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#8/focusCards/2/title",
+      "context": "Weeks 47 to 52: health_routine card, title",
+      "en": "Twelve-Month Checkup",
+      "current": "12か月健診",
+      "reviewed": "12か月健診",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#8/focusCards/2/preview",
+      "context": "Weeks 47 to 52: health_routine card, preview",
+      "en": "A twelve-month checkup and vaccines are common. Some families also review the move from bottles.",
+      "current": "12か月健診とワクチン接種を受けるのが一般的です。哺乳びんからの卒業について相談する家庭もあります。",
+      "reviewed": "12か月健診とワクチン接種を受けるのが一般的です。哺乳びんからの卒業について相談する家庭もあります。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/weeks.json#8/focusCards/2/detail",
+      "context": "Weeks 47 to 52: health_routine card, detail",
+      "en": "Ask your doctor about changes from formula or bottles. Write down questions about sleep, food, and new skills.",
+      "current": "粉ミルクや哺乳びんからの切り替えについて、医師に聞いてみましょう。睡眠、食事、新しくできるようになったことについての疑問は書きとめておきましょう。",
+      "reviewed": "粉ミルクや哺乳びんからの切り替えについて、医師に聞いてみましょう。睡眠、食事、新しくできるようになったことについての疑問は書きとめておきましょう。",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#au-hepb-1",
+      "context": "vaccine name",
+      "en": "Hepatitis B (birth dose)",
+      "current": "B型肝炎(出生時)",
+      "reviewed": "B型肝炎(出生時)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#au-6in1-1",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 1)",
+      "current": "6種混合(1回目)",
+      "reviewed": "6種混合(1回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#au-pcv-1",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 1)",
+      "current": "肺炎球菌(1回目)",
+      "reviewed": "肺炎球菌(1回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#au-rv-1",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 1)",
+      "current": "ロタウイルス(1回目)",
+      "reviewed": "ロタウイルス(1回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#au-6in1-2",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 2)",
+      "current": "6種混合(2回目)",
+      "reviewed": "6種混合(2回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#au-pcv-2",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 2)",
+      "current": "肺炎球菌(2回目)",
+      "reviewed": "肺炎球菌(2回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#au-rv-2",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 2)",
+      "current": "ロタウイルス(2回目)",
+      "reviewed": "ロタウイルス(2回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#au-6in1-3",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 3)",
+      "current": "6種混合(3回目)",
+      "reviewed": "6種混合(3回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#au-pcv-3",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 3)",
+      "current": "肺炎球菌(3回目)",
+      "reviewed": "肺炎球菌(3回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#au-menacwy-1",
+      "context": "vaccine name",
+      "en": "Meningococcal ACWY (dose 1)",
+      "current": "髄膜炎菌ACWY(1回目)",
+      "reviewed": "髄膜炎菌ACWY(1回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#au-mmr-1",
+      "context": "vaccine name",
+      "en": "MMR (dose 1)",
+      "current": "MMR(1回目)",
+      "reviewed": "MMR(1回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#au-hib-4",
+      "context": "vaccine name",
+      "en": "Hib (booster)",
+      "current": "Hib(追加接種)",
+      "reviewed": "Hib(追加接種)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#au-dtap-4",
+      "context": "vaccine name",
+      "en": "DTaP (dose 4)",
+      "current": "DTaP(4回目)",
+      "reviewed": "DTaP(4回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#au-mmrv-2",
+      "context": "vaccine name",
+      "en": "MMRV (dose 2)",
+      "current": "MMRV(2回目)",
+      "reviewed": "MMRV(2回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#uk-6in1-1",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 1)",
+      "current": "6種混合(1回目)",
+      "reviewed": "6種混合(1回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#uk-menb-1",
+      "context": "vaccine name",
+      "en": "Meningitis B (dose 1)",
+      "current": "髄膜炎菌B(1回目)",
+      "reviewed": "髄膜炎菌B(1回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#uk-rv-1",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 1)",
+      "current": "ロタウイルス(1回目)",
+      "reviewed": "ロタウイルス(1回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#uk-6in1-2",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 2)",
+      "current": "6種混合(2回目)",
+      "reviewed": "6種混合(2回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#uk-menb-2",
+      "context": "vaccine name",
+      "en": "Meningitis B (dose 2)",
+      "current": "髄膜炎菌B(2回目)",
+      "reviewed": "髄膜炎菌B(2回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#uk-rv-2",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 2)",
+      "current": "ロタウイルス(2回目)",
+      "reviewed": "ロタウイルス(2回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#uk-6in1-3",
+      "context": "vaccine name",
+      "en": "6-in-1 (dose 3)",
+      "current": "6種混合(3回目)",
+      "reviewed": "6種混合(3回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#uk-pcv-1",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 1)",
+      "current": "肺炎球菌(1回目)",
+      "reviewed": "肺炎球菌(1回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#uk-menb-3",
+      "context": "vaccine name",
+      "en": "Meningitis B (dose 3)",
+      "current": "髄膜炎菌B(3回目)",
+      "reviewed": "髄膜炎菌B(3回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#uk-mmr-1",
+      "context": "vaccine name",
+      "en": "MMR (dose 1)",
+      "current": "MMR(1回目)",
+      "reviewed": "MMR(1回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#uk-pcv-2",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 2)",
+      "current": "肺炎球菌(2回目)",
+      "reviewed": "肺炎球菌(2回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#us-hepb-1",
+      "context": "vaccine name",
+      "en": "Hepatitis B (dose 1)",
+      "current": "B型肝炎(1回目)",
+      "reviewed": "B型肝炎(1回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#us-hepb-2",
+      "context": "vaccine name",
+      "en": "Hepatitis B (dose 2)",
+      "current": "B型肝炎(2回目)",
+      "reviewed": "B型肝炎(2回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#us-rv-1",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 1)",
+      "current": "ロタウイルス(1回目)",
+      "reviewed": "ロタウイルス(1回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#us-dtap-1",
+      "context": "vaccine name",
+      "en": "DTaP (dose 1)",
+      "current": "DTaP(1回目)",
+      "reviewed": "DTaP(1回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#us-hib-1",
+      "context": "vaccine name",
+      "en": "Hib (dose 1)",
+      "current": "Hib(1回目)",
+      "reviewed": "Hib(1回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#us-pcv-1",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 1)",
+      "current": "肺炎球菌(1回目)",
+      "reviewed": "肺炎球菌(1回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#us-ipv-1",
+      "context": "vaccine name",
+      "en": "Polio (dose 1)",
+      "current": "ポリオ(1回目)",
+      "reviewed": "ポリオ(1回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#us-rv-2",
+      "context": "vaccine name",
+      "en": "Rotavirus (dose 2)",
+      "current": "ロタウイルス(2回目)",
+      "reviewed": "ロタウイルス(2回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#us-dtap-2",
+      "context": "vaccine name",
+      "en": "DTaP (dose 2)",
+      "current": "DTaP(2回目)",
+      "reviewed": "DTaP(2回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#us-hib-2",
+      "context": "vaccine name",
+      "en": "Hib (dose 2)",
+      "current": "Hib(2回目)",
+      "reviewed": "Hib(2回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#us-pcv-2",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 2)",
+      "current": "肺炎球菌(2回目)",
+      "reviewed": "肺炎球菌(2回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#us-ipv-2",
+      "context": "vaccine name",
+      "en": "Polio (dose 2)",
+      "current": "ポリオ(2回目)",
+      "reviewed": "ポリオ(2回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#us-hepb-3",
+      "context": "vaccine name",
+      "en": "Hepatitis B (dose 3)",
+      "current": "B型肝炎(3回目)",
+      "reviewed": "B型肝炎(3回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#us-dtap-3",
+      "context": "vaccine name",
+      "en": "DTaP (dose 3)",
+      "current": "DTaP(3回目)",
+      "reviewed": "DTaP(3回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#us-pcv-3",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 3)",
+      "current": "肺炎球菌(3回目)",
+      "reviewed": "肺炎球菌(3回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#us-ipv-3",
+      "context": "vaccine name",
+      "en": "Polio (dose 3)",
+      "current": "ポリオ(3回目)",
+      "reviewed": "ポリオ(3回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#us-hib-3",
+      "context": "vaccine name",
+      "en": "Hib (booster)",
+      "current": "Hib(追加接種)",
+      "reviewed": "Hib(追加接種)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#us-pcv-4",
+      "context": "vaccine name",
+      "en": "Pneumococcal (dose 4)",
+      "current": "肺炎球菌(4回目)",
+      "reviewed": "肺炎球菌(4回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#us-mmr-1",
+      "context": "vaccine name",
+      "en": "MMR (dose 1)",
+      "current": "MMR(1回目)",
+      "reviewed": "MMR(1回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#us-var-1",
+      "context": "vaccine name",
+      "en": "Chickenpox (dose 1)",
+      "current": "水ぼうそう(1回目)",
+      "reviewed": "水ぼうそう(1回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#us-hepa-1",
+      "context": "vaccine name",
+      "en": "Hepatitis A (dose 1)",
+      "current": "A型肝炎(1回目)",
+      "reviewed": "A型肝炎(1回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#us-dtap-4",
+      "context": "vaccine name",
+      "en": "DTaP (dose 4)",
+      "current": "DTaP(4回目)",
+      "reviewed": "DTaP(4回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#us-hepa-2",
+      "context": "vaccine name",
+      "en": "Hepatitis A (dose 2)",
+      "current": "A型肝炎(2回目)",
+      "reviewed": "A型肝炎(2回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#vn-bcg",
+      "context": "vaccine name",
+      "en": "BCG (tuberculosis)",
+      "current": "BCG(結核)",
+      "reviewed": "BCG(結核)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#vn-hepb-1",
+      "context": "vaccine name",
+      "en": "Hepatitis B (birth dose)",
+      "current": "B型肝炎(出生時)",
+      "reviewed": "B型肝炎(出生時)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#vn-5in1-1",
+      "context": "vaccine name",
+      "en": "5-in-1 DTP-HepB-Hib (dose 1)",
+      "current": "5種混合 DTP-HepB-Hib(1回目)",
+      "reviewed": "5種混合 DTP-HepB-Hib(1回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#vn-opv-1",
+      "context": "vaccine name",
+      "en": "Oral polio (dose 1)",
+      "current": "経口ポリオ(1回目)",
+      "reviewed": "経口ポリオ(1回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#vn-5in1-2",
+      "context": "vaccine name",
+      "en": "5-in-1 DTP-HepB-Hib (dose 2)",
+      "current": "5種混合 DTP-HepB-Hib(2回目)",
+      "reviewed": "5種混合 DTP-HepB-Hib(2回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#vn-opv-2",
+      "context": "vaccine name",
+      "en": "Oral polio (dose 2)",
+      "current": "経口ポリオ(2回目)",
+      "reviewed": "経口ポリオ(2回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#vn-5in1-3",
+      "context": "vaccine name",
+      "en": "5-in-1 DTP-HepB-Hib (dose 3)",
+      "current": "5種混合 DTP-HepB-Hib(3回目)",
+      "reviewed": "5種混合 DTP-HepB-Hib(3回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#vn-opv-3",
+      "context": "vaccine name",
+      "en": "Oral polio (dose 3)",
+      "current": "経口ポリオ(3回目)",
+      "reviewed": "経口ポリオ(3回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#vn-ipv-1",
+      "context": "vaccine name",
+      "en": "Injected polio (dose 1)",
+      "current": "注射ポリオ(1回目)",
+      "reviewed": "注射ポリオ(1回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#vn-ipv-2",
+      "context": "vaccine name",
+      "en": "Injected polio (dose 2)",
+      "current": "注射ポリオ(2回目)",
+      "reviewed": "注射ポリオ(2回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#vn-measles-1",
+      "context": "vaccine name",
+      "en": "Measles (dose 1)",
+      "current": "麻しん(1回目)",
+      "reviewed": "麻しん(1回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#vn-je-1",
+      "context": "vaccine name",
+      "en": "Japanese encephalitis (dose 1)",
+      "current": "日本脳炎(1回目)",
+      "reviewed": "日本脳炎(1回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#vn-je-2",
+      "context": "vaccine name",
+      "en": "Japanese encephalitis (dose 2)",
+      "current": "日本脳炎(2回目)",
+      "reviewed": "日本脳炎(2回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#vn-dtp-4",
+      "context": "vaccine name",
+      "en": "DTP (dose 4)",
+      "current": "DTP(4回目)",
+      "reviewed": "DTP(4回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#vn-mr-2",
+      "context": "vaccine name",
+      "en": "Measles-rubella (dose 2)",
+      "current": "麻しん風しん(2回目)",
+      "reviewed": "麻しん風しん(2回目)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/i18n/ja/vaccines.json#vn-je-3",
+      "context": "vaccine name",
+      "en": "Japanese encephalitis (dose 3)",
+      "current": "日本脳炎(3回目)",
+      "reviewed": "日本脳炎(3回目)",
+      "comment": ""
+    }
+  ]
+}

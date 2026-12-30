@@ -1,0 +1,349 @@
+{
+  "reviewer": "Clinician who knows the vaccine schedule in Vietnam",
+  "howTo": "Change only `reviewed`. Use `comment` or `notes` for questions. Keep words in {braces}, and never change `id` or `current`. Fill in `reviewedBy` and `reviewedOn` when done.",
+  "questions": [
+    "Does this match the current national schedule? Write missing or removed doses in `notes`."
+  ],
+  "source": "https://immunizationdata.who.int/global?topic=Vaccination-schedule (WHO/UNICEF JRF, 2025)",
+  "reviewedBy": "",
+  "reviewedOn": "",
+  "notes": "",
+  "items": [
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/0/name",
+      "context": "vaccine name",
+      "current": "BCG (tuberculosis)",
+      "reviewed": "BCG (tuberculosis)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/0/ageWeeks",
+      "context": "BCG (tuberculosis): age when due, in weeks after birth",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/0/windowWeeks",
+      "context": "BCG (tuberculosis): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/1/name",
+      "context": "vaccine name",
+      "current": "Hepatitis B (birth dose)",
+      "reviewed": "Hepatitis B (birth dose)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/1/ageWeeks",
+      "context": "Hepatitis B (birth dose): age when due, in weeks after birth",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/1/windowWeeks",
+      "context": "Hepatitis B (birth dose): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/2/name",
+      "context": "vaccine name",
+      "current": "5-in-1 DTP-HepB-Hib (dose 1)",
+      "reviewed": "5-in-1 DTP-HepB-Hib (dose 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/2/ageWeeks",
+      "context": "5-in-1 DTP-HepB-Hib (dose 1): age when due, in weeks after birth",
+      "current": 9,
+      "reviewed": 9,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/2/windowWeeks",
+      "context": "5-in-1 DTP-HepB-Hib (dose 1): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/3/name",
+      "context": "vaccine name",
+      "current": "Oral polio (dose 1)",
+      "reviewed": "Oral polio (dose 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/3/ageWeeks",
+      "context": "Oral polio (dose 1): age when due, in weeks after birth",
+      "current": 9,
+      "reviewed": 9,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/3/windowWeeks",
+      "context": "Oral polio (dose 1): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/4/name",
+      "context": "vaccine name",
+      "current": "5-in-1 DTP-HepB-Hib (dose 2)",
+      "reviewed": "5-in-1 DTP-HepB-Hib (dose 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/4/ageWeeks",
+      "context": "5-in-1 DTP-HepB-Hib (dose 2): age when due, in weeks after birth",
+      "current": 13,
+      "reviewed": 13,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/4/windowWeeks",
+      "context": "5-in-1 DTP-HepB-Hib (dose 2): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/5/name",
+      "context": "vaccine name",
+      "current": "Oral polio (dose 2)",
+      "reviewed": "Oral polio (dose 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/5/ageWeeks",
+      "context": "Oral polio (dose 2): age when due, in weeks after birth",
+      "current": 13,
+      "reviewed": 13,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/5/windowWeeks",
+      "context": "Oral polio (dose 2): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/6/name",
+      "context": "vaccine name",
+      "current": "5-in-1 DTP-HepB-Hib (dose 3)",
+      "reviewed": "5-in-1 DTP-HepB-Hib (dose 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/6/ageWeeks",
+      "context": "5-in-1 DTP-HepB-Hib (dose 3): age when due, in weeks after birth",
+      "current": 17,
+      "reviewed": 17,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/6/windowWeeks",
+      "context": "5-in-1 DTP-HepB-Hib (dose 3): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/7/name",
+      "context": "vaccine name",
+      "current": "Oral polio (dose 3)",
+      "reviewed": "Oral polio (dose 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/7/ageWeeks",
+      "context": "Oral polio (dose 3): age when due, in weeks after birth",
+      "current": 17,
+      "reviewed": 17,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/7/windowWeeks",
+      "context": "Oral polio (dose 3): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/8/name",
+      "context": "vaccine name",
+      "current": "Injected polio (dose 1)",
+      "reviewed": "Injected polio (dose 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/8/ageWeeks",
+      "context": "Injected polio (dose 1): age when due, in weeks after birth",
+      "current": 22,
+      "reviewed": 22,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/8/windowWeeks",
+      "context": "Injected polio (dose 1): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/9/name",
+      "context": "vaccine name",
+      "current": "Injected polio (dose 2)",
+      "reviewed": "Injected polio (dose 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/9/ageWeeks",
+      "context": "Injected polio (dose 2): age when due, in weeks after birth",
+      "current": 39,
+      "reviewed": 39,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/9/windowWeeks",
+      "context": "Injected polio (dose 2): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/10/name",
+      "context": "vaccine name",
+      "current": "Measles (dose 1)",
+      "reviewed": "Measles (dose 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/10/ageWeeks",
+      "context": "Measles (dose 1): age when due, in weeks after birth",
+      "current": 39,
+      "reviewed": 39,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/10/windowWeeks",
+      "context": "Measles (dose 1): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/11/name",
+      "context": "vaccine name",
+      "current": "Japanese encephalitis (dose 1)",
+      "reviewed": "Japanese encephalitis (dose 1)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/11/ageWeeks",
+      "context": "Japanese encephalitis (dose 1): age when due, in weeks after birth",
+      "current": 52,
+      "reviewed": 52,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/11/windowWeeks",
+      "context": "Japanese encephalitis (dose 1): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/12/name",
+      "context": "vaccine name",
+      "current": "Japanese encephalitis (dose 2)",
+      "reviewed": "Japanese encephalitis (dose 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/12/ageWeeks",
+      "context": "Japanese encephalitis (dose 2): age when due, in weeks after birth",
+      "current": 54,
+      "reviewed": 54,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/12/windowWeeks",
+      "context": "Japanese encephalitis (dose 2): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/13/name",
+      "context": "vaccine name",
+      "current": "DTP (dose 4)",
+      "reviewed": "DTP (dose 4)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/13/ageWeeks",
+      "context": "DTP (dose 4): age when due, in weeks after birth",
+      "current": 78,
+      "reviewed": 78,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/13/windowWeeks",
+      "context": "DTP (dose 4): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/14/name",
+      "context": "vaccine name",
+      "current": "Measles-rubella (dose 2)",
+      "reviewed": "Measles-rubella (dose 2)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/14/ageWeeks",
+      "context": "Measles-rubella (dose 2): age when due, in weeks after birth",
+      "current": 78,
+      "reviewed": 78,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/14/windowWeeks",
+      "context": "Measles-rubella (dose 2): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/15/name",
+      "context": "vaccine name",
+      "current": "Japanese encephalitis (dose 3)",
+      "reviewed": "Japanese encephalitis (dose 3)",
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/15/ageWeeks",
+      "context": "Japanese encephalitis (dose 3): age when due, in weeks after birth",
+      "current": 104,
+      "reviewed": 104,
+      "comment": ""
+    },
+    {
+      "id": "mobile/src/content/vaccines/VN_MOH.json#items/15/windowWeeks",
+      "context": "Japanese encephalitis (dose 3): length of the recommended window, in weeks",
+      "current": 0,
+      "reviewed": 0,
+      "comment": ""
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 Status: **agreed 2026-12-19** (decisions at the end; domain and accounts still open). Updated 2026-12-21: admin portal runs locally (no domain), gaps and weekly schedule in §6. Runs after Phase 2 testing (M6) and before Phase 3 (`docs/phase3_plan.md`).
 
-**Status 2026-12-29:** done: R1 except the Apple Developer account, R2 (page live; updated privacy, terms and support texts written, not deployed), R3, R4, R5, R7 except What's new. R6 is built; the real reply email is untested. Open: R8 on an older Android (passes on the S22 and iPhone 11), R9 (privacy answers and translations drafted; screenshots, native and legal review left), the R0 hand checks, the iOS run of the UI work, the Play closed test, the App Store link in `mobile/src/components/UpdateRequired.tsx`. Details: `mobile/PROGRESS.md`.
+**Status 2026-12-30:** done: R1 except the Apple Developer account, R2 (page live; the updated privacy, terms and support texts are deployed from the portfolio repo, owner), R3, R4, R5, R7 except What's new. R6 (a real reply email was sent), R8 (S22 and iPhone 11). Open: R9 (privacy answers and translations drafted; screenshots, native and legal review left), the R0 hand checks, the iOS run of the UI work, the Play closed test, the App Store link in `mobile/src/components/UpdateRequired.tsx`. Details: `mobile/PROGRESS.md`.
 
 Goal: before we charge anyone, we must (1) hear from users, (2) see crashes and slow screens before users do, (3) have one place to watch both, and (4) have a website that brings people in and gives the stores the support and privacy URLs they require.
 
@@ -167,7 +167,7 @@ Same workflow as Phase 2 (`docs/workflow.md`): one task at a time, worker → re
 | **R5** | Firebase Crashlytics + Perf + Analytics, consent screen + Settings switch, unsent-crash prompt + "tell us what happened" (opens the R4 form), events incl. backup health (#5), dSYM/mapping upload | mobile | M | R1 | Test crash reaches the console only after consent or after "Send"; no event carries content (DebugView) |
 | **R6** | Admin portal, run locally against production D1/R2: inbox, bug list, private feature requests, reply by email, health links, config editor | admin | M | R3 | Owner triages a report and the user receives the reply email |
 | **R7** | Remote config check + force update (#1), rating prompt (#3), What's new (#4) | mobile | S–M | R3 | Force update tested on an old build |
-| **R8** | Big-diary performance test and fixes (#6) | mobile | M | R5 | Start < 2 s, search < 300 ms on a 5-year diary on the iPhone 11 / older Android |
+| **R8** | Big-diary performance test and fixes (#6) | mobile | M | R5 | Start < 2 s, search < 300 ms on a 5-year diary on the iPhone 11 and Galaxy S22 (older Android dropped by the owner, 2026-12-30) |
 | **R9** | Store update: new privacy labels, Data safety form, policy text, translated listing | docs, web | S | R4, R5 | Forms match what the build sends |
 | ~~R10~~ | Blog: moved to Phase 3 with the own website (2026-12-24) | | | | |
 
@@ -181,7 +181,7 @@ Then public release → Phase 3 go/no-go.
 4. **R1 blocks deploys, not code.** Backend and website are written and tested locally now; deploy when the accounts exist.
 5. **Translations take time**: store listing in 5 languages, screenshots in 6, native speakers for the privacy wording. Send them out in W1, not in R9.
 6. **Privacy policy changes twice**: publish the drafts in `docs/legal/` on the portfolio page with R2, update after R4 and R5 add feedback and Firebase (R9).
-7. **Phase 2 leftovers** (part of R0): large export and restore (3,000 photos) on an older Android; Face ID permission prompt on a fresh iPhone install; iOS upgrade test; a photo picked on the iPhone moved to Android.
+7. **Phase 2 leftovers** (part of R0): ~~large export and restore (3,000 photos) on an older Android~~ (dropped 2026-12-30); ~~Face ID on the iPhone~~ (good, owner, 2026-12-30); ~~iOS upgrade test~~ (done 2026-12-19); a photo picked on the iPhone moved to Android.
 8. **Notification icon** set to the monochrome mark (`mobile/app.json`, 2026-12-21): check it on a rebuilt Android app.
 
 ### Weekly schedule (weeks start Monday)

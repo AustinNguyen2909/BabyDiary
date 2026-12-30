@@ -10,6 +10,9 @@
     "ios": {
       "icon": "./assets/images/icon.png",
       "bundleIdentifier": "com.app.colly.babyjournal",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true
       },
@@ -158,7 +161,8 @@
       ],
       "./plugins/withAndroidFullSplash",
       "./plugins/withReleaseSigning",
-      "./plugins/withGradleMemory"
+      "./plugins/withGradleMemory",
+      "./plugins/withIosMarketingVersion"
     ],
     "experiments": {
       "typedRoutes": true,

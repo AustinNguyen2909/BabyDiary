@@ -120,5 +120,5 @@ Checked against the code on 2026-12-29: `mobile/src/lib/events.ts`, `monitoring.
 Still open:
 - **Lawyer check**, especially GDPR (EU/UK), CCPA/CPRA (California) and Vietnam's Personal Data Protection Law, including whether sending feedback and diagnostics to Cloudflare and Google needs a cross-border transfer assessment.
 - **Postal address:** not on the page. EU/UK users and some store forms may need one.
-- **Contact address:** the page uses the Gmail address. `support@ttl-apps.com` sends replies; switch the pages to it once forwarding to an inbox is confirmed.
+- **Contact address:** the page uses the Gmail address. `support@ttl-apps.com` sends replies; forwarding to the inbox is confirmed (owner, 2026-12-30), so the pages can switch to it.
 - **Translations** into vi, es, ja, ko and zh-Hans. English is the reference.

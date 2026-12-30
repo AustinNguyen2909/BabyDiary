@@ -106,7 +106,7 @@ What leaves the phone:
 Phone backups: iOS and Android may back up app data to the user's iCloud or Google account. That is done by the operating system, not by the app, and does not count as collection by the developer. The app does not claim otherwise: the text above says the phone's own backup may include the diary. Android backs up only small app data (about 25 MB), so the export file stays the way to keep a large diary safe.
 
 Other store answers:
-- Apple: no tracking, so no App Tracking Transparency prompt. Export compliance: uses no encryption beyond what the OS provides (`ITSAppUsesNonExemptEncryption` check before submission).
+- Apple: no tracking, so no App Tracking Transparency prompt. Export compliance: uses no encryption beyond what the OS provides (`ITSAppUsesNonExemptEncryption` is false, set in `mobile/app.json`).
 - Content rights, ads and in-app purchases: none.
 
 ## Support and privacy policy
